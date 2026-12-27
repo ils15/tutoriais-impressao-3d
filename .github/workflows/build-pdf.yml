@@ -29,6 +29,7 @@ jobs:
             if [ -f "$dir/guia.md" ]; then
               pandoc "$dir/guia.md" -o "pdf/$slug.pdf" \
                 --pdf-engine=xelatex -V lang=pt-BR -V geometry:margin=2.5cm \
+                -V titlepage=true \
                 --toc -V toc-title="Sumário"
             fi
           done
