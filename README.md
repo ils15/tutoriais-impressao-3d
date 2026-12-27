@@ -1,2 +1,61 @@
-# tutoriais-impressao-3d
-Tutoriais gratuitos de impressão 3D — começando pelo guia completo do Bambu Studio (mais de 170 páginas).
+# Tutoriais Impressão 3D BR — Grátis
+
+Tutoriais gratuitos de impressão 3D, feitos para quem está começando e para quem
+já imprime e quer dominar as configurações. Texto-fonte em Markdown, PDF gerado
+automaticamente em cada atualização.
+
+[![Licença: CC BY-NC-SA 4.0](https://img.shields.io/badge/Licen%C3%A7a-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)
+
+## Tutoriais
+
+Cada tutorial traz telas do fatiador, exemplos de uso e passo a passo. Ordem de
+produção: Bambu Studio, OrcaSlicer, Anycubic Next Slicer, e por aí vai.
+
+| Tutorial | Nível | Status |
+|---|---|---|
+| [Bambu Studio — Guia Completo](tutoriais/bambu-studio-guia-completo/) | Iniciante ao avançado | Em produção — meta 190+ páginas |
+| [OrcaSlicer — Guia Completo](tutoriais/orca-slicer/) | Iniciante ao avançado | Planejado — depois do Bambu Studio |
+| [Anycubic Next Slicer — Guia Completo](tutoriais/anycubic-next-slicer/) | Iniciante ao avançado | Planejado — depois do OrcaSlicer |
+
+## Como baixar
+
+- **PDF:** na página de [Releases](../../releases/latest) (baixe sempre a versão
+  mais recente) ou na seção Tutoriais do site
+  [impressao3dbr.com.br/tutoriais](https://impressao3dbr.com.br/tutoriais).
+- **Texto-fonte:** neste repo, em `tutoriais/<nome-do-tutorial>/`.
+
+Sem cadastro, sem pagamento.
+
+## Licença — CC BY-NC-SA 4.0
+
+Todo o conteúdo (texto, imagens e PDFs) é licenciado em
+**Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional
+(CC BY-NC-SA 4.0)**. Texto integral em [LICENSE](LICENSE).
+
+- Pode baixar, ler, imprimir e compartilhar **de graça**.
+- Pode adaptar, desde que dê os créditos e compartilhe pela mesma licença.
+- **NÃO pode usar para fins comerciais:** proibido vender o PDF, os capítulos
+  ou usar o conteúdo em curso ou material pago.
+
+Aviso em cada PDF: "Grátis — CC BY-NC-SA 4.0 — proibido o uso comercial".
+
+## Ajude a divulgar
+
+O material é grátis, e a contrapartida é a divulgação. Compartilhe o link oficial
+(para todo mundo baixar sempre a versão mais nova):
+
+> Tutoriais gratuitos de impressão 3D — começando pelo guia completo do Bambu
+> Studio, com mais de 170 páginas. Baixe grátis em
+> https://impressao3dbr.com.br/tutoriais
+
+- Site de ofertas: https://ofertachina.com.br
+- Impressão 3D: https://impressao3dbr.com.br
+- Telegram: https://t.me/OfertasChina20 · https://t.me/OfertasBrasil20 ·
+  https://t.me/ImpressaoBROfertas
+- Instagram: https://www.instagram.com/ofertaschina20
+
+## Contribuir
+
+Encontrou um erro ou quer sugerir um tutorial? Abra uma issue neste repo.
+Conteúdo novo e correções são bem-vindos — todo o conteúdo segue a mesma
+licença CC BY-NC-SA 4.0.
