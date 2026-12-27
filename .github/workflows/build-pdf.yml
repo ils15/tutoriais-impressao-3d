@@ -1,0 +1,43 @@
+name: Build PDFs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tutoriais/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Pandoc e LaTeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pandoc texlive-xetex texlive-lang-portuguese texlive-fonts-recommended lmodern
+
+      - name: Gerar PDFs
+        run: |
+          mkdir -p pdf
+          for dir in tutoriais/*/; do
+            slug=$(basename "$dir")
+            if [ -f "$dir/guia.md" ]; then
+              pandoc "$dir/guia.md" -o "pdf/$slug.pdf" \
+                --pdf-engine=xelatex -V lang=pt-BR -V geometry:margin=2.5cm \
+                --toc -V toc-title="Sumário"
+            fi
+          done
+          ls -la pdf
+
+      - name: Publicar na Release latest
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Tutoriais (versão mais recente)
+          body: "PDFs gerados automaticamente a partir do conteúdo deste repo. Grátis — CC BY-NC-SA 4.0."
+          files: pdf/*.pdf
