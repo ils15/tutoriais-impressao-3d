@@ -24,7 +24,7 @@ Impressão 3D Brasil — não é cópia de nenhum material pago.
 | 11 | 20 problemas comuns, com ilustrações, causa e solução | 25 |
 | 12 | Economia de filamento: onde cortar sem enfraquecer a peça | 8 |
 | 13 | Exemplos práticos passo a passo | 15 |
-| A | Apêndice: os 176 parâmetros explicados um a um | — |
+| A | Apêndice: os parâmetros explicados um a um | — |
 
 ## Arquivos
 
