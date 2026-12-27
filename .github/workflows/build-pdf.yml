@@ -52,6 +52,8 @@ jobs:
                 --pdf-engine=xelatex -V lang=pt-BR -V geometry:margin=2.5cm \
                 -V titlepage=true -V fontsize=11pt \
                 -V mainfont="Inter" -V sansfont="Inter" \
+                -V mainfontoptions="UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic" \
+                -V sansfontoptions="UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic" \
                 -V monofont="JetBrains Mono" \
                 --toc -V toc-title="Sumário"
             fi
