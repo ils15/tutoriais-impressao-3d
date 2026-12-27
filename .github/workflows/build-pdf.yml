@@ -19,7 +19,40 @@ jobs:
       - name: Instalar Pandoc e LaTeX
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq pandoc texlive-xetex texlive-lang-portuguese texlive-fonts-recommended lmodern
+          sudo apt-get install -y -qq pandoc texlive-xetex texlive-lang-portuguese texlive-fonts-recommended texlive-latex-recommended lmodern
+
+      - name: Instalar fontes (Plus Jakarta Sans + JetBrains Mono)
+        run: |
+          mkdir -p ~/.fonts
+          curl -sL -o /tmp/jakarta.zip "https://github.com/tokotype/PlusJakartaSans/releases/download/2.7.1/PlusJakartaSans-2.7.1.zip"
+          curl -sL -o /tmp/jbmono.zip "https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip"
+          unzip -q -o /tmp/jakarta.zip \
+            "PlusJakartaSans-2.7.1/ttf/PlusJakartaSans-Regular.ttf" \
+            "PlusJakartaSans-2.7.1/ttf/PlusJakartaSans-Medium.ttf" \
+            "PlusJakartaSans-2.7.1/ttf/PlusJakartaSans-SemiBold.ttf" \
+            "PlusJakartaSans-2.7.1/ttf/PlusJakartaSans-Bold.ttf" \
+            "PlusJakartaSans-2.7.1/ttf/PlusJakartaSans-Italic.ttf" \
+            "PlusJakartaSans-2.7.1/ttf/PlusJakartaSans-MediumItalic.ttf" \
+            "PlusJakartaSans-2.7.1/ttf/PlusJakartaSans-SemiBoldItalic.ttf" \
+            "PlusJakartaSans-2.7.1/ttf/PlusJakartaSans-BoldItalic.ttf" \
+            -d /tmp/jakarta
+          unzip -q -o /tmp/jbmono.zip \
+            "fonts/ttf/JetBrainsMono-Regular.ttf" \
+            "fonts/ttf/JetBrainsMono-Medium.ttf" \
+            "fonts/ttf/JetBrainsMono-SemiBold.ttf" \
+            "fonts/ttf/JetBrainsMono-Bold.ttf" \
+            "fonts/ttf/JetBrainsMono-Italic.ttf" \
+            "fonts/ttf/JetBrainsMono-BoldItalic.ttf" \
+            -d /tmp/jbmono
+          cp /tmp/jakarta/PlusJakartaSans-2.7.1/ttf/*.ttf ~/.fonts/
+          cp /tmp/jbmono/fonts/ttf/*.ttf ~/.fonts/
+          fc-cache -f
+          echo "--- Plus Jakarta Sans instalada: ---"
+          fc-list | grep -i "Plus Jakarta Sans" | sort
+          echo "--- JetBrains Mono instalada: ---"
+          fc-list | grep -i "JetBrains Mono" | sort
+          fc-list | grep -qi "Plus Jakarta Sans:style=Bold" || (echo "ERRO: Plus Jakarta Sans Bold não encontrada" && exit 1)
+          fc-list | grep -qi "JetBrains Mono:style=Bold" || (echo "ERRO: JetBrains Mono Bold não encontrada" && exit 1)
 
       - name: Gerar PDFs
         run: |
@@ -30,6 +63,8 @@ jobs:
               pandoc "$dir/guia.md" -o "pdf/$slug.pdf" \
                 --pdf-engine=xelatex -V lang=pt-BR -V geometry:margin=2.5cm \
                 -V titlepage=true \
+                -V mainfont="Plus Jakarta Sans" -V sansfont="Plus Jakarta Sans" \
+                -V monofont="JetBrains Mono" \
                 --toc -V toc-title="Sumário"
             fi
           done
