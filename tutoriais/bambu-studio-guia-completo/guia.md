@@ -3230,3 +3230,598 @@ furos redondos e um pós-processamento rápido. No **Capítulo 10**,
 vamos falar de impressão com várias cores e materiais — o AMS, a
 troca de filamento, a torre de purga e como evitar o desperdício que
 acompanha as peças coloridas.
+
+---
+
+# Capítulo 10 — Multicolor e AMS: cores, trocas e desperdício
+
+> **Sobre os nomes em inglês:** neste capítulo (e em todo o guia), os menus, botões e abas do Bambu Studio aparecem em inglês, como são exibidos no programa — por exemplo, *AMS*, *Flush*, *Prime Tower* e *Paint*. Dependendo do idioma configurado no seu Bambu Studio, esses nomes podem aparecer traduzidos para o português. O conteúdo é o mesmo; só a etiqueta muda.
+
+Imprimir em várias cores é o recurso que mais impressiona numa Bambu Lab: a impressora troca de filamento sozinha, no meio da impressão, e a peça sai colorida da mesa. Por trás disso há um sistema mecânico — o AMS — e um custo real: cada troca desperdiça um pouco de filamento. Este capítulo mostra como o sistema funciona, como pintar o modelo e como reduzir o desperdício.
+
+## 10.1 O que é o AMS e como ele funciona
+
+**O que é:** AMS é a sigla de *Automatic Material System* — o sistema de troca automática de filamento da Bambu Lab. Em vez de um rolo só alimentando o bico, o AMS guarda vários rolos e empurra um deles por vez para a impressora, conforme o fatiador pede.
+
+**Quando mexer:** só antes de fatiar. Durante a impressão, ele trabalha sozinho.
+
+Cada unidade do AMS comporta **até 4 rolos**. Dá para ligar **até 4 unidades** na mesma impressora — até 16 filamentos numa única impressão, nas impressoras compatíveis. Na prática, uma unidade com 4 cores já basta.
+
+Quando o fatiador pede uma troca, o AMS: (1) recolhe o filamento atual de volta para o rolo; (2) gira o rolo da próxima cor até a ponta chegar ao bico; (3) empurra o novo filamento até sair material pelo bico; (4) descarta o resto do filamento antigo que estava dentro do bico — é a purga (seção 10.4). Seu trabalho é carregar os rolos, informar cor e material de cada posição e configurar pintura e purga.
+
+### O que o AMS não faz
+
+O AMS **não mistura cores**. Ele não cria um tom novo combinando dois filamentos, como uma impressora jato de tinta. Cada parte da camada sai numa única cor. Degradês suaves não existem — o que existe é a troca de cores em blocos, camada por camada ou região por região.
+
+Ele também não aceita qualquer filamento: materiais muito flexíveis (como TPU macio) ou muito abrasivos e frágeis não passam bem pelo sistema, e o próprio Bambu Studio avisa quando um material não é recomendado para o AMS. Na dúvida, use o rolo externo para esses materiais.
+
+## 10.2 Carregando os rolos e configurando as cores
+
+**O que é:** o passo que diz ao programa o que está em cada posição do AMS.
+
+**Quando mexer:** sempre que trocar um rolo — antes de fatiar, nunca depois.
+
+1. Abra a tampa do AMS e coloque o rolo no compartimento, com o filamento saindo por baixo, no sentido do alimentador.
+2. Empurre a ponta do filamento pelo tubo até o alimentador puxar sozinho. Você vai sentir o motor agarrar o filamento — é o sinal de que ele foi aceito.
+3. Na aba *Device* (ou na tela da impressora), confira cada posição: o programa identifica os rolos originais Bambu Lab pela etiqueta RFID. Rolos de outras marcas aparecem como desconhecidos — informe manualmente material (PLA, PETG etc.) e cor.
+4. Na aba *Prepare*, os filamentos carregados aparecem na lista de filamentos da placa. É ali que você escolhe qual cor vai para qual parte do modelo.
+
+**A cor que você informa importa.** O Bambu Studio usa a cor configurada para mostrar a prévia colorida e calcular as trocas. Se você disser que o rolo é vermelho e ele é azul, a prévia mostra vermelho, a troca acontece na hora certa, mas a peça sai azul — e você só descobre no fim.
+
+### A ponta do filamento
+
+**O que é:** a ponta do filamento é o detalhe que mais causa falha de carregamento no AMS. Ela deve estar **cortada reta, sem dobra e sem rebarba**. Uma ponta torta ou amassada enrosca no tubo, o alimentador não puxa e a impressora para com erro de carregamento.
+
+**Exemplo:** sempre que guardar um rolo ou trocar de cor, corte a ponta com um alicate de corte, em ângulo reto, e só então empurre no alimentador. São dois segundos que evitam a maior parte dos erros de AMS. O Capítulo 11 volta a esse assunto na parte de entupimentos e falhas de alimentação.
+
+## 10.3 Pintando o modelo: Color Painting
+
+**O que é:** a ferramenta que diz ao fatiador **onde vai cada cor**. Fica na barra de ferramentas da aba *Prepare* (ícone de pincel, ou o botão *Paint* na barra lateral com o objeto selecionado).
+
+**Quando mexer:** depois de carregar as cores, antes de fatiar.
+
+### Pincel (Brush)
+
+**O que é:** pinta a superfície onde você clica e arrasta. Você escolhe a cor na paleta e ajusta o tamanho do pincel. É a ferramenta mais livre — boa para letras em relevo, olhos de um boneco, detalhes de uma peça decorativa.
+
+**Exemplo:** chaveiro com um coração em relevo — escolha o vermelho, pincele só o coração e deixe o resto na cor base. Gire o modelo enquanto pinta: o pincel só alcança a superfície visível.
+
+### Balde (Fill / Bucket)
+
+**O que é:** preenche uma região inteira de uma só vez. Clique numa face e o programa preenche toda a área conectada com a cor escolhida — por exemplo, toda a base de um chaveiro, ou toda a lateral de uma caixa. É a mais rápida quando as cores seguem a geometria da peça.
+
+**Cuidado:** em modelos com muitas faces pequenas, um detalhe pode exigir vários cliques — aí o pincel é mais rápido.
+
+### Pintura por altura (Height Range)
+
+**O que é:** colore o modelo em faixas horizontais: tudo abaixo de certa altura numa cor, tudo acima noutra. É a forma mais simples de fazer peças em duas cores — base de uma cor, texto em relevo de outra, por exemplo.
+
+**Exemplo:** plaquinha de 10 mm de altura, camada de 0,2 mm. Defina 0 a 4 mm em preto e 4 a 10 mm em branco: a base sai preta e o texto em relevo, branco. É a mais previsível das três: o resultado é sempre uma linha reta na altura escolhida.
+
+### Pintar por objeto: dividir para colorir
+
+Quando o modelo é formado por **várias partes separadas** — um boneco com corpo, cabeça e acessórios, ou um conjunto de peças na mesa — atribua uma cor a cada objeto inteiro: selecione o objeto e escolha o filamento dele no painel. Cada objeto sai numa cor, e o fatiador faz as trocas automaticamente.
+
+[ILUSTRAÇÃO: captura da aba Prepare com a ferramenta Paint aberta, mostrando um chaveiro sendo pintado com o pincel em uma segunda cor]
+
+## 10.4 A troca de filamento: Prime Tower e o "poop" de purga
+
+**O que é:** a cada troca, o filamento novo precisa empurrar o resto do antigo para fora do bico. Se isso acontecesse em cima da peça, a cor antiga contaminaria a nova — um fio vermelho no meio de uma área branca. Por isso o Bambu Studio purga **fora da peça**, de duas formas.
+
+### A torre de purga (Prime Tower)
+
+**O que é:** uma pequena torre impressa ao lado da peça, na mesma mesa. A cada troca de cor, o bico vai até a torre e deposita ali o filamento de transição, até a cor nova sair limpa. Só depois ele volta para a peça.
+
+**Quando mexer:** a torre é ativada automaticamente com mais de uma cor — você a vê na prévia, ao lado do modelo. Ela ocupa espaço e consome filamento, mas garante a troca limpa. Na seção de multicolor das configurações de processo, dá para ajustar o tamanho: torre maior é mais segura, mas gasta mais. O tamanho padrão serve para a maioria das peças.
+
+### O "poop" de purga
+
+**O que é:** além da torre, a impressora expele um pequeno monte de filamento purgado atrás da mesa — o famoso *poop*: o filamento antigo empurrado para fora do bico antes da torre, uma purga rápida que limpa o grosso da cor anterior.
+
+só esvazie a bandeja de coleta atrás da mesa de tempos em tempos — se ela encher, os montes podem atrapalhar o movimento da mesa. É só resíduo: vai para o lixo (ou para a caixa de sobras — veja o Capítulo 12).
+
+### Quantas trocas, afinal?
+
+Cada troca de cor custa tempo e filamento. Uma peça com duas cores trocando a cada camada tem dezenas de trocas; a mesma peça com as cores divididas por altura (base de uma cor, topo de outra) tem **uma única troca**. Essa é a diferença mais importante deste capítulo: **o número de trocas depende de como as cores estão distribuídas no modelo**, não só de quantas cores existem.
+
+**Exemplo:** um cubo de 25 mm, camada de 0,2 mm, com as laterais em duas cores alternadas, troca de cor em quase todas as 125 camadas. O mesmo cubo com a metade de baixo numa cor e a metade de cima noutra troca **uma vez só**. Antes de imprimir, olhe na prévia quantas trocas o fatiador previu e quanto de purga será gasto. Se assustar, reorganize as cores — a seção 10.5 mostra como.
+
+## 10.5 O desperdício: por que multicolor gasta tanto (e como reduzir)
+
+**O que é:** multicolor gasta mais filamento que uma cor só, porque a cada troca o bico precisa ser limpo — e essa limpeza é filamento jogado fora. Em peças com muitas trocas, a purga pode passar do filamento da própria peça. Não é defeito — é o preço da troca de cor num sistema de bico único. Mas dá para reduzir muito.
+
+### Volumes de purga (Flush Volumes)
+
+**O que é:** a quantidade de filamento purgada em cada troca, em milímetros cúbicos. O Bambu Studio calcula um valor padrão para cada par de cores — de preto para branco exige mais purga do que de branco para amarelo, porque o preto contamina mais.
+
+**Quando mexer:** no botão *Flushing Volumes* na aba *Prepare*, ao lado da lista de filamentos. **Regra:** reduza com cuidado e teste — diminuir demais deixa a cor antiga aparecendo na nova (um branco levemente cinza, um amarelo esverdeado); aumentar demais é jogar filamento fora.
+
+### Purgar no preenchimento (Flush into Infill / Flush into Object)
+
+**O que é:** a técnica que mais economiza filamento em impressão multicolor. Em vez de purgar tudo na torre, o fatiador purga **dentro da peça**, no preenchimento (*infill*) ou em partes internas que não aparecem.
+
+- *Flush into Infill*: o filamento de transição é depositado dentro da peça, como parte do preenchimento. O interior fica com cores misturadas, mas ninguém vê o interior.
+- *Flush into Object*: o filamento de transição vai para dentro de outro objeto da mesma impressão — por exemplo, uma peça de teste ou um objeto que será impresso de qualquer forma.
+
+**Quando mexer:** nas configurações de processo, na seção de multicolor. **Valor inicial:** ative *Flush into Infill* sempre que a peça tiver preenchimento suficiente — com 15% a 20%, boa parte da purga some para dentro da peça e a torre encolhe. Em peças ocas ou com preenchimento muito baixo, a torre continua fazendo a maior parte do trabalho.
+
+### Outras formas de reduzir o desperdício
+
+- **Menos trocas por camada:** prefira dividir as cores por altura ou por objeto, em vez de misturar cores na mesma camada. Cada camada com duas cores é uma troca; uma peça com as cores empilhadas verticalmente troca uma vez só.
+- **Imprima várias peças iguais de uma vez:** as trocas acontecem por camada, não por peça. Imprimir quatro chaveiros iguais na mesma mesa custa praticamente as mesmas trocas que imprimir um só — o custo de purga se divide entre as peças.
+
+> **Regra de bolso:** antes de imprimir uma peça multicolor, confira na prévia quanto do filamento total é purga. Se a purga passar de metade do total, vale repensar a pintura — quase sempre há uma forma de cortar as trocas pela metade sem mudar o visual da peça.
+
+## 10.6 Usando o AMS com material de suporte
+
+**O que é:** o AMS não serve só para cores — ele também troca **materiais**. A aplicação mais útil é o material de suporte: peça num material, suportes noutro — que se solta com facilidade ou dissolve em água.
+
+**Quando usar:**
+
+- **Suporte em PETG para peça em PLA (ou o contrário):** PLA e PETG não grudam bem um no outro. Com suportes em PETG sob uma peça de PLA, o suporte se solta com muito menos esforço — e a superfície fica mais limpa. O Capítulo 6 explica os suportes em detalhe.
+- **Filamento de suporte solúvel:** filamentos próprios para suporte que dissolvem em água. A peça vai para um recipiente com água depois de impressa, o suporte some e sobra só a peça, com a superfície inferior perfeita. É mais caro e mais lento, mas é a melhor solução para geometrias internas complicadas.
+
+**Como configurar:** atribua o material de suporte na seção de suportes do perfil de processo e carregue o rolo correspondente numa posição do AMS. O fatiador faz as trocas sozinho — e cada troca de material também tem purga. Vale a pena quando a peça tem suportes difíceis de remover à mão.
+
+### Filamento de suporte e filamento de purga: não confunda
+
+- **Filamento de suporte** é o material usado para imprimir os suportes — pode ser um material comum (PETG) ou um material solúvel feito para isso.
+- **Filamento de purga** não é um produto: é só o nome do filamento descartado durante a purga (o *poop* e a torre). Não existe um rolo de "filamento de purga" para comprar — a purga usa os próprios filamentos da impressão.
+
+## 10.7 AMS lite vs. AMS: as diferenças práticas
+
+Quem tem uma A1 encontra o **AMS lite**, versão mais simples e aberta. Quem tem X1 ou P1 encontra o **AMS** fechado, em forma de caixa. Os dois trocam filamentos automaticamente, mas com diferenças práticas importantes:
+
+| | AMS | AMS lite |
+|---|---|---|
+| Formato | Caixa fechada | Aberto, rolos expostos |
+| Posições | 4 por unidade, até 4 unidades | 4 rolos |
+| Proteção contra umidade | A caixa fechada protege mais; aceita sílica dentro | Rolos expostos ao ar do ambiente |
+| Filamentos flexíveis | Não recomendado | Aceita melhor o TPU, por ter caminho mais curto e menos curvas |
+| Troca de rolo | Abrir a tampa, encaixar o rolo | Encaixar o rolo no suporte, bem visível |
+| Custo | Mais caro | Mais barato |
+
+Na prática: o AMS fechado é melhor para materiais que sofrem com umidade e para empilhar unidades. O AMS lite é mais simples, mais barato e lida melhor com TPU — mas deixa os rolos expostos ao ar. A pintura, a purga, a torre e a economia valem iguais para os dois — a diferença está no hardware, não no programa.
+
+## 10.8 Dicas para o AMS não travar
+
+A maior parte dos problemas de AMS não é defeito — é manejo. Quatro cuidados resolvem quase tudo:
+
+### Rolo mal enrolado
+
+Um rolo com enrolamento frouxo, voltas cruzadas ou a ponta solta por baixo das outras voltas trava dentro do AMS: o filamento prende, o motor força e a impressora para com erro de alimentação. Ao abrir um rolo novo, confira o enrolamento — as voltas devem estar paralelas e firmes. E **nunca solte a ponta do filamento** sem segurar o rolo: se ela escapar por baixo das voltas, o rolo está praticamente perdido para o AMS.
+
+### Ponta do filamento
+
+Ponta cortada reta, sem dobra e sem rebarba, sempre — é a causa número um de falha de carregamento. Corte antes de carregar e de novo antes de guardar o rolo.
+
+### Umidade
+
+Filamento úmido fica quebradiço e quebra dentro do tubo do AMS, no meio da impressão. O pedaço quebrado entope o caminho e a troca falha. Se o filamento estala durante a impressão ou quebra ao dobrar, seque o rolo antes de usar no AMS. No AMS fechado, mantenha sílica dentro da caixa e troque-a quando saturar (ela muda de cor). No AMS lite, guarde os rolos fora de uso em sacos fechados com sílica.
+
+### Rolos de outras marcas e rolos quase vazios
+
+Rolos de outras marcas funcionam no AMS, mas atenção ao diâmetro do carretel e ao peso. Carretéis muito largos ou estreitos podem não girar bem na caixa; carretéis de papelão soltam fibras e deformam com a umidade. Rolo quase vazio também dá problema: com pouco filamento, ele enrola mais frouxo e a ponta final vem curvada. Se a impressão precisa de mais filamento do que resta no rolo, o AMS não completa sozinho com outro rolo igual, a menos que você configure o *auto-refill*. Para peças grandes, comece com rolo cheio.
+
+## 10.9 Checklist: antes de imprimir em multicolor
+
+- [ ] Rolos carregados nas posições certas, com material e cor conferidos no programa.
+- [ ] Pontas dos filamentos cortadas retas.
+- [ ] Modelo pintado — confira a prévia colorida, girando o modelo para ver todos os lados.
+- [ ] *Prime Tower* ativada e posicionada sem invadir a área da peça.
+- [ ] *Flush into Infill* ativado, se a peça tem preenchimento suficiente.
+- [ ] Volumes de purga conferidos — reduza só o que você testou antes.
+- [ ] Tempo e consumo conferidos na prévia — incluindo o filamento de purga.
+- [ ] Bandeja de coleta do *poop* esvaziada.
+- [ ] Sílica do AMS em dia (no AMS fechado).
+
+## 10.10 O que vem a seguir
+
+Você já sabe como o AMS funciona, como pintar um modelo e onde o desperdício se esconde. No **Capítulo 11**, vamos para o outro lado da moeda: quando a impressão dá errado — entupimentos, falhas de aderência, *stringing*, *warping* — como identificar a causa e como resolver, problema por problema.
+
+---
+
+# Capítulo 11 — 20 problemas comuns, com causa e solução
+
+## Introdução: como diagnosticar antes de consertar
+
+Quase todo defeito tem mais de uma causa possível. A tentação é mexer em cinco parâmetros de uma vez e torcer — e quando a peça sai boa, você não sabe o que funcionou. Na semana seguinte, o problema volta e você começa do zero.
+
+O método deste capítulo vale para os 20 problemas abaixo:
+
+1. **Olhe a peça com calma.** Anote onde o defeito aparece, quando ele começa e se acontece sempre ou só às vezes.
+2. **Suspeite da causa mais comum primeiro.** Cada problema lista as causas da mais comum para a menos comum. Comece pela primeira — na maioria das vezes, é ela.
+3. **Mude UMA coisa por vez.** Ajuste um parâmetro, imprima uma peça pequena de teste (um cubo de calibração, por exemplo) e compare.
+4. **Anote o que mudou.** Registre o que você ajustou, em que direção e qual foi o resultado.
+
+## Antes de mexer em qualquer parâmetro: as cinco verificações de 2 minutos
+
+Antes de abrir a lista, passe por estas cinco verificações — elas resolvem uma parte surpreendente dos defeitos.
+
+1. **A mesa está limpa?** Passe o dedo: se houver poeira, gordura ou resíduo, lave a mesa com água morna e detergente neutro e seque bem. Mesa suja é a causa número um de descolamento (problema 11.1).
+2. **O filamento no programa é o mesmo que está na impressora?** Confira o perfil na aba *Preparar*: material, marca e cor. Imprimir PETG com perfil de PLA — ou o contrário — dá errado em temperatura, aderência e fluxo ao mesmo tempo.
+3. **O bico é o mesmo do perfil?** Se trocou o bico de 0,4 mm por um de 0,6 mm (ou o contrário) sem atualizar o perfil, todos os cálculos de fluxo e largura de linha saem errados.
+4. **O filamento está seco?** Rolo aberto há semanas, dias úmidos ou estalos durante a impressão: suspeite de umidade (problema 11.15).
+5. **A primeira camada saiu boa?** Acompanhe os primeiros minutos: linhas unidas, sem falhas e sem ondulação. Se a primeira camada está ruim, pare ali (problema 11.7).
+
+Se as cinco passaram e o problema continua, abra o problema correspondente e siga as causas na ordem.
+
+---
+
+## 11.1 Peça descolando da mesa
+
+**Você vê:** a peça começa bem, mas em algum momento se solta da mesa — inteira ou só de um lado — e a impressora continua imprimindo no ar, formando um emaranhado de filamento.
+
+**Causa provável:** (1) mesa suja — gordura, poeira e resíduos, a causa número um; (2) primeira camada mal ajustada — bico longe demais da mesa; (3) mesa fria demais — PLA pede 55–65 °C, PETG e ABS pedem mais; (4) área de contato pequena — peças altas e estreitas; (5) corrente de ar ou ambiente frio.
+
+**Faça:** (1) Lave a mesa com água morna e detergente neutro, esfregue com esponja macia, enxágue e seque bem. Em mesas texturizadas, água e detergente valem mais que álcool isopropílico. Depois, não toque na superfície. (2) Refaça o nivelamento; as linhas da primeira camada devem sair levemente achatadas e unidas, sem falhas. (3) Suba a mesa 5 °C por vez (por exemplo, de 55 para 60 °C no PLA). (4) Ative o *brim*: *Build plate adhesion type → Brim*, com borda de 5–10 mm. Para base muito pequena, use *Raft*. (5) Imprima longe de janelas e correntes de ar.
+
+---
+
+## 11.2 Warping — cantos levantados
+
+**Você vê:** os cantos da base se levantam da mesa durante a impressão, como se a peça "encolhesse" para dentro. A base fica arqueada e, em casos graves, a peça descola por completo. Muito comum em peças grandes e planas, principalmente em ABS e ASA.
+
+**Causa provável:** (1) contração do material ao resfriar — os cantos esfriam primeiro e puxam o resto para cima; (2) mesa fria demais — ABS e ASA pedem 90–110 °C; (3) ambiente frio ou com corrente de ar; (4) primeira camada fraca.
+
+**Faça:** (1) Suba a mesa: ABS/ASA 95–110 °C; PETG 70–85 °C. Suba de 5 em 5 °C. (2) Ative o *brim* (largo, 8–15 mm) ou o *raft*. (3) Reduza a ventoinha nas primeiras camadas (*Fan speed* perto de 0%). (4) Imprima com a impressora fechada (ou cubra uma impressora aberta), longe de janelas e ventiladores. (5) Se nada resolver, imprima em PLA — ele encolhe bem menos que o ABS.
+
+[ILUSTRAÇÃO: foto de uma peça com os cantos da base visivelmente levantados, ao lado da mesma peça impressa com brim, com a base reta]
+
+---
+
+## 11.3 Entupimento do bico
+
+**Você vê:** o filamento para de sair — ou sai em fio fino, irregular, com falhas. Às vezes a impressora continua se movendo sem depositar nada; outras vezes, o extrusor faz um "clique" repetido. Pode aparecer no meio de uma impressão que começou perfeita.
+
+**Causa provável:** (1) resíduo carbonizado dentro do bico; (2) filamento com umidade ou de má qualidade; (3) bico frio demais para o material; (4) retração excessiva — o filamento quente endurece numa parte fria do extrusor e forma um tampão; (5) troca de material sem purga suficiente.
+
+**Faça:** (1) Aqueça o bico na temperatura do material (cerca de 220 °C para PLA) e empurre o filamento manualmente até sair um fio contínuo. (2) Se não sair, faça um *cold pull*: aqueça, empurre o filamento, deixe esfriar até 90–100 °C e puxe de uma vez — ele traz a sujeira junto. Repita duas ou três vezes até a ponta sair limpa. (3) Em último caso, troque o bico — se o problema volta sempre, ele pode estar gasto ou com o furo alargado. (4) Depois de desentupir, suba o bico 5 °C e observe se o fluxo fica estável. (5) Reduza a retração se o entupimento acontece sempre no mesmo ponto: *Retraction length* em torno de 0,5–1,0 mm em extrusão direta (Bambu Lab) é um bom ponto de partida.
+
+---
+
+## 11.4 Stringing — fios entre partes
+
+**Você vê:** fios finos de plástico ligam uma parte da peça à outra, como teia de aranha. Aparecem onde o bico viaja de um ponto a outro sem imprimir — várias torres, buracos, partes separadas.
+
+**Causa provável:** (1) retração insuficiente — o filamento escorre do bico durante o deslocamento; (2) bico quente demais; (3) filamento úmido — a umidade vira vapor e empurra o filamento para fora; (4) deslocamento lento — o bico demora a chegar ao próximo ponto.
+
+**Faça:** (1) Suba o *Retraction length* cerca de 0,2 mm por vez. Em impressoras Bambu, 0,5 a 1,0 mm costuma bastar; acima disso, há risco de entupimento (problema 11.3). (2) Baixe o bico 5 °C por vez, até o menor valor em que o material ainda funde bem. (3) Ative o *Wipe while retracting* e o *Avoid crossing walls*. (4) Aumente a *Travel speed* em torno de 10–20%. (5) Se os fios persistirem, seque o filamento (problema 11.15).
+
+---
+
+## 11.5 Under-extrusion — falhas, linhas faltando
+
+**Você vê:** a peça sai com linhas falhando, paredes finas demais, furos inesperados e camadas incompletas. Contra a luz, dá para ver através das paredes. A peça fica frágil e, em casos graves, parece uma esponja.
+
+**Causa provável:** (1) fluxo (*flow rate*) baixo; (2) bico parcialmente entupido; (3) bico frio demais; (4) velocidade alta demais; (5) filamento escorregando no extrusor — a engrenagem patina; (6) diâmetro do filamento configurado errado — se o programa acha 1,75 mm e o filamento tem 1,70 mm, o fluxo sai errado.
+
+**Faça:** (1) Calibre o fluxo (menu *Calibration → Flow rate*): o programa imprime padrões e você escolhe o melhor. Ajuste o *Flow ratio* em passos de 0,02. (2) Suba o bico 5 °C. (3) Reduza a velocidade 20–30% para testar se o problema é capacidade de extrusão — filamentos comuns têm um limite de fluxo em torno de 15–25 mm³/s. (4) Meça o diâmetro real com paquímetro em três pontos do rolo e corrija no perfil (*Filament diameter*). (5) Limpe a engrenagem do extrusor — poeira acumulada faz patinar. (6) Falhas sempre no mesmo ponto: suspeite de entupimento parcial (problema 11.3).
+
+---
+
+## 11.6 Over-extrusion — excesso, bolhas
+
+**Você vê:** excesso de material: bolhas e caroços na superfície, cantos inchados, detalhes pequenos entupidos de plástico e dimensões maiores do que o modelo. A primeira camada pode ondular e o bico pode arrastar no excesso (veja também o problema 11.16).
+
+**Causa provável:** (1) fluxo (*flow rate*) alto; (2) bico perto demais da mesa — o material é espremido para os lados; (3) bico quente demais; (4) diâmetro configurado errado — se o programa acha 1,75 mm e o filamento tem 1,80 mm, sai material demais.
+
+**Faça:** (1) Calibre o fluxo (menu *Calibration → Flow rate*) e reduza o *Flow ratio* em passos de 0,02 até as bolhas sumirem. (2) Afaste o bico da mesa: *Z-offset* para cima em torno de 0,02–0,05 mm, ou refaça o nivelamento. (3) Baixe o bico 5 °C por vez. (4) Meça o diâmetro real com paquímetro e corrija no perfil (*Filament diameter*). (5) Confira a prévia em *Preview*: se as linhas da primeira camada se sobrepõem muito, o fluxo está alto.
+
+---
+
+## 11.7 Primeira camada ruim — muito grudada ou muito solta
+
+**Você vê:** dois extremos. **Muito solta** — linhas separadas, como espaguete, e a peça descola. Ou **muito grudada** — linhas espremidas, ondulações, o bico arrasta e a base fica com textura de "elefante" (veja também o problema 11.17). O ideal: linhas levemente achatadas, unidas, sem falhas nem sobreposição.
+
+**Causa provável:** (1) distância bico–mesa errada; (2) mesa desnivelada — um lado bom, o outro ruim; (3) mesa suja ou com resíduo; (4) primeira camada rápida demais; (5) primeira camada fria demais.
+
+**Faça:** (1) Refaça o nivelamento com mesa e bico aquecidos, na temperatura de impressão. (2) Imprima um teste de primeira camada — um quadrado fino cobrindo boa parte da mesa — e ajuste o *Z-offset* em passos de 0,02 mm até as linhas ficarem unidas e lisas. (3) Reduza a velocidade da primeira camada para 20–30 mm/s (*Initial layer speed*). (4) Suba a mesa 5 °C e o bico 5 °C só na primeira camada (*Initial layer nozzle temperature*). (5) Limpe a mesa antes do teste — sem mesa limpa, nenhum ajuste de altura é confiável.
+
+[ILUSTRAÇÃO: comparação lado a lado de três primeiras camadas — linhas separadas e soltas, linhas unidas e lisas, e linhas espremidas com ondulações]
+
+---
+
+## 11.8 Layer shift — camadas deslocadas
+
+**Você vê:** um degrau repentino: a partir de certa altura, todas as camadas estão deslocadas para o lado, como se alguém tivesse empurrado a peça no meio da impressão. Pode acontecer uma ou várias vezes na mesma peça.
+
+**Causa provável:** (1) colisão do bico com a peça — uma parte levantada bate no bico e a impressora perde a posição (veja o problema 11.16); (2) velocidade ou aceleração alta demais — o motor perde passos; (3) correia frouxa ou polia solta — a correia do eixo X ou Y escorrega; (4) peça descolando da mesa; (5) impressora instável.
+
+**Faça:** (1) Confira se a peça descolou ou empenou: se sim, resolva primeiro o problema 11.1 ou 11.2. (2) Reduza velocidade e aceleração 20–30% e teste com a mesma peça. (3) Confira a tensão das correias: firmes, sem folga, sem estarem esticadas ao ponto de cantar. Aperte os parafusos das polias. (4) Ative o *Z-hop* (problema 11.16). (5) Coloque a impressora sobre uma superfície firme e nivelada.
+
+---
+
+## 11.9 Ringing / ghosting — ondulações perto de cantos
+
+**Você vê:** perto de cantos, letras e mudanças bruscas de direção, a superfície mostra ondulações — linhas que repetem o formato do canto e vão sumindo aos poucos, como um eco. Mais visível em superfícies lisas e brilhantes; não afeta a resistência, só o acabamento.
+
+**Causa provável:** (1) velocidade e aceleração altas demais — a impressora vibra ao frear e acelerar nos cantos; (2) estrutura vibrando — mesa frouxa, base instável ou peças soltas; (3) pressão avançada (*pressure advance*) desajustada.
+
+**Faça:** (1) Reduza a velocidade das paredes externas (*Outer wall speed*) para 30–50 mm/s. (2) Reduza a aceleração (*Acceleration*) 20–30%. (3) Confira se a impressora está firme: aperte parafusos, confira a mesa, use uma base rígida. (4) Calibre a pressão avançada (menu *Calibration → Flow dynamics*). (5) Se o problema persistir só em um eixo, suspeite de correia frouxa nesse eixo (veja o problema 11.8).
+
+---
+
+## 11.10 Costura muito visível
+
+**Você vê:** uma linha vertical percorre a lateral da peça, do início ao fim — é a costura, o ponto onde cada camada começa e termina. Em peças cilíndricas ela aparece como uma cicatriz reta. Quando muito marcada, forma uma saliência ou falha ao longo de toda a altura.
+
+**Causa provável:** (1) posição da costura mal escolhida — o modo padrão alinha todos os inícios de camada no mesmo ponto; (2) retração desajustada no início da camada; (3) pressão avançada desajustada.
+
+**Faça:** (1) Mude o modo da costura: em *Seam position*, experimente *Aligned* (alinhada num canto, onde ela some no ângulo), *Nearest* (espalha um pouco) ou *Random* (esconde a linha, mas espalha pequenas marcas pela peça). Para peças com canto vivo, *Aligned* no canto é quase sempre a melhor escolha. (2) Ative o *Wipe* (limpeza do bico ao fim da camada). (3) Ajuste a retração em passos pequenos (problema 11.4): costura com bolha indica retração curta demais; com falha, longa demais. (4) Calibre a pressão avançada (menu *Calibration → Flow dynamics*).
+
+[ILUSTRAÇÃO: prévia no Bambu Studio mostrando os pontos de costura marcados numa peça cilíndrica, com a costura alinhada num canto]
+
+---
+
+## 11.11 Suporte que não sai ou marca demais
+
+**Você vê:** depois da impressão, o suporte não quer sair: gruda na peça, quebra em pedacinhos ou arranca lascas do modelo. No outro extremo, quando sai, deixa marcas profundas na superfície que tocava — textura áspera ou pequenos buracos.
+
+**Causa provável:** (1) distância entre suporte e peça (*Z distance*) pequena demais — o suporte funde com a peça; (2) interface de suporte densa demais; (3) suporte do tipo errado — *Tree* (árvore) e *Normal* se comportam muito diferente; (4) material de suporte igual ao da peça.
+
+**Faça:** (1) Aumente o *Top Z distance* para 0,15–0,25 mm — com bico de 0,4 mm, algo perto de 0,2 mm costuma separar bem sem deixar a superfície despencar. (2) Reduza a densidade da interface (*Support interface density*) para 60–80% e use apenas 2–3 camadas de interface. (3) Troque o tipo: *Tree* toca a peça em poucos pontos e sai mais fácil em superfícies curvas; *Normal* sustenta melhor áreas planas e grandes. (4) Com AMS, use um material de interface diferente (por exemplo, PETG como interface de uma peça de PLA): materiais diferentes não grudam e o suporte sai limpo. (5) Remova o suporte com a peça ainda morna, com alicate de corte e paciência — puxar com força arranca lascas.
+
+---
+
+## 11.12 Buracos e falhas no topo
+
+**Você vê:** o topo da peça — superfícies planas e horizontais — sai com buracos, falhas ou uma textura de "grade" aparecendo por baixo. Em peças com topo curvo, aparecem degraus ou rasgos. A peça parece incompleta por cima, mesmo com as laterais perfeitas.
+
+**Causa provável:** (1) poucas camadas de topo; (2) preenchimento (*infill*) muito baixo — o topo afunda entre as linhas do preenchimento; (3) under-extrusion no topo (veja o problema 11.5); (4) velocidade alta nas camadas de topo.
+
+**Faça:** (1) Aumente as camadas de topo (*Top shell layers*) para 4–6 camadas em peças comuns; em peças com preenchimento baixo, 5–7 camadas. (2) Suba o preenchimento para 15–25% ou troque o padrão para *Grid* ou *Gyroid*. (3) Ative o *Ironing* (alisamento): o bico passa de novo sobre o topo, quente e sem extrusão. Deixe a velocidade de *Ironing* baixa (15–30 mm/s). (4) Reduza a velocidade das camadas de topo (*Top surface speed*) 20–30%.
+
+---
+
+## 11.13 Paredes com frestas — gaps entre linhas
+
+**Você vê:** as paredes mostram frestas: linhas paralelas que não se encostam, deixando vãos por onde entra luz. A peça fica frágil, pode vazar líquido e o acabamento fica áspero. Aparecem principalmente em paredes finas e em curvas.
+
+**Causa provável:** (1) under-extrusion (veja o problema 11.5); (2) largura de linha incompatível com a espessura da parede — parede de 1,0 mm com linha de 0,45 mm deixa 0,1 mm sem preencher; (3) poucas paredes — com um só perímetro, qualquer falha vira fresta; (4) sobreposição entre preenchimento e parede baixa demais.
+
+**Faça:** (1) Resolva primeiro qualquer under-extrusion (problema 11.5): calibre o fluxo e confira o bico. (2) Aumente as paredes (*Wall loops*) para 3–4 em peças funcionais. Use pelo menos 2–3 paredes por padrão em peças que precisam de resistência. (3) Ative o *Detect thin walls* — o fatiador passa a preencher paredes finas demais que antes eram ignoradas. (4) Aumente a sobreposição entre preenchimento e parede (*Infill/wall overlap*) para 20–30%. (5) Se a parede tem espessura estranha (por exemplo, 1,0 mm), ajuste a largura de linha (*Line width*) para um valor que divida a espessura — ou modele a parede com espessura múltipla da largura de linha (para bico de 0,4 mm: 0,8 mm, 1,2 mm, 1,6 mm...).
+
+---
+
+## 11.14 Peça quebrando entre camadas — baixa adesão entre camadas
+
+**Você vê:** a peça se parte ao longo de uma camada, como se fosse feita de folhas empilhadas. Às vezes quebra na mão com pouca força; às vezes rachaduras aparecem sozinhas depois de um tempo. A quebra é sempre horizontal, na junção entre duas camadas.
+
+**Causa provável:** (1) bico frio demais — as camadas não fundem uma na outra; (2) resfriamento forte demais — a ventoinha esfria a camada antes da próxima chegar; (3) velocidade alta demais; (4) material úmido (veja o problema 11.15); (5) altura de camada grande demais para o bico.
+
+**Faça:** (1) Suba o bico 5–10 °C. Para ABS e ASA, trabalhe na faixa alta recomendada pelo fabricante. (2) Reduza a ventoinha (*Fan speed*) para 30–50% em ABS/ASA — ou desligue-a nas primeiras camadas. Em PLA, reduza para 50–70% se a peça estiver quebrando. (3) Reduza a velocidade de impressão 20–30%. (4) Reduza a altura de camada: para bico de 0,4 mm, fique em 0,16–0,24 mm quando a resistência entre camadas importa. (5) Seque o filamento antes de tentar outros ajustes (problema 11.15).
+
+---
+
+## 11.15 Filamento estalando / bolhas — umidade
+
+**Você vê:** durante a impressão, o filamento estala, chia ou solta vaporzinho no bico. A peça sai com bolhas, furinhos e superfície áspera, e o fluxo fica irregular. Piora em rolos abertos há semanas e em dias úmidos.
+
+**Causa provável:** (1) filamento absorveu umidade do ar — PLA, PETG e principalmente nylon e TPU absorvem água; no bico quente, a água vira vapor e forma bolhas; (2) armazenamento inadequado — rolo aberto, fora de saco fechado, em ambiente úmido; (3) rolo novo já úmido — alguns chegam úmidos de fábrica, principalmente os mais baratos.
+
+**Faça:** (1) Seque o filamento: use um secador de filamento, o forno da impressora se ela tiver essa função, ou um forno comum em temperatura baixa e controlada (45–55 °C para PLA, 60–65 °C para PETG, por algumas horas). Nunca use temperatura alta demais — o filamento pode amolecer e grudar no rolo. (2) Depois de seco, imprima uma peça de teste: se os estalos sumiram e a superfície ficou lisa, o problema era umidade. (3) Sem secador, guarde o rolo num saco fechado com sílica por um ou dois dias — mais lento do que secar com calor. (4) Em casos extremos, descarte o trecho inicial do rolo: a parte de fora absorve mais umidade do que o miolo. Rolos abertos há mais de um ou dois meses em clima úmido quase sempre precisam de secagem.
+
+[ILUSTRAÇÃO: foto de uma peça com bolhas e superfície áspera por umidade, ao lado da mesma peça impressa com o filamento seco, com superfície lisa]
+
+---
+
+## 11.16 Bico arrastando na peça — colisão, Z-hop
+
+**Você vê:** durante os deslocamentos, o bico raspa na peça já impressa: você ouve um barulho de arrasto, vê marcas de raspagem no topo e, em casos graves, o bico empurra a peça, desloca camadas (problema 11.8) ou derruba a peça da mesa. Aparece mais em peças com partes altas e em impressões com várias peças na mesa.
+
+**Causa provável:** (1) over-extrusion — o excesso forma saliências no caminho do bico (veja o problema 11.6); (2) warping ou cantos levantados (veja o problema 11.2); (3) *Z-hop* desativado — o bico não levanta durante os deslocamentos; (4) primeira camada com excesso.
+
+**Faça:** (1) Ative o *Z-hop* (*Z-hop type → Normal* ou *Spiral*) com altura de 0,2–0,4 mm. O custo é um pouco mais de tempo de impressão. (2) Resolva a causa de fundo: over-extrusion, calibre o fluxo (problema 11.6); warping, ajuste mesa e *brim* (problema 11.2). (3) Ative o *Avoid crossing walls*. (4) Reduza a velocidade de deslocamento (*Travel speed*) 10–20% se as batidas continuarem.
+
+---
+
+## 11.17 Elephant's foot — base alargada
+
+**Você vê:** a base da peça fica mais larga do que o resto — um "pé de elefante" de um ou dois milímetros ao redor do contorno inferior. A peça não encaixa onde deveria.
+
+**Causa provável:** (1) bico perto demais da mesa — a primeira camada é espremida e o material transborda para os lados; (2) primeira camada quente demais; (3) mesa quente demais — a base permanece mole e cede sob o peso das camadas de cima.
+
+**Faça:** (1) Ajuste o *Z-offset* para cima em passos de 0,02 mm, ou refaça o nivelamento — a primeira camada deve ficar levemente achatada, não esmagada. (2) Use a compensação de pé de elefante: *Elephant foot compensation* com 0,1–0,2 mm — o fatiador encolhe só as primeiras camadas. (3) Baixe a mesa 5 °C e a primeira camada do bico 5 °C. (4) Se o problema for só estético, lixe a base depois — mas corrija a causa, porque base alargada indica primeira camada espremida demais.
+
+---
+
+## 11.18 Impressão parando no meio / filamento acabando
+
+**Você vê:** a impressão para no meio: a impressora continua se movendo, mas nada sai do bico, ou ela para de vez e mostra erro. Outra versão: o filamento acaba no meio da peça e a impressora não percebe.
+
+**Causa provável:** (1) filamento acabou; (2) filamento embolado no rolo — o fio se cruzou e travou; (3) entupimento no meio da impressão (veja o problema 11.3); (4) queda de energia ou falha no cartão microSD; (5) sensor de filamento desligado ou com defeito.
+
+**Faça:** (1) Se o filamento acabou e a impressora pausou: troque o rolo, empurre o filamento até sair pelo bico e retome. Nas Bambu Lab com AMS, a troca para outro rolo do mesmo material pode ser automática — configure o *AMS auto refill* na aba *Dispositivo*. (2) Se o filamento embolou: desenrole o trecho com calma, reenrole com o fio sempre tensionado e nunca solte a ponta sem prendê-la nos furos laterais do carretel. (3) Se houve entupimento, siga o problema 11.3 e retome do ponto em que parou, se a impressora oferecer o *Resume*. (4) Se a impressão morreu por falta de energia: com recuperação de queda de energia, retome; sem ela, a peça está perdida — meça a altura impressa e, se valer a pena, imprima só o restante e cole as partes. (5) Confira se o sensor de filamento está ativado.
+
+---
+
+## 11.19 Cores trocando errado no multicolor
+
+**Você vê:** numa impressão multicolor, as cores saem erradas: uma cor aparece onde deveria estar outra, há manchas da cor anterior dentro da nova, ou a troca acontece no lugar errado da peça. Às vezes a impressora troca de cor, mas a peça sai toda de uma cor só.
+
+**Causa provável:** (1) ordem das cores no AMS diferente da do projeto — o programa acha que a posição 1 é vermelha, mas o rolo vermelho está na posição 2; (2) purga insuficiente — resta material da cor anterior no bico; (3) cores atribuídas ao objeto errado; (4) materiais diferentes no AMS — trocar PLA por PETG no meio da impressão não funciona bem, as temperaturas são diferentes.
+
+**Faça:** (1) Confira a correspondência de cores antes de imprimir: na aba *Preparar*, compare cada posição do AMS com a cor usada no modelo. (2) Aumente o volume de purga (*Flushing volumes*), principalmente de cor escura para cor clara — trocas de preto para branco pedem o maior volume de purga. (3) Use a torre de purga (*Prime tower*) quando o modelo tiver trocas frequentes. (4) Na ferramenta de pintura (*Paint*), confira parte por parte qual cor foi aplicada — um clique errado pinta a região inteira com a cor errada. (5) Use o mesmo material em todas as posições do AMS numa mesma impressão (todo PLA, por exemplo).
+
+---
+
+## 11.20 Tempo estimado muito diferente do real
+
+**Você vê:** o Bambu Studio estima 2 horas, mas a impressão leva 3. Ou estima 5 horas e termina em 3 horas e meia — o suficiente para atrapalhar o planejamento.
+
+**Causa provável:** (1) aceleração real diferente da configurada — se a impressora limita a aceleração no firmware, o tempo real cresce; (2) calibrações automáticas antes da impressão — nivelamento, calibração de fluxo e de pressão avançada levam vários minutos e não entram na estimativa; (3) trocas de cor e purgas — cada troca no AMS leva tempo, e em peças multicolor esse tempo soma horas; (4) aquecimento e resfriamento — não estão na estimativa; (5) velocidade limitada pelo fluxo máximo do material.
+
+**Faça:** (1) Some uma margem: em impressões comuns, acrescente 10–15%; em multicolor, acrescente o tempo de cada troca (1–2 minutos por troca) multiplicado pelo número de trocas. (2) Desative as calibrações automáticas que você não precisa: na tela de envio (*Send*), desmarque a calibração de fluxo quando o filamento já foi calibrado — ela leva vários minutos. (3) Reduza o número de trocas de cor: agrupe as cores por altura ou por região. (4) Confira os limites de aceleração e velocidade no perfil da impressora: se os valores do perfil são maiores do que a máquina consegue, a estimativa sempre será otimista. (5) Depois de algumas impressões, anote a diferença entre estimado e real para os seus perfis mais usados — esse fator de correção pessoal vale mais do que qualquer fórmula.
+
+---
+
+## Tabela-resumo: sintoma → onde aprofundar
+
+| Sintoma | Para aprofundar |
+|---|---|
+| Peça descolando da mesa | Capítulo 4 — primeira camada e aderência |
+| Warping (cantos levantados) | Capítulo 4 — primeira camada; Capítulo 9 — materiais (ABS/ASA) |
+| Entupimento do bico | Capítulo 8 — calibração de fluxo; Capítulo 9 — materiais |
+| Stringing (fios entre partes) | Capítulo 8 — retração e pressão avançada |
+| Under-extrusion | Capítulo 8 — calibração de fluxo |
+| Over-extrusion | Capítulo 8 — calibração de fluxo |
+| Primeira camada ruim | Capítulo 4 — primeira camada e nivelamento |
+| Layer shift (camadas deslocadas) | Capítulo 8 — velocidades e aceleração |
+| Ringing / ghosting | Capítulo 8 — velocidades e aceleração |
+| Costura muito visível | Capítulo 6 — paredes e costura; Capítulo 8 — pressão avançada |
+| Suporte que não sai ou marca demais | Capítulo 6 — suportes |
+| Buracos e falhas no topo | Capítulo 5 — preenchimento e camadas de topo |
+| Paredes com frestas | Capítulo 5 — paredes e preenchimento |
+| Peça quebrando entre camadas | Capítulo 9 — materiais; Capítulo 8 — temperatura e resfriamento |
+| Filamento estalando / bolhas (umidade) | Capítulo 9 — armazenamento de filamento |
+| Bico arrastando na peça (Z-hop) | Capítulo 6 — deslocamentos; Capítulo 8 — velocidades |
+| Elephant's foot (base alargada) | Capítulo 4 — primeira camada |
+| Impressão parando no meio | Capítulo 1 — primeira impressão; Capítulo 7 — AMS |
+| Cores trocando errado no multicolor | Capítulo 7 — AMS e impressão multicolor |
+| Tempo estimado diferente do real | Capítulo 3 — perfis; Capítulo 7 — AMS |
+
+---
+
+## O que vem a seguir
+
+Você já sabe reconhecer os 20 problemas mais comuns, descobrir a causa mais provável e corrigir um parâmetro por vez. No **Capítulo 12**, vamos juntar tudo num fluxo de trabalho completo: do modelo baixado à peça finalizada, com os checklists de cada etapa — o resumo prático de todo o guia.
+
+---
+
+# Capítulo 12 — Economia de filamento: onde cortar sem enfraquecer a peça
+
+> **Sobre os nomes em inglês:** neste capítulo (e em todo o guia), os menus, botões e abas do Bambu Studio aparecem em inglês, como são exibidos no programa — por exemplo, *Infill*, *Walls*, *Support* e *Brim*. Dependendo do idioma configurado no seu Bambu Studio, esses nomes podem aparecer traduzidos para o português. O conteúdo é o mesmo; só a etiqueta muda.
+
+Filamento é o custo que mais pesa no dia a dia de quem imprime. Um rolo de PLA de 1 kg custa, em valores aproximados, entre R$ 80 e R$ 150, dependendo da marca — e ele acaba mais rápido do que parece, principalmente quando cada peça sai com preenchimento alto, paredes grossas e suportes enormes. A boa notícia: dá para economizar muito filamento sem deixar a peça fraca. O segredo é saber **onde o filamento vai** e cortar no lugar certo.
+
+## 12.1 As maiores fontes de gasto
+
+**O que é:** para onde vai o filamento numa impressão típica, em valores aproximados:
+
+- **Preenchimento (*infill*):** de 15% a 40% do filamento, dependendo da densidade. É a maior fonte de gasto em peças grandes e ocas.
+- **Paredes (*walls*):** de 20% a 35%. Peças pequenas e detalhadas gastam proporcionalmente mais em paredes do que em preenchimento.
+- **Suportes (*support*):** de 0% a 30% — zero quando a peça não precisa de suporte, e uma parcela enorme quando precisa de muito.
+- **Purga e torre:** em impressão de uma cor só, quase zero. Em multicolor, pode passar de 50% do total (o Capítulo 10 explica por quê).
+- **Brim e raft:** de 2% a 10%. O *brim* é uma borda fina ao redor da base; o *raft*, uma base inteira sob a peça. Os dois são descartados depois.
+
+**Preenchimento, paredes e suportes** respondem pela maior parte do gasto em quase toda impressão. É ali que estão as economias.
+
+> **A regra de ouro deste capítulo:** a resistência de uma peça vem, na maior parte, das **paredes externas e da orientação** — não do preenchimento. Peças com 100% de preenchimento são pesadas, caras e, na maioria dos casos, apenas um pouco mais resistentes do que a mesma peça com 15% a 20%. Corte no preenchimento primeiro; mexa nas paredes por último.
+
+## 12.2 Reduzir o preenchimento com inteligência
+
+**O que é:** o preenchimento é a estrutura interna da peça. Ele existe para dar apoio às camadas de cima (o teto da peça) e para dar alguma rigidez ao conjunto. Mas ele não precisa ser denso — e o padrão faz mais diferença do que a porcentagem.
+
+### Padrões leves: Lightning e Gyroid
+
+- **Lightning:** coloca material só onde é estruturalmente necessário — ramificações que sustentam o teto e quase nada nas laterais. Com 10% a 15%, sustenta o topo gastando uma fração de um preenchimento comum. Ideal para peças decorativas sem esforço. Limitação: a peça fica frágil nas laterais, porque por dentro é quase oca. Não use em peças funcionais sob pancada ou peso.
+- **Gyroid:** um padrão de ondas que distribui a resistência em todas as direções. Mais resistente que os retilíneos na mesma densidade e imprime rápido. Com 10% a 15%, dá uma peça leve e surpreendentemente rígida — bom meio-termo entre economia e resistência. Recomendamos como padrão de uso geral para economizar sem arriscar.
+
+Outros padrões — *Grid*, *Triangles*, *Cubic* — gastam mais para a mesma resistência, ou imprimem mais devagar.
+
+### A densidade certa para cada uso
+
+Em valores aproximados, como ponto de partida:
+
+- **Peças decorativas** (vasos, bonecos, enfeites): 5% a 15%, com *Lightning* ou *Gyroid*.
+- **Peças de uso leve** (suportes, organizadores, peças que ficam paradas): 15% a 20%, com *Gyroid* — é o padrão do perfil *Standard*.
+- **Peças funcionais** (força, peso ou impacto): 20% a 40%, com *Gyroid* ou *Cubic*. Acima de 40%, o ganho por grama cai muito — quase nunca vale a pena.
+- **100% de preenchimento:** só em casos específicos — peças pequenas que precisam de peso, roscas sob torque, ou partes a usinar depois. Para o resto, é desperdício.
+
+**Exemplo:** um cubo de 25 mm, camada de 0,2 mm, 2 paredes, com 15% de *Gyroid*, usa uma fração do filamento do mesmo cubo com 100% de preenchimento — e, para um enfeite de mesa, a resistência é praticamente a mesma. Fatie os dois e compare o consumo na aba *Preview*.
+
+[ILUSTRAÇÃO: captura da aba Preview mostrando a mesma peça fatiada com 15% de Gyroid e com 100% de preenchimento, com o consumo de filamento de cada uma visível no painel]
+
+## 12.3 Menos paredes onde não há esforço
+
+**O que é:** as paredes são as camadas externas da peça — o *perímetro* que forma a casca. Elas são a principal fonte de resistência: paredes grossas + preenchimento baixo vencem paredes finas + preenchimento alto. Por isso o corte nas paredes pede mais cuidado.
+
+**Quando mexer:** há economia segura a fazer. **2 paredes** (o *Standard* usa 2 paredes com bico de 0,4 mm) bastam para a maioria das peças decorativas e de uso leve. Subir para 3 ou 4 só vale quando a peça sofre esforço — suporte de celular, gancho, peça parafusada. **Reduza para 2 paredes** peças decorativas que você vinha imprimindo com 3 ou 4 por hábito.
+
+**Exemplo:** um vaso decorativo de 15 cm de altura, camada de 0,2 mm, com 2 paredes e 10% de *Gyroid*, sai leve, bonito e barato. As mesmas 4 paredes dobrariam o gasto de parede sem mudar nada no visual.
+
+## 12.4 Orientação: menos suporte é menos gasto
+
+**O que é:** suporte é filamento que vai para o lixo: orientar a peça de forma que ela precisa de suporte é pagar filamento para sustentar o ar. A orientação certa pode eliminar o suporte por completo.
+
+**Quando mexer:** antes de fatiar, ao posicionar a peça na mesa:
+
+- **Gire a peça para que a maior face plana fique na mesa.** Uma peça deitada quase sempre precisa de menos suporte — e imprime mais rápido.
+- **Evite saliências em ângulo maior que 45° a 60° em relação à vertical.** Até esse ângulo, o filamento se sustenta sozinho, camada sobre camada. Acima disso, precisa de suporte. Girar a peça alguns graus pode transformar uma saliência que precisa de suporte numa que se sustenta sozinha.
+- **Divida peças grandes em partes menores.** Uma peça que precisa de suporte quando impressa inteira pode ser dividida em duas metades que se imprimem sem suporte e depois são coladas ou encaixadas. As partes menores imprimem mais rápido e, se uma der errado, você só reimprime uma parte.
+- **Use suporte em árvore (*Tree*)** quando o suporte for inevitável. Ele usa menos material que o suporte comum, porque ramifica a partir de poucos pontos de contato. Em peças com suportes grandes, a árvore pode cortar o gasto de suporte pela metade.
+
+**Exemplo:** uma peça em forma de L, deitada na mesa, imprime sem suporte. A mesma peça em pé precisa de suporte sob o braço do L. Confira na prévia: o Bambu Studio mostra os suportes em cor diferente. Se a área de suporte parece maior que a área da peça, repense a orientação.
+
+## 12.5 Brim só quando precisa
+
+**O que é:** o *brim* é aquela borda fina impressa ao redor da base da peça, que aumenta a área de contato com a mesa e ajuda a peça a não descolar. Ele é barato — poucos gramas — mas é filamento jogado fora em toda impressão.
+
+**Quando usar:** a base da peça é pequena em relação à altura (peças altas e estreitas, que podem tombar); o material empena com facilidade (ABS, ASA); a peça já descolou antes.
+
+**Quando NÃO usar:** base larga e baixa; material PLA, que adere bem à mesa limpa; acabamento da base importa — o *brim* deixa uma rebarba na borda.
+
+O *raft* é uma base inteira impressa sob a peça. Hoje, com mesas modernas e nivelamento automático, quase nunca é necessário. Se o seu perfil usa *raft* por padrão, desligue-o: a economia é imediata e a base melhora, porque a peça passa a tocar a mesa diretamente.
+
+## 12.6 Altura de camada maior em peças grandes
+
+**O que é:** a altura de camada é a espessura de cada camada impressa. Camadas mais grossas usam mais filamento por camada, mas precisam de **menos camadas** — e o tempo total cai muito. O gasto por volume é praticamente o mesmo; a economia está no **tempo**: menos horas ligada, menos desgaste, menos chance de algo dar errado.
+
+**Quando mexer:** como referência, com bico de 0,4 mm:
+
+- **0,12 mm a 0,16 mm:** peças pequenas e detalhadas — miniaturas, letras pequenas, peças com encaixe fino. Mais lento, mais detalhe.
+- **0,20 mm:** o padrão *Standard*. Bom equilíbrio para a maioria das peças.
+- **0,24 mm a 0,28 mm:** peças grandes e simples — vasos, caixas, suportes, organizadores. O acabamento fica com as camadas mais visíveis, mas a peça sai em quase metade do tempo.
+
+**Exemplo:** uma caixa de 20 cm de altura com 0,12 mm leva o dobro do tempo da mesma caixa com 0,24 mm — e o detalhe extra não aparece numa peça grande e lisa. **Não imprima uma caixa de 20 cm de altura com camada de 0,12 mm.** Reserve as camadas finas para onde o olho alcança o detalhe.
+
+## 12.7 Reaproveitar sobras e calcular o custo por peça
+
+### Reaproveitar sobras
+
+Todo mundo que imprime acumula sobras: pedaços do fim do rolo, a torre de purga, os suportes removidos, as peças que deram errado. A maior parte não tem reaproveitamento prático em casa — reciclar filamento exige equipamento próprio. Mas algumas sobras valem:
+
+- **Pedaços de filamento com 1 a 2 metros** ainda servem para peças pequenas — chaveiros, testes de cor, cubos de calibração. Guarde-os enrolados e identificados por material e cor.
+- **Peças que deram errado** servem como material de teste: para calibrar fluxo, testar uma cor nova ou treinar a remoção de suporte.
+
+### Calcular o custo por peça
+
+**O que é:** o hábito que mais muda a relação com o gasto: **saber quanto custa cada peça que sai da impressora**. O Bambu Studio já mostra o consumo em gramas na prévia, depois de fatiar. O resto é uma conta simples.
+
+**Quando mexer:** primeiro, informe o preço do quilo no perfil do filamento: no Bambu Studio, cada perfil de filamento tem um campo de preço por quilo (ou por rolo). Preencha com o preço que você pagou — o programa calcula o custo estimado de cada impressão e mostra junto com o tempo.
+
+A conta, para fazer à mão, é:
+
+> **custo da peça = (gramas consumidas ÷ 1.000) × preço do quilo**
+
+**Exemplo:** uma peça que consome 50 g de um PLA que custou R$ 100 o quilo sai por R$ 5,00 de filamento. Uma peça que consome 200 g do mesmo filamento sai por R$ 20,00. Com esses números, fica fácil precificar peças para vender ou decidir se vale imprimir aquela peça grande.
+
+Se for vender, inclua o tempo de impressão (energia e desgaste da impressora) e o seu tempo de acabamento. O filamento é o custo mais visível, mas não é o único.
+
+## 12.8 Quando NÃO economizar
+
+Economizar é bom — até o ponto em que a peça deixa de cumprir a função dela. Há situações em que cortar filamento é erro, não economia:
+
+- **Peças funcionais sob esforço:** suporte que segura peso, gancho, peça de reposição, encaixe montado e desmontado. Use paredes a mais (3 a 4), preenchimento entre 30% e 40% e o material certo. Uma peça que quebra em uso custa mais que o filamento economizado — e pode causar um acidente.
+- **Peças de segurança:** qualquer peça cuja falha possa machucar alguém ou danificar algo — suportes de objetos pesados, peças de bicicletas, brinquedos para crianças pequenas. Aqui não se economiza: use os parâmetros mais conservadores e teste a peça antes de confiar nela.
+- **Peças que vão ficar ao ar livre ou sob calor:** sol e calor enfraquecem o PLA — economizar no preenchimento de uma peça que vai ficar no sol é pedir para ela deformar. O Capítulo 9 fala de materiais para cada uso.
+- **Encaixes e roscas:** peças com tolerância apertada precisam de paredes suficientes para o encaixe não deformar com o uso. Um encaixe com 2 paredes pode funcionar novo e folgar depois de algumas montagens.
+
+> **A pergunta certa não é "quanto filamento eu consigo economizar?", e sim "quanto filamento esta peça precisa para fazer o trabalho dela?".** Peças decorativas precisam de pouco. Peças funcionais precisam do suficiente. Saber a diferença é o que separa quem economiza de quem só imprime peça fraca.
+
+## 12.9 Checklist: fatiando com economia
+
+- [ ] Preenchimento entre 5% e 20% para peças decorativas e de uso leve; *Lightning* ou *Gyroid*.
+- [ ] Paredes em 2 para peças sem esforço; 3 a 4 só onde há esforço.
+- [ ] Orientação revisada: dá para eliminar o suporte girando a peça?
+- [ ] Suporte em árvore quando o suporte for inevitável.
+- [ ] *Brim* só quando a peça é alta, estreita ou o material empena.
+- [ ] *Raft* desligado.
+- [ ] Altura de camada adequada ao tamanho da peça — 0,24 mm a 0,28 mm para peças grandes e simples.
+- [ ] Preço do quilo preenchido no perfil do filamento, para o custo aparecer na prévia.
+- [ ] Custo e tempo conferidos na prévia antes de imprimir.
+
+## 12.10 O que vem a seguir
+
+Você já sabe onde o filamento vai e como cortar o gasto sem enfraquecer a peça. No **Capítulo 13**, vamos juntar tudo: cinco projetos completos, passo a passo, do chaveiro à plaquinha multicolor, com os perfis, os ajustes e os resultados esperados — e um roteiro de treino de 7 dias para praticar.
