@@ -20,9 +20,9 @@ Compare o SHA256 do arquivo que você baixou com os valores abaixo
 
 | Guia | Páginas | SHA256 |
 |------|---------|--------|
-| `bambu-studio-guia-completo.pdf` | 215 | `9b6b4d965018ae4c79deaa2173b9e8b0600890e71cbc3ef02364feef7b806d76` |
-| `orca-slicer.pdf` | 201 | `eea7c5955d01782fa6ed3a4c2a10d54afcb224444fda9cdc3b23a23f3e59ad60` |
-| `anycubic-next-slicer.pdf` | 198 | `7372d2d07e7e6399bb5dfee95449767323bc866d0cfefc66a286ad3f5d7acd52` |
+| `bambu-studio-guia-completo.pdf` | 215 | `f6ba1ffb47b354b9e34a8340bc2bd1ba6cd7859e627d24c232414e2d7631db4f` |
+| `orca-slicer.pdf` | 201 | `f3386ad6ebd3d11838b2038a76238ca9ad09c7cc42d4e52897a6800ff84d2801` |
+| `anycubic-next-slicer.pdf` | 198 | `9127a5c52c470573eb482164043e56c019baf1b3fcccfdbf5978869b0ee7df73` |
 
 No Linux ou macOS, rode no terminal, na pasta do arquivo:
 
