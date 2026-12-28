@@ -9,7 +9,8 @@ automaticamente em cada atualização.
 ## Tutoriais
 
 Cada tutorial traz telas do fatiador, exemplos de uso e passo a passo. Ordem de
-produção: Bambu Studio, OrcaSlicer, Anycubic Next Slicer, PrusaSlicer, Cura.
+produção: Bambu Studio, OrcaSlicer, Anycubic Next Slicer, PrusaSlicer, Cura,
+Lychee Slicer, CHITUBOX, Anycubic Photon Workshop (os três últimos são de resina).
 
 | Tutorial | Nível | Status |
 |---|---|---|
@@ -18,6 +19,9 @@ produção: Bambu Studio, OrcaSlicer, Anycubic Next Slicer, PrusaSlicer, Cura.
 | [Anycubic Next Slicer — Guia Completo](tutoriais/anycubic-next-slicer/) | Iniciante ao avançado | Planejado — depois do OrcaSlicer |
 | [PrusaSlicer — Guia Completo](tutoriais/prusa-slicer/) | Iniciante ao avançado | Planejado — depois do Anycubic Next Slicer |
 | [Cura — Guia Completo](tutoriais/cura/) | Iniciante ao avançado | Planejado — depois do PrusaSlicer |
+| [Lychee Slicer — Guia Completo](tutoriais/lychee-slicer/) | Iniciante ao avançado | Planejado — depois do Cura (resina) |
+| [CHITUBOX — Guia Completo](tutoriais/chitubox/) | Iniciante ao avançado | Planejado — depois do Lychee Slicer (resina) |
+| [Anycubic Photon Workshop — Guia Completo](tutoriais/photon-workshop/) | Iniciante ao avançado | Planejado — depois do CHITUBOX (resina) |
 
 ## Como baixar
 
