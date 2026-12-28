@@ -33,14 +33,17 @@ inventar outra identidade nem variar por guia.
   `#087A2B`, âmbar atenção `#92400E`, azul exemplo `#1D4ED8`.
 - Ícones Font Awesome 5; caixas Dica/Atenção/Exemplo; fichas como cartões;
   fonte Inter (+ JetBrains Mono para código).
-- Logotipo oficial (canônico, Igor 28/12 ~10:40): `logo-3d-br.png` — marca 3D
-  limpa com "BR" em branco (Inter Bold) abaixo do quadro. Arquivo em
-  `~/workspace/tutoriais/identidade/logo-3d-br.png` (PNG de verdade,
-  1024x1024). A variante `logo-3d-ofertas.png` (etiqueta de %) foi
-  DESCARTADA e removida do repo; `logo-3d.png` (sem BR) fica só como
-  intermediário; `logo-3d-tag.png` e `logo-3d-chat.png` seguem guardadas.
-  Nunca inventar logo. A capa de cada guia usa `logo-3d-br.png` copiado para
-  `imagens/` do tutorial.
+- Logotipo oficial (canônico, Igor 28/12 ~10:51, FINAL): `logo-3d-br.png` —
+  marca da impressora (quadro com faixa inferior) com pílula azul e "BR" em
+  branco no canto superior direito DENTRO do quadro, SEM etiqueta de cupom e
+  SEM balão de conversa. Arquivo em `~/workspace/tutoriais/identidade/logo-3d-br.png`
+  (PNG de verdade, 1024x1024). Histórico (não usar): `logo-3d-ofertas.png`
+  (etiqueta de %, descartada e removida do repo), `logo-3d.png` (sem BR,
+  intermediário), a versão com "BR" abaixo da marca (descartada 28/12 ~10:50),
+  a variante do balão com BR (só referência) e `logo-3d-ofertas-br.png`
+  (cupom + BR, só referência). `logo-3d-tag.png` e `logo-3d-chat.png` seguem
+  guardadas. Nunca inventar logo. A capa de cada guia usa `logo-3d-br.png`
+  copiado para `imagens/` do tutorial.
 - ATENÇÃO (build): o pandoc só reescreve os caminhos das imagens do
   markdown; imagens no `header.tex` NÃO são reescritas — o caminho do logo
   na capa tem que ser relativo à RAIZ do repo (ex.:
