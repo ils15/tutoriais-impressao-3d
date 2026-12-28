@@ -1,34 +1,30 @@
 # Bambu Studio — Guia Completo
 
-**Status:** em produção · **Meta:** 190+ páginas · **Licença:** CC BY-NC-SA 4.0
-(grátis, proibido o uso comercial)
+**Status:** em produção (primeiro tutorial da série) ·
+**Versão:** Bambu Studio 02.09.02.65 · **Tamanho:** 62.096 palavras, 186 páginas, 40 imagens ·
+**Licença:** CC BY-NC-SA 4.0 (grátis, proibido o uso comercial)
 
 Guia original e gratuito do Bambu Studio, do primeiro contato com o fatiador
 ao domínio das configurações. Inspirado nas dúvidas mais frequentes do grupo
-Impressão 3D Brasil — não é cópia de nenhum material pago.
+Impressão 3D Brasil — não é cópia de nenhum material pago. Escrito a partir
+do programa rodando (cada tela, cada valor padrão e cada exemplo foi verificado
+na versão 02.09.02.65), com linguagem direta e exemplos práticos.
 
 ## Sumário
 
-| # | Capítulo | Páginas (est.) |
-|---|---|---|
-| 1 | Começando: instalação, impressora e primeiro fatiamento | 12 |
-| 2 | Interface do Bambu Studio: telas, painéis e atalhos | 15 |
-| 3 | Impressora, perfis e filamento: o que cada perfil controla | 15 |
-| 4 | Qualidade: altura de camada, paredes, topo e base | 20 |
-| 5 | Resistência: preenchimento, paredes e orientação da peça | 18 |
-| 6 | Suportes: normal, árvore e orgânico — quando usar cada um | 18 |
-| 7 | Velocidade e aceleração: onde ganhar tempo sem perder qualidade | 12 |
-| 8 | Temperatura, retração e fluxo: o trio do acabamento | 15 |
-| 9 | Acabamento: costura, ironing e superfícies | 12 |
-| 10 | Multicolor e AMS: cores, trocas e desperdício | 10 |
-| 11 | 20 problemas comuns, com ilustrações, causa e solução | 25 |
-| 12 | Economia de filamento: onde cortar sem enfraquecer a peça | 8 |
-| 13 | Exemplos práticos passo a passo | 15 |
-| A | Apêndice: os parâmetros explicados um a um | — |
+Sobre este guia, capítulos 1–13 (interface, perfis e filamento, qualidade,
+resistência, suportes, velocidade, temperatura, acabamento, multicolor e AMS,
+problemas comuns com ilustrações, economia de filamento e exemplos práticos)
+e Apêndices A (parâmetros), B (glossário) e C (menus e atalhos).
+
+## PDF
+
+Baixe o PDF na [Release `latest`](https://github.com/ils15/tutoriais-impressao-3d/releases/tag/latest)
+(`bambu-studio-guia-completo.pdf`).
 
 ## Arquivos
 
-- `guia.md` — texto-fonte do guia (em produção, capítulo por capítulo).
+- `guia.md` — texto-fonte do guia.
 - `imagens/` — ilustrações e capturas de tela do guia.
 - O PDF final é gerado automaticamente e publicado na
   [Release](../../releases/latest).
