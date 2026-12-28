@@ -100,6 +100,7 @@ Na primeira abertura, o programa oferece login com uma conta Bambu (gratuita). A
 2. No Bambu Studio, vá em *Configuração → Impressora* (ou use o assistente da primeira abertura) e escolha o modelo: X1, X1C, P1P, P1S, A1, A1 mini ou outro.
 
 ![Lista de impressoras no cartão da impressora: escolha o modelo exato — aqui, a Bambu Lab X1 Carbon está selecionada](imagens/cap-01-02.png)
+
 3. Logado na conta Bambu, a impressora aparece sozinha na lista. No modo LAN, informe o código de acesso.
 4. Escolha o bico instalado (0,4 mm é o padrão) e, se tiver AMS, informe quantas unidades estão conectadas.
 
@@ -463,6 +464,7 @@ A prévia desenha o caminho do bico, camada por camada:
 - **Controle de camadas** (régua vertical): arraste para subir e descer pelas camadas.
 
 ![Régua vertical de camadas na aba Preview: arraste o controle para subir e descer — aqui, na camada 22 (4,40 mm)](imagens/cap-13-05.png)
+
 - **Tipo de cada linha**: cores por função — parede externa, interna, preenchimento, suporte, primeira camada, costura (legenda na lateral).
 - **Modo de visualização**: além do caminho (*Line Type*), por *Filament* (cor) e por *Speed* (velocidade) — o modo de velocidade mostra por que uma peça demora tanto.
 - **Tempo e consumo**: tempo estimado, filamento (gramas e metros) e custo estimado, com o preço do filamento configurado (Capítulo 3, seção 3.8).
@@ -986,7 +988,9 @@ Cada camada é feita de linhas de filamento depositadas lado a lado. A largura d
 
 A largura de linha aparece em vários lugares do perfil: parede externa, paredes internas, topo, base, preenchimento e primeira camada — cada uma com seu campo na aba *Quality*.
 
-![Largura de linha na aba Quality: 0,42 mm para o bico de 0,4 mm é o padrão — um pouco acima do diâmetro do bico](imagens/cap-04-07.png) Na maioria dos casos, elas já vêm com valores sensatos, e a regra é simples: **mude todas juntas, ou não mude nenhuma**. Desequilíbrio entre larguras (por exemplo, parede externa fina e preenchimento grosso) cria falhas de encaixe entre as regiões da peça.
+![Largura de linha na aba Quality: 0,42 mm para o bico de 0,4 mm é o padrão — um pouco acima do diâmetro do bico](imagens/cap-04-07.png)
+
+Na maioria dos casos, elas já vêm com valores sensatos, e a regra é simples: **mude todas juntas, ou não mude nenhuma**. Desequilíbrio entre larguras (por exemplo, parede externa fina e preenchimento grosso) cria falhas de encaixe entre as regiões da peça.
 
 ### Largura maior ou menor: o que muda
 
@@ -1472,6 +1476,7 @@ A solução são os **reforços localizados**: dizer ao fatiador que só uma par
 3. Com o modificador selecionado, mude os parâmetros dele: mais paredes (*Wall loops*), mais preenchimento (*Infill density*) ou outro padrão.
 
 ![Aba Objects com o cubo selecionado: embaixo, as configurações por objeto — é aqui que se ajusta o modificador selecionado, sem tocar no perfil global](imagens/cap-05-05.png)
+
 4. Fatie e confira na aba *Preview*: a região do modificador aparece com a estrutura reforçada, e o resto da peça, normal.
 
 **Exemplo:** a base de um suporte que será parafusada — um modificador em forma de cubo cobrindo só a base, com 5 paredes e 40% de preenchimento, enquanto o resto fica com 3 paredes e 15%. Peça forte onde importa, leve onde não importa — e com um tempo de impressão bem menor que o da peça toda reforçada.
@@ -1721,7 +1726,9 @@ Dois ajustes decidem se a sua experiência vai ser "saiu com um puxão" ou "tive
 
 **Valor inicial:** em geral, a distância Z fica em torno de uma altura de camada (por exemplo, cerca de 0,2 mm quando se imprime com camada de 0,2 mm).
 
-![Configurações avançadas de suporte: densidade da primeira camada, distâncias Z (0,2 mm em cima e embaixo) e camadas de interface](imagens/cap-06-04.png) Com camadas mais finas, o vão pode ser um pouco menor; com camadas grossas, um pouco maior.
+![Configurações avançadas de suporte: densidade da primeira camada, distâncias Z (0,2 mm em cima e embaixo) e camadas de interface](imagens/cap-06-04.png)
+
+Com camadas mais finas, o vão pode ser um pouco menor; com camadas grossas, um pouco maior.
 
 > **Regra de bolso:** suporte saindo fácil demais e superfície feia → diminua a distância Z. Superfície bonita mas suporte que não sai nem com alicate → aumente a distância Z. Mude de 0,05 mm por vez — é um ajuste sensível.
 
@@ -3982,6 +3989,7 @@ Um vaso simples, de paredes lisas ou com uma leve ondulação, com altura em tor
 1. **Ativar o *Vase Mode* (*Spiral Vase*).** Nas configurações de processo, ative o modo espiral. Em vez de imprimir camada por camada, com parada e início em cada camada, o bico sobe continuamente em espiral, imprimindo **uma única parede** do início ao fim, sem emenda. O resultado é uma superfície lisa, sem a marquinha de início de camada das impressões normais.
 
 ![Opções de purga e modo especial (Special mode) na aba Others: é aqui que o Slicing Mode muda para Spiral vase](imagens/cap-13-06.png)
+
 2. **Altura de camada — 0,20 mm a 0,28 mm.** Camadas mais grossas deixam o vaso mais rápido e dão um efeito de ondas suaves na parede. Camadas finas deixam a parede mais lisa, mas demoram mais. Para um vaso decorativo, 0,20 mm a 0,24 mm é um bom equilíbrio.
 3. **Velocidade — reduza um pouco.** O modo espiral imprime uma parede contínua e fina; velocidade alta demais faz a parede vibrar e o acabamento piora. Reduza a velocidade de parede externa para algo em torno de 60% a 80% do padrão. Se a parede sair lisa, pode subir de novo na próxima.
 4. **Sem preenchimento, sem topo, sem suporte.** O *Vase Mode* já desliga o preenchimento e o topo automaticamente — o vaso é oco, com uma única parede e o fundo fechado. Não ative suporte: qualquer suporte dentro de um vaso em modo espiral é impossível de remover depois.
