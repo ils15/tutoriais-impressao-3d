@@ -497,7 +497,7 @@ de algumas impressões, trocar de aba vira reflexo. O que importa agora é
 saber que nenhuma aba esconde nada misterioso: tudo o que o programa faz
 está em uma dessas quatro salas.
 
-[ILUSTRAÇÃO: captura da janela principal do Bambu Studio com as quatro abas no topo destacadas: Prepare, Preview, Device e Projects]
+![Janela principal do Bambu Studio, com as abas Prepare, Preview, Device e Project no topo](imagens/cap-02-01.png)
 
 ### Como a janela é organizada
 
@@ -805,7 +805,7 @@ clique com o botão direito e escolha *Rename* — dar nomes claros ("base",
 - **Excluir uma placa:** clique com o botão direito e escolha *Delete*.
   Só tome cuidado: excluir a placa apaga os modelos que estavam nela.
 
-[ILUSTRAÇÃO: captura da aba Prepare com três placas visíveis na parte inferior, cada uma com peças diferentes e nomes próprios]
+![Aba Prepare com três placas: cubo, cilindro e esfera](imagens/cap-02-02.png)
 
 ### Organizando várias peças numa mesma placa
 
@@ -1473,7 +1473,7 @@ da camada superior) e por aí vai. Você não precisa conhecer todos agora
 mexer quando quiser mudar o resultado sem trocar de material ou de
 máquina.
 
-[ILUSTRAÇÃO: captura do painel de configurações do processo com os grupos Quality, Strength, Support e Speed expandidos]
+![Painel de configurações do processo, com as abas Quality, Strength, Speed, Support e Others](imagens/cap-03-01.png)
 
 ## 3.5 Como criar, duplicar, renomear e exportar/importar perfis
 
@@ -1875,7 +1875,7 @@ filamento, pode variar um pouco — e tudo bem. Use as faixas como ponto
 de partida, imprima uma peça de teste e ajuste a partir do que você vir.
 Nenhum número deste guia substitui olhar a peça impressa.
 
-[ILUSTRAÇÃO: captura da aba Quality do perfil de processo no Bambu Studio, com os campos Layer height, Wall loops, Top shell layers e Bottom shell layers destacados]
+![Aba Strength do perfil de processo: Wall loops, Top shell layers e Bottom shell layers — é aqui que ficam esses campos; a altura de camada está na aba Quality](imagens/cap-04-01.png)
 
 ## 4.2 Altura de camada: o ajuste que mais muda a peça
 
@@ -4086,7 +4086,7 @@ que é interno (perímetro interno, preenchimento, suporte) pode ir
 rápido; o que não deposita plástico (deslocamento) pode ir mais rápido
 ainda; e a primeira camada vai devagar sempre.
 
-[ILUSTRAÇÃO: captura da tela de configurações de Speed no Bambu Studio, com as velocidades de Outer wall, Inner wall, Infill, Top surface, Support, Travel e First layer destacadas]
+![Aba Speed do perfil de processo, com as velocidades da primeira camada, das paredes e do preenchimento](imagens/cap-07-01.png)
 
 ## 7.2 Aceleração: o que ela muda no tempo real
 
