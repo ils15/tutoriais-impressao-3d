@@ -98,6 +98,8 @@ Na primeira abertura, o programa oferece login com uma conta Bambu (gratuita). A
 
 1. Ligue a impressora e conecte-a ao Wi-Fi (pela tela dela, em *Configurações → Rede*).
 2. No Bambu Studio, vá em *Configuração → Impressora* (ou use o assistente da primeira abertura) e escolha o modelo: X1, X1C, P1P, P1S, A1, A1 mini ou outro.
+
+![Lista de impressoras no cartão da impressora: escolha o modelo exato — aqui, a Bambu Lab X1 Carbon está selecionada](imagens/cap-01-02.png)
 3. Logado na conta Bambu, a impressora aparece sozinha na lista. No modo LAN, informe o código de acesso.
 4. Escolha o bico instalado (0,4 mm é o padrão) e, se tiver AMS, informe quantas unidades estão conectadas.
 
@@ -152,6 +154,8 @@ Ao abrir o programa, você vê quatro abas no topo (o Capítulo 2 destrincha cad
 - **Projetos:** acesso rápido aos modelos prontos da MakerWorld, a biblioteca de modelos da Bambu Lab.
 
 Na lateral da aba *Preparar* ficam os três perfis que governam tudo: **impressora**, **filamento** e **processo** (Capítulo 3). O programa já traz valores prontos para começar.
+
+![Tela inicial (Library) do Bambu Studio: projetos abertos recentemente e a busca de modelos online](imagens/cap-01-01.png)
 
 ## 1.7 Seu primeiro modelo: onde baixar e como abrir
 
@@ -457,6 +461,8 @@ Depois de clicar em *Slice*, a aba *Preview* fica disponível (antes disso, ela 
 A prévia desenha o caminho do bico, camada por camada:
 
 - **Controle de camadas** (régua vertical): arraste para subir e descer pelas camadas.
+
+![Régua vertical de camadas na aba Preview: arraste o controle para subir e descer — aqui, na camada 22 (4,40 mm)](imagens/cap-13-05.png)
 - **Tipo de cada linha**: cores por função — parede externa, interna, preenchimento, suporte, primeira camada, costura (legenda na lateral).
 - **Modo de visualização**: além do caminho (*Line Type*), por *Filament* (cor) e por *Speed* (velocidade) — o modo de velocidade mostra por que uma peça demora tanto.
 - **Tempo e consumo**: tempo estimado, filamento (gramas e metros) e custo estimado, com o preço do filamento configurado (Capítulo 3, seção 3.8).
@@ -672,6 +678,8 @@ O perfil registra o diâmetro do bico instalado — **0,4 mm** na maioria das m�
 
 **Troque o bico no perfil sempre que trocar o bico na máquina.** Fatiar para 0,4 mm com um bico de 0,6 mm instalado (ou o contrário) bagunça todas as medidas: altura de camada, largura de linha e quantidade de filamento saem erradas.
 
+![Cartão da impressora com a X1 Carbon, o bico de 0,4 mm e o fluxo padrão](imagens/cap-03-02.png)
+
 ### Retração da máquina e limites
 
 Algumas características de retração e de movimento pertencem à máquina, não ao filamento — por exemplo, a capacidade do extrusor e os limites de aceleração. O fatiador não deixa o processo pedir mais do que a máquina consegue entregar. Na prática, você raramente mexe nesses valores.
@@ -683,6 +691,8 @@ O perfil também guarda: se a impressora tem AMS e quantas unidades, o tipo de m
 ## 3.3 O perfil de filamento: o que o material precisa
 
 O perfil de filamento diz o que o material precisa para imprimir bem. Cada material — PLA, PETG, ABS, ASA, TPU — tem seu próprio perfil, e dentro de cada material há variações por marca. É o perfil que você mais vai trocar no dia a dia, porque ele muda a cada rolo.
+
+![Filamentos do projeto: cada posição tem material e cor; o botão + adiciona outro filamento (para o AMS)](imagens/cap-03-03.png)
 
 ### Temperaturas: bico e mesa
 
@@ -723,6 +733,8 @@ Se a sua peça sai cheia de fiozinhos, a retração é o primeiro lugar a olhar 
 ## 3.4 O perfil de processo: todo o resto
 
 O perfil de processo — chamado simplesmente de *Process* no programa — é o maior dos três: ele define como a peça será construída, camada por camada. É também o perfil que você mais vai ajustar, porque ele muda conforme a peça: uma miniatura pede camada fina, um protótipo pede rapidez, uma peça funcional pede paredes grossas.
+
+![Painel do perfil de processo: o campo do perfil, o seletor Global/Objects, o Advanced e as abas Quality, Strength, Speed, Support e Others](imagens/cap-03-04.png)
 
 ### Altura de camada (layer height)
 
@@ -972,7 +984,9 @@ Na imensa maioria dos casos, **não mexa**: deixe 0,20 mm. Mexa só nestes três
 
 Cada camada é feita de linhas de filamento depositadas lado a lado. A largura de linha — *Line width* — é a largura de cada uma dessas linhas depois de achatada contra a camada anterior. Para o bico de 0,4 mm, o valor padrão do Bambu Studio é **0,42 mm** para a maioria das linhas — um pouco acima do diâmetro do bico, porque o filamento sai redondo e é pressionado até virar uma fita levemente mais larga que o orifício.
 
-A largura de linha aparece em vários lugares do perfil: parede externa, paredes internas, topo, base, preenchimento e primeira camada — cada uma com seu campo na aba *Quality*. Na maioria dos casos, elas já vêm com valores sensatos, e a regra é simples: **mude todas juntas, ou não mude nenhuma**. Desequilíbrio entre larguras (por exemplo, parede externa fina e preenchimento grosso) cria falhas de encaixe entre as regiões da peça.
+A largura de linha aparece em vários lugares do perfil: parede externa, paredes internas, topo, base, preenchimento e primeira camada — cada uma com seu campo na aba *Quality*.
+
+![Largura de linha na aba Quality: 0,42 mm para o bico de 0,4 mm é o padrão — um pouco acima do diâmetro do bico](imagens/cap-04-07.png) Na maioria dos casos, elas já vêm com valores sensatos, e a regra é simples: **mude todas juntas, ou não mude nenhuma**. Desequilíbrio entre larguras (por exemplo, parede externa fina e preenchimento grosso) cria falhas de encaixe entre as regiões da peça.
 
 ### Largura maior ou menor: o que muda
 
@@ -986,6 +1000,8 @@ A faixa útil da largura de linha gira em torno de **75% a 150% do diâmetro do 
 ### Largura de linha e paredes finas
 
 Aqui está o uso mais prático da largura de linha: ela decide a espessura mínima que uma parede pode ter. Uma parede de 0,8 mm, com linha de 0,42 mm, cabe em duas linhas. Com linha de 0,60 mm, a mesma parede não cabe em uma linha só (0,60 mm) nem em duas (1,20 mm), e o fatiador improvisa — ou deixa a parede mais fina que o modelo, ou ignora o detalhe. Quando paredes finas somem na prévia, teste baixar a largura de linha — ou ativar o *Arachne* (seção 4.5).
+
+![Gerador de paredes (Wall generator) na aba Quality: Arachne é o padrão — ele ajusta a largura das linhas para caber em paredes finas](imagens/cap-04-10.png)
 
 [ILUSTRAÇÃO: diagrama em corte mostrando o bico de 0,4 mm depositando linhas de 0,42 mm achatadas contra a camada anterior, ao lado de linhas de 0,60 mm e de 0,30 mm para comparação]
 
@@ -1035,7 +1051,7 @@ O campo *Wall generator* escolhe o algoritmo que transforma o modelo em linhas d
 
 **Deixe o Arachne ligado.** Ele só perde para o Classic quando você precisa de largura de linha *exatamente* constante, por exemplo em peças de precisão dimensional extrema. Se um modelo antigo estiver com paredes finas sumindo na prévia, confira se o gerador está em Arachne antes de mexer em qualquer outra coisa.
 
-[ILUSTRAÇÃO: corte transversal de uma peça na prévia do fatiador mostrando 2, 3 e 4 linhas de parede com o preenchimento ao centro, e a parede externa destacada em cor diferente]
+![Prévia do fatiador com 2, 3 e 4 linhas de parede lado a lado — repare como a borda da peça engrossa a cada parede a mais](imagens/cap-04-04.png)
 
 ## 4.6 Topo e base: fechando a peça
 
@@ -1129,7 +1145,7 @@ Salve qualquer combinação com um nome seu:
 
 Dê nomes que digam o que o perfil faz, não nomes genéricos como "Meu perfil 1". Anote qual perfil usou em cada peça importante: quando uma peça sair perfeita, você vai querer repetir a combinação exata.
 
-[ILUSTRAÇÃO: tabela de perfis do Bambu Studio mostrando os perfis salvos pelo usuário com nomes descritivos, como "Rascunho 0,28" e "Fino presente 0,12"]
+![Lista de perfis de processo do Bambu Studio: o perfil atual (0.20mm Standard) e as opções do sistema, de 0.08mm Extra Fine a 0.28mm Extra Draft](imagens/cap-04-06.png)
 
 ## 4.9 Defeitos típicos de qualidade — e qual parâmetro ajustar primeiro
 
@@ -1230,6 +1246,8 @@ Os ajustes deste capítulo ficam na aba *Strength* do perfil de processo (na lat
 
 **Valor inicial:** **15%**, o padrão do Bambu Studio. Basta para a imensa maioria das peças — decorativas, utilitários leves, protótipos. Nessa faixa, o preenchimento serve principalmente para sustentar o topo: sem ele, as camadas de topo afundam nos vazios (*pillowing*, Capítulo 4, seção 4.6).
 
+![Preenchimento (Sparse infill) na aba Strength: densidade de 15% e padrão Grid — os dois campos que mais mudam a resistência e o gasto](imagens/cap-05-04.png)
+
 ### O que muda quando a densidade sobe
 
 A relação entre densidade e resistência **não é linear**. De 0% para 15%, o salto de rigidez é grande. De 15% para 30%, o ganho é visível, mas menor. De 50% para 100%, o gasto de filamento e o tempo quase dobram, por um ganho pequeno — em torno de 10% a 20%, e às vezes nada, porque o ponto fraco já não é o miolo, e sim a adesão entre as camadas.
@@ -1248,7 +1266,7 @@ A regra prática: **o preenchimento sustenta; as paredes resistem**. As paredes 
 
 **Exemplo:** um cubo de 25 mm, camada de 0,2 mm, 2 paredes e 15% de preenchimento — um organizador leve, pronto em pouco tempo. O mesmo cubo com 4 paredes e 30% vira uma peça de uso diário: bem mais rígido, com pouca diferença de tempo.
 
-[ILUSTRAÇÃO: corte transversal de uma peça na prévia do fatiador com preenchimento a 15%, 30% e 60%, mostrando como a estrutura interna fica mais densa]
+![Prévia com preenchimento Grid a 15% (padrão), 30% e 60% — a grade interna fica visivelmente mais densa](imagens/cap-05-01.png)
 
 ## 5.2 Padrões de preenchimento: quando cada um é o certo
 
@@ -1452,6 +1470,8 @@ A solução são os **reforços localizados**: dizer ao fatiador que só uma par
 1. Clique com o botão direito sobre o modelo e escolha *Add Modifier* (ou use o menu de modificadores na barra de ferramentas).
 2. Escolha a forma — *Cube*, *Cylinder* ou outra — e posicione o volume sobre a região que precisa de reforço, ajustando o tamanho com as ferramentas de mover e escalar.
 3. Com o modificador selecionado, mude os parâmetros dele: mais paredes (*Wall loops*), mais preenchimento (*Infill density*) ou outro padrão.
+
+![Aba Objects com o cubo selecionado: embaixo, as configurações por objeto — é aqui que se ajusta o modificador selecionado, sem tocar no perfil global](imagens/cap-05-05.png)
 4. Fatie e confira na aba *Preview*: a região do modificador aparece com a estrutura reforçada, e o resto da peça, normal.
 
 **Exemplo:** a base de um suporte que será parafusada — um modificador em forma de cubo cobrindo só a base, com 5 paredes e 40% de preenchimento, enquanto o resto fica com 3 paredes e 15%. Peça forte onde importa, leve onde não importa — e com um tempo de impressão bem menor que o da peça toda reforçada.
@@ -1464,7 +1484,7 @@ Uma variação do mesmo conceito é o modificador por faixa de altura: em vez de
 
 Os modificadores resolvem a resistência local, mas não um projeto fraco. Se a peça quebra sempre no mesmo lugar mesmo com o reforço, o problema pode ser o projeto: a seção é fina demais, o esforço está na direção errada ou o material não é o adequado. A solução é redesenhar — engrossar a seção crítica, mudar a orientação ou adicionar um filete (um arredondamento) no canto onde a trinca começa. Um filete de 1 mm a 2 mm num canto interno distribui o esforço e pode dobrar a vida útil da peça.
 
-[ILUSTRAÇÃO: captura da aba Preview mostrando um suporte com um modificador em forma de cubo sobre a base, com a região reforçada visível em cor diferente do resto da peça]
+![Prévia do cubo com o modificador na base (40% e 5 paredes) e do topo sem ele (15% e 2 paredes) — o reforço aparece só onde o modificador cobre](imagens/cap-05-03.png)
 
 ## 5.9 Exemplos comparativos: a mesma peça, três configurações
 
@@ -1596,6 +1616,8 @@ O Bambu Studio detecta essas situações quando você ativa o suporte e mostra, 
 
 **Exemplo:** uma caixa de 60 × 60 × 40 mm, camada de 0,2 mm, com a tampa inclinada a 50° — imprime sem suporte, porque o avanço por camada é pequeno. A mesma caixa com uma saliência horizontal de 25 mm pede suporte: é uma ponte longa demais para se sustentar sozinha.
 
+![Configurações de suporte na aba Support: suporte desligado, tipo Tree (auto) e ângulo de 30° — o suporte só aparece onde o balanço passa desse ângulo](imagens/cap-06-03.png)
+
 ## 6.2 Suporte normal: o clássico, para bases planas
 
 **O que é:** o suporte *Normal* — chamado de *Grid* em alguns fatiadores e identificado no Bambu Studio pela opção *Normal (auto)* ou *Normal (manual)* — é o tipo mais antigo e mais previsível. Ele constrói uma espécie de andaime: colunas verticais com um padrão interno em grade (*grid*) ou em linhas (*lines*), subindo da mesa (ou da própria peça) até a superfície que precisa de apoio.
@@ -1627,7 +1649,7 @@ Ele também é a escolha certa quando a peça é pesada ou alta: as colunas são
 
 Para a maioria das peças, *Grid* com densidade moderada resolve. Mude para *Snug* quando o suporte estiver marcando áreas vizinhas à superfície apoiada, e para *Lines* quando a prioridade for remover o suporte com facilidade e a área não for muito grande.
 
-[ILUSTRAÇÃO: captura da aba Preview mostrando o mesmo modelo fatiado com suporte Normal, com a grade visível embaixo de uma superfície plana, e a legenda indicando a área apoiada]
+![Suporte Normal sob a esfera: a grade larga apoia a base da peça](imagens/cap-06-01.png)
 
 ## 6.3 Suporte em árvore: menos material, remoção fácil
 
@@ -1681,7 +1703,7 @@ Na dúvida entre *Tree* e *Organic*, comece pelo *Organic* em peças pequenas e 
 
 Galhos muito finos são frágeis: em peças altas, podem vibrar e até quebrar no meio da impressão — e o ponto que sustentavam fica sem apoio. Se isso acontecer, aumente a espessura dos galhos ou troque para o *Tree*. Segundo limite: ele não foi feito para superfícies planas grandes — como o *Tree*, deixa a face apoiada ondulada quando a área é extensa.
 
-[ILUSTRAÇÃO: captura da aba Preview com o mesmo modelo fatiado três vezes lado a lado — suporte Normal, Tree e Organic — para comparar a quantidade de material e os pontos de contato]
+![O mesmo modelo com suporte Normal, Tree e Organic lado a lado — o Normal usa uma base larga em grade; o Tree e o Organic, uma base compacta junto à peça](imagens/cap-06-02.png)
 
 **Exemplo:** uma miniatura de 80 mm de altura, camada de 0,2 mm, com queixo e braços no ar — use *Organic*: os galhos finos tocam só os pontos críticos e saem com os dedos. A mesma miniatura com 200 mm de altura pede *Tree*: os galhos finos do *Organic* vibrariam e poderiam quebrar no meio da impressão.
 
@@ -1697,7 +1719,9 @@ Dois ajustes decidem se a sua experiência vai ser "saiu com um puxão" ou "tive
 - **Vão padrão (em torno de 0,15 a 0,2 mm):** o equilíbrio usual: a camada da peça se apoia bem, com uma leve cedência, e o suporte sai com força moderada. É o ponto de partida para quase tudo.
 - **Vão grande demais (em torno de 0,3 mm ou mais):** o suporte sai com muita facilidade — mas a camada da peça praticamente não tem apoio: ela cede no vão, fica flácida e a superfície apoiada sai ondulada, com fios soltos.
 
-**Valor inicial:** em geral, a distância Z fica em torno de uma altura de camada (por exemplo, cerca de 0,2 mm quando se imprime com camada de 0,2 mm). Com camadas mais finas, o vão pode ser um pouco menor; com camadas grossas, um pouco maior.
+**Valor inicial:** em geral, a distância Z fica em torno de uma altura de camada (por exemplo, cerca de 0,2 mm quando se imprime com camada de 0,2 mm).
+
+![Configurações avançadas de suporte: densidade da primeira camada, distâncias Z (0,2 mm em cima e embaixo) e camadas de interface](imagens/cap-06-04.png) Com camadas mais finas, o vão pode ser um pouco menor; com camadas grossas, um pouco maior.
 
 > **Regra de bolso:** suporte saindo fácil demais e superfície feia → diminua a distância Z. Superfície bonita mas suporte que não sai nem com alicate → aumente a distância Z. Mude de 0,05 mm por vez — é um ajuste sensível.
 
@@ -1919,6 +1943,8 @@ físico da velocidade e onde acelerar — e onde não.
 Não existe uma velocidade só: há uma para cada tipo de movimento, em
 *Process → Speed*. Cada uma protege uma parte da peça.
 
+![Velocidades na aba Speed: parede externa, preenchimento, pontes e suportes, cada um com seu valor — a parede externa é a mais lenta](imagens/cap-07-03.png)
+
 ### Outer wall (perímetro externo)
 
 A parede mais externa, a face que você vê. Rápido demais: ondula,
@@ -1985,6 +2011,8 @@ aparece em trechos longos e retos.
 Fica em *Acceleration*, por tipo de movimento, como as velocidades.
 Padrão Bambu: 5.000 a 10.000 mm/s² para perímetros e preenchimento;
 menos no perímetro externo.
+
+![Velocidade de viagem (Travel, 500 mm/s) e acelerações por tipo de movimento na aba Speed](imagens/cap-07-04.png)
 
 ### Aceleração alta demais tem preço
 
@@ -2609,7 +2637,7 @@ imprime uma série de padrões com fluxos diferentes — por exemplo, de
 0,90 a 1,10 — e pede para você escolher o mais uniforme, sem falhas e
 sem excesso. É o método mais prático para quem não tem paquímetro.
 
-[ILUSTRAÇÃO: cartela de calibração de fluxo do Bambu Studio com vários quadradinhos lado a lado, um deles marcado como o mais uniforme]
+![Cartão de calibração de fluxo (Flow Rate) do Bambu Studio, com o padrão antes e depois do ajuste](imagens/cap-08-03.png)
 
 Nas Bambu, a calibração pode ser automática: a máquina mede o fluxo
 sozinha antes de imprimir (sensor de fluxo, nas X1C por exemplo).
@@ -2754,7 +2782,7 @@ lisa, poucos fios, cantos retos. Anote os valores que funcionaram —
 bico, mesa, retração, fluxo e *Flow Dynamics* — no perfil do
 filamento, com o nome da marca.
 
-[ILUSTRAÇÃO: duas versões da mesma peça lado a lado, a primeira com fios, cantos inchados e topo falhado, e a segunda limpa e uniforme, com anotações indicando qual ajuste corrigiu cada defeito]
+![Calibração de Flow Dynamics (pressure advance): o antes e o depois no padrão de teste](imagens/cap-08-06.png)
 
 ## 8.9 Checklist do capítulo
 
@@ -2853,6 +2881,8 @@ quase some sozinha.
 ### As posições da costura
 
 A posição é escolhida em *Seam position*, nas opções de processo:
+
+![Configurações da costura (Seam) na aba Quality: posição Alinhada e as opções de scarf joint, que suavizam a marca](imagens/cap-04-08.png)
 
 - **Aligned (alinhada):** todos os começos e fins ficam no mesmo
   lugar, formando uma única linha vertical. É a mais comum e a mais
@@ -2970,6 +3000,8 @@ algumas opções:
 e funcionam bem na maioria dos casos. Só ajuste se o resultado não
 agradar: topo ainda com linhas visíveis, baixe um pouco a velocidade;
 topo com excesso e rebarba, baixe o fluxo.
+
+![Ironing na aba Quality: desligado por padrão (No ironing) — ligue só no topo quando o acabamento pedir](imagens/cap-09-03.png)
 
 ### Ironing e filamento
 
@@ -3108,6 +3140,8 @@ use a compensação de furos (*Hole compensation* / *XY hole
 compensation*). Se você modela as próprias peças, deixe uma folga de
 pelo menos 0,2 mm em furos para parafusos — e teste com uma peça
 pequena antes de imprimir o projeto inteiro.
+
+![Seção Precision na aba Quality: compensações de furo e de contorno (X-Y hole e X-Y contour) e a compensação de pé de elefante](imagens/cap-04-09.png)
 
 ## 9.6 Textura da mesa: o fundo da peça também é acabamento
 
@@ -3266,6 +3300,8 @@ Ele também não aceita qualquer filamento: materiais muito flexíveis (como TPU
 3. Na aba *Device* (ou na tela da impressora), confira cada posição: o programa identifica os rolos originais Bambu Lab pela etiqueta RFID. Rolos de outras marcas aparecem como desconhecidos — informe manualmente material (PLA, PETG etc.) e cor.
 4. Na aba *Prepare*, os filamentos carregados aparecem na lista de filamentos da placa. É ali que você escolhe qual cor vai para qual parte do modelo.
 
+![Dois filamentos no projeto: a posição 1 (verde) e a posição 2 (amarela), ambas PLA Basic — com duas cores, o botão de volumes de purga aparece](imagens/cap-10-02.png)
+
 **A cor que você informa importa.** O Bambu Studio usa a cor configurada para mostrar a prévia colorida e calcular as trocas. Se você disser que o rolo é vermelho e ele é azul, a prévia mostra vermelho, a troca acontece na hora certa, mas a peça sai azul — e você só descobre no fim.
 
 ### A ponta do filamento
@@ -3302,7 +3338,7 @@ Ele também não aceita qualquer filamento: materiais muito flexíveis (como TPU
 
 Quando o modelo é formado por **várias partes separadas** — um boneco com corpo, cabeça e acessórios, ou um conjunto de peças na mesa — atribua uma cor a cada objeto inteiro: selecione o objeto e escolha o filamento dele no painel. Cada objeto sai numa cor, e o fatiador faz as trocas automaticamente.
 
-[ILUSTRAÇÃO: captura da aba Prepare com a ferramenta Paint aberta, mostrando um chaveiro sendo pintado com o pincel em uma segunda cor]
+![Cubo pintado com o Color Painting: o círculo amarelo no topo foi pintado com o pincel na segunda cor (filamento 2); ao lado, o painel da ferramenta com o tamanho do pincel](imagens/cap-10-01.png)
 
 ## 10.4 A troca de filamento: Prime Tower e o "poop" de purga
 
@@ -3313,6 +3349,8 @@ Quando o modelo é formado por **várias partes separadas** — um boneco com co
 **O que é:** uma pequena torre impressa ao lado da peça, na mesma mesa. A cada troca de cor, o bico vai até a torre e deposita ali o filamento de transição, até a cor nova sair limpa. Só depois ele volta para a peça.
 
 **Quando mexer:** a torre é ativada automaticamente com mais de uma cor — você a vê na prévia, ao lado do modelo. Ela ocupa espaço e consome filamento, mas garante a troca limpa. Na seção de multicolor das configurações de processo, dá para ajustar o tamanho: torre maior é mais segura, mas gasta mais. O tamanho padrão serve para a maioria das peças.
+
+![Adesão à mesa (Bed adhesion) e torre de purga (Prime tower): brim automático de 5 mm e a torre ativada, com 35 mm de largura](imagens/cap-06-05.png)
 
 ### O "poop" de purga
 
@@ -3550,7 +3588,7 @@ Se as cinco passaram e o problema continua, abra o problema correspondente e sig
 
 **Faça:** (1) Mude o modo da costura: em *Seam position*, experimente *Aligned* (alinhada num canto, onde ela some no ângulo), *Nearest* (espalha um pouco) ou *Random* (esconde a linha, mas espalha pequenas marcas pela peça). Para peças com canto vivo, *Aligned* no canto é quase sempre a melhor escolha. (2) Ative o *Wipe* (limpeza do bico ao fim da camada). (3) Ajuste a retração em passos pequenos (problema 11.4): costura com bolha indica retração curta demais; com falha, longa demais. (4) Calibre a pressão avançada (menu *Calibration → Flow dynamics*).
 
-[ILUSTRAÇÃO: prévia no Bambu Studio mostrando os pontos de costura marcados numa peça cilíndrica, com a costura alinhada num canto]
+![Prévia do cilindro na camada 22: a costura alinhada aparece como uma linha vertical branca na frente da peça](imagens/cap-11-03.png)
 
 ---
 
@@ -3731,7 +3769,9 @@ Em valores aproximados, como ponto de partida:
 
 **Exemplo:** um cubo de 25 mm, camada de 0,2 mm, 2 paredes, com 15% de *Gyroid*, usa uma fração do filamento do mesmo cubo com 100% de preenchimento — e, para um enfeite de mesa, a resistência é praticamente a mesma. Fatie os dois e compare o consumo na aba *Preview*.
 
-[ILUSTRAÇÃO: captura da aba Preview mostrando a mesma peça fatiada com 15% de Gyroid e com 100% de preenchimento, com o consumo de filamento de cada uma visível no painel]
+![O mesmo cubo fatiado com 15% de Gyroid (à esquerda, grade ondulada) e com 100% de preenchimento (à direita, maciço) — o de 100% gasta 3 vezes mais filamento](imagens/cap-12-01.png)
+
+![Painel de resultado do fatiamento com 100%: 6,93 m e 20,99 g de filamento, 29m7s no total — contra 2,25 m e 6,83 g com 15% de Gyroid](imagens/cap-12-02.png)
 
 ## 12.3 Menos paredes onde não há esforço
 
@@ -3940,6 +3980,8 @@ Um vaso simples, de paredes lisas ou com uma leve ondulação, com altura em tor
 ### Ajustes feitos (e por quê)
 
 1. **Ativar o *Vase Mode* (*Spiral Vase*).** Nas configurações de processo, ative o modo espiral. Em vez de imprimir camada por camada, com parada e início em cada camada, o bico sobe continuamente em espiral, imprimindo **uma única parede** do início ao fim, sem emenda. O resultado é uma superfície lisa, sem a marquinha de início de camada das impressões normais.
+
+![Opções de purga e modo especial (Special mode) na aba Others: é aqui que o Slicing Mode muda para Spiral vase](imagens/cap-13-06.png)
 2. **Altura de camada — 0,20 mm a 0,28 mm.** Camadas mais grossas deixam o vaso mais rápido e dão um efeito de ondas suaves na parede. Camadas finas deixam a parede mais lisa, mas demoram mais. Para um vaso decorativo, 0,20 mm a 0,24 mm é um bom equilíbrio.
 3. **Velocidade — reduza um pouco.** O modo espiral imprime uma parede contínua e fina; velocidade alta demais faz a parede vibrar e o acabamento piora. Reduza a velocidade de parede externa para algo em torno de 60% a 80% do padrão. Se a parede sair lisa, pode subir de novo na próxima.
 4. **Sem preenchimento, sem topo, sem suporte.** O *Vase Mode* já desliga o preenchimento e o topo automaticamente — o vaso é oco, com uma única parede e o fundo fechado. Não ative suporte: qualquer suporte dentro de um vaso em modo espiral é impossível de remover depois.
@@ -3960,7 +4002,7 @@ Um vaso simples, de paredes lisas ou com uma leve ondulação, com altura em tor
 
 O modo espiral é a técnica com melhor relação entre esforço e resultado em todo o guia: um ajuste, e a peça sai com acabamento de outro nível.
 
-[ILUSTRAÇÃO: captura da aba Preview mostrando o caminho do bico em espiral contínua num vaso, sem as interrupções de início de camada]
+![Cilindro em modo espiral na prévia: uma única parede contínua, sem emenda de camada, com o fundo sólido visível por dentro](imagens/cap-13-02.png)
 
 ## 13.4 Projeto 4 — Peça com suporte em árvore (escolha do suporte, remoção)
 
@@ -4040,7 +4082,7 @@ Uma plaquinha retangular ou em formato de nuvem/estrela, com um nome em relevo n
 
 Este projeto é a prova de que multicolor não precisa ser desperdício: com a pintura por altura e uma única troca, a plaquinha sai colorida gastando quase o mesmo filamento que uma peça de uma cor só.
 
-[ILUSTRAÇÃO: captura da aba Preview mostrando a plaquinha fatiada em duas cores, com a torre de purga ao lado e a divisão de cores visível na lateral da peça]
+![Cubo em duas cores na prévia (verde com o círculo amarelo no topo) ao lado da torre de purga, que recebe o filamento de transição a cada troca de cor](imagens/cap-13-03.png)
 
 ## 13.6 Roteiro de treino — 7 dias para praticar
 
