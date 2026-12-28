@@ -1,6 +1,6 @@
 # OrcaSlicer — Guia Completo
 
-**Status:** em produção (segundo tutorial da série, depois do Bambu Studio) ·
+**Status:** em produção ·
 **Versão:** OrcaSlicer 2.5.5 · **Tamanho:** 60.075 palavras, 201 páginas, 40 imagens ·
 **Licença:** CC BY-NC-SA 4.0 (grátis, proibido o uso comercial)
 
