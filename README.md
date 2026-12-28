@@ -81,11 +81,19 @@ Aviso em cada PDF: "Grátis — CC BY-NC-SA 4.0 — proibido o uso comercial".
 ## Ajude a divulgar
 
 O material é grátis, e a contrapartida é a divulgação. Compartilhe o link oficial
-(para todo mundo baixar sempre a versão mais nova):
+(para todo mundo baixar sempre a versão mais nova). Texto pronto para copiar e
+colar no Telegram e no Facebook — o arquivo está em
+[`divulgacao/texto-divulgacao.md`](divulgacao/texto-divulgacao.md), com a
+imagem em [`divulgacao/divulgacao-apostilas.png`](divulgacao/divulgacao-apostilas.png):
 
-> Tutoriais gratuitos de impressão 3D — começando pelo guia completo do Bambu
-> Studio, com mais de 170 páginas. Baixe grátis em
-> https://impressao3dbr.com.br/tutoriais
+![Apostilas gratuitas — Bambu Studio, OrcaSlicer e Anycubic Next Slicer](divulgacao/divulgacao-apostilas.png)
+
+> Olá, gente! Disponibilizamos algumas apostilas dos fatiadores para vocês.
+> São guias completos: Bambu Studio (186 páginas), OrcaSlicer (201 páginas) e
+> Anycubic Next Slicer (198 páginas). O conteúdo é 100% gratuito, para uso não
+> comercial — e em caso de uso, os devidos créditos devem ser dados
+> (CC BY-NC-SA 4.0). Baixe grátis em
+> https://github.com/ils15/tutoriais-impressao-3d
 
 - Site de ofertas: https://ofertachina.com.br
 - Impressão 3D: https://impressao3dbr.com.br
