@@ -147,6 +147,17 @@ local function is_illustration(b)
   return b.t == "Para" and str(b.content):match("^%[ILUSTRAÇÃO:")
 end
 
+-- parágrafo que é (só) uma imagem: também fica fora do cartão —
+-- uma figura dentro de um tcolorbox quebra o LaTeX
+-- ("! LaTeX Error: Not in outer par mode", run 52279581174)
+local function is_image_para(b)
+  if b.t ~= "Para" then return false end
+  for _, el in ipairs(b.content) do
+    if el.t == "Image" then return true end
+  end
+  return false
+end
+
 -- ---------- filtro principal (só blocos de nível superior) ----------
 function Blocks(blocks)
   local out = {}
@@ -189,7 +200,7 @@ function Blocks(blocks)
     elseif b.t == "HorizontalRule" then
       if not card then out[#out + 1] = b end
       -- dentro de um cartão, o separador some (o cartão já separa)
-    elseif card ~= nil and is_illustration(b) then
+    elseif card ~= nil and (is_illustration(b) or is_image_para(b)) then
       -- marcador de imagem: fica fora do cartão (evita overflow da imagem)
       close_card()
       out[#out + 1] = b
