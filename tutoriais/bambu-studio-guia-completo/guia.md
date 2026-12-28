@@ -1206,3 +1206,690 @@ Se alguma for "não", volte na seção correspondente antes de imprimir — é m
 ## 4.13 O que vem a seguir
 
 Você já sabe controlar o acabamento: altura de camada, paredes, topo e base. Mas uma peça bonita por fora pode ser fraca por dentro — e é disso que trata o **Capítulo 5**: preenchimento, paredes como estrutura e, principalmente, a orientação da peça na mesa — o ajuste que mais muda a resistência de uma peça funcional, e que não custa um minuto a mais de impressão.
+
+---
+
+# Capítulo 5 — Resistência: preenchimento, paredes e orientação da peça
+
+> **Sobre os nomes dos menus:** como no capítulo anterior, os nomes de
+> menus, botões e abas do programa aparecem em inglês, como eles vêm
+> no Bambu Studio original — *Prepare*, *Preview*, *Slice*, *Strength*,
+> *Quality* e assim por diante. Dependendo do idioma configurado no
+> seu programa, eles podem aparecer traduzidos para o português. O
+> lugar de cada configuração é o mesmo; só o rótulo muda.
+
+No Capítulo 4, você deixou a peça bonita por fora. Agora é a hora de deixá-la forte por dentro — forte onde precisa ser. Resistência não é "encher tudo de filamento": uma peça com 100% de preenchimento e 2 paredes pode ser mais fraca que a mesma peça com 20% de preenchimento e 5 paredes. E a mesma peça, deitada ou em pé, pode aguentar o dobro — ou a metade — do esforço.
+
+Três fatores decidem a resistência: **o preenchimento** (a estrutura interna), **as paredes** (a casca) e **a orientação** (a direção das camadas em relação ao esforço). A orientação é o mais poderoso e o mais barato: não custa tempo nem filamento, só um giro do modelo.
+
+Os ajustes deste capítulo ficam na aba *Strength* do perfil de processo (na lateral da aba *Prepare*) — exceto a orientação, feita nas ferramentas de mover e girar o modelo. Todos os valores aqui são **faixas aproximadas**, para bico de 0,4 mm e PLA/PETG. Teste com peças reais.
+
+## 5.1 Preenchimento: o que é, e o que a densidade muda
+
+**O que é:** o preenchimento — *infill*, ou *sparse infill* no Bambu Studio — é a estrutura interna da peça: o padrão que o fatiador desenha dentro da casca de paredes, para sustentar o topo sem enchê-la de filamento. A densidade (*Infill density*) é a porcentagem do volume interno ocupada por material: 0% é oca, 100% é maciça.
+
+**Valor inicial:** **15%**, o padrão do Bambu Studio. Basta para a imensa maioria das peças — decorativas, utilitários leves, protótipos. Nessa faixa, o preenchimento serve principalmente para sustentar o topo: sem ele, as camadas de topo afundam nos vazios (*pillowing*, Capítulo 4, seção 4.6).
+
+### O que muda quando a densidade sobe
+
+A relação entre densidade e resistência **não é linear**. De 0% para 15%, o salto de rigidez é grande. De 15% para 30%, o ganho é visível, mas menor. De 50% para 100%, o gasto de filamento e o tempo quase dobram, por um ganho pequeno — em torno de 10% a 20%, e às vezes nada, porque o ponto fraco já não é o miolo, e sim a adesão entre as camadas.
+
+A regra prática: **o preenchimento sustenta; as paredes resistem**. As paredes — linhas contínuas de filamento — são o que realmente aguenta tração e flexão. Para deixar uma peça mais forte, aumente primeiro as paredes (seção 5.3) — e só depois o preenchimento.
+
+### Densidade recomendada por uso
+
+- **0% — peça oca.** Só para peças que são pura casca: vaso, tubo, decorativa. Com 0%, o topo precisa de mais camadas sólidas para não afundar — e peças ocas são frágeis a impacto.
+- **10% a 15% — o padrão.** Decorativas, organizadores, protótipos, brinquedos. Melhor custo-benefício.
+- **20% a 30% — uso diário com esforço moderado.** Suportes, ganchos, peças manuseadas com frequência, caixas que levam peso.
+- **40% a 60% — peças funcionais.** Esforço real: suportes de monitor, peças de reposição, conectores, engrenagens sob carga. Aqui o padrão (seção 5.2) passa a fazer diferença.
+- **80% a 100% — casos especiais.** Quase nunca é a resposta certa (seção 5.7). Reserve para peças muito pequenas e muito solicitadas, sem espaço para paredes suficientes, ou para furar ou rosquear depois.
+
+> **Na prática:** em dúvida entre 15% e 30%, escolha 20% e aumente uma parede. Na maioria das peças, isso entrega mais resistência que 30% com 2 paredes — e gasta menos filamento.
+
+**Exemplo:** um cubo de 25 mm, camada de 0,2 mm, 2 paredes e 15% de preenchimento — um organizador leve, pronto em pouco tempo. O mesmo cubo com 4 paredes e 30% vira uma peça de uso diário: bem mais rígido, com pouca diferença de tempo.
+
+[ILUSTRAÇÃO: corte transversal de uma peça na prévia do fatiador com preenchimento a 15%, 30% e 60%, mostrando como a estrutura interna fica mais densa]
+
+## 5.2 Padrões de preenchimento: quando cada um é o certo
+
+A densidade diz *quanto* material há por dentro; o padrão (*Infill pattern*) diz *como* ele está organizado. O Bambu Studio oferece mais de uma dezena de padrões — na prática, quatro ou cinco.
+
+### Grid — o padrão de trabalho
+
+- **O que é:** linhas retas cruzadas em duas direções, formando quadrados. O padrão padrão do Bambu Studio.
+- **Quando usar:** para quase tudo. Rápido e forte em compressão vertical (o esforço "de cima para baixo", o mais comum).
+- **Ponto fraco:** flexão lateral.
+
+### Gyroid — o mais resistente em todas as direções
+
+- **O que é:** curvas contínuas e onduladas, sem linhas retas. O mais isotrópico dos padrões comuns — resiste quase igual em todas as direções — e o mais resistente a impactos, porque as curvas distribuem o esforço.
+- **Quando usar:** peças funcionais sob esforço em direções variadas.
+- **Preço:** a impressão fica em torno de 10% a 20% mais lenta no preenchimento.
+
+### Honeycomb — forte, bonito e lento
+
+- **O que é:** hexágonos inspirados nas abelhas. Muito resistente para o peso, especialmente em compressão, e bonito quando a peça é translúcida.
+- **Quando usar:** quando quiser o visual de colmeia.
+- **Ponto fraco:** a impressão fica visivelmente mais lenta — para resistência, o gyroid costuma ser melhor pelo mesmo tempo.
+
+### Lightning — o mínimo para sustentar o topo
+
+- **O que é:** em vez de preencher o volume inteiro, desenha apenas as ramificações necessárias para sustentar o topo. Usa muito pouco filamento (o equivalente a 5% a 10% de densidade, mesmo com a densidade configurada mais alta) e imprime muito rápido.
+- **Quando usar:** peças decorativas grandes, em que o único trabalho do preenchimento é segurar o topo.
+- **Nunca use em peças funcionais:** por dentro, a peça é praticamente oca — a resistência lateral é quase nula.
+
+### Cubic, Triangles e os demais
+
+- **Cubic:** cubos empilhados em três dimensões. Bom em compressão e melhor que o grid em esforços laterais — meio-termo entre grid e gyroid.
+- **Triangles:** triângulos que se repetem. Forte em compressão e em cisalhamento (esforço de "tesoura"). Um pouco mais lento que o grid.
+- **Concentric e Rectilinear:** linhas paralelas ou concêntricas. Rápidos, mas fracos — as linhas não se cruzam, então a estrutura não se sustenta sozinha. Servem para rascunhos rápidos.
+- **Support cubic e Adaptive cubic:** a densidade varia ao longo da altura — mais densa onde há mais esforço (perto da base ou sob o topo) e mais leve no meio. Vale testar em peças grandes e altas.
+
+### Tabela rápida de padrões
+
+| Padrão | Velocidade | Resistência | Melhor uso |
+|---|---|---|---|
+| Grid | Rápido | Boa (vertical) | Padrão para quase tudo |
+| Gyroid | Médio | Melhor (todas as direções) | Peças funcionais sob esforço |
+| Honeycomb | Lento | Boa (compressão) | Visual de colmeia, compressão |
+| Lightning | Muito rápido | Mínima | Peças decorativas grandes |
+| Cubic | Médio | Boa | Meio-termo entre grid e gyroid |
+| Triangles | Médio | Boa (cisalhamento) | Esforço lateral e de tesoura |
+| Adaptive cubic | Médio | Boa onde importa | Peças grandes e altas |
+
+> **Atenção:** nenhum padrão de preenchimento compensa uma orientação ruim (seção 5.4). Um gyroid a 40% na direção errada continua mais fraco que um grid a 15% na direção certa. Escolha a orientação primeiro; o padrão vem depois.
+
+**Exemplo:** uma caixa de 60 × 60 × 40 mm, camada de 0,2 mm: com grid a 15%, imprime rápido e aguenta o uso do dia a dia. Como suporte de um objeto pesado, pede gyroid a 30% — mais lenta, mas resistente em todas as direções.
+
+## 5.3 Paredes: a principal fonte de resistência
+
+**O que são:** cada parede é uma linha contínua de filamento, depositada sem interrupção ao redor da peça. O preenchimento é uma rede de linhas curtas que se cruzam — e cada cruzamento é um ponto de fraqueza. **As paredes são a estrutura principal da peça**: quando você dobra uma peça, o que resiste são as paredes externas, em tração de um lado e compressão do outro. O preenchimento só impede que essas faces afundem uma em direção à outra.
+
+**Os números:** numa peça típica, passar de 2 para 4 paredes aumenta a resistência à flexão em torno de 50% a 80%, enquanto dobrar o preenchimento de 15% para 30% aumenta em torno de 10% a 20%. E o custo é parecido — as paredes extras gastam menos filamento que o preenchimento extra numa peça grande, porque as paredes só existem no contorno.
+
+### A regra de ouro: paredes primeiro, preenchimento depois
+
+Quando uma peça funcional quebra ou flexiona demais, siga esta ordem:
+
+1. **Aumente as paredes** — de 2 para 3, de 3 para 4, de 4 para 5. Cada parede a mais é o ajuste de resistência com melhor custo-benefício do fatiador.
+2. **Só então aumente o preenchimento** — de 15% para 25% ou 30%, de preferência com gyroid ou cubic.
+3. **Se ainda não bastar, mude a orientação** (seção 5.4) ou o material (Capítulo 7) — ou redesenhe a peça com mais espessura.
+
+Inverter a ordem — subir o preenchimento para 60% mantendo 2 paredes — é o erro mais comum de quem está começando: a peça fica pesada, cara e lenta, e continua quebrando no mesmo lugar, porque o ponto fraco era a casca fina, não o miolo oco.
+
+### Quantas paredes para cada uso
+
+- **2 paredes:** decorativo e protótipos. Não serve para peça funcional.
+- **3 paredes:** mínimo para uso diário.
+- **4 paredes:** ponto de partida para esforço real: suportes, ganchos, dobradiças, peças de reposição.
+- **5 a 6 paredes:** peças pequenas e muito solicitadas, ou peças em que a parede é quase toda a peça — tubo fino, gancho, encaixe de precisão. Nessa faixa, a peça pode ficar praticamente sólida só de paredes.
+- **Acima de 6 paredes:** raramente vale a pena. Se 6 paredes não bastam, o problema provavelmente é a orientação ou o projeto da peça — não o número de paredes.
+
+### Paredes e a espessura da peça
+
+Com bico de 0,4 mm, cada parede tem em torno de 0,42 mm. Uma peça com 4 paredes tem uma casca de em torno de 1,7 mm de cada lado. Se a peça inteira tem só 3 mm de espessura, as paredes dos dois lados se encontram no meio — e a peça sai praticamente sólida, não importa o preenchimento configurado. Em peças finas, aumentar o preenchimento não muda nada: não há volume interno para preencher.
+
+**Exemplo:** uma presilha de 3 mm de espessura, camada de 0,2 mm: com 2 paredes e 30% de preenchimento, o miolo é quase inexistente e a peça quebra na base. Com 4 paredes e 15%, a casca ocupa quase toda a espessura — e a presilha aguenta o uso diário.
+
+## 5.4 Orientação da peça e anisotropia: o ajuste grátis mais poderoso
+
+**O que é:** uma peça impressa em 3D **não tem a mesma resistência em todas as direções** — ela é forte ao longo das camadas e fraca entre as camadas. Esse comportamento tem nome: **anisotropia**.
+
+**Por quê:** dentro de uma camada, o filamento é uma linha contínua e fundida. Entre duas camadas, há apenas uma interface — uma "cola" entre o filamento quente que acabou de sair do bico e a camada já fria de baixo. Essa interface é sempre o ponto mais fraco da peça. Na prática, uma peça de PLA pode ser de 30% a 50% mais fraca quando puxada perpendicularmente às camadas do que quando puxada ao longo delas. Em ABS e PETG, a diferença pode ser maior.
+
+### O que isso significa na prática
+
+Um gancho impresso em pé tem as camadas horizontais, e o esforço de puxar o gancho para baixo age exatamente na direção que separa as camadas — a direção fraca. O mesmo gancho deitado tem as camadas na vertical, e o esforço age ao longo das linhas de filamento — a direção forte. A diferença pode ser o gancho quebrar com 5 kg ou aguentar 15 kg. Só mudou a orientação.
+
+A regra é simples: **o esforço principal deve agir ao longo das camadas, nunca atravessando elas**. Imagine a peça quebrando — ela vai quebrar entre duas camadas. Oriente a peça de forma que a linha de quebra não seja a linha do esforço.
+
+### Como decidir a orientação
+
+Antes de fatiar uma peça funcional, pergunte:
+
+1. **De onde vem o esforço?** Um gancho é puxado para baixo; um suporte de prateleira, empurrado para baixo e para fora; uma dobradiça, torcida.
+2. **Onde a peça pode quebrar?** Procure a seção mais fina, o "pescoço" da peça — é ali que ela vai falhar. Se a linha de quebra passa entre duas camadas, gire a peça.
+3. **O que a orientação custa?** Girar a peça pode exigir suportes (Capítulo 6) ou piorar o acabamento de uma face visível. Em peças funcionais, a resistência geralmente vale mais que o acabamento.
+
+### Casos típicos
+
+- **Peças longas e finas (barras, hastes, alavancas):** imprima deitadas, com o comprimento na horizontal. Em pé, a peça é uma pilha de camadas finas esperando para ser partida ao meio.
+- **Peças com furo para parafuso:** o furo deve ficar com o eixo na horizontal (o parafuso entra de lado), para que o esforço do parafuso não separe as camadas ao redor do furo. Furo vertical concentra o esforço entre camadas.
+- **Peças que vão ser apertadas (porcas, braçadeiras):** a força de aperto comprime as camadas umas contra as outras — e compressão entre camadas é o esforço que a impressão 3D aguenta melhor. Peças de aperto funcionam bem em quase qualquer orientação.
+- **Peças com dobradiça:** o eixo da dobradiça deve ficar paralelo às camadas, nunca perpendicular a elas. Com o pino na vertical, as camadas atravessam o pino — e ele parte no primeiro uso.
+
+> **Na prática:** antes de imprimir uma peça funcional, segure o modelo na tela e pergunte: "se eu puxar aqui, onde ela quebra?" Se a resposta for "entre duas camadas", gire o modelo. Esse teste de cinco segundos vale mais que qualquer tabela de preenchimento.
+
+[ILUSTRAÇÃO: mesmo gancho impresso em duas orientações — em pé, com as camadas horizontais atravessando o pescoço do gancho, e deitado, com as camadas na vertical — e uma seta indicando a direção do esforço em cada caso]
+
+## 5.5 Como orientar peças com esforço mecânico
+
+A regra da seção anterior aplicada aos quatro casos que mais aparecem no grupo Impressão 3D Brasil: parafusos, ganchos, dobradiças e flexão repetida. Em todos, o princípio é o mesmo — o esforço ao longo das camadas.
+
+### Parafusos e furações
+
+O furo concentra o esforço ao redor dele, e o parafuso, ao ser apertado, empurra as paredes do furo para fora.
+
+- **Imprima o furo com o eixo na horizontal** sempre que possível. O esforço do parafuso age ao longo das camadas, e as paredes ao redor do furo trabalham em conjunto.
+- **Deixe material ao redor do furo:** pelo menos em torno de 3 mm a 4 mm de material sólido — menos que isso, e o parafuso rasga a peça ao ser apertado. Se o modelo não tem essa espessura, aumente as paredes na região (seção 5.8) ou redesenhe o modelo.
+- **Furos pequenos saem menores que o modelo.** Um furo de 3 mm pode sair com 2,7 mm a 2,8 mm, porque o filamento contrai e o bico arredonda as bordas. Modele o furo em torno de 0,2 mm a 0,3 mm maior que o parafuso — ou fure a peça depois, com uma broca.
+- **Roscas impressas funcionam — com limites.** Acima de M8 imprimem bem e aguentam uso leve; M3 e M4 saem frágeis e com folga. Para uso sério, use inserto metálico (cilindro de latão com rosca interna, instalado a quente com ferro de solda): aceita parafuso de verdade, apertado e desapertado muitas vezes.
+
+### Ganchos
+
+Imprima o gancho **deitado**, com a abertura para cima e as camadas na vertical. O peso pendurado puxa ao longo das linhas de filamento, e o pescoço trabalha em tração ao longo da camada, não entre camadas. Use 4 a 5 paredes e 30% a 40% gyroid. Um gancho assim, em PLA, aguenta alguns quilos; o mesmo gancho em pé, com 2 paredes, quebra com menos de 1 kg. Se o gancho precisa ser impresso em pé (parte de uma peça maior que não pode ser girada), reforce o pescoço no modelo ou com um modificador (seção 5.8).
+
+### Dobradiças
+
+O pino é o ponto crítico.
+
+- **O eixo do pino deve ficar paralelo às camadas.** Se o pino fica na horizontal, é uma pilha de discos empilhados — e parte no primeiro movimento. Gire a peça para que o pino fique na vertical, ou imprima o pino separado, deitado, e monte depois.
+- **Deixe folga** entre o pino e o furo — em torno de 0,2 mm a 0,3 mm de cada lado — ou a dobradiça sai grudada e não gira.
+- **Para uso frequente, prefira pino metálico.** Um pedaço de arame ou um parafuso no lugar do pino impresso dura muito mais.
+
+### Peças que flexionam repetidamente (presilhas, travas, clips)
+
+Presilhas e clips flexionam toda vez que são usados — e cada flexão abre um pouquinho a interface entre as camadas.
+
+- **A direção da flexão deve ser paralela às camadas.** Uma presilha que flexiona para os lados deve ser impressa com as camadas na vertical, para que a flexão dobre as linhas de filamento em vez de separar as camadas.
+- **Use material tenaz.** PLA é rígido e quebra com flexão repetida. PETG flexiona mais antes de quebrar e é a escolha usual para presilhas. TPU, quando a peça pode ser flexível, é ainda melhor.
+- **Modele a presilha mais grossa na base e mais fina na ponta.** A flexão se concentra na base; é ali que precisa de material.
+
+**Exemplo:** uma presilha de PETG, camada de 0,2 mm, 4 paredes, 25% gyroid, impressa com as camadas na vertical — a flexão dobra o filamento, não separa as camadas. A mesma presilha em PLA, impressa em pé, quebra na base depois de poucos usos.
+
+## 5.6 Espessura mínima para peças funcionais
+
+Uma peça funcional precisa de uma espessura mínima para ter onde colocar paredes e preenchimento. Abaixo dessa espessura, não há ajuste de fatiador que salve — o problema está no modelo.
+
+A conta é simples: com bico de 0,4 mm, cada parede tem em torno de 0,42 mm. Uma parede de peça com 2 paredes de cada lado tem em torno de 1,7 mm de material sólido (0,84 mm de cada lado) e o resto é preenchimento.
+
+| Parte da peça | Espessura mínima | Recomendado |
+|---|---|---|
+| Parede de peça decorativa | ~0,8 mm (2 linhas) | 1,2 mm |
+| Parede de peça de uso diário | ~1,2 mm | 1,6–2,0 mm |
+| Parede de peça funcional | ~2,0 mm | 2,4–3,2 mm |
+| Base que recebe parafuso | ~3,0 mm | 4,0–5,0 mm |
+| Pescoço de gancho ou presilha | ~3,0 mm | 4,0–6,0 mm |
+| Pino de dobradiça | ~4,0 mm de diâmetro | 5,0–6,0 mm |
+
+Se você modela suas próprias peças, desenhe já com essas espessuras — é mais fácil engrossar no modelo do que tentar compensar no fatiador. Se baixou um modelo com paredes finas demais, as opções são: escalar a peça, engrossar a parede na modelagem, ou aceitar que a peça é decorativa e não funcional.
+
+> **Atenção:** espessura mínima não é espessura ideal. Uma parede de 2,0 mm aguenta uso funcional — mas uma parede de 3,2 mm aguenta o mesmo uso com uma margem de segurança muito maior, por um custo pequeno de filamento. Em peças funcionais, prefira sobrar a faltar.
+
+## 5.7 Quando usar 100% de preenchimento — e quando é desperdício
+
+Uma peça com 100% de preenchimento é, de fato, mais resistente que a mesma peça com 30% ou 50% — mas o ganho é pequeno comparado ao custo: 100% usa em torno de 3 a 5 vezes mais filamento que 20%, leva muito mais tempo, e o ganho de resistência fica em torno de 10% a 30%. Como vimos na seção 5.3, o que limita a resistência geralmente não é o miolo, e sim as paredes e a adesão entre camadas: uma peça maciça com 2 paredes continua quebrando na casca.
+
+Segundo problema: peças com 100% **sofrem mais com empenamento e tensões internas**. Cada camada maciça contrai ao esfriar e puxa as camadas de baixo — com muito material, essa força empena a peça, levanta os cantos da mesa e pode até trincá-la depois de pronta. Peças grandes com 100% às vezes saem piores que as mesmas peças com 40%.
+
+### Quando 100% vale a pena
+
+- **Peças muito pequenas e muito solicitadas** — um conector, um encaixe de precisão — em que não há espaço físico para 4 ou 5 paredes, e o preenchimento é a única estrutura que cabe.
+- **Peças que serão furadas ou rosqueadas depois:** a broca ou o macho precisa de material maciço onde vai passar — com preenchimento parcial, a ferramenta encontra vazios.
+- **Peças que precisam de peso** (um peso de porta, um contrapeso): aqui o objetivo nem é resistência — é massa.
+- **Peças que vão ser lixadas ou cortadas:** com preenchimento parcial, o lixamento pode abrir os vazios internos.
+
+### Quando 100% é desperdício
+
+- **Peças grandes:** o custo de filamento e tempo explode, e o ganho é mínimo. Uma peça grande com 40% de gyroid e 4 paredes é mais resistente, na prática, que a mesma peça com 100% e 2 paredes — e usa menos da metade do filamento.
+- **Peças decorativas.** Não há esforço para resistir; 100% só gasta filamento.
+- **Peças que quebram entre camadas:** se o modo de falha é a separação entre camadas, mais preenchimento não ajuda em nada — o que ajuda é a orientação (seção 5.4).
+
+> **Regra prática:** antes de subir para 100%, pergunte: "o que vai falhar primeiro nesta peça — o miolo ou a casca?" Se a resposta for a casca (o que acontece na maioria dos casos), aumente as paredes e deixe o preenchimento em 30% a 40%. Só vá para 100% quando a resposta for claramente o miolo.
+
+## 5.8 Reforços localizados: mais paredes só onde precisa
+
+Nem toda a peça precisa da mesma resistência: um suporte de monitor precisa ser forte na base e no braço, mas a parte decorativa do meio pode ser leve. Imprimir a peça inteira com 5 paredes e 40% de preenchimento resolve a resistência — e desperdiça filamento e tempo nas partes que não precisam.
+
+A solução são os **reforços localizados**: dizer ao fatiador que só uma parte da peça recebe mais paredes ou mais preenchimento.
+
+### Modificadores (Modifier)
+
+**O que é:** um volume — um cubo, um cilindro ou qualquer forma — que você coloca sobre a peça. Tudo o que estiver dentro desse volume usa configurações diferentes do resto.
+
+**Como usar:**
+
+1. Clique com o botão direito sobre o modelo e escolha *Add Modifier* (ou use o menu de modificadores na barra de ferramentas).
+2. Escolha a forma — *Cube*, *Cylinder* ou outra — e posicione o volume sobre a região que precisa de reforço, ajustando o tamanho com as ferramentas de mover e escalar.
+3. Com o modificador selecionado, mude os parâmetros dele: mais paredes (*Wall loops*), mais preenchimento (*Infill density*) ou outro padrão.
+4. Fatie e confira na aba *Preview*: a região do modificador aparece com a estrutura reforçada, e o resto da peça, normal.
+
+**Exemplo:** a base de um suporte que será parafusada — um modificador em forma de cubo cobrindo só a base, com 5 paredes e 40% de preenchimento, enquanto o resto fica com 3 paredes e 15%. Peça forte onde importa, leve onde não importa — e com um tempo de impressão bem menor que o da peça toda reforçada.
+
+### Altura de camada e paredes por faixa de altura (Height range modifier)
+
+Uma variação do mesmo conceito é o modificador por faixa de altura: em vez de um volume 3D, você define uma faixa de altura (por exemplo, de 0 mm a 10 mm) e aplica configurações diferentes só naquela faixa. É útil quando o reforço é uma camada horizontal da peça — a base, por exemplo, ou a região onde um furo atravessa a peça. A lógica é a mesma; muda só a forma de selecionar a região.
+
+### Quando o reforço localizado não basta
+
+Os modificadores resolvem a resistência local, mas não um projeto fraco. Se a peça quebra sempre no mesmo lugar mesmo com o reforço, o problema pode ser o projeto: a seção é fina demais, o esforço está na direção errada ou o material não é o adequado. A solução é redesenhar — engrossar a seção crítica, mudar a orientação ou adicionar um filete (um arredondamento) no canto onde a trinca começa. Um filete de 1 mm a 2 mm num canto interno distribui o esforço e pode dobrar a vida útil da peça.
+
+[ILUSTRAÇÃO: captura da aba Preview mostrando um suporte com um modificador em forma de cubo sobre a base, com a região reforçada visível em cor diferente do resto da peça]
+
+## 5.9 Exemplos comparativos: a mesma peça, três configurações
+
+A mesma peça — um suporte de prateleira em L, com cerca de 80 mm de altura, impresso em PLA, bico de 0,4 mm e camada de 0,20 mm — em três configurações diferentes. Os números de tempo e peso são aproximados: o que importa é a ordem de grandeza e a direção das diferenças, não o valor exato, que varia com o modelo e a impressora.
+
+### Configuração A — leve e rápida (padrão)
+
+- **Paredes:** 2 · **Preenchimento:** 15% grid · **Topo/base:** 4/3
+- **Orientação:** em pé, como o modelo veio
+- **Tempo:** em torno de 1 h 30 min · **Peso:** em torno de 35 g
+- **Comportamento:** aguenta livros leves e objetos decorativos. Flexiona com carga moderada e quebra com facilidade se puxado para fora — a casca fina e as camadas atravessando o braço do L são o ponto fraco.
+- **Use para:** protótipo, teste de encaixe, prateleira decorativa com carga leve.
+
+### Configuração B — uso diário (recomendada)
+
+- **Paredes:** 4 · **Preenchimento:** 25% gyroid · **Topo/base:** 5/4
+- **Orientação:** deitado, com o braço do L na horizontal
+- **Tempo:** em torno de 2 h 15 min · **Peso:** em torno de 55 g
+- **Comportamento:** aguenta livros e objetos de uso diário sem flexionar. A orientação deitada coloca o esforço ao longo das camadas, as 4 paredes dão rigidez ao braço e o gyroid distribui o esforço. É o melhor custo-benefício: em torno de 50% mais tempo que a configuração A, para uma resistência várias vezes maior.
+- **Use para:** prateleira de uso real, suporte de objetos do dia a dia, peças funcionais em geral.
+
+### Configuração C — máxima resistência (força bruta)
+
+- **Paredes:** 5 · **Preenchimento:** 60% gyroid · **Topo/base:** 6/5
+- **Orientação:** deitado, com o braço do L na horizontal
+- **Tempo:** em torno de 3 h 30 min · **Peso:** em torno de 95 g
+- **Comportamento:** aguenta cargas pesadas e impactos moderados. A diferença em relação à configuração B é real, mas modesta — em torno de 20% a 30% a mais de resistência, por mais que o dobro do tempo e quase o dobro do peso.
+- **Use para:** peças que sustentam peso de verdade, suportes de equipamentos, peças de reposição sob carga.
+
+### O que os três exemplos ensinam
+
+- **A orientação vale mais que o preenchimento.** A diferença entre A e B vem tanto da orientação quanto das paredes — e a orientação não custou um minuto a mais.
+- **O salto de A para B é maior que o salto de B para C.** Dobrar o preenchimento de 25% para 60% e subir uma parede dá um ganho pequeno, por um custo grande (a lei dos retornos decrescentes da seção 5.1, na prática).
+- **A configuração certa depende do uso, não da peça.** O mesmo suporte, para três usos diferentes, pede três configurações diferentes. Pergunte sempre: o que essa peça vai aguentar, e por quanto tempo?
+
+## 5.10 Checklist de resistência antes de imprimir
+
+Antes de fatiar uma peça funcional, passe por esta lista:
+
+- [ ] Qual é o esforço principal — e em que direção ele age?
+- [ ] A orientação coloca o esforço ao longo das camadas, não atravessando elas?
+- [ ] A peça tem paredes suficientes para o uso — 3 para uso diário, 4 ou mais para esforço real?
+- [ ] O preenchimento combina com o uso — 15% decorativo, 20% a 30% uso diário, 40% a 60% funcional?
+- [ ] O padrão de preenchimento é o certo — grid para o geral, gyroid para esforço em várias direções, lightning só para decorativo?
+- [ ] As regiões críticas (furos, pescoços, bases) têm material suficiente ao redor — em torno de 3 mm a 4 mm no mínimo?
+- [ ] Se só uma parte precisa de reforço, um modificador foi usado em vez de reforçar a peça inteira?
+- [ ] A prévia na aba *Preview* foi conferida — paredes, furos e regiões de reforço?
+- [ ] O material é o adequado para o esforço — PLA para peças rígidas e sem impacto, PETG para flexão e uso externo (Capítulo 7)?
+
+Se todas as respostas forem "sim", fatie com confiança. Se alguma for "não", volte na seção correspondente — é mais barato que reimprimir uma peça quebrada.
+
+## 5.11 Erros comuns (e como evitar)
+
+**"Subi o preenchimento para 80% e a peça continua quebrando."**
+
+O ponto fraco quase nunca é o miolo. Volte à sequência da seção 5.3: paredes primeiro, preenchimento depois, orientação sempre. Uma peça com 80% de preenchimento e 2 paredes quebra na casca — e a casca continua com 2 paredes.
+
+**"Imprimi o gancho em pé porque era mais rápido, e ele quebrou."**
+
+Em pé, o esforço atravessa as camadas — a direção fraca. Gire o modelo (seção 5.4): a orientação é grátis, e a resistência que ela dá não se compra com filamento.
+
+**"A presilha quebrou na base depois de uma semana de uso."**
+
+Flexão repetida é o pior esforço para a impressão 3D. Confira a orientação (a flexão deve ser paralela às camadas), o material (PLA quebra com flexão repetida; PETG aguenta mais) e o projeto (a base da presilha precisa ser mais grossa que a ponta).
+
+**"O parafuso rasgou o furo ao apertar."**
+
+Faltou material ao redor do furo (seção 5.5): menos de 3 mm a 4 mm não segura o aperto. Reforce a região com um modificador ou redesenhe o modelo — e considere um inserto metálico.
+
+## 5.12 Glossário rápido do capítulo
+
+- **Preenchimento (Infill / Sparse infill):** a estrutura interna da peça, definida em densidade (porcentagem) e padrão.
+- **Densidade (Infill density):** a porcentagem do volume interno ocupada por material. Padrão: 15%.
+- **Grid:** padrão de preenchimento em grade de linhas cruzadas. Rápido e forte em compressão vertical.
+- **Gyroid:** padrão de curvas contínuas, resistente quase igual em todas as direções. O melhor para peças funcionais.
+- **Honeycomb:** padrão de hexágonos (colmeia). Forte em compressão, lento de imprimir.
+- **Lightning:** padrão que só sustenta o topo, com o mínimo de material. Só para peças decorativas.
+- **Anisotropia:** a peça é mais forte ao longo das camadas e mais fraca entre elas.
+- **Modificador (Modifier):** um volume colocado sobre a peça para aplicar configurações diferentes só naquela região.
+- **Inserto metálico:** cilindro de latão com rosca interna, instalado a quente, para parafusos em peças impressas.
+- **Filete:** arredondamento num canto interno, que distribui o esforço e evita trincas.
+
+## 5.13 O que vem a seguir
+
+Há peças que não podem ser impressas de uma vez: partes que ficam no ar e balanços que desafiam a gravidade. É disso que trata o **Capítulo 6**: suportes — quando usar, qual tipo escolher e como remover sem estragar a peça.
+
+---
+
+# Capítulo 6 — Suportes: normal, árvore e orgânico — quando usar cada um
+
+> **Uma nota sobre os nomes:** neste capítulo, os menus, botões e abas do
+> programa aparecem em inglês, exatamente como vêm no Bambu Studio
+> (*Support*, *Tree*, *Normal*, *Organic*, *Speed* e assim por diante).
+> Se o seu Bambu Studio estiver configurado em português, esses nomes
+> podem aparecer traduzidos — a posição na tela e o funcionamento são os
+> mesmos.
+
+Toda peça impressa em 3D é construída camada por camada, de baixo para cima. O plástico derretido precisa de alguma coisa embaixo dele para se apoiar enquanto esfria. Quando uma parte da peça avança para o lado sem nada embaixo — um braço estendido, o teto de uma cavidade, a barriga de uma esfera — o filamento é depositado no ar: e filamento no ar cai, deforma ou vira uma bagunça de fios soltos.
+
+É para isso que existem os suportes: estruturas temporárias, impressas junto com a peça, que sustentam essas partes durante a impressão e são removidas depois.
+
+## 6.1 Por que suportes existem: o ângulo de balanço
+
+Cada camada nova precisa estar apoiada em pelo menos parte da camada de baixo — como tijolos empilhados: cada tijolo pode avançar um pouquinho para o lado, mas se o avanço for grande demais, ele cai. Quando a parede da peça inclina para fora, cada camada avança um pouco em relação à anterior — e isso tem limite.
+
+### A regra dos 45° (mais ou menos)
+
+**A regra:** paredes inclinadas até cerca de 45° em relação à vertical costumam imprimir bem sem suporte, porque cada camada ainda se apoia em mais da metade da camada anterior. Acima disso, o balanço — em inglês, *overhang* — fica grande demais e o filamento começa a ceder.
+
+**Na prática, o limite real varia entre 45° e 60°:**
+
+- com camadas finas (em torno de 0,12 mm), cada avanço lateral é menor, então a peça aguenta inclinações maiores;
+- o PLA esfria rápido e segura bem o balanço, enquanto o PETG fica mole por mais tempo e cede mais;
+- ventilação forte ajuda o filamento a endurecer antes de ceder.
+
+Ou seja: 45° não é uma lei da física, é uma referência segura. Entre 45° e 60°, vale testar com a sua impressora e o seu filamento — muita gente imprime paredes a 55° sem suporte nenhum e sem problema. Acima de 60°, quase sempre é preciso suporte, a não ser em balanços muito curtos.
+
+### O que é um balanço, na prática
+
+Nem todo avanço lateral é um problema. Há três situações bem diferentes:
+
+- **Parede inclinada:** a superfície avança aos poucos, camada por camada. Até o limite do ângulo, imprime sem suporte.
+- **Ponte (bridge):** o filamento atravessa um vão entre dois pontos de apoio, como uma ponte. Pontes curtas — até cerca de 10 a 20 mm, dependendo do material — imprimem bem sem suporte, porque o filamento é esticado entre os dois apoios e esfria no ar. Pontes longas caem no meio e precisam de suporte embaixo.
+- **Ilha flutuante:** uma parte da peça que começa no ar, sem nenhuma ligação com o resto nas camadas de baixo. É o caso mais grave: sem suporte, o filamento é depositado sobre o nada e a impressão falha logo no começo. O teto de uma cavidade fechada, o queixo de uma miniatura, a ponta de um braço estendido — tudo isso é ilha flutuante.
+
+O Bambu Studio detecta essas situações quando você ativa o suporte e mostra, na prévia, exatamente onde ele vai colocar material de apoio. Antes de imprimir, olhe as camadas na aba *Preview* e procure partes da peça flutuando sem nada embaixo.
+
+> **Dica:** nem toda marca de suporte é defeito de configuração: uma superfície apoiada sobre suporte nunca fica tão lisa quanto uma superfície impressa sobre a mesa ou sobre a própria peça. Às vezes vale girar a peça para que a face mais visível fique para cima (sem suporte) e a face escondida fique para baixo (com suporte).
+
+**Exemplo:** uma caixa de 60 × 60 × 40 mm, camada de 0,2 mm, com a tampa inclinada a 50° — imprime sem suporte, porque o avanço por camada é pequeno. A mesma caixa com uma saliência horizontal de 25 mm pede suporte: é uma ponte longa demais para se sustentar sozinha.
+
+## 6.2 Suporte normal: o clássico, para bases planas
+
+**O que é:** o suporte *Normal* — chamado de *Grid* em alguns fatiadores e identificado no Bambu Studio pela opção *Normal (auto)* ou *Normal (manual)* — é o tipo mais antigo e mais previsível. Ele constrói uma espécie de andaime: colunas verticais com um padrão interno em grade (*grid*) ou em linhas (*lines*), subindo da mesa (ou da própria peça) até a superfície que precisa de apoio.
+
+### Quando usar
+
+O suporte normal brilha quando a área a sustentar é grande e plana:
+
+- o teto de uma caixa ou de um compartimento interno;
+- a base plana de uma peça que foi girada e ficou flutuando;
+- superfícies horizontais extensas que precisam de apoio uniforme;
+- peças técnicas, onde a precisão do apoio importa mais que o acabamento — porque o suporte normal sustenta a superfície inteira, sem deixar pontos sem apoio.
+
+Ele também é a escolha certa quando a peça é pesada ou alta: as colunas são retas e o padrão interno é denso e regular, então o suporte normal aguenta peso sem entortar — coisa que um suporte fino em árvore pode não conseguir.
+
+### Prós
+
+- **Apoio uniforme:** a grade cobre toda a área sustentada, então a superfície apoiada sai mais plana e regular.
+- **Estabilidade:** colunas retas e padrão em grade aguentam peças altas e pesadas sem balançar durante a impressão.
+- **Previsível:** o que você vê na prévia é o que vai sair.
+
+### Contras
+
+- **Marca na peça:** o suporte normal deixa a marca mais visível dos três tipos — a superfície apoiada fica rugosa, com o desenho da grade impresso nela.
+- **Gasto de material e tempo:** ele preenche a área inteira com colunas e grade, então consome mais filamento que o suporte em árvore na maioria dos casos.
+- **Remoção trabalhosa:** em áreas grandes, o suporte gruda em muitos pontos ao mesmo tempo, e o risco de arrancar um pedaço da peça junto é maior.
+
+### O padrão da grade (Support pattern)
+
+Para a maioria das peças, *Grid* com densidade moderada resolve. Mude para *Snug* quando o suporte estiver marcando áreas vizinhas à superfície apoiada, e para *Lines* quando a prioridade for remover o suporte com facilidade e a área não for muito grande.
+
+[ILUSTRAÇÃO: captura da aba Preview mostrando o mesmo modelo fatiado com suporte Normal, com a grade visível embaixo de uma superfície plana, e a legenda indicando a área apoiada]
+
+## 6.3 Suporte em árvore: menos material, remoção fácil
+
+**O que é:** o suporte em árvore — *Tree* no Bambu Studio — ergue um tronco fino a partir da mesa (ou da peça) e vai ramificando até tocar a superfície a sustentar em poucos pontos, como os galhos de uma árvore. Em vez de um andaime que preenche toda a área, só o caminho do tronco até os pontos de contato.
+
+### Quando é melhor que o normal
+
+- **Peça orgânica ou arredondada** (miniaturas, bustos, estátuas, personagens): superfícies que não são planas, onde o suporte normal marcaria uma área enorme.
+- **Apoio pontual** — um queixo, a ponta de um braço, a orelha de um animal: pontos pequenos que precisam de apoio, mas não de uma grade inteira embaixo.
+- **Remoção fácil:** os galhos tocam a peça em poucos pontos, então o suporte costuma sair com um puxão, quase sem ferramenta.
+- **Contornar a peça:** os galhos se curvam e passam por fora de partes já impressas, sem tocar nelas — algo que o suporte normal, sempre vertical, não faz.
+
+Para a maioria das peças decorativas e miniaturas, o suporte em árvore é o ponto de partida. Para peças técnicas com bases planas grandes, o normal ainda ganha.
+
+### Como ele economiza material
+
+O suporte normal preenche o volume inteiro embaixo da área sustentada; o suporte em árvore preenche só o caminho do tronco até os pontos de contato. Em peças com balanços pequenos e espalhados, a diferença de filamento pode passar de 50% — e o tempo acompanha. Porém: se a área a sustentar for muito grande e plana, os galhos precisam se multiplicar tanto que a economia some — e a superfície apoiada fica com pontos sem apoio entre um galho e outro, deixando a face ondulada. Ele é ótimo para pontos, ruim para lajes.
+
+### Prós e contras
+
+**Prós:** menos filamento e impressão mais rápida na maioria das peças orgânicas; sai com muito mais facilidade (pontos de contato poucos e pequenos); deixa menos marca; contorna partes da peça sem encostar nelas.
+
+**Contras:** sustenta mal superfícies planas e grandes (a face apoiada pode ficar ondulada entre os galhos); troncos muito altos e finos podem balançar ou vibrar; em peças pesadas, um único tronco pode não aguentar o peso e entortar — nesse caso, aumente a espessura do tronco ou volte ao suporte normal.
+
+### Ajustes que importam no suporte em árvore
+
+Dois ajustes fazem a maior diferença: o diâmetro do tronco (mais grosso = mais estável, mas gasta mais material) e o ângulo dos galhos (o padrão, em torno de 40° a 50°, funciona para a maioria dos casos). Para peças pequenas, o tronco padrão (em torno de 2 a 3 mm de diâmetro) costuma bastar; para peças altas, aumente um pouco.
+
+> **Cuidado com tronco na peça:** por padrão, o suporte em árvore pode nascer sobre a própria peça, não só sobre a mesa — útil quando não há mesa embaixo do ponto de apoio, mas deixa marca onde o tronco nasceu. Se a peça tem uma face bonita que seria atingida, ative *Support on build plate only* e confira na prévia se todos os pontos continuam apoiados — se algum ficar sem apoio, é melhor aceitar o tronco na peça do que imprimir no ar.
+
+## 6.4 Suporte orgânico: o árvore mais fino e preciso
+
+**O que é:** o suporte *Organic* — também chamado de *Tree Slim* em outros fatiadores — é uma evolução do suporte em árvore: a mesma ideia (tronco que ramifica até os pontos de apoio), mas os galhos são mais finos, mais numerosos e se ramificam mais perto da superfície, tocando a peça em pontos ainda menores e mais distribuídos.
+
+### Diferenças para o suporte em árvore
+
+- **Pontos de contato menores:** onde o *Tree* toca com um galho de alguns milímetros, o *Organic* toca com pontas finas, quase como agulhas — a marca é menor e mais fácil de lixar.
+- **Mais ramificações:** em vez de poucos galhos grossos, muitos galhinhos finos — o apoio se distribui por mais pontos e a face apoiada fica menos ondulada que no *Tree* comum.
+- **Menos material ainda:** galhos finos significam menos filamento — em miniaturas, a economia em relação ao *Tree* aparece no tempo estimado.
+- **Remoção ainda mais fácil:** os pontos de contato finos se rompem com pouca força — em muitos casos, o suporte orgânico sai com os dedos, sem ferramenta.
+
+### Quando usar cada um
+
+- **Normal:** base plana e grande, peça técnica, peso alto.
+- **Tree:** peça orgânica de tamanho médio, pontos de apoio espaçados, quando você quer equilíbrio entre estabilidade e remoção fácil.
+- **Organic:** miniaturas, detalhes pequenos, peças onde o acabamento da superfície apoiada é o mais importante e a remoção precisa ser a mais suave possível.
+
+Na dúvida entre *Tree* e *Organic*, comece pelo *Organic* em peças pequenas e detalhadas (o padrão recomendado pela Bambu Lab para miniaturas) e use o *Tree* quando a peça for maior ou mais pesada e os galhos finos puderem não aguentar.
+
+### Limites do orgânico
+
+Galhos muito finos são frágeis: em peças altas, podem vibrar e até quebrar no meio da impressão — e o ponto que sustentavam fica sem apoio. Se isso acontecer, aumente a espessura dos galhos ou troque para o *Tree*. Segundo limite: ele não foi feito para superfícies planas grandes — como o *Tree*, deixa a face apoiada ondulada quando a área é extensa.
+
+[ILUSTRAÇÃO: captura da aba Preview com o mesmo modelo fatiado três vezes lado a lado — suporte Normal, Tree e Organic — para comparar a quantidade de material e os pontos de contato]
+
+**Exemplo:** uma miniatura de 80 mm de altura, camada de 0,2 mm, com queixo e braços no ar — use *Organic*: os galhos finos tocam só os pontos críticos e saem com os dedos. A mesma miniatura com 200 mm de altura pede *Tree*: os galhos finos do *Organic* vibrariam e poderiam quebrar no meio da impressão.
+
+## 6.5 Distância Z e densidade: o equilíbrio entre sustentar e soltar
+
+Dois ajustes decidem se a sua experiência vai ser "saiu com um puxão" ou "tive que lixar por meia hora": a distância Z do suporte (*Support Z distance*) e a densidade do suporte (*Support density*).
+
+### Distância Z: o vão entre o suporte e a peça
+
+**O que é:** o espaço vazio entre o topo do suporte e a primeira camada da peça que ele sustenta. Sem esse vão, o suporte grudaria totalmente na peça e viraria parte dela — impossível de remover sem cortar. Com ele, a camada da peça se apoia sobre o suporte sem se fundir.
+
+- **Vão pequeno demais (em torno de 0,05 a 0,1 mm):** a peça gruda no suporte. A superfície apoiada fica mais lisa e mais bem sustentada, mas a remoção vira luta — e o risco de arrancar pedaços da peça junto é alto. Só vale quando o acabamento da face apoiada é crítico e você aceita trabalhar na remoção.
+- **Vão padrão (em torno de 0,15 a 0,2 mm):** o equilíbrio usual: a camada da peça se apoia bem, com uma leve cedência, e o suporte sai com força moderada. É o ponto de partida para quase tudo.
+- **Vão grande demais (em torno de 0,3 mm ou mais):** o suporte sai com muita facilidade — mas a camada da peça praticamente não tem apoio: ela cede no vão, fica flácida e a superfície apoiada sai ondulada, com fios soltos.
+
+**Valor inicial:** em geral, a distância Z fica em torno de uma altura de camada (por exemplo, cerca de 0,2 mm quando se imprime com camada de 0,2 mm). Com camadas mais finas, o vão pode ser um pouco menor; com camadas grossas, um pouco maior.
+
+> **Regra de bolso:** suporte saindo fácil demais e superfície feia → diminua a distância Z. Superfície bonita mas suporte que não sai nem com alicate → aumente a distância Z. Mude de 0,05 mm por vez — é um ajuste sensível.
+
+### Densidade do suporte: quanto material de apoio
+
+**O que é:** a densidade (*Support density*) é a porcentagem de preenchimento do suporte — quanto material existe dentro da estrutura de apoio.
+
+- **Baixa (em torno de 10% a 15%):** menos material, menos tempo, remoção mais fácil. Para balanços leves e peças pequenas.
+- **Média (em torno de 15% a 25%):** o padrão para a maioria das peças. Sustenta bem sem gastar material demais.
+- **Alta (em torno de 30% ou mais):** apoio firme para superfícies pesadas ou planas, onde qualquer cedência aparece no acabamento. Custa mais material e mais tempo, e a remoção fica mais difícil.
+
+Aumentar a densidade além de cerca de 25% raramente melhora o acabamento — o que melhora é a interface do suporte, assunto da próxima seção. Se a superfície apoiada está ruim, antes de subir a densidade, confira a distância Z e a interface.
+
+**Exemplo:** suporte *Normal* sob o teto de uma caixa de 60 × 60 mm, camada de 0,2 mm, distância Z de 0,2 mm e densidade de 20% — sustenta o teto e sai com força moderada. Se o teto sair ondulado, não suba a densidade para 40%: diminua a distância Z para 0,15 mm e confira a interface (seção 6.6).
+
+## 6.6 Interface do suporte: o que define a qualidade da superfície
+
+**O que é:** a interface do suporte (*Support interface*) é o teto do suporte — as últimas camadas, imediatamente abaixo da peça, impressas com um padrão mais fechado e denso que o resto da estrutura. É ela — não a grade interna — que a peça realmente "sente" embaixo de si. Por isso, a interface é o ajuste que mais influencia a qualidade da superfície apoiada.
+
+### Como funciona
+
+Sem interface, a camada da peça é depositada sobre os vãos da grade — ela cede nos buracos e fica com o desenho da grade marcado. Com uma interface bem feita, a camada da peça encontra uma superfície quase contínua para se apoiar, e o acabamento melhora muito.
+
+**Ajustes principais:**
+
+- **Espessura da interface:** quantas camadas fechadas existem no topo do suporte. Em geral, entre 2 e 4 camadas (em torno de 0,4 a 0,8 mm de espessura total) já fazem diferença visível. Mais que isso, o ganho é pequeno e a remoção fica mais difícil.
+- **Densidade da interface:** impressa com densidade alta — em torno de 80% a 100% — justamente para formar uma superfície quase sólida.
+
+### O equilíbrio certo
+
+Uma interface grossa e densa sustenta melhor e deixa a superfície mais lisa — mas gruda mais e é mais difícil de remover. Uma interface fina e aberta sai fácil — mas deixa a superfície ondulada.
+
+**Ponto de partida (PLA):**
+
+- interface com 2 a 3 camadas;
+- densidade da interface em torno de 90% a 100%;
+- distância Z em torno de 0,15 a 0,2 mm.
+
+Face apoiada é a parte mais visível da peça? Aumente a interface para 3 ou 4 camadas e diminua a distância Z um pouco. Face escondida? Diminua a interface e aumente a distância Z — o suporte sai mais fácil e ninguém vai ver a diferença.
+
+## 6.7 Suportes manuais: pintar onde precisa, bloquear onde não precisa
+
+O suporte automático do Bambu Studio é bom, mas não sabe o que é importante na sua peça: ele coloca suporte em todo balanço acima do ângulo limite — inclusive onde o suporte vai marcar uma face bonita, ou onde um balanço pequeno imprimiria bem sem ajuda. É aí que entram os suportes manuais: você decide exatamente onde há suporte e onde não há.
+
+### Support painting: pintar as áreas com suporte
+
+**O que é:** a ferramenta de pintura de suporte (*Support painting*, na barra de ferramentas da aba *Prepare*, ícone de pincel) permite pintar diretamente sobre o modelo as regiões que devem ter suporte.
+
+**Como usar:**
+
+1. Selecione o modelo e clique na ferramenta de pintura de suporte.
+2. Escolha o tamanho do pincel e pinte as áreas que precisam de apoio.
+3. Nas configurações de suporte, escolha o tipo *Manual* (ou *Normal (manual)* / *Tree (manual)*) em vez de *Auto*.
+4. Fatie e confira na prévia: o suporte aparece só onde você pintou.
+
+**Quando usar:** quando o suporte automático está exagerando — colocando suporte dentro de um detalhe que imprimiria bem sozinho, ou marcando uma face visível que você prefere deixar com um pequeno defeito de balanço a ter marca de suporte. Também quando você conhece a peça: um balanço curto de 50° numa parede grossa imprime sem suporte, e pintar só os pontos realmente críticos economiza material e tempo.
+
+### Support blocker: bloquear o suporte onde não precisa
+
+**O que é:** o bloqueador de suporte (*Support blocker*) faz o contrário — você coloca um volume (um cubo, um cilindro ou uma esfera) sobre a região onde não quer suporte, e o fatiador ignora aquela área ao gerar os suportes.
+
+**Como usar:**
+
+1. Clique com o botão direito no modelo e escolha *Adicionar bloqueador de suporte* (ou a opção equivalente no menu).
+2. Posicione e dimensione o volume sobre a área a proteger.
+3. Fatie e confira na prévia: o suporte some de dentro do volume.
+
+**Quando usar:** quando a área a proteger é grande e bem delimitada — por exemplo, a parte de dentro de uma peça onde o suporte ficaria preso para sempre e seria impossível remover. Também serve para proteger um detalhe delicado que o suporte automático insiste em tocar.
+
+## 6.8 Material de suporte dedicado e interface solúvel
+
+Até aqui, falamos de suporte feito com o mesmo filamento da peça. Mas há casos em que isso não basta — e é aí que entram os materiais de suporte dedicados.
+
+### PLA para PETG (e vice-versa): o truque da não-aderência
+
+- **O truque:** PLA e PETG quase não grudam um no outro: peça de PETG + interface de PLA (ou o contrário) = interface que se apoia na peça sem se fundir com ela.
+- **Resultado:** superfície apoiada muito mais lisa, com distância Z praticamente zero (não há risco de grudar) e uma remoção que muitas vezes é só puxar o suporte com os dedos.
+- **O que precisa:** impressora com troca de filamento (como o AMS) ou troca manual no meio da impressão.
+- **Onde configurar:** no Bambu Studio, em *Support / raft interface* ou *Support interface filament* — PLA se a peça for PETG, PETG se a peça for PLA. O resto do suporte continua com o filamento da peça; só as camadas de interface usam o material diferente.
+- **Quando vale a pena:** peças onde a face apoiada é visível e precisa ficar bonita — por exemplo, a parte de baixo de uma peça decorativa em PETG, ou um encaixe técnico em PLA cuja face apoiada precisa ficar lisa para encaixar direito.
+- **Quando não vale:** peças simples, onde a face apoiada fica escondida, ou quando você não tem AMS — a troca manual de filamento no meio da impressão para poucas camadas de interface é trabalhosa e sujeita a erro.
+
+### Interface solúvel: o suporte que some na água
+
+- **O que é:** material de suporte solúvel — filamentos como PVA (solúvel em água) e BVOH (também solúvel em água), feitos para serem impressos como interface do suporte e depois dissolvidos.
+- **Como funciona:** imprime-se a peça com a interface em PVA, depois mergulha-se a peça em água (morna, em torno de 40° a 50° C, acelera o processo) e o suporte se dissolve, deixando a superfície apoiada praticamente perfeita — sem marca, sem lixa, sem risco de quebrar a peça na remoção.
+- **É a melhor qualidade de superfície apoiada que existe.** Também é a opção mais cara e mais trabalhosa: o filamento solúvel custa bem mais que PLA ou PETG; o PVA absorve umidade do ar muito rápido e precisa ser guardado seco; a dissolução leva de dezenas de minutos a algumas horas; e nem toda impressora com AMS aceita PVA sem ajustes, porque ele é mais frágil e pode quebrar no tubo.
+- **Quando vale a pena:** peças complexas com cavidades internas onde o suporte ficaria preso para sempre, peças com muitos detalhes em que qualquer marca de suporte estragaria o resultado, ou peças técnicas com tolerâncias apertadas na face apoiada. Para o dia a dia, o truque PLA/PETG resolve a maioria dos casos com muito menos custo e trabalho.
+
+> **Detalhe prático:** use o material diferente só nas camadas de interface — não no suporte inteiro — e evite combinar materiais com temperaturas muito distantes (como PLA com ABS) para essa função.
+
+## 6.9 Como orientar a peça para precisar de menos suporte
+
+O melhor suporte é o que você não precisa imprimir. Antes de mexer em qualquer ajuste de suporte, gaste dois minutos girando a peça na mesa: a orientação certa pode eliminar o suporte por completo — ou reduzir drasticamente a área que precisa dele.
+
+### As três perguntas antes de fatiar
+
+1. **Qual face vai ficar visível?** Essa face deve ficar para cima ou para o lado, sem suporte embaixo — faces apoiadas sobre suporte nunca ficam tão lisas quanto faces impressas no ar livre ou sobre a mesa.
+2. **Qual é a maior face plana?** Colocar a maior face plana sobre a mesa dá aderência, estabilidade e elimina o suporte daquela área inteira. Uma peça deitada sobre a maior face quase sempre imprime melhor que a mesma peça em pé.
+3. **Onde estão os balanços?** Gire a peça de modo que os balanços fiquem dentro do limite de 45° a 60°, ou que sumam. Um balanço de 70° numa orientação vira uma parede de 20° na outra — sem suporte nenhum.
+
+### Exemplos que aparecem toda hora
+
+- **Uma peça com um braço para o lado:** deitada, o braço vira uma ponte curta ou some; em pé, o braço precisa de suporte do início ao fim.
+- **Uma tampa ou caixa aberta:** com a abertura para cima, o interior não precisa de suporte; com a abertura para baixo, o teto interno precisa de suporte em toda a área.
+- **Uma miniatura em pé:** o queixo, o nariz e os braços precisam de suporte; deitada de costas, quase tudo some — mas as costas ficam com marca de suporte. Se a miniatura vai ficar exposta de frente, deitar de costas é a escolha certa.
+
+### Dividir a peça em partes
+
+Quando nenhuma orientação resolve — porque a peça tem balanços para todos os lados — considere dividir o modelo em duas ou mais partes, imprimir cada uma na sua melhor orientação e colar depois. Muitos modelos já vêm divididos pelos próprios autores, justamente por isso. A cola para PLA (cianoacrilato, a famosa supercola) faz uniões fortes, e a linha da junção pode ser lixada e disfarçada.
+
+> **Cuidado com a resistência:** uma peça impressa em pé é mais fraca na direção das camadas — ela quebra mais fácil entre uma camada e outra. Se a peça vai sofrer esforço (um gancho, um suporte de peso, uma peça funcional), a orientação também precisa levar em conta a direção do esforço: as camadas devem ficar perpendiculares à força, não paralelas a ela. "Menos suporte" e "mais resistente" nem sempre apontam para a mesma orientação — e a resistência vem primeiro quando a peça é funcional.
+
+## 6.10 Remoção e acabamento depois de tirar o suporte
+
+O suporte saiu — e agora? A remoção é metade do trabalho: feita com pressa ou com a ferramenta errada, ela estraga uma impressão que estava perfeita. Feita com calma, deixa no máximo uma marquinha que some com um pouco de lixa.
+
+### Remoção passo a passo
+
+1. **Espere a peça esfriar.** Suporte removido com a peça ainda quente é mais difícil de soltar com limpeza, porque o plástico ainda está mole e deforma. Espere a mesa esfriar até a peça soltar sozinha.
+2. **Comece pelas bordas.** Procure a ponta do suporte mais afastada da peça e puxe devagar, em direção à peça, não para longe dela. Puxar para longe arranca lascas; puxar em direção à peça descola a interface aos poucos.
+3. **Use as mãos primeiro.** Suporte em árvore e orgânico, com distância Z adequada, costumam sair com os dedos. Só passe para as ferramentas quando as mãos não resolverem.
+4. **Alicate de bico fino** para puxar pedaços teimosos em cantos apertados — segure o suporte, não a peça, e torça devagar em vez de puxar com força.
+5. **Espátula ou estilete** para descolar a interface que ficou grudada na superfície: enfie a lâmina rente à peça, paralela à superfície, e faça movimentos curtos. Nunca empurre a lâmina em direção aos dedos.
+6. **Suporte preso em cavidade:** quebre-o em pedaços com o alicate e tire pedaço por pedaço. Na próxima vez, considere o suporte solúvel ou dividir a peça (seções 6.8 e 6.9).
+
+### Acabamento da superfície apoiada
+
+Depois de remover o suporte, a superfície apoiada quase sempre tem alguma marca: pontinhos onde os galhos tocaram, uma leve rugosidade onde estava a interface, ou uma linha onde a grade encostou. O acabamento segue esta ordem, do mais suave para o mais agressivo:
+
+- **Lixa fina (em torno de 220 a 400):** resolve a maioria das marcas leves. Lixe com movimentos circulares e pouca pressão, e limpe o pó com um pano seco.
+- **Lixa mais grossa (em torno de 120 a 180):** só para marcas profundas ou restos de interface grudados. Depois, volte para a lixa fina para uniformizar.
+- **Estilete ou lâmina:** para aparar rebarbas e pontinhos altos antes de lixar — raspe de leve, sempre afastando a lâmina de você.
+- **Massa de acabamento:** para peças que vão ser pintadas, uma camada fina de massa para modelagem cobre as marcas restantes. Lixe depois de seca.
+
+> **Não lixe PLA com a peça quente:** o atrito da lixa esquenta o plástico e ele amolece, grudando na lixa e piorando o acabamento. Lixe devagar, com pausas — e se a lixa começar a grudar, pare e deixe a peça esfriar.
+
+### O que fazer quando a remoção danificou a peça
+
+Acontece com todo mundo: um pedaço da peça sai junto com o suporte, ou a superfície fica com um buraco. Lascas pequenas se resolvem com cola de cianoacrilato — cole o pedaço de volta, lixe a junção e, se for pintar, a marca some. Buracos podem ser preenchidos com massa de acabamento, lixada depois de seca. Se a peça rachou de forma estrutural, imprima de novo com distância Z maior ou com material de interface diferente — forçar uma peça rachada a funcionar é pedir para ela quebrar no uso.
+
+**Exemplo:** uma peça com suporte *Organic* e distância Z de 0,2 mm, camada de 0,2 mm — o suporte sai com os dedos e sobram só pontinhos de contato. Lixa 220 em movimentos circulares resolve em poucos minutos. Se sobrar um pedaço de interface grudado, passe a espátula rente à superfície antes de lixar.
+
+## 6.11 Checklist de suportes
+
+Antes de enviar a impressão, passe por esta lista:
+
+- [ ] Olhei a prévia camada por camada e confirmei onde vai ter suporte — e onde não vai.
+- [ ] A orientação da peça é a melhor possível? A face visível está livre de suporte?
+- [ ] O tipo de suporte combina com a peça: *Normal* para base plana e grande, *Tree* para peça orgânica média, *Organic* para miniatura e detalhe.
+- [ ] A distância Z está no ponto de partida (em torno de 0,15 a 0,2 mm) — ou ajustada com base no último teste.
+- [ ] A interface tem 2 a 3 camadas, com densidade alta.
+- [ ] Se a face apoiada é visível e crítica, considerei interface de material diferente (PLA para PETG ou vice-versa).
+- [ ] Bloqueei ou pintei manualmente as áreas que o automático tratou errado.
+- [ ] O suporte nasce só da mesa, se a peça tem face bonita que o tronco marcaria — e conferi que nenhum ponto ficou sem apoio.
+
+## 6.12 Erros comuns (e como evitar)
+
+**"O suporte não sai nem com alicate."**
+
+Distância Z pequena demais ou interface grossa demais: aumente a distância Z em 0,05 mm e diminua a interface para 2 camadas. Se persistir, troque a interface para material diferente (seção 6.8).
+
+**"O suporte sai fácil, mas a superfície apoiada fica horrível."**
+
+Distância Z grande demais ou interface fina demais: diminua a distância Z e aumente a interface para 3 ou 4 camadas. Confira também a densidade do suporte: abaixo de 10%, a interface pode não ter apoio suficiente por baixo.
+
+**"O suporte em árvore quebrou no meio da impressão."**
+
+Tronco fino demais para a altura, ou peça alta demais para galhos finos: aumente a espessura do tronco, ou troque para *Tree* comum se estava usando *Organic*, ou para *Normal* se a peça for pesada.
+
+**"O suporte nasceu no meio da peça e marcou uma face bonita."**
+
+Ative os suportes só a partir da mesa (*Support on build plate only*) e confira na prévia se todos os pontos críticos continuam apoiados. Se algum ficar sem apoio, pinte suporte manual só naquele ponto.
+
+**"Imprimi sem suporte e a peça falhou no balanço."**
+
+O ângulo estava acima do limite do seu material e da sua altura de camada: ative o suporte automático e olhe a prévia — ou gire a peça para uma orientação com balanços menores (seção 6.9).
+
+## 6.13 Glossário rápido do capítulo
+
+- **Suporte:** estrutura temporária que sustenta partes da peça durante a impressão; é removida depois.
+- **Balanço (overhang):** parte da peça que avança para o lado sem apoio embaixo; acima de certo ângulo, precisa de suporte.
+- **Ponte (bridge):** trecho de filamento esticado entre dois pontos de apoio, sem suporte embaixo.
+- **Suporte normal:** suporte em forma de andaime, com colunas e grade; melhor para bases planas e grandes.
+- **Suporte em árvore (Tree):** suporte com tronco e galhos que tocam a peça em poucos pontos; melhor para peças orgânicas.
+- **Suporte orgânico (Organic):** versão mais fina e ramificada do suporte em árvore, com pontos de contato menores.
+- **Distância Z (Support Z distance):** o vão entre o topo do suporte e a peça; decide se o suporte gruda ou solta fácil.
+- **Interface do suporte (Support interface):** as camadas densas no topo do suporte, logo abaixo da peça; definem a qualidade da superfície apoiada.
+- **Support painting:** ferramenta para pintar sobre o modelo as áreas que devem ter suporte.
+- **Support blocker:** volume que impede a geração de suporte dentro dele.
+- **AMS:** o sistema da Bambu Lab que troca filamentos automaticamente durante a impressão.
+
+## 6.14 O que vem a seguir
+
+Você já sabe quando o suporte é necessário, como escolher entre *Normal*, *Tree* e *Organic*, e como ajustar distância Z, densidade e interface para equilibrar sustentação e remoção. No **Capítulo 7**, velocidade e aceleração: onde dá para ganhar tempo sem perder qualidade — e por que dobrar a velocidade quase nunca corta o tempo da impressão pela metade.
