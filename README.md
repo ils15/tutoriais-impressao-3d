@@ -33,13 +33,21 @@ inventar outra identidade nem variar por guia.
   `#087A2B`, âmbar atenção `#92400E`, azul exemplo `#1D4ED8`.
 - Ícones Font Awesome 5; caixas Dica/Atenção/Exemplo; fichas como cartões;
   fonte Inter (+ JetBrains Mono para código).
-- Logotipos oficiais: os arquivos em `~/workspace/tutoriais/identidade/` —
-  `logo-3d-ofertas.png` (marca 3D com etiqueta de % — usar na capa dos guias),
-  `logo-3d-tag.png` (etiqueta em contorno), `logo-3d-chat.png` (marca em balão
-  de conversa). Atenção: são JPEG por dentro apesar da extensão `.png` —
-  converter para `.jpg` de verdade antes de usar no build. Nunca inventar
-  logo; a capa do Bambu (e de todos os guias) usa `logo-3d-ofertas.jpg` em
-  `imagens/`.
+- Logotipo oficial (canônico, Igor 28/12 ~10:40): `logo-3d-br.png` — marca 3D
+  limpa com "BR" em branco (Inter Bold) abaixo do quadro. Arquivo em
+  `~/workspace/tutoriais/identidade/logo-3d-br.png` (PNG de verdade,
+  1024x1024). A variante `logo-3d-ofertas.png` (etiqueta de %) foi
+  DESCARTADA e removida do repo; `logo-3d.png` (sem BR) fica só como
+  intermediário; `logo-3d-tag.png` e `logo-3d-chat.png` seguem guardadas.
+  Nunca inventar logo. A capa de cada guia usa `logo-3d-br.png` copiado para
+  `imagens/` do tutorial.
+- ATENÇÃO (build): o pandoc só reescreve os caminhos das imagens do
+  markdown; imagens no `header.tex` NÃO são reescritas — o caminho do logo
+  na capa tem que ser relativo à RAIZ do repo (ex.:
+  `tutoriais/bambu-studio-guia-completo/imagens/logo-3d-br.png`) e com `\par`
+  depois do `\includegraphics`, senão o título fica na mesma linha do logo.
+  Um caminho `imagens/...` no header quebra o build ("Unable to load
+  picture").
 - Referência: `tutoriais/bambu-studio-guia-completo/header.tex` e
   `tutoriais/bambu-studio-guia-completo/guia-filtro.lua` — copie esses arquivos
   para o novo tutorial e adapte só o nome do fatiador. Não mude cores, ícones
