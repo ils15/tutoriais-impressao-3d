@@ -3984,7 +3984,7 @@ Economizar é bom — até o ponto em que a peça deixa de cumprir a função de
 
 ## 12.10 O que vem a seguir
 
-Você já sabe onde o filamento vai e como cortar o gasto sem enfraquecer a peça. No **Capítulo 13**, vamos juntar tudo: cinco projetos completos, passo a passo, do chaveiro à plaquinha multicolor, com os perfis, os ajustes e os resultados esperados — e um roteiro de treino de 7 dias para praticar.
+Você já sabe onde o filamento vai e como cortar o gasto sem enfraquecer a peça. No **Capítulo 13**, vamos juntar tudo: onze projetos completos, passo a passo, do chaveiro à caixa com dobradiça, com os perfis, os ajustes e os resultados esperados — e um roteiro de treino de 7 dias para praticar.
 
 ---
 
@@ -3992,7 +3992,7 @@ Você já sabe onde o filamento vai e como cortar o gasto sem enfraquecer a peç
 
 > **Sobre os nomes em inglês:** neste capítulo (e em todo o guia), os menus, botões e abas do Bambu Studio aparecem em inglês, como são exibidos no programa — por exemplo, *Prepare*, *Preview*, *Support*, *Vase Mode* e *Paint*. Dependendo do idioma configurado no seu Bambu Studio, esses nomes podem aparecer traduzidos para o português. O conteúdo é o mesmo; só a etiqueta muda.
 
-Os capítulos anteriores explicaram os conceitos. Este capítulo junta tudo em cinco projetos completos, do início ao fim. Cada projeto tem o mesmo roteiro: objetivo, modelo, perfis, ajustes (e o porquê), tempo e consumo estimados, e o que observar no resultado.
+Os capítulos anteriores explicaram os conceitos. Este capítulo junta tudo em onze projetos completos, do início ao fim. Cada projeto tem o mesmo roteiro: objetivo, modelo, perfis, ajustes (e o porquê), tempo e consumo estimados, e o que observar no resultado.
 
 Os modelos são genéricos — "suporte de celular", "vaso", "plaquinha com nome" — e estão nas bibliotecas gratuitas do Capítulo 1 (MakerWorld, Printables, Thingiverse). Sem links de propósito: procure o modelo que mais gostar, leia os comentários e escolha um arquivo bem avaliado.
 
@@ -4205,9 +4205,234 @@ Este projeto é a prova de que multicolor não precisa ser desperdício: com a p
 
 ![Cubo em duas cores na prévia (verde com o círculo amarelo no topo) ao lado da torre de purga, que recebe o filamento de transição a cada troca de cor](imagens/cap-13-03.png)
 
-## 13.6 Roteiro de treino — 7 dias para praticar
+## 13.6 Projeto 6 — Organizador com encaixes (peça funcional, tolerância)
 
-Os cinco projetos acima são o treino. Abaixo está um roteiro de 7 dias para fazê-los com calma, um conceito por dia, sem pressa. Se você só pode imprimir no fim de semana, faça dois projetos por dia e complete o roteiro em um fim de semana prolongado — a ordem importa mais que o calendário.
+### Objetivo
+
+Imprimir um organizador de gaveta ou de mesa, em duas ou três partes que se encaixam — e aprender a lição de tolerância: peças impressas não têm a medida exata do modelo, e encaixe bom se projeta com folga.
+
+### Modelo sugerido
+
+Um organizador modular: caixas retangulares que encaixam lado a lado, ou uma caixa com divisórias removíveis. Busque "organizador modular" ou "drawer organizer". Prefira um modelo em que as partes se encaixam por trilho ou por encaixe simples — é o encaixe que ensina a lição. Evite modelos com paredes muito finas (menos de 2 mm): elas empenam e o encaixe nunca fica certo.
+
+### Perfis escolhidos
+
+- **Impressora:** o modelo da sua Bambu Lab.
+- **Filamento:** PLA.
+- **Processo:** *Standard* (0,20 mm), com os ajustes abaixo.
+
+### Ajustes feitos (e por quê)
+
+1. **Paredes — 3.** O organizador sofre esforço toda vez que você tira e coloca as partes: 3 paredes (*Walls* = 3) dão rigidez às laterais sem pesar muito no tempo.
+2. **Preenchimento — 15% a 20% com *Grid* ou *Gyroid*.** O organizador não sustenta peso: 15% basta. O *Grid* é mais rápido; o *Gyroid* distribui melhor a resistência nas laterais.
+3. **Altura de camada — 0,20 mm.** Peça grande e funcional: 0,20 mm equilibra tempo e acabamento. Camada fina aqui só aumenta o tempo sem melhorar o encaixe.
+4. **Imprima uma parte de teste primeiro.** Antes de imprimir o organizador inteiro, imprima só um par de encaixe — um pedaço pequeno do trilho ou da junção, com uns 2 cm — e teste o encaixe. É o teste que evita imprimir 3 horas de peças que não entram uma na outra.
+5. **Sem suporte, se a orientação permitir.** Organizadores são caixas abertas: imprima com a abertura para cima e a base na mesa. Se o modelo tiver uma aba que fica no ar, gire-o antes de ativar o suporte.
+
+### Tempo e consumo estimados
+
+- **Tempo:** em torno de 2 a 4 horas, dependendo do tamanho do organizador.
+- **Consumo:** em torno de 100 g a 200 g de PLA.
+- **Custo de filamento:** em torno de R$ 10,00 a R$ 20,00, com PLA a cerca de R$ 100 o quilo.
+
+### O que observar no resultado
+
+- **O encaixe:** as partes devem entrar com uma leve pressão e sair sem forçar. Não entrou = folga pequena demais no modelo ou *elephant foot* na base (a primeira camada alargada fecha o encaixe por baixo). Entrou folgado = folga grande demais. Nos dois casos, o teste pequeno do passo 4 é o que resolve — ajuste a escala do encaixe em 1% a 2% e reimprima só o teste.
+- **As paredes laterais:** devem ficar retas, sem empenar. Lateral empenada = mesa fria, corrente de ar ou preenchimento baixo demais para a altura da parede.
+- **O fundo:** o fundo das caixas deve estar fechado e liso. Se ficou falhado, aumente as camadas de base (*Bottom Layers*) ou confira se o filamento estava úmido.
+
+## 13.7 Projeto 7 — Peça em PETG para uso externo (material além do PLA)
+
+### Objetivo
+
+Imprimir uma peça que vai ficar fora de casa — um suporte, um gancho, uma presilha — em PETG, e aprender o que muda quando o material muda: temperatura, mesa, resfriamento e aderência.
+
+### Modelo sugerido
+
+Uma peça simples e funcional para área externa: um gancho de parede, um suporte de mangueira, uma presilha de varal. Busque "gancho externo" ou "outdoor hook". Escolha um modelo sem detalhes finos e sem suporte necessário — o objetivo é o material, não a geometria.
+
+### Perfis escolhidos
+
+- **Impressora:** o modelo da sua Bambu Lab.
+- **Filamento:** PETG, na cor que você tiver. Use o perfil de filamento PETG do programa — não imprima PETG com perfil de PLA.
+- **Processo:** *Standard* (0,20 mm), com os ajustes abaixo.
+
+### Ajustes feitos (e por quê)
+
+1. **Perfil de filamento PETG.** Troque o filamento no programa para PETG antes de fatiar. O perfil PETG já traz os valores certos: bico em torno de 230 °C a 250 °C e mesa em torno de 70 °C a 80 °C (o Capítulo 8 traz a tabela completa). Imprimir PETG com perfil de PLA dá errado em temperatura, aderência e fluxo ao mesmo tempo.
+2. **Resfriamento — menos vento.** O PETG pede menos resfriamento que o PLA: ventilador alto demais deixa as camadas fracas e a peça delamina. O perfil padrão de PETG já reduz o ventilador; confira que ele está ativo e não copie o resfriamento do PLA.
+3. **Primeira camada — atenção redobrada.** O PETG gruda na mesa com mais força que o PLA — tanto que pode grudar demais em mesa lisa. Na mesa texturizada (PEI), o PETG solta bem; na mesa lisa, passe uma camada fina de cola bastão como desmoldante antes de imprimir.
+4. **Velocidade — um pouco menor.** Imprima a primeira peça em PETG sem pressa: reduza a velocidade de parede externa para algo em torno de 70% a 80% do padrão. O PETG escorre mais que o PLA, e velocidade alta demais piora os fios e a qualidade da parede.
+5. **Paredes — 3 a 4.** Peça de uso externo sofre sol, chuva e esforço: 3 a 4 paredes (*Walls* = 3 ou 4) valem o filamento extra.
+
+### Tempo e consumo estimados
+
+- **Tempo:** em torno de 1 a 2 horas, dependendo do tamanho da peça.
+- **Consumo:** em torno de 30 g a 80 g de PETG.
+- **Custo de filamento:** em torno de R$ 4,00 a R$ 10,00, com PETG a cerca de R$ 120 o quilo.
+
+### O que observar no resultado
+
+- **A aderência entre camadas:** tente torcer a peça. Camadas que separam com facilidade = temperatura baixa demais ou resfriamento alto demais. Suba o bico em 5 °C e reimprima.
+- **Os fios (stringing):** o PETG faz mais fios que o PLA. Alguns fios finos são normais e saem com um isqueiro passado rapidamente ou com estilete. Muitos fios grossos = retração insuficiente ou filamento úmido (o PETG absorve umidade rápido — seque o rolo se ele está aberto há semanas).
+- **A resistência ao sol e à água:** deixe a peça uma semana no lugar de uso. O PETG aguenta sol e chuva bem melhor que o PLA — se deformar ou ficar quebradiço, o filamento pode ser PLA com rótulo errado, ou o perfil usado era o de PLA.
+
+> **Atenção:** nunca misture PLA e PETG na mesma impressão (por exemplo, suporte de PLA numa peça de PETG, ou vice-versa). Os dois plásticos não grudam um no outro e as temperaturas são diferentes — a peça desmonta na mão.
+
+## 13.8 Projeto 8 — Brinquedo articulado (peça impressa já montada)
+
+### Objetivo
+
+Imprimir um brinquedo articulado — um animal, um robô, uma figura com juntas — que sai da impressora já montado e se mexendo, e aprender o ajuste mais delicado da impressão 3D: a folga entre partes móveis.
+
+### Modelo sugerido
+
+Um brinquedo articulado de impressão única (*print-in-place*): um dragão, um polvo, um dinossauro ou um robô com juntas. Busque "brinquedo articulado" ou "articulated dragon". Escolha um modelo bem avaliado, com comentários dizendo que as juntas soltaram na primeira tentativa — modelos sem avaliação são loteria neste projeto.
+
+### Perfis escolhidos
+
+- **Impressora:** o modelo da sua Bambu Lab.
+- **Filamento:** PLA, de preferência uma cor lisa (PLA com efeito seda ou mármore esconde os defeitos das juntas).
+- **Processo:** *Standard* (0,20 mm), com os ajustes abaixo.
+
+### Ajustes feitos (e por quê)
+
+1. **Altura de camada — 0,16 mm ou 0,20 mm.** As juntas têm folgas de frações de milímetro: camada muito grossa (0,28 mm) fecha a folga e solda as partes. Use 0,16 mm se o modelo for pequeno (menos de 10 cm) e 0,20 mm se for maior.
+2. **Paredes — 2.** O brinquedo é decorativo e leve: 2 paredes bastam. Mais paredes engrossam as juntas e fecham a folga.
+3. **Sem suporte, sem *brim*.** Brinquedos articulados são desenhados para imprimir sem suporte — as juntas já têm a folga prevista. Suporte dentro de uma junta é impossível de remover sem quebrar a peça. Se o fatiador sugerir suporte, confira a orientação: quase sempre o modelo tem um lado certo para ficar na mesa.
+4. **Velocidade normal, sem pressa.** Não acelere: as juntas são a parte mais sensível da peça, e vibração em velocidade alta fecha folga e borra detalhe.
+5. **Imprima pequeno primeiro.** Se o modelo tiver versão em escala menor, imprima a menor primeiro para testar as juntas. Uma junta que não solta num modelo de 5 cm também não vai soltar num de 15 cm — e o teste custa 20 minutos, não 2 horas.
+
+### Tempo e consumo estimados
+
+- **Tempo:** em torno de 2 a 3 horas, dependendo do tamanho do brinquedo.
+- **Consumo:** em torno de 40 g a 100 g de PLA.
+- **Custo de filamento:** em torno de R$ 4,00 a R$ 10,00, com PLA a cerca de R$ 100 o quilo.
+
+### O que observar no resultado
+
+- **As juntas:** mexa cada junta com cuidado, devagar, na primeira vez. Devem soltar com um estalo leve e depois girar livres. Junta que não solta = folga fechada por excesso de fluxo ou camada grossa demais. Force com jeitinho: torça devagar, sem puxar — puxar quebra a junta.
+- **A primeira camada:** se a base das juntas grudou na mesa com *elephant foot*, as juntas da base ficam soldadas. Lixe levemente a base ou ative a compensação de pé de elefante (*Elephant Foot Compensation*) na próxima impressão.
+- **Os detalhes:** confira olhos, dedos e pontas. Detalhe que sumiu = camada grossa demais para o tamanho do detalhe, ou velocidade alta demais.
+
+> **Dica:** se uma junta não soltar de jeito nenhum, não force até quebrar. Passe a peça em água morna por alguns minutos e tente de novo: o PLA amolece levemente e a junta costuma soltar. Se nem assim soltar, reduza o fluxo em 2% a 3% (*Flow Ratio*) e reimprima o teste pequeno.
+
+## 13.9 Projeto 9 — Luminária em modo espiral (parede translúcida, luz)
+
+### Objetivo
+
+Imprimir uma luminária em modo espiral — um abajur ou uma cúpula — e aprender como uma parede única e translúcida transforma a luz. É o projeto que junta o modo espiral do Projeto 3 com um uso real: iluminar.
+
+### Modelo sugerido
+
+Uma luminária ou cúpula de abajur, de paredes lisas ou com padrão vazado, com altura em torno de 12 cm a 20 cm. Busque "luminária" ou "lampshade". Escolha um modelo **sem alças, sem detalhes em relevo e com a boca mais larga que a base** — a mesma regra do vaso. O modelo precisa caber na sua fonte de luz: meça o soquete ou a lâmpada LED antes de escolher o tamanho.
+
+### Perfis escolhidos
+
+- **Impressora:** o modelo da sua Bambu Lab.
+- **Filamento:** PLA translúcido, branco ou de cor clara — a luz precisa atravessar a parede. PLA opaco escuro bloqueia a luz e a luminária vira enfeite apagado.
+- **Processo:** *Standard* (0,20 mm), com o *Vase Mode* ativado.
+
+### Ajustes feitos (e por quê)
+
+1. **Ativar o *Vase Mode* (*Spiral Vase*).** Como no Projeto 3: uma única parede contínua, sem emenda. Na luminária, a parede única é o que deixa a luz passar de forma uniforme — uma parede dupla ou com emenda cria manchas de luz.
+2. **Altura de camada — 0,20 mm a 0,24 mm.** Camada mais grossa deixa a parede mais resistente e a luz mais difusa; camada fina deixa a parede mais transparente e a luz mais forte. Para luminária, 0,20 mm é o ponto de partida.
+3. **Velocidade — reduza um pouco.** Como no vaso: parede única e fina vibra em velocidade alta. Reduza a velocidade de parede externa para algo em torno de 60% a 80% do padrão.
+4. **Sem preenchimento, sem topo, sem suporte.** O *Vase Mode* já desliga tudo isso. Não ative suporte: dentro de uma luminária, suporte é impossível de remover.
+5. **Base larga, sem *brim* se possível.** Luminárias têm base larga e aderem bem. Se a base for estreita, ative o *brim* — uma luminária que tomba no meio da impressão é uma perda total.
+
+### Tempo e consumo estimados
+
+- **Tempo:** em torno de 1 a 2 horas, para uma luminária de 12 cm a 20 cm de altura.
+- **Consumo:** em torno de 30 g a 60 g de PLA.
+- **Custo de filamento:** em torno de R$ 3,00 a R$ 6,00, com PLA a cerca de R$ 100 o quilo.
+
+### O que observar no resultado
+
+- **A luz:** acenda a luminária num ambiente escuro. A luz deve sair uniforme, sem manchas escuras nem pontos brilhantes. Mancha escura = parede mais grossa ali (variação de fluxo); ponto brilhante = parede fina demais.
+- **A parede:** olhe contra a luz, como no vaso. Deve ser contínua, sem emendas verticais. Linha vertical = o modo espiral não estava ativado.
+- **O calor:** use **só lâmpada LED fria** dentro da luminária. Lâmpada incandescente ou halógena esquenta e deforma o PLA — a luminária amolece e desaba. LED não esquenta o suficiente para isso.
+- **O encaixe da lâmpada:** confira se o soquete entra e a luminária fica firme. Se ficar folgado, imprima um anel adaptador; se ficar apertado, lixe a borda interna.
+
+> **Atenção:** luminária de PLA é decoração com LED frio, nunca com lâmpada quente. O PLA amolece a partir de cerca de 60 °C — uma lâmpada incandescente chega a essa temperatura em minutos e a peça deforma. Se precisar de luminária para lâmpada quente, o material certo é o PETG ou o ASA, não o PLA.
+
+## 13.10 Projeto 10 — Gancho de parede com rosca (rosca impressa, esforço)
+
+### Objetivo
+
+Imprimir um gancho de parede com rosca — do tipo que aparafusa num bucha ou num suporte — e aprender a imprimir roscas: a geometria que mais testa a precisão da impressora.
+
+### Modelo sugerido
+
+Um gancho de parede com rosca externa, ou um parafuso e uma porca impressos. Busque "gancho com rosca" ou "threaded hook". Escolha um modelo com rosca grossa (passo grande) — rosca fina demais some na impressão. Evite modelos em que a rosca é o único ponto de fixação de algo pesado: rosca impressa segura peso leve e médio, não carga de segurança.
+
+### Perfis escolhidos
+
+- **Impressora:** o modelo da sua Bambu Lab.
+- **Filamento:** PLA ou PETG. PETG se a peça ficar em ambiente quente ou úmido (banheiro, área externa); PLA se for uso interno leve.
+- **Processo:** *Standard* (0,20 mm), com os ajustes abaixo.
+
+### Ajustes feitos (e por quê)
+
+1. **Altura de camada — 0,12 mm ou 0,16 mm.** Rosca é detalhe fino: camada grossa transforma o filete da rosca em degraus e ela não aparafusa. Use 0,12 mm para roscas pequenas (menos de 20 mm de diâmetro) e 0,16 mm para roscas maiores.
+2. **Orientação — rosca na vertical.** Imprima o gancho com o eixo da rosca na vertical (a rosca "em pé"). Assim, cada filete da rosca é uma camada completa e sai redondo. Rosca impressa na horizontal sai ovalada e não aparafusa.
+3. **Paredes — 3 a 4.** A rosca trabalha sob esforço: 3 a 4 paredes dão corpo ao filete. Com 2 paredes, a rosca esfarela ao apertar.
+4. **Velocidade — reduza a parede externa.** A rosca é a parede externa da peça: reduza a velocidade de parede externa para algo em torno de 60% a 70% do padrão, para o filete sair limpo e sem vibração.
+5. **Teste a rosca antes de usar.** Imprima primeiro só a rosca (corte o modelo ou imprima uma porca de teste) e aparafuse no lugar. Se não entrar, o problema é tolerância — e o conserto é escalar a peça em 1% a 2% (*Scale*), não forçar.
+
+### Tempo e consumo estimados
+
+- **Tempo:** em torno de 2 a 3 horas, dependendo do tamanho do gancho.
+- **Consumo:** em torno de 30 g a 70 g de PLA ou PETG.
+- **Custo de filamento:** em torno de R$ 3,00 a R$ 8,00, com PLA a cerca de R$ 100 o quilo.
+
+### O que observar no resultado
+
+- **A rosca:** aparafuse e desaparafuse algumas vezes. Deve girar com resistência suave, sem folga e sem travar. Travou no meio = filete com rebarba ou camada grossa demais; folga demais = escala do modelo ou fluxo baixo.
+- **A resistência:** pendure o peso que o gancho vai segurar e observe por um dia. Rosca impressa em PLA segura peso leve (toalha, chave, fone); para peso maior, use PETG e 4 paredes — e nunca confie rosca impressa para segurar algo que, ao cair, machuca alguém ou quebra.
+- **O acabamento do filete:** passe o dedo na rosca. Rebarbas cortam a mão e travam o aparafusamento — lixe levemente com lixa fina antes de usar.
+
+## 13.11 Projeto 11 — Caixa com tampa e dobradiça impressa (encaixe preciso)
+
+### Objetivo
+
+Imprimir uma caixa com tampa articulada por dobradiça impressa junto (*print-in-place*) e aprender o ajuste mais exigente de todos: folga, camada fina e orientação trabalhando juntos numa só peça.
+
+### Modelo sugerido
+
+Uma caixinha com tampa e dobradiça impressa, do tipo porta-joias ou caixa de peças pequenas. Busque "caixa com dobradiça" ou "box with hinge". Escolha um modelo bem avaliado, em que a tampa abre e fecha no vídeo ou nas fotos dos comentários. Evite modelos grandes para a primeira tentativa: uma caixa de 8 cm a 10 cm já ensina tudo.
+
+### Perfis escolhidos
+
+- **Impressora:** o modelo da sua Bambu Lab.
+- **Filamento:** PLA.
+- **Processo:** *Standard* (0,20 mm), com os ajustes abaixo.
+
+### Ajustes feitos (e por quê)
+
+1. **Altura de camada — 0,16 mm.** A dobradiça tem folgas de frações de milímetro: 0,16 mm dá detalhe suficiente para a junta sem demorar como 0,12 mm. Camada de 0,20 mm ou mais fecha a folga da dobradiça e a tampa não abre.
+2. **Paredes — 3.** A caixa sofre esforço ao abrir e fechar: 3 paredes dão rigidez às laterais e à tampa.
+3. **Orientação — tampa para cima, dobradiça na horizontal.** Imprima a caixa com a abertura para cima e a dobradiça na horizontal, deitada na mesa. Assim, o pino da dobradiça é impresso ao longo das camadas e não através delas — e a tampa abre no eixo certo.
+4. **Sem suporte dentro da dobradiça.** A dobradiça é desenhada para imprimir sem suporte. Se o fatiador sugerir suporte ali, confira a orientação antes de aceitar: suporte dentro da junta solda a tampa na caixa.
+5. **Velocidade normal, parede externa mais lenta.** Reduza a velocidade de parede externa para algo em torno de 70% do padrão: a dobradiça e o encaixe da tampa são detalhes finos e vibração fecha folga.
+
+### Tempo e consumo estimados
+
+- **Tempo:** em torno de 2 a 3 horas, para uma caixa de 8 cm a 10 cm.
+- **Consumo:** em torno de 50 g a 100 g de PLA.
+- **Custo de filamento:** em torno de R$ 5,00 a R$ 10,00, com PLA a cerca de R$ 100 o quilo.
+
+### O que observar no resultado
+
+- **A dobradiça:** abra e feche a tampa devagar na primeira vez. Deve abrir com um estalo leve e girar livre depois. Não abriu = folga fechada — tente água morna e movimento suave; se não abrir, reduza o fluxo em 2% a 3% e reimprima.
+- **O fechamento:** a tampa deve fechar alinhada com a caixa, sem folga visível de um lado e encostando do outro. Tampa torta = mesa desnivelada ou empenamento da base — confira o nivelamento e a limpeza da mesa.
+- **O encaixe:** se a caixa tem trava ou encaixe de pressão, teste-o várias vezes. Trava que afrouxa com o uso = paredes finas demais ou material inadequado — suba para 4 paredes na próxima.
+
+> **Dica:** este é o projeto que mais vale reimprimir. A primeira caixa ensina onde está a folga errada; a segunda, com o ajuste de fluxo ou de escala que a primeira pediu, costuma sair perfeita. Guarde as duas: a comparação mostra exatamente o que o ajuste mudou.
+
+## 13.12 Roteiro de treino — 7 dias para praticar
+
+Os onze projetos acima são o treino. Abaixo está um roteiro de 7 dias para fazê-los com calma, um conceito por dia, sem pressa. Se você só pode imprimir no fim de semana, faça dois projetos por dia e complete o roteiro em um fim de semana prolongado — a ordem importa mais que o calendário.
 
 ### Dia 1 — O fluxo completo (Projeto 1)
 
@@ -4239,7 +4464,7 @@ Escolha um modelo que você realmente quer — um organizador, um presente, uma 
 
 > **Depois dos 7 dias:** você já sabe o fluxo completo, já imprimiu peça decorativa e funcional, já usou suporte, modo espiral e multicolor, e já sabe calcular o custo de cada peça. O resto do guia — os capítulos de calibração fina, materiais avançados e solução de problemas — existe para quando você quiser ir além. Guarde as peças destes 7 dias: elas são o seu portfólio de aprendizado e a referência para comparar as próximas impressões.
 
-## 13.7 O que vem a seguir
+## 13.13 O que vem a seguir
 
 Você completou a parte prática do guia. Nos próximos capítulos, vamos aprofundar: calibração fina de fluxo e pressão avançada, materiais além do PLA e do PETG, e a solução de problemas — o que fazer quando a impressão falha no meio, quando o bico entope e quando a peça descola.
 
