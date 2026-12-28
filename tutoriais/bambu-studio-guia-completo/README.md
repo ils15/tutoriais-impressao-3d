@@ -1,6 +1,6 @@
 # Bambu Studio — Guia Completo
 
-**Status:** em produção (primeiro tutorial da série) ·
+**Status:** em produção ·
 **Versão:** Bambu Studio 02.09.02.65 · **Tamanho:** 71.366 palavras, 215 páginas, 42 imagens ·
 **Licença:** CC BY-NC-SA 4.0 (grátis, proibido o uso comercial)
 
