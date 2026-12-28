@@ -9,13 +9,15 @@ automaticamente em cada atualização.
 ## Tutoriais
 
 Cada tutorial traz telas do fatiador, exemplos de uso e passo a passo. Ordem de
-produção: Bambu Studio, OrcaSlicer, Anycubic Next Slicer, e por aí vai.
+produção: Bambu Studio, OrcaSlicer, Anycubic Next Slicer, PrusaSlicer, Cura.
 
 | Tutorial | Nível | Status |
 |---|---|---|
 | [Bambu Studio — Guia Completo](tutoriais/bambu-studio-guia-completo/) | Iniciante ao avançado | Em produção — meta 190+ páginas |
 | [OrcaSlicer — Guia Completo](tutoriais/orca-slicer/) | Iniciante ao avançado | Planejado — depois do Bambu Studio |
 | [Anycubic Next Slicer — Guia Completo](tutoriais/anycubic-next-slicer/) | Iniciante ao avançado | Planejado — depois do OrcaSlicer |
+| [PrusaSlicer — Guia Completo](tutoriais/prusa-slicer/) | Iniciante ao avançado | Planejado — depois do Anycubic Next Slicer |
+| [Cura — Guia Completo](tutoriais/cura/) | Iniciante ao avançado | Planejado — depois do PrusaSlicer |
 
 ## Como baixar
 
