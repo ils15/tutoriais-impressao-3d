@@ -149,8 +149,11 @@ end
 
 -- parágrafo que é (só) uma imagem: também fica fora do cartão —
 -- uma figura dentro de um tcolorbox quebra o LaTeX
--- ("! LaTeX Error: Not in outer par mode", run 52279581174)
+-- ("! LaTeX Error: Not in outer par mode", run 52279581174).
+-- No Pandoc, um parágrafo com só uma imagem vira bloco Figure,
+-- não Para — por isso o teste precisa cobrir os dois.
 local function is_image_para(b)
+  if b.t == "Figure" then return true end
   if b.t ~= "Para" then return false end
   for _, el in ipairs(b.content) do
     if el.t == "Image" then return true end
