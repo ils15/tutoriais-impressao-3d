@@ -5240,4 +5240,167 @@ Mude um parâmetro por vez e imprima uma peça de teste antes de mudar o próxim
 
 ---
 
+# Apêndice B — Glossário
+
+Os termos do Capítulo 1.13, ampliados, mais os termos que aparecem ao longo do guia. Em ordem alfabética.
+
+**Aceleração (acceleration):** a taxa com que o bico ganha velocidade, medida em mm/s². Aceleração alta imprime mais rápido, mas vibra mais (Capítulo 7).
+
+**Adesão (adhesion):** a força com que a primeira camada gruda na mesa. Sem adesão, a peça solta e vira "espaguete" (Capítulos 1 e 11).
+
+**AMS (Automatic Material System):** o sistema da Bambu Lab que troca filamentos automaticamente durante a impressão, com até 4 rolos por unidade (Capítulo 10).
+
+**Brim:** a aba fina ao redor da base da peça, que aumenta a área de contato com a mesa e evita o descolamento. É removida depois da impressão (Capítulo 4).
+
+**Bridge (ponte):** o trecho de filamento impresso no ar entre dois apoios. Pontes curtas saem bem; pontes longas precisam de suporte (Capítulo 6).
+
+**Camada (layer):** cada fatia horizontal do modelo. A altura de camada define o detalhe e o tempo de impressão (Capítulo 4).
+
+**Costura (seam):** a marca vertical onde cada camada começa e termina. Pode ser escondida num canto ou pintada (Capítulo 9).
+
+**Elephant foot (pé de elefante):** a base da peça alargada, porque a primeira camada é esmagada contra a mesa. Corrige-se com *Elephant foot compensation* (Capítulo 4).
+
+**Fatiar (slice):** transformar o modelo 3D em camadas e gerar o G-code que a impressora executa (Capítulo 1).
+
+**Filamento (filament):** o plástico em fio que alimenta a impressora. PLA, PETG, ABS, ASA e TPU são os mais comuns (Capítulo 3).
+
+**Flow ratio:** o multiplicador de extrusão do filamento. 1,0 é o fluxo nominal; menos que isso subextrui, mais que isso sobreextrui (Capítulo 8).
+
+**Fuzzy skin:** a textura áspera aplicada na superfície da peça, imitando grip ou lixa (Capítulo 9).
+
+**G-code:** a linguagem de comandos que a impressora executa (mover, extrudar, aquecer). O fatiador gera o G-code a partir do modelo (Capítulo 1).
+
+**Infill (preenchimento):** o miolo da peça, entre as paredes. A densidade (15%, por padrão) define peso e resistência (Capítulo 5).
+
+**Ironing:** o alisamento do topo com o bico quente, que deixa a superfície lisa (Capítulo 9).
+
+**Jerk:** a variação instantânea de velocidade nas mudanças de direção. Jerk alto é rápido e vibra; jerk baixo é lento e suave (Capítulo 7).
+
+**Overhang (balanço):** a parte do modelo que fica suspensa no ar, sem apoio embaixo. Balanços acima de 45° precisam de suporte (Capítulo 6).
+
+**Paredes (walls):** o contorno da peça, em voltas de filamento. São a principal fonte de resistência (Capítulos 4 e 5).
+
+**Perfil (preset):** um conjunto de configurações — de impressora, de filamento ou de processo. Os três perfis se combinam em cada impressão (Capítulo 3).
+
+**Primeira camada (initial layer):** a camada em contato com a mesa. Dela depende a aderência de toda a peça (Capítulo 4).
+
+**Prime tower (torre de purga):** a torre impressa ao lado da peça em impressões multicolor, onde o bico purga o filamento da cor anterior (Capítulo 10).
+
+**Pressure advance (flow dynamics):** a compensação do atraso de pressão no bico, que evita o excesso de plástico nos cantos (Capítulo 8).
+
+**Processo (process):** o perfil que define altura de camada, velocidades, suportes e preenchimento (Capítulo 3).
+
+**Raft (jangada):** a base grossa impressa sob a peça, para aderência em peças que tombam ou empenam (Capítulo 4).
+
+**Retração (retraction):** o recuo do filamento antes de cada deslocamento, para não deixar fios — o *stringing* (Capítulo 8).
+
+**Skirt (saia):** a linha fina ao redor da peça na primeira camada, usada para purgar o bico antes de começar a peça (Capítulo 4).
+
+**Spiral vase (vaso espiral):** o modo que imprime a peça em espiral contínua, com uma só parede e sem costura (Capítulo 13).
+
+**STL / 3MF:** formatos de modelo 3D. O 3MF guarda mais informações (cores, vários objetos, configurações); o STL, só a geometria (Capítulo 1).
+
+**Stringing:** os fios finos de plástico entre partes da peça, causados por retração insuficiente ou filamento úmido (Capítulos 8 e 11).
+
+**Suporte (support):** a estrutura temporária que sustenta balanços e pontes durante a impressão, removida depois (Capítulo 6).
+
+**Topo e base (top / bottom layers):** as camadas sólidas que fecham a peça por cima e por baixo (Capítulo 4).
+
+**Warping:** o empenamento da peça — os cantos da base sobem e descolam da mesa, por contração do plástico ao esfriar (Capítulo 11).
+
+**Z-hop:** a elevação do bico durante os deslocamentos, para não raspar na peça já impressa (Capítulo 8).
+
+---
+
+# Apêndice C — Menus e atalhos
+
+## Atalhos de teclado
+
+Os mesmos do Capítulo 2.10, reunidos aqui para consulta rápida. No macOS, *Cmd* substitui o *Ctrl* na maioria dos casos.
+
+| Atalho | O que faz |
+|---|---|
+| *Ctrl + Z* | Desfazer a última ação |
+| *Ctrl + Y* (ou *Ctrl + Shift + Z*) | Refazer a ação desfeita |
+| *Ctrl + A* | Selecionar todos os objetos da placa |
+| *Delete* (ou *Backspace*) | Excluir o objeto selecionado |
+| *Ctrl + D* | Duplicar (clonar) o objeto selecionado |
+| *Ctrl + S* | Salvar o projeto |
+| *Ctrl + O* | Abrir um projeto ou modelo |
+| *Ctrl + R* | Fatiar (em algumas versões, é o atalho de *Slice*) |
+| *Setas do teclado* | Mover o objeto selecionado em passos pequenos |
+| *Shift + setas* | Mover o objeto em passos maiores |
+| *Espaço* | Alternar entre as ferramentas de manipulação, em algumas versões |
+| *F* | Centralizar a vista na seleção |
+| *1, 2, 3...* | Trocar a vista (frontal, superior, lateral), em algumas versões |
+
+> **Atenção:** os atalhos podem variar um pouco entre versões do programa e entre Windows, macOS e Linux. Se um atalho não funcionar, confira o menu correspondente — o atalho certo aparece ao lado do nome do comando.
+
+## Menu File
+
+| Item | O que faz |
+|---|---|
+| New Project | Criar um projeto vazio |
+| Open | Abrir um projeto (.3mf) ou modelo |
+| Save Project (Ctrl + S) | Salvar o projeto atual |
+| Save Project As | Salvar o projeto com outro nome |
+| Import | Importar modelo, G-code ou configuração |
+| Export G-code | Exportar o G-code da impressão fatiada |
+| Export Config Bundle | Exportar os perfis personalizados (backup) |
+| Preferences (Ctrl + P) | Preferências do programa |
+
+## Menu Edit
+
+| Item | O que faz |
+|---|---|
+| Undo / Redo | Desfazer / refazer a última ação |
+| Copy / Paste | Copiar / colar o objeto selecionado |
+| Delete | Apagar o objeto selecionado |
+| Select all | Selecionar todos os objetos da mesa |
+| Fix model | Reparar a malha do modelo selecionado |
+
+## Menu View
+
+| Item | O que faz |
+|---|---|
+| Top / Front / Side | Vistas ortográficas da mesa |
+| Isometric | Vista isométrica |
+| Zoom in / out | Aproximar / afastar a vista |
+| Show / hide grid | Mostrar ou esconder a grade da mesa |
+
+## Menu Calibration
+
+O menu de calibração do Bambu Studio, na barra superior da aba *Prepare*. Cada item imprime um padrão de teste e pede para você escolher o melhor resultado.
+
+| Item | O que faz |
+|---|---|
+| Flow rate | Calibração de fluxo: padrões com fluxos diferentes (por exemplo, de 0,90 a 1,10) para escolher o mais uniforme |
+| Flow dynamics | Calibração de pressure advance: padrões com valores de K diferentes para corrigir cantos inchados e falhas no início da linha |
+
+## Menu da barra de camadas (Preview, botão direito)
+
+Na aba *Preview*, clique com o botão direito sobre a barra vertical de camadas para abrir este menu.
+
+| Item | O que faz |
+|---|---|
+| Add pause | Pausar a impressão naquela camada (para trocar filamento ou inserir um objeto) |
+| Add custom G-code | Inserir G-code naquela camada |
+| Change filament | Trocar o filamento a partir daquela camada |
+
+## Abas do editor de filamento
+
+Ao editar um perfil de filamento, estas são as abas que aparecem.
+
+| Aba | Contém |
+|---|---|
+| Filament | Tipo, fabricante, densidade, preço, temperaturas |
+| Cooling | Ventilador, tempo mínimo por camada |
+| Setting Overrides | Exceções do filamento sobre o processo |
+| Advanced | Flow ratio, pressure advance, retração, Z-hop |
+| Multimaterial | Volumes de purga e troca de filamento |
+| Dependencies | Perfis de impressora dependentes |
+| Notes | Anotações livres sobre o rolo |
+
+---
+
 *Grátis — CC BY-NC-SA 4.0 — impressao3dbr.com.br*
