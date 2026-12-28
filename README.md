@@ -23,6 +23,21 @@ Lychee Slicer, CHITUBOX, Anycubic Photon Workshop (os três últimos são de res
 | [CHITUBOX — Guia Completo](tutoriais/chitubox/) | Iniciante ao avançado | Planejado — depois do Lychee Slicer (resina) |
 | [Anycubic Photon Workshop — Guia Completo](tutoriais/photon-workshop/) | Iniciante ao avançado | Planejado — depois do CHITUBOX (resina) |
 
+## Identidade visual — a mesma em todos os tutoriais
+
+Regra permanente (Igor, 28/12/2026): todos os tutoriais usam SEMPRE a mesma
+identidade visual do Impressão 3D Brasil — a do guia do Bambu Studio. Nunca
+inventar outra identidade nem variar por guia.
+
+- Paleta (tokens oficiais): navy `#101D40`, vermelho `#DC2626`, verde dica
+  `#087A2B`, âmbar atenção `#92400E`, azul exemplo `#1D4ED8`.
+- Ícones Font Awesome 5; caixas Dica/Atenção/Exemplo; fichas como cartões;
+  fonte Inter (+ JetBrains Mono para código).
+- Referência: `tutoriais/bambu-studio-guia-completo/header.tex` e
+  `tutoriais/bambu-studio-guia-completo/guia-filtro.lua` — copie esses arquivos
+  para o novo tutorial e adapte só o nome do fatiador. Não mude cores, ícones
+  nem o formato das caixas.
+
 ## Como baixar
 
 - **PDF:** na página de [Releases](../../releases/latest) (baixe sempre a versão
