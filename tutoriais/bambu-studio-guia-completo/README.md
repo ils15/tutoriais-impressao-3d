@@ -1,7 +1,7 @@
 # Bambu Studio — Guia Completo
 
 **Status:** em produção (primeiro tutorial da série) ·
-**Versão:** Bambu Studio 02.09.02.65 · **Tamanho:** 62.096 palavras, 186 páginas, 40 imagens ·
+**Versão:** Bambu Studio 02.09.02.65 · **Tamanho:** 71.366 palavras, 215 páginas, 42 imagens ·
 **Licença:** CC BY-NC-SA 4.0 (grátis, proibido o uso comercial)
 
 Guia original e gratuito do Bambu Studio, do primeiro contato com o fatiador
