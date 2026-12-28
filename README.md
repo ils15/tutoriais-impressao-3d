@@ -23,39 +23,6 @@ Lychee Slicer, CHITUBOX, Anycubic Photon Workshop (os três últimos são de res
 | [CHITUBOX — Guia Completo](tutoriais/chitubox/) | Iniciante ao avançado | Planejado — depois do Lychee Slicer (resina) |
 | [Anycubic Photon Workshop — Guia Completo](tutoriais/photon-workshop/) | Iniciante ao avançado | Planejado — depois do CHITUBOX (resina) |
 
-## Identidade visual — a mesma em todos os tutoriais
-
-Regra permanente (Igor, 28/12/2026): todos os tutoriais usam SEMPRE a mesma
-identidade visual do Impressão 3D Brasil — a do guia do Bambu Studio. Nunca
-inventar outra identidade nem variar por guia.
-
-- Paleta (tokens oficiais): navy `#101D40`, vermelho `#DC2626`, verde dica
-  `#087A2B`, âmbar atenção `#92400E`, azul exemplo `#1D4ED8`.
-- Ícones Font Awesome 5; caixas Dica/Atenção/Exemplo; fichas como cartões;
-  fonte Inter (+ JetBrains Mono para código).
-- Logotipo oficial (canônico, Igor 28/12 ~10:51, FINAL): `logo-3d-br.png` —
-  marca da impressora (quadro com faixa inferior) com pílula azul e "BR" em
-  branco no canto superior direito DENTRO do quadro, SEM etiqueta de cupom e
-  SEM balão de conversa. Arquivo em `~/workspace/tutoriais/identidade/logo-3d-br.png`
-  (PNG de verdade, 1024x1024). Histórico (não usar): `logo-3d-ofertas.png`
-  (etiqueta de %, descartada e removida do repo), `logo-3d.png` (sem BR,
-  intermediário), a versão com "BR" abaixo da marca (descartada 28/12 ~10:50),
-  a variante do balão com BR (só referência) e `logo-3d-ofertas-br.png`
-  (cupom + BR, só referência). `logo-3d-tag.png` e `logo-3d-chat.png` seguem
-  guardadas. Nunca inventar logo. A capa de cada guia usa `logo-3d-br.png`
-  copiado para `imagens/` do tutorial.
-- ATENÇÃO (build): o pandoc só reescreve os caminhos das imagens do
-  markdown; imagens no `header.tex` NÃO são reescritas — o caminho do logo
-  na capa tem que ser relativo à RAIZ do repo (ex.:
-  `tutoriais/bambu-studio-guia-completo/imagens/logo-3d-br.png`) e com `\par`
-  depois do `\includegraphics`, senão o título fica na mesma linha do logo.
-  Um caminho `imagens/...` no header quebra o build ("Unable to load
-  picture").
-- Referência: `tutoriais/bambu-studio-guia-completo/header.tex` e
-  `tutoriais/bambu-studio-guia-completo/guia-filtro.lua` — copie esses arquivos
-  para o novo tutorial e adapte só o nome do fatiador. Não mude cores, ícones
-  nem o formato das caixas.
-
 ## Como baixar
 
 - **PDF:** na página de [Releases](../../releases/latest) (baixe sempre a versão
