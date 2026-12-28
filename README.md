@@ -33,6 +33,13 @@ inventar outra identidade nem variar por guia.
   `#087A2B`, âmbar atenção `#92400E`, azul exemplo `#1D4ED8`.
 - Ícones Font Awesome 5; caixas Dica/Atenção/Exemplo; fichas como cartões;
   fonte Inter (+ JetBrains Mono para código).
+- Logotipos oficiais: os arquivos em `~/workspace/tutoriais/identidade/` —
+  `logo-3d-ofertas.png` (marca 3D com etiqueta de % — usar na capa dos guias),
+  `logo-3d-tag.png` (etiqueta em contorno), `logo-3d-chat.png` (marca em balão
+  de conversa). Atenção: são JPEG por dentro apesar da extensão `.png` —
+  converter para `.jpg` de verdade antes de usar no build. Nunca inventar
+  logo; a capa do Bambu (e de todos os guias) usa `logo-3d-ofertas.jpg` em
+  `imagens/`.
 - Referência: `tutoriais/bambu-studio-guia-completo/header.tex` e
   `tutoriais/bambu-studio-guia-completo/guia-filtro.lua` — copie esses arquivos
   para o novo tutorial e adapte só o nome do fatiador. Não mude cores, ícones
