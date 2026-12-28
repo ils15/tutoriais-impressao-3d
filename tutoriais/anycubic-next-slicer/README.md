@@ -1,6 +1,6 @@
 # Anycubic Next Slicer — Guia Completo
 
-**Status:** planejado (terceiro tutorial da série, depois do OrcaSlicer) ·
+**Status:** em produção ·
 **Licença:** CC BY-NC-SA 4.0 (grátis, proibido o uso comercial)
 
 Guia original e gratuito do Anycubic Next Slicer, com telas do fatiador,
