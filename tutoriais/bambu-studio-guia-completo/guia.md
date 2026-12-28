@@ -630,3 +630,579 @@ Se você leu este capítulo com atenção (melhor ainda, com o programa aberto a
 - **Ajustar as preferências uma vez** — idioma, unidade, modo simples/avançado — e organizar o espaço de trabalho num fluxo fixo.
 
 No próximo capítulo, vamos abrir a caixa-preta dos três perfis: impressora, filamento e processo — o que cada um controla, como eles se combinam, quando criar um perfil próprio e como guardar seus filamentos com marca, cor e preço, para o programa estimar até o custo de cada impressão.
+
+---
+
+# Capítulo 3 — Impressora, perfis e filamento: o que cada perfil controla
+
+Toda impressão combina três perfis: **impressora**, **filamento** e **processo**. Entender o que cada um controla é o que separa quem só aperta *Print* de quem resolve o problema quando a peça sai errada.
+
+> **Uma nota sobre os nomes:** os nomes de menus, botões e abas aparecem aqui em inglês, como vêm no Bambu Studio (por exemplo, *Printer*, *Filament*, *Process*, *Save*). Dependendo do idioma configurado, eles podem aparecer traduzidos para o português. O lugar e a função são os mesmos; só muda o rótulo.
+
+## 3.1 Os três perfis e como eles se combinam
+
+Toda vez que você fatia, o Bambu Studio combina três conjuntos de configurações:
+
+1. **Perfil de impressora** (*Printer*): o que a máquina é — tamanho da mesa, bico, limites de temperatura e velocidade.
+2. **Perfil de filamento** (*Filament*): o que o material precisa — temperaturas, resfriamento, retração e fluxo.
+3. **Perfil de processo** (*Process*): como a peça será construída — altura de camada, velocidades, paredes, preenchimento e suportes.
+
+### A ordem de decisão
+
+Escolha sempre nesta ordem: **1. impressora** (ela define mesa, bico e limites); **2. filamento** (o material carregado na máquina — o perfil precisa corresponder ao rolo real); **3. processo** (qualidade e velocidade para esta peça: camada fina para uma peça decorativa, camada grossa para um protótipo rápido).
+
+### Onde os perfis aparecem
+
+Os três perfis ficam nos seletores da lateral esquerda da aba *Prepare*, empilhados nessa mesma ordem: impressora em cima, filamento no meio, processo embaixo. Ao lado de cada um há um botão de edição (ícone de engrenagem ou de lápis) que abre as configurações completas daquele perfil — é por ali que se criam perfis próprios (seção 3.5).
+
+> **O erro mais comum de iniciante:** fatiar com o filamento errado selecionado. O programa não sabe o que está carregado na impressora — só sabe o que você selecionou. Antes de cada impressão, confira: o filamento do seletor é o mesmo que está no rolo? Se não for, troque o seletor ou troque o rolo.
+
+**Exemplo — cubo de 25 mm em PLA:** *Printer* = sua impressora (por exemplo, P1S); *Filament* = o PLA do rolo (por exemplo, *Generic PLA*); *Process* = *0.20mm Standard*. Fatie, confira a prévia e imprima.
+
+## 3.2 O perfil de impressora: o que a máquina é
+
+O perfil de impressora descreve a sua máquina para o fatiador. Ele é criado quando você adiciona a impressora (Capítulo 1, seção 1.4). Na maioria dos casos, você nunca precisa editá-lo.
+
+### Área de impressão e altura máxima
+
+O perfil define o tamanho da mesa (por exemplo, em torno de 250 × 250 mm numa X1 ou P1, ou 180 × 180 mm numa A1 mini) e a altura máxima. É por isso que a mesa virtual tem o tamanho certo e que o programa avisa quando o modelo não cabe.
+
+### O bico (nozzle)
+
+O perfil registra o diâmetro do bico instalado — **0,4 mm** na maioria das máquinas. Também existem bicos de 0,2 mm (detalhes finos), 0,6 mm e 0,8 mm (impressões rápidas e peças grandes). O diâmetro do bico limita a altura de camada máxima (em geral, até cerca de 75–80% do diâmetro do bico) e a largura mínima das paredes.
+
+**Troque o bico no perfil sempre que trocar o bico na máquina.** Fatiar para 0,4 mm com um bico de 0,6 mm instalado (ou o contrário) bagunça todas as medidas: altura de camada, largura de linha e quantidade de filamento saem erradas.
+
+### Retração da máquina e limites
+
+Algumas características de retração e de movimento pertencem à máquina, não ao filamento — por exemplo, a capacidade do extrusor e os limites de aceleração. O fatiador não deixa o processo pedir mais do que a máquina consegue entregar. Na prática, você raramente mexe nesses valores.
+
+### Outras informações do perfil de impressora
+
+O perfil também guarda: se a impressora tem AMS e quantas unidades, o tipo de mesa, a presença de câmera e de sensores, e os comandos de início e fim de impressão (o G-code personalizado — aquece a mesa, faz o nivelamento e limpa o bico antes de começar). **Não edite o G-code de início e fim sem saber exatamente o que cada linha faz.** Nos perfis da Bambu Lab, ele já vem certo.
+
+## 3.3 O perfil de filamento: o que o material precisa
+
+O perfil de filamento diz o que o material precisa para imprimir bem. Cada material — PLA, PETG, ABS, ASA, TPU — tem seu próprio perfil, e dentro de cada material há variações por marca. É o perfil que você mais vai trocar no dia a dia, porque ele muda a cada rolo.
+
+### Temperaturas: bico e mesa
+
+Os dois valores mais importantes são as temperaturas. Cada marca tem sua faixa ideal — o rótulo do rolo geralmente informa, e o perfil padrão já vem dentro dela.
+
+| Material | Bico | Mesa |
+|---|---|---|
+| PLA | 200–220 °C | 55–60 °C |
+| PETG | 230–250 °C | 70–80 °C |
+| ABS / ASA | 240–260 °C | 90–100 °C ou mais |
+| TPU | 210–230 °C | — |
+
+Mesa fria demais é uma das causas mais comuns de peça que descola. A primeira camada pode ser um pouco mais quente que as outras — gruda melhor na mesa.
+
+> **Nunca invente uma temperatura fora da faixa do fabricante.** Se o rótulo do rolo diz 200–220 °C e você imprimir a 260 °C, o material degrada, solta fumaça e pode entupir o bico. Se imprimir a 180 °C, o filamento não funde direito e a peça fica fraca. A faixa do rótulo é o ponto de partida; o ajuste fino vem da calibração (Capítulo 8).
+
+**Exemplo — PLA com rótulo de 200–220 °C:** comece com bico a 210 °C e mesa a 60 °C. Com *stringing* (fiozinhos), baixe o bico para 205 °C e teste de novo. Com camadas que não grudam, suba para 215 °C. Um ajuste por vez, uma peça de teste por ajuste.
+
+### Resfriamento (cooling)
+
+O perfil de filamento define quanto o ventilador da peça trabalha — e quando. O PLA gosta de bastante resfriamento (o ventilador em torno de 80–100% depois das primeiras camadas): ele solidifica rápido, e o resfriamento melhora os detalhes e as pontes. O ABS e o ASA preferem pouco resfriamento (em torno de 0–30%): resfriar rápido demais faz a peça contrair e empenar. O PETG fica no meio do caminho. As primeiras camadas quase sempre vão sem ventilador, para a peça grudar bem na mesa — o ventilador só entra depois da terceira ou quarta camada.
+
+### Retração (retraction)
+
+A retração é o extrusor puxando o filamento para trás quando o bico viaja de um ponto a outro sem imprimir — é ela que evita aqueles fiozinhos de plástico (*stringing*) entre as partes da peça. O perfil de filamento define a distância e a velocidade da retração:
+
+- **Extrusão direta** (como as Bambu Lab): retração curta — em torno de 0,5–1,5 mm.
+- **Bowden** (tubo longo entre o extrusor e o bico): retração bem maior — em torno de 4–6 mm.
+- **TPU** (flexível): retração menor e mais lenta, para não engasgar no extrusor.
+
+Se a sua peça sai cheia de fiozinhos, a retração é o primeiro lugar a olhar — mas não o único: temperatura alta demais também causa *stringing*, porque o material fica fluido demais.
+
+### Fluxo (flow ratio) e velocidade volumétrica máxima
+
+- **Fluxo (*flow ratio*):** o multiplicador da quantidade de filamento extrudado. O padrão fica em torno de 1,0 (ou 0,95–1,05, conforme o material). Se as paredes saem com falhas ou com excesso de material, o fluxo é um dos culpados — e a calibração de fluxo do Capítulo 1, seção 1.5, existe para ajustar exatamente isso, rolo por rolo.
+- **Velocidade volumétrica máxima:** o quanto de filamento (em mm³ por segundo) o material consegue fundir sem falhar. O PLA comum fica em torno de 15–20 mm³/s; filamentos de alta velocidade chegam a 25–30 mm³/s ou mais. Se o processo pede mais do que o filamento entrega, a extrusão falha no meio da peça. É por isso que trocar de marca de PLA pode mudar o resultado mesmo com o mesmo perfil de processo: o limite está no filamento, não no processo.
+
+## 3.4 O perfil de processo: todo o resto
+
+O perfil de processo — chamado simplesmente de *Process* no programa — é o maior dos três: ele define como a peça será construída, camada por camada. É também o perfil que você mais vai ajustar, porque ele muda conforme a peça: uma miniatura pede camada fina, um protótipo pede rapidez, uma peça funcional pede paredes grossas.
+
+### Altura de camada (layer height)
+
+É o parâmetro mais famoso do fatiamento: a espessura de cada camada. Os perfis padrão da Bambu Lab oferecem, em geral, quatro alturas para o bico de 0,4 mm:
+
+- **0,08 mm (*Fine*):** detalhe máximo, tempo máximo — miniaturas e peças decorativas com muito detalhe.
+- **0,12 mm (*Extra Fine* ou *High Quality*):** muito detalhe, ainda lento — peças que serão vistas de perto.
+- **0,20 mm (*Standard*):** o equilíbrio, bom para quase tudo — é o ponto de partida recomendado neste guia.
+- **0,28 mm (*Draft* ou *Fast*):** rápido, com camadas visíveis — protótipos e peças funcionais onde o acabamento não importa.
+
+Quanto menor a camada, mais lisa a peça e mais tempo a impressão: uma peça com 0,08 mm leva cerca de duas vezes e meia o tempo da mesma peça com 0,20 mm.
+
+### Velocidades
+
+O perfil de processo define a velocidade de cada tipo de movimento: paredes externas, paredes internas, preenchimento, suportes, primeira camada, viagens. A parede externa é a mais lenta — é ela que define o acabamento visível — e o preenchimento é o mais rápido. As velocidades padrão ficam em torno de 100–300 mm/s nas Bambu Lab. Mas velocidade no papel não é velocidade real: o limite prático é a velocidade volumétrica do filamento (seção 3.3). Se o filamento não funde rápido o bastante, o bico pode se mover a 300 mm/s que a extrusão não acompanha.
+
+### Paredes, topo, base e preenchimento (strength)
+
+O grupo de resistência define a estrutura da peça:
+
+- **Paredes (*walls*):** quantas linhas formam a casca. Duas ou três resolvem a maioria dos casos; peças funcionais que sofrem esforço pedem quatro ou mais. Mais paredes = peça mais forte e mais lenta.
+- **Topo e base (*top/bottom layers*):** quantas camadas fecham a peça em cima e embaixo. Poucas camadas de topo deixam o preenchimento aparecer na superfície — o famoso "teto furado".
+- **Preenchimento (*infill*):** a estrutura interna, em porcentagem e em padrão. 15–20% com *gyroid* ou *grid* resolve quase tudo; 100% só faz sentido em peças pequenas que precisam de peso ou de resistência máxima. O padrão importa: o *gyroid* é forte em todas as direções, o *grid* é rápido, o *honeycomb* é bonito mas lento.
+
+### Suportes (support)
+
+O perfil de processo define se há suporte, de que tipo e com quais ajustes — assunto do Capítulo 6. O processo guarda: suporte ligado ou desligado, o tipo (*normal* ou *tree*, em árvore), o ângulo a partir do qual o suporte aparece (em geral, em torno de 30–45°) e a distância entre o suporte e a peça.
+
+### Costura, primeira camada e o resto
+
+O processo ainda guarda dezenas de outros ajustes: a posição da costura (*seam*), a altura e a velocidade da primeira camada, a ordem das paredes e do preenchimento, a compensação de retração, o *ironing* (alisamento da camada superior) e por aí vai (o Apêndice A explica cada um). O importante é o princípio: **o processo é onde mora o "como" da impressão**.
+
+![Painel de configurações do processo, com as abas Quality, Strength, Speed, Support e Others](imagens/cap-03-01.png)
+
+## 3.5 Como criar, duplicar, renomear e exportar/importar perfis
+
+Os perfis padrão já resolvem a maioria das impressões. Mas chega uma hora em que você quer guardar um ajuste que funcionou — uma altura de camada diferente, uma velocidade menor, um suporte que finalmente saiu certo.
+
+### Criar um perfil a partir de um existente
+
+O jeito certo é **duplicar um perfil que já funciona** e ajustar a cópia — nunca editar o perfil padrão diretamente:
+
+1. No seletor do perfil, clique no botão de edição ao lado do nome.
+2. Procure a opção de duplicar ou salvar como novo (*Duplicate* ou *Save as New*).
+3. Dê um nome claro ao novo perfil (veja abaixo).
+4. Ajuste os parâmetros que quiser e clique em *Save*.
+
+O perfil original continua intacto: se o novo der errado, volte ao original e tente de novo.
+
+### Duplicar, renomear e excluir
+
+- **Duplicar (*Duplicate*):** cópia exata do perfil, com outro nome. É o ponto de partida para qualquer perfil próprio.
+- **Renomear (*Rename*):** muda o nome de um perfil que você criou. Perfis padrão e do sistema geralmente não podem ser renomeados.
+- **Excluir (*Delete*):** apaga um perfil que você criou. Perfis do sistema não podem ser apagados. Antes de excluir, confira se nenhum projeto depende dele — um projeto salvo com um perfil excluído perde as configurações e volta para o padrão.
+
+### Como dar bons nomes aos perfis
+
+Um nome bom diz o que o perfil é e para que serve, sem precisar abrir:
+
+- **Filamento:** marca + material + cor — "PLA Preto — Marca X". Se dois rolos da mesma marca e cor se comportam diferente, acrescente o lote: "PLA Preto — Marca X — lote 2".
+- **Processo:** qualidade + uso — "0.12mm — Miniaturas", "0.20mm — Peças funcionais", "0.28mm — Protótipos rápidos".
+- **Impressora:** modelo + bico + particularidade — "P1S — bico 0.6mm", "A1 mini — sem AMS".
+
+Evite "teste 1" ou "final-final-2": daqui a um mês, você não vai lembrar o que cada um era.
+
+### Exportar e importar perfis
+
+Na janela de edição do perfil, use *Export* para gerar um arquivo com todas as configurações, e *Import* para trazer um arquivo de volta. Serve para trocar de computador, mandar um perfil para um amigo e, principalmente, como backup: exporte seus perfis próprios de vez em quando e guarde numa pasta segura.
+
+> **Cuidado com perfis baixados da internet.** Um perfil que funciona na impressora de outra pessoa pode não funcionar na sua. Use como ponto de partida, nunca como verdade absoluta: importe, confira os valores principais (temperaturas, velocidades, retração) e faça uma peça de teste antes de confiar.
+
+## 3.6 Perfis genéricos vs. perfis da Bambu
+
+### Perfis da Bambu Lab
+
+São os perfis feitos pela Bambu Lab para as suas impressoras e para os filamentos da sua marca (e de marcas parceiras): temperaturas testadas, retrações calibradas, velocidades compatíveis com a máquina, G-code de início e fim correto. Com impressora Bambu e filamento Bambu, são o melhor ponto de partida. Eles também são atualizados junto com o programa: quando sai uma versão nova do Bambu Studio, novos perfis de filamento chegam junto.
+
+### Perfis genéricos
+
+São os perfis para materiais e impressoras sem perfil específico — por exemplo, "Generic PLA", "Generic PETG" ou o perfil genérico de uma impressora de outra marca. Trazem valores médios, seguros para a maioria dos casos, mas não otimizados para nenhum rolo específico. Use o genérico quando: comprou um filamento de uma marca sem perfil próprio; usa uma impressora de outra marca; está testando um material novo. A partir do genérico, você calibra e cria o seu próprio perfil.
+
+### Perfis de terceiros e da comunidade
+
+Além dos perfis da Bambu e dos genéricos, há perfis criados por fabricantes de filamento e pela comunidade (fóruns, grupos e repositórios). Perfis oficiais de fabricantes valem a pena testar, porque o fabricante conhece o material. Perfis da comunidade variam em qualidade: use-os como referência, confira os valores e teste antes de confiar.
+
+## 3.7 Quando criar um perfil próprio e quando usar o padrão
+
+### Use o padrão quando...
+
+- Você está começando e ainda não sabe o que cada parâmetro faz.
+- O material é da Bambu Lab (ou tem perfil oficial) e a peça é comum.
+- Você está imprimindo um modelo da MakerWorld com o perfil sugerido pelo autor.
+- A impressão anterior com o mesmo perfil saiu boa e nada mudou.
+
+O perfil padrão foi testado em milhares de impressões. A maioria dos problemas de iniciante não está no perfil, e sim na mesa suja, no nivelamento, no filamento úmido ou na orientação da peça.
+
+### Crie um perfil próprio quando...
+
+- **Um ajuste funcionou e você quer repeti-lo.** Baixou a temperatura em 5 °C e o *stringing* sumiu? Salve num perfil com o nome do filamento.
+- **Um material se comporta diferente do padrão.** Um PLA que pede mais temperatura, um PETG que só imprime bem com menos resfriamento, um TPU que engasga com a retração padrão.
+- **Uma peça pede uma combinação fixa.** Miniaturas sempre em 0,12 mm com paredes extras, protótipos sempre em 0,28 mm com preenchimento baixo, peças funcionais sempre com quatro paredes.
+- **Você calibrou o filamento.** Depois da calibração de fluxo e de pressão avançada (Capítulo 8), guarde os valores calibrados no perfil daquele rolo.
+
+### A regra dos pequenos passos
+
+Mude **uma coisa de cada vez** e teste. Se você mudar temperatura, velocidade, retração e preenchimento ao mesmo tempo, não vai saber o que fez a diferença. Um ajuste por vez, uma peça de teste por ajuste, e anote o que mudou — no nome do perfil, nas notas do projeto ou num caderno.
+
+**Exemplo — guardar um ajuste que funcionou:** seu PLA preto sai com fiozinhos a 210 °C. Baixe para 205 °C, imprima um cubo de 25 mm e confira: sem fiozinhos? Duplique o perfil (*Duplicate*), nomeie "PLA Preto — Marca X — 205C", ajuste só o bico para 205 °C e clique em *Save*.
+
+## 3.8 Como salvar filamentos personalizados: marca, cor e preço
+
+O Bambu Studio permite criar filamentos personalizados na lista de filamentos — vale a pena para cada rolo que você usa com frequência. Não é só organização: o programa usa essas informações para estimar o custo de cada impressão.
+
+### Criando um filamento personalizado
+
+Na área de filamentos (na aba *Prepare*, abaixo dos seletores, ou no gerenciador de filamentos), procure *Add Custom Filament* (ou similar). O formulário pede: **material** (PLA, PETG, ABS, ASA, TPU ou outro); **marca (*brand*)**; **cor** (a exata, ou a mais próxima — ela aparece na prévia e na lista, e permite imprimir em várias cores com o AMS); **diâmetro** (1,75 mm é o padrão; confira no rótulo); **preço por kg** (quanto custou o rolo, dividido pelo peso).
+
+Depois de criar, o programa pergunta de qual perfil existente você quer partir — escolha o genérico do mesmo material (por exemplo, *Generic PLA* para um PLA novo). Ajuste as temperaturas conforme o rótulo do rolo e os seus testes, e salve.
+
+### O preço por kg e a estimativa de custo
+
+Com o preço por kg preenchido, o Bambu Studio mostra, na prévia de cada impressão, o custo estimado de filamento daquela peça. É uma estimativa — não inclui energia elétrica, desgaste da máquina nem o seu tempo — mas já resolve as perguntas mais comuns: quanto custa imprimir este chaveiro? Vale a pena imprimir esta peça em 100% de preenchimento? Atualize o valor quando comprar um novo rolo da mesma marca. Se você vende peças impressas, a estimativa de custo é o ponto de partida do preço de venda — some a ela a energia, o tempo e a sua margem.
+
+### Organizando a lista de filamentos
+
+- **Um registro por rolo (ou por marca + cor):** não crie dez registros iguais para dez rolos idênticos — um por combinação marca + material + cor basta.
+- **Exclua os que você não usa mais:** só poluem a lista e aumentam o risco de escolher o errado.
+- **Sincronize com o AMS:** confira no programa qual rolo está em cada posição.
+
+## 3.9 Sincronização de perfis e o que acontece ao trocar de impressora
+
+### Onde os perfis ficam guardados
+
+Os perfis que você cria ficam guardados no seu computador — e, se você usa conta Bambu, parte deles também é sincronizada pela nuvem:
+
+- **No mesmo computador,** seus perfis estão sempre lá, mesmo que você feche e reabra o programa.
+- **Em outro computador,** com a mesma conta Bambu logada, os perfis sincronizados aparecem — mas nem tudo sincroniza: perfis muito personalizados e filamentos criados localmente podem ficar só na máquina onde foram criados (por isso o backup por exportação da seção 3.5 continua valendo).
+- **No modo LAN (sem conta),** não há sincronização pela nuvem: os perfis vivem só no computador. Trocar de máquina sem exportar é perder os perfis.
+
+> **Faça backup dos seus perfis.** Exporte os perfis próprios de vez em quando e guarde os arquivos numa pasta de backup (ou na nuvem, num serviço de arquivos comum). É um arquivo pequeno, leva segundos para exportar, e evita refazer semanas de calibração depois de uma formatação.
+
+### O que acontece ao trocar de impressora
+
+Trocar a impressora no seletor muda mais coisa do que parece:
+
+- **A mesa virtual muda** para o tamanho da nova máquina.
+- **Os perfis de filamento e processo disponíveis mudam:** cada impressora tem seus próprios perfis. Um perfil de processo criado para a P1S não aparece (ou não funciona igual) na A1 mini.
+- **Os projetos salvos guardam a impressora original:** se você abrir um projeto feito para uma impressora e trocar para outra, o programa adapta o que consegue — mas confira os três perfis antes de fatiar, porque nem tudo é transferido automaticamente.
+
+Se você tem duas impressoras, trate os perfis de cada uma como conjuntos separados. Um perfil bom para uma máquina não é automaticamente bom para a outra — as velocidades máximas, o resfriamento e o comportamento do extrusor mudam.
+
+### Perfis e o arquivo .3mf
+
+Quando você salva um projeto em `.3mf`, os perfis usados vão junto com o arquivo — é por isso que dá para abrir um projeto em outro computador e fatiar igual. Mas o `.3mf` guarda uma cópia dos perfis naquele momento: se você depois mudar o perfil no programa, o projeto salvo continua com a versão antiga, até você salvar de novo.
+
+### Quando o programa atualiza e os perfis mudam
+
+Atualizações do Bambu Studio podem trazer perfis novos e, às vezes, mudar valores de perfis existentes — geralmente para melhor, com base em testes da fabricante. Se uma peça que sempre saiu bem mudar de resultado depois de uma atualização, confira se o perfil mudou: compare com o seu perfil próprio salvo. E, como diz o Capítulo 1: antes de atualizar no meio de um projeto importante, anote a versão que estava usando.
+
+## 3.10 Resumo: o que você deve conseguir fazer
+
+- **Explicar os três perfis**: impressora (a máquina e seus limites), filamento (o que o material precisa), processo (como a peça é construída).
+- **Escolher os perfis na ordem certa** — impressora, filamento, processo — e conferir se o filamento selecionado é o carregado na máquina.
+- **Dizer o que o perfil de impressora controla**: área e altura, bico, limites, AMS e G-code de início e fim.
+- **Dizer o que o perfil de filamento controla**: temperaturas, resfriamento, retração, fluxo e velocidade volumétrica máxima.
+- **Dizer o que o perfil de processo controla**: camada, velocidades, paredes, preenchimento, suportes, costura e primeira camada.
+- **Criar um perfil próprio**: duplicar um perfil que funciona, ajustar uma coisa de cada vez, dar um nome claro e guardar um backup.
+- **Distinguir perfis da Bambu, genéricos e de terceiros**, e saber quando usar cada um.
+- **Salvar filamentos personalizados** com marca, cor e preço por kg, e usar a estimativa de custo da prévia.
+- **Prever o que acontece ao trocar de impressora** — mesa, perfis e projetos salvos — e manter backup dos perfis.
+
+No próximo capítulo, vamos usar tudo isso na prática: primeira camada, aderência à mesa e os ajustes que fazem uma impressão começar bem — ou que explicam por que ela descolou no meio.
+
+---
+# Capítulo 4 — Qualidade: altura de camada, paredes, topo e base
+
+> **Sobre os nomes dos menus:** neste guia, os nomes de menus, botões e abas do programa aparecem em inglês, como eles vêm no Bambu Studio original — *Prepare*, *Preview*, *Slice*, *Quality*, *Strength* e assim por diante. Dependendo do idioma configurado no seu programa, eles podem aparecer traduzidos para o português. O lugar de cada configuração é o mesmo; só o rótulo muda.
+
+A qualidade de uma impressão é a soma de quatro decisões: a altura de cada camada, a largura das linhas, quantas paredes a peça tem e quantas camadas sólidas fecham o topo e a base.
+
+Os ajustes deste capítulo ficam no perfil de processo, na lateral da aba *Prepare* — a altura de camada fica na aba *Quality*; paredes, topo e base ficam na aba *Strength* (Capítulo 1, seção 1.8). Os perfis prontos — *Standard*, *Fine*, *Extra Fine* — já são combinações prontas desses mesmos parâmetros.
+
+## 4.1 O que "qualidade" quer dizer na impressão 3D
+
+"Qualidade" mistura três coisas — e vale separá-las, porque cada uma é resolvida por um ajuste diferente:
+
+- **Acabamento da superfície:** dá para ver as camadas? A lateral está lisa ou parece uma escada? O topo está fechado, sem furinhos?
+- **Fidelidade ao modelo:** os detalhes pequenos apareceram? Os cantos estão afiados ou arredondados? Os furos ficaram no tamanho certo?
+- **Integridade da peça:** as camadas grudaram bem umas nas outras? A peça quebrou ao tirar da mesa ou ao apertar um parafuso?
+
+A altura de camada manda no acabamento e na fidelidade; as paredes e o topo/base, na integridade; a largura de linha afeta os três. E nenhum parâmetro trabalha sozinho: camada fina com paredes finas demais dá uma peça bonita por fora e frágil por dentro.
+
+Regra do capítulo inteiro: **qualidade custa tempo**. Não existe configuração "melhor" em abstrato: existe a configuração certa para cada peça (a seção 4.8 traz uma tabela pronta).
+
+Último aviso: todos os valores deste capítulo são **faixas aproximadas**, para bico de 0,4 mm e filamentos comuns como PLA e PETG. Imprima uma peça de teste e ajuste a partir do que você vir — nenhum número deste guia substitui olhar a peça impressa.
+
+![Aba Strength do perfil de processo: Wall loops, Top shell layers e Bottom shell layers — é aqui que ficam esses campos; a altura de camada está na aba Quality](imagens/cap-04-01.png)
+
+## 4.2 Altura de camada: o ajuste que mais muda a peça
+
+A altura de camada — *Layer height* — é a espessura de cada fatia que a impressora deposita. É o parâmetro de qualidade mais famoso, e com razão: ele é o que mais muda a aparência da peça e o tempo de impressão, ao mesmo tempo. Com bico de 0,4 mm, o Bambu Studio trabalha normalmente entre 0,08 mm e 0,28 mm.
+
+### O que a altura de camada muda na prática
+
+Uma peça de 20 mm de altura tem 100 camadas a 0,20 mm, 200 camadas a 0,10 mm (tempo ~70% a 100% maior) e só cerca de 71 camadas a 0,28 mm (bem mais rápida).
+
+A outra metade da história é o **efeito escada**: a impressora empilha fatias retangulares para construir formas curvas, e qualquer superfície inclinada ou arredondada sai com degraus. Quanto mais alta a camada, maiores os degraus. Uma esfera a 0,28 mm parece feita de anéis empilhados; a mesma esfera a 0,12 mm parece quase lisa ao toque. Em superfícies verticais, a altura de camada quase não aparece: uma parede reta é uma parede reta, com camada de 0,08 ou de 0,28 mm.
+
+Efeito menos comentado: **camadas mais finas grudam melhor umas nas outras**, porque cada camada é "amassada" contra a anterior com mais área de contato proporcional. Uma peça a 0,12 mm costuma resistir melhor a esforço entre camadas do que a mesma peça a 0,28 mm — diferença pequena, mas real.
+
+### A faixa útil, de ponta a ponta
+
+- **0,08 mm — ultra fino.** O menor valor prático para bico de 0,4 mm. Miniaturas, detalhes muito pequenos (textos em relevo, rostos, engrenagens minúsculas), peças de exposição. Custo alto: uma peça de 2 horas a 0,20 mm pode levar de 4 a 5 horas a 0,08 mm.
+- **0,12 mm — fino.** O ponto doce para peças de exposição e presentes. Acabamento muito bom, degraus somem na maior parte das curvas, tempo em torno de 50% a 70% maior que o padrão.
+- **0,20 mm — o padrão.** O perfil *Standard* do Bambu Studio. Equilíbrio entre tempo e acabamento para a imensa maioria das peças: utilitários, suportes, caixas, peças funcionais, brinquedos. Se você não sabe qual altura usar, use 0,20 mm.
+- **0,24 mm — grosso-médio.** Peças grandes e simples, em que o acabamento fino não importa: organizador de gaveta, base de vaso, protótipo rápido. Economiza em torno de 15% a 25% de tempo em relação a 0,20 mm.
+- **0,28 mm — o teto prático.** O maior valor recomendado para bico de 0,4 mm. Rascunhos, protótipos e peças grandes e simples. Detalhes menores que 0,28 mm de altura podem sumir ou sair deformados.
+
+### A regra dos 75% do diâmetro do bico
+
+A altura de camada não deve passar de cerca de 75% do diâmetro do bico. Para o bico de 0,4 mm, isso dá 0,30 mm — por isso 0,28 mm é o teto recomendado. Acima disso, o filamento sai quase redondo em vez de achatado em fita: a adesão entre camadas cai e a peça fica fraca. Com bico de 0,6 mm, o teto sobe para cerca de 0,45 mm; com bico de 0,8 mm, para cerca de 0,60 mm. Camadas abaixo de 25% do diâmetro do bico (0,10 mm no bico de 0,4 mm) trazem mais risco do que benefício — por isso 0,08 mm é um valor de exceção, não de rotina.
+
+> **Na prática:** se a sua peça tem curvas suaves e vai ficar à vista, baixe a camada. Se a peça é reta, grande e funcional, suba a camada sem medo. A altura de camada aparece nas curvas; nas paredes verticais ela é quase invisível.
+
+**Exemplo — o mesmo cubo de 25 mm em três alturas:** a 0,20 mm, são 125 camadas; a 0,12 mm, são cerca de 208 camadas (mais liso, ~50–70% mais tempo); a 0,28 mm, são cerca de 89 camadas (mais rápido, degraus visíveis nas quinas arredondadas).
+
+[ILUSTRAÇÃO: mesma esfera impressa em três alturas de camada, lado a lado, mostrando o efeito escada em 0,28 mm, 0,20 mm e 0,12 mm]
+
+## 4.3 Altura da primeira camada: por que ela é diferente
+
+A primeira camada — *Initial layer height* — é a camada em contato com a mesa, e ela tem um trabalho diferente de todas as outras: segurar a peça inteira no lugar durante horas de impressão. Por isso o Bambu Studio trata ela separadamente, com sua própria altura, sua própria velocidade e sua própria largura de linha.
+
+O valor padrão costuma ser **0,20 mm** mesmo quando o resto da peça usa 0,12 mm ou 0,08 mm, e isso é proposital. Uma primeira camada mais grossa é mais tolerante a pequenas imperfeições do nivelamento: uma variação de 0,05 mm na mesa é um quarto de uma camada de 0,20 mm, mas mais da metade de uma camada de 0,08 mm.
+
+A primeira camada é impressa devagar, com o bico bem perto da mesa, e o filamento precisa ser achatado contra a superfície para grudar. Com camada muito fina, a janela de acerto fica estreita demais — um nivelamento um pouco alto demais e o filamento não gruda; um pouco baixo demais e o bico raspa.
+
+### Quando mexer na primeira camada
+
+Na imensa maioria dos casos, **não mexa**: deixe 0,20 mm. Mexa só nestes três casos:
+
+- **Peça com base muito pequena ou detalhes finos no fundo.** Se a primeira camada é a própria base visível da peça — por exemplo, um chaveiro com texto em relevo no verso — use 0,16 mm ou 0,12 mm. Só faça isso com a mesa bem nivelada e limpa.
+- **Peça grande com risco de descolar (warping).** Uma primeira camada um pouco mais alta, em torno de 0,24 mm, com largura de linha maior, aumenta a área de contato com a mesa e ajuda a segurar as bordas — ajuda em peças grandes de PETG e ABS (o Capítulo 11 trata do warping a fundo).
+> **Erro comum:** baixar a primeira camada para 0,08 mm ou 0,10 mm achando que a base vai ficar "mais lisa". Na prática, acontece o oposto: a camada fica tão sensível ao nivelamento que qualquer variação vira falha de aderência. Base lisa se consegue com mesa limpa, nivelamento certo e camada de 0,20 mm — não com camada fina.
+
+## 4.4 Largura de linha: o filamento achatado
+
+Cada camada é feita de linhas de filamento depositadas lado a lado. A largura de linha — *Line width* — é a largura de cada uma dessas linhas depois de achatada contra a camada anterior. Para o bico de 0,4 mm, o valor padrão do Bambu Studio é **0,42 mm** para a maioria das linhas — um pouco acima do diâmetro do bico, porque o filamento sai redondo e é pressionado até virar uma fita levemente mais larga que o orifício.
+
+A largura de linha aparece em vários lugares do perfil: parede externa, paredes internas, topo, base, preenchimento e primeira camada — cada uma com seu campo na aba *Quality*. Na maioria dos casos, elas já vêm com valores sensatos, e a regra é simples: **mude todas juntas, ou não mude nenhuma**. Desequilíbrio entre larguras (por exemplo, parede externa fina e preenchimento grosso) cria falhas de encaixe entre as regiões da peça.
+
+### Largura maior ou menor: o que muda
+
+- **Largura maior (em torno de 0,50 a 0,60 mm no bico de 0,4 mm):** menos linhas por camada, então a impressão fica mais rápida — cada passada cobre mais área. O preço é a perda de detalhe: letras pequenas, paredes finas e detalhes menores que a largura da linha saem borrados ou somem. Boa escolha para peças grandes, funcionais e sem detalhes.
+- **Largura menor (em torno de 0,30 a 0,38 mm):** mais linhas por camada, mais tempo, mas detalhes mais nítidos. Textos pequenos, logotipos em relevo e paredes finas saem melhor. O risco é a fragilidade: linhas muito finas têm menos contato entre si, e a peça pode ficar mais fraca. Abaixo de cerca de 0,30 mm no bico de 0,4 mm, a extrusão fica instável.
+
+### A relação com o diâmetro do bico
+
+A faixa útil da largura de linha gira em torno de **75% a 150% do diâmetro do bico** — de 0,30 mm a 0,60 mm no bico de 0,4 mm. Fora dessa faixa, o fatiador até aceita o número, mas a impressora não entrega o que foi pedido: linha fina demais vira fio solto, linha grossa demais entope o bico e transborda.
+
+### Largura de linha e paredes finas
+
+Aqui está o uso mais prático da largura de linha: ela decide a espessura mínima que uma parede pode ter. Uma parede de 0,8 mm, com linha de 0,42 mm, cabe em duas linhas. Com linha de 0,60 mm, a mesma parede não cabe em uma linha só (0,60 mm) nem em duas (1,20 mm), e o fatiador improvisa — ou deixa a parede mais fina que o modelo, ou ignora o detalhe. Quando paredes finas somem na prévia, teste baixar a largura de linha — ou ativar o *Arachne* (seção 4.5).
+
+[ILUSTRAÇÃO: diagrama em corte mostrando o bico de 0,4 mm depositando linhas de 0,42 mm achatadas contra a camada anterior, ao lado de linhas de 0,60 mm e de 0,30 mm para comparação]
+
+## 4.5 Paredes: o contorno que sustenta a peça
+
+Se a altura de camada é o ajuste mais famoso, o número de paredes é o mais subestimado — e, para peças funcionais, o mais importante. As paredes são os contornos sólidos que o fatiador desenha ao redor de cada camada: a casca da peça. Por dentro fica o preenchimento (Capítulo 5); por fora, a superfície que você vê e toca.
+
+O parâmetro que controla isso é o *Wall loops* — o número de linhas de parede. O padrão do Bambu Studio é **2 paredes** no perfil *Standard*, o que dá uma espessura total em torno de 0,84 mm (duas linhas de 0,42 mm). Duas paredes bastam para peças decorativas e utilitários leves, mas são a primeira coisa a aumentar quando a peça precisa aguentar esforço.
+
+### Quantas paredes usar
+
+- **2 paredes (padrão):** peças decorativas, miniaturas, organizadores leves, protótipos.
+- **3 paredes:** o ponto doce para peças de uso diário — suportes, ganchos leves, caixas, peças manuseadas com frequência. A terceira parede quase dobra a rigidez da casca em relação a duas.
+- **4 a 5 paredes:** peças funcionais que sofrem esforço — suportes de monitor, peças de reposição, engrenagens, conectores. A partir de 4 paredes, a casca é a principal estrutura da peça.
+- **6 ou mais paredes:** peças pequenas e muito solicitadas, ou peças em que a parede *é* a peça — um tubo, um gancho fino, um encaixe.
+
+Cada parede a mais custa em torno de 10% a 20% de tempo e filamento — mas o ganho não é linear: de 2 para 3 paredes, um salto grande; de 5 para 6, um salto bem menor. Para a maioria das peças funcionais, 3 ou 4 paredes é o ponto em que o custo-benefício para de melhorar.
+
+**Exemplo — cubo de 25 mm, camada 0,2 mm, 2 paredes:** a casca tem 0,84 mm de espessura e o cubo fica leve, bom para teste. O mesmo cubo com 4 paredes tem a casca com 1,68 mm — bem mais rígido, por só ~20–40% a mais de tempo e filamento.
+
+### Parede externa vs. paredes internas
+
+A **parede externa** (*Outer wall*) é a linha mais de fora — a superfície visível. As **paredes internas** (*Inner walls*) ficam entre a externa e o preenchimento. O Bambu Studio permite larguras e velocidades diferentes para cada uma:
+
+- A parede externa é impressa **mais devagar** que as internas. Devagar, o filamento deposita com mais precisão e a superfície fica mais lisa. Se a sua peça está saindo com a lateral áspera, a primeira suspeita é a velocidade da parede externa — não a altura de camada.
+- As paredes internas são impressas **mais rápido**, porque ninguém vê elas. É aí que o programa ganha tempo sem perder qualidade visível.
+- A largura da parede externa também pode ser um pouco menor que a das internas (por exemplo, 0,40 mm fora e 0,45 mm dentro), para ganhar detalhe na superfície sem perder velocidade no miolo.
+
+Na prática, você raramente vai mexer nessas larguras separadamente — os perfis prontos já fazem isso bem. Não acelere tudo igual "para imprimir mais rápido" e depois estranhe o acabamento.
+
+### A ordem de impressão das paredes
+
+O campo *Order of walls* — ou *Wall printing order*, conforme a versão — decide em que sequência as paredes de cada camada são impressas:
+
+- **Inner/Outer (interna, depois externa):** o padrão e o recomendado na maioria dos casos. As internas são impressas primeiro e servem de apoio para a externa, que sai mais precisa — principalmente em balanços (overhangs) e cantos.
+- **Outer/Inner (externa, depois interna):** a externa sai primeiro, sem apoio por dentro. Em balanços e detalhes a qualidade cai, e há mais risco de a parede externa descolar da interna. Use só em peças simples, verticais, sem balanços.
+- **Inner/Outer/Inner:** um meio-termo — uma interna, depois a externa, depois as demais internas. Ajuda em peças com balanços moderados.
+
+Para quem está começando: **deixe em Inner/Outer**. Só experimente as outras ordens quando tiver um problema concreto para resolver — e teste numa peça pequena antes de comprometer uma impressão longa.
+
+### Classic vs. Arachne: como as paredes são geradas
+
+O campo *Wall generator* escolhe o algoritmo que transforma o modelo em linhas de parede:
+
+- **Classic:** cada parede tem largura fixa (0,42 mm, por exemplo). Em paredes finas demais para caber um número inteiro de linhas sobra vazio — uma parede de 1,0 mm cabe em duas linhas (0,84 mm) e sobram 0,16 mm. O resultado são paredes ocas por dentro ou detalhes que somem.
+- **Arachne:** o gerador moderno, padrão nas versões recentes do Bambu Studio. Ele varia a largura de cada linha para preencher exatamente a espessura da parede. Uma parede de 1,0 mm vira duas linhas de 0,50 mm — sem vazio. É ele que faz paredes finas, textos em relevo e detalhes pequenos saírem corretamente.
+
+**Deixe o Arachne ligado.** Ele só perde para o Classic quando você precisa de largura de linha *exatamente* constante, por exemplo em peças de precisão dimensional extrema. Se um modelo antigo estiver com paredes finas sumindo na prévia, confira se o gerador está em Arachne antes de mexer em qualquer outra coisa.
+
+[ILUSTRAÇÃO: corte transversal de uma peça na prévia do fatiador mostrando 2, 3 e 4 linhas de parede com o preenchimento ao centro, e a parede externa destacada em cor diferente]
+
+## 4.6 Topo e base: fechando a peça
+
+Toda peça impressa tem um "chão" e um "teto": as camadas sólidas da base (*Bottom shell layers*) e do topo (*Top shell layers*). Nelas, o fatiador ignora o preenchimento e deposita filamento em toda a área — formando superfícies fechadas, lisas e resistentes. O padrão do Bambu Studio é em torno de **3 a 5 camadas** para o topo e **3 a 4 camadas** para a base, dependendo do perfil. É aqui que nasce o topo com furinhos (o famoso "efeito travesseiro").
+
+### Quantas camadas sólidas usar
+
+Pense em **espessura**, não em número de camadas. O topo precisa de em torno de **0,8 mm a 1,2 mm** de material sólido para ficar bem fechado — com camada de 0,20 mm, isso significa de 4 a 6 camadas de topo; com camada de 0,12 mm, o mesmo 1,0 mm exige de 8 a 9 camadas. Os perfis prontos já seguem essa lógica — mas se você mudar a altura de camada manualmente e deixar o número de camadas de topo fixo, pode acabar com um topo fino demais sem perceber.
+
+- **3 camadas de topo (em torno de 0,6 mm a 0,20 mm):** o mínimo aceitável para peças decorativas e protótipos. Em superfícies planas e grandes, o preenchimento pode ficar "marcado" por baixo.
+- **4 a 5 camadas:** o padrão recomendado para a maioria das peças. Fecha bem o topo na maioria dos casos, sem custo exagerado de tempo.
+- **6 a 8 camadas:** peças com topo grande e plano (tampas, caixas, bases) ou com preenchimento muito baixo (abaixo de 10%), em que o topo precisa "fazer ponte" sobre vazios grandes.
+- **Base — 3 a 4 camadas:** a base sofre menos que o topo, porque a primeira camada já está apoiada na mesa e as camadas seguintes têm apoio total. De 3 a 4 camadas bastam na maioria dos casos. Aumente para 5 ou 6 quando a base recebe esforço — por exemplo, a base de um suporte parafusado na parede.
+
+### O "efeito travesseiro" e como resolver
+
+O defeito mais típico de topo fino se chama *pillowing*, o "efeito travesseiro": o topo sai com ondulações e furinhos, como se o filamento tivesse afundado entre as linhas do preenchimento. As primeiras camadas sólidas do topo são depositadas sobre o preenchimento oco — sem apoio suficiente, elas afundam nos vazios e esfriam deformadas, e cada camada seguinte copia um pouco da deformação da anterior.
+
+A correção é quase sempre a mesma, nesta ordem:
+
+1. **Aumente o número de camadas de topo** — de 3 para 5 ou 6.
+2. **Aumente a densidade do preenchimento** — de 15% para 20% ou 25%. Com menos vazios por baixo, o topo tem mais apoio.
+3. **Confira o resfriamento.** Com ventilação fraca, o filamento fica mole por mais tempo e afunda mais. Em PLA, o ventilador deve estar ligado nas camadas de topo.
+4. **Baixe um pouco a velocidade das camadas de topo.**
+
+> **Atenção:** aumentar as camadas de topo sem aumentar o preenchimento resolve o sintoma, mas a peça continua oca por dentro. Se o topo vai receber peso, aumente os dois — topo e preenchimento trabalham juntos.
+
+### Padrões de topo e base: quando cada um ajuda
+
+O Bambu Studio oferece vários padrões para as camadas sólidas — *Top surface pattern* e *Bottom surface pattern*:
+
+- **Monotonic (padrão):** as linhas seguem sempre a mesma direção. O mais uniforme; use como padrão.
+- **Monotonic line:** parecido com o monotonic, mas evita pequenos deslocamentos. Na prática, o resultado visual é quase igual.
+- **Concentric:** as linhas seguem o contorno da peça, em anéis concêntricos. Fica bonito em peças redondas — um botão, uma tampa circular, uma base de vaso. Em peças retangulares, o centro pode ficar com um pequeno vazio ou sobreposição.
+- **Hilbert curve, Archimedean chords e Octagram spiral:** padrões decorativos — curvas contínuas, espirais, efeito de estrela. Deixam o topo bonito e escondem pequenas imperfeições, mas são mais lentos que o monotonic. Use quando o topo é parte do visual da peça, não como padrão de trabalho.
+
+A regra é simples: **monotonic para tudo, concentric para peças redondas, e os padrões decorativos quando o topo é vitrine**. Nenhum deles muda a resistência de forma relevante. O padrão da **base** quase nunca é visto (é o fundo da peça), então deixe-o no monotonic.
+
+[ILUSTRAÇÃO: topo de uma caixa impressa com o padrão monotonic à esquerda e com o padrão concentric à direita, mostrando a diferença visual entre os dois acabamentos]
+
+## 4.7 Camadas adaptativas: fino onde precisa, grosso onde dá
+
+Até aqui, a altura de camada era um valor único para a peça inteira. Mas nem toda parte da peça precisa da mesma resolução: as curvas suaves de uma miniatura pedem camada fina, enquanto as paredes verticais e retas da mesma peça aceitam camada grossa sem nenhuma perda visível. É para isso que existe a altura de camada adaptativa — *Adaptive layer height*.
+
+O fatiador analisa a geometria da peça e usa camadas finas onde a superfície é inclinada ou curva, e camadas grossas onde a superfície é vertical ou plana. O resultado é um acabamento próximo ao de uma impressão toda em camada fina, com um tempo bem mais próximo ao de uma impressão em camada grossa. Em peças que misturam muita curva e muita parte reta, a economia de tempo fica em torno de 20% a 40% em relação a imprimir tudo fino.
+
+### Como ativar no Bambu Studio
+
+A altura adaptativa não é um campo do perfil de processo — ela é aplicada **depois do fatiamento**, na aba *Preview*:
+
+1. Fatie a peça normalmente, com a altura de camada base (por exemplo, 0,20 mm).
+2. Vá para a aba *Preview* e procure o botão *Adaptive layer height*.
+3. O programa mostra um gráfico da altura de cada camada. Ajuste a força da adaptação e suavize as transições.
+4. Clique para aplicar e fatie novamente. A prévia passa a mostrar camadas de alturas diferentes ao longo da peça.
+
+Dois controles principais: a **altura mínima** (em torno de 0,08 mm a 0,12 mm, nas curvas) e a **altura máxima** (em torno de 0,24 mm a 0,28 mm, nas partes retas). A altura base vira o meio-termo. O controle de suavização (*smoothing*) evita saltos bruscos entre uma camada e a seguinte — sem ele, a transição de 0,12 mm para 0,28 mm pode deixar uma marca visível na lateral.
+
+### Quando usar — e quando não usar
+
+**Use camadas adaptativas quando:** a peça mistura curvas suaves e partes retas — miniatura, busto, vaso ou qualquer modelo orgânico (é onde a economia de tempo é maior); você quer acabamento fino, mas não pode pagar o tempo de imprimir tudo a 0,12 mm (uma peça de 6 horas pode cair para 4 horas com adaptação); a peça tem detalhes inclinados em ângulos suaves, como textos em superfícies curvas ou filetes decorativos.
+
+**Não use quando:** a peça é toda reta e vertical — caixa, suporte, prateleira; a peça é pequena e a impressão já é rápida; a peça é funcional e precisa de resistência uniforme entre camadas; você está calibrando a impressora ou testando um filamento novo (na calibração, camada fixa, sempre).
+
+> **Na prática:** camadas adaptativas são uma ferramenta de acabamento, não de resistência. Use em peças de exposição; deixe desligada em peças funcionais e em protótipos rápidos.
+
+## 4.8 Qualidade vs. tempo: tabela prática de combinações
+
+A tabela resume as combinações recomendadas para os quatro cenários mais comuns. Valores de partida para bico de 0,4 mm, PLA e PETG. O tempo relativo usa o perfil padrão (0,20 mm, 2 paredes, 15% de preenchimento) como referência: 100%.
+
+| Perfil | Camada | Paredes | Topo / Base | Linha | Tempo rel. | Use para |
+|---|---|---|---|---|---|---|
+| Rascunho | 0,28 mm | 2 | 3 / 3 | 0,50 mm | ~65–75% | Protótipos, testes de encaixe, peças grandes e simples |
+| Padrão | 0,20 mm | 2–3 | 4 / 3 | 0,42 mm | 100% | Uso geral: utilitários, suportes, caixas, brinquedos |
+| Fino | 0,12–0,16 mm | 3 | 5 / 4 | 0,42 mm | ~140–170% | Peças à vista, presentes, miniaturas simples |
+| Ultra | 0,08–0,12 mm | 3 | 6 / 4 | 0,38–0,40 mm | ~200–280% | Miniaturas detalhadas, peças de exposição, textos pequenos |
+
+- **Rascunho não é "qualidade ruim".** É qualidade *suficiente* para o objetivo: testar se uma peça encaixa, se o tamanho está certo, se o modelo tem erro. Rascunho existe para você errar barato.
+- **O perfil padrão resolve 80% dos casos.** Se você está em dúvida entre dois perfis, escolha o padrão.
+- **O perfil ultra é exceção, não rotina.** Reserve para peças em que o detalhe é o produto.
+
+**Exemplo — suporte de celular em PLA:** perfil Padrão: camada 0,20 mm, 3 paredes, topo 4 / base 3, linha 0,42 mm. Se for só um teste de encaixe, use o Rascunho: 0,28 mm, 2 paredes — pronto em ~70% do tempo.
+
+### Como montar o seu próprio perfil
+
+Salve qualquer combinação com um nome seu:
+
+1. Escolha um perfil pronto próximo do que você quer e clique no ícone de edição ao lado do nome.
+2. Ajuste os valores na aba *Quality*.
+3. Clique em *Save* e dê um nome descritivo — por exemplo, "0,16 mm — 3 paredes — uso diário".
+4. O perfil salvo aparece na lista de processos e pode ser reutilizado em qualquer peça.
+
+Dê nomes que digam o que o perfil faz, não nomes genéricos como "Meu perfil 1". Anote qual perfil usou em cada peça importante: quando uma peça sair perfeita, você vai querer repetir a combinação exata.
+
+[ILUSTRAÇÃO: tabela de perfis do Bambu Studio mostrando os perfis salvos pelo usuário com nomes descritivos, como "Rascunho 0,28" e "Fino presente 0,12"]
+
+## 4.9 Defeitos típicos de qualidade — e qual parâmetro ajustar primeiro
+
+Quando uma peça sai com defeito, a tentação é mexer em tudo ao mesmo tempo. Não faça isso: mude **um parâmetro por vez**, imprima uma peça de teste pequena, e só então decida o próximo passo. O ajuste listado primeiro é o que resolve o problema na maioria dos casos.
+
+### Degraus visíveis nas curvas (efeito escada)
+
+**O que você vê:** superfícies inclinadas ou arredondadas com degraus marcados, como uma escada em miniatura. **Ajuste primeiro:** baixe a altura de camada (de 0,20 mm para 0,12 mm ou 0,16 mm) ou ative as camadas adaptativas (seção 4.7). Se a peça é toda curva, a camada fina resolve. Se só parte dela é curva, a adaptação resolve com menos tempo. **Se não resolver:** gire o modelo para a curva ficar mais vertical — isso reduz o efeito escada sem mudar nenhum parâmetro (Capítulo 5, seção 5.4).
+
+### Linhas visíveis na lateral (banding)
+
+**O que você vê:** listras horizontais regulares ao longo das paredes verticais, como anéis num tronco de árvore. **Ajuste primeiro:** confira se o problema é de fatiamento ou de mecânica. Linhas regulares em todas as peças indicam problema mecânico (fuso sujo, correia frouxa) — nenhum parâmetro do fatiador resolve. Se aparecem só em algumas peças, teste baixar a altura de camada e reduzir a velocidade da parede externa. Não confunda com o efeito escada: banding é em parede vertical e regular; efeito escada é em curva.
+
+### Topo com furinhos ou ondulado (pillowing)
+
+**O que você vê:** o topo da peça com pequenos buracos e ondulações, como um travesseiro mal costurado. **Ajuste primeiro:** aumente as camadas de topo (de 3 para 5 ou 6) — seção 4.6. **Depois:** suba o preenchimento (de 15% para 20% ou 25%) para dar mais apoio ao topo. **Por último:** confira o resfriamento das camadas de topo.
+
+### Paredes finas sumindo ou ocas por dentro
+
+**O que você vê:** na prévia, uma parede do modelo aparece vazia, com uma única linha, ou simplesmente não aparece. Na peça pronta, a parede é frágil ou tem buracos. **Ajuste primeiro:** confira se o gerador de paredes está em *Arachne* (seção 4.5). **Depois:** baixe a largura de linha (de 0,42 mm para 0,36 mm ou 0,38 mm) para caber mais linhas na espessura da parede. **Se nada resolver:** o problema está no modelo — a parede é fina demais para o bico de 0,4 mm. Engrosse a parede na modelagem ou escale a peça.
+
+### Superfície do topo áspera ou com marcas de bico
+
+**O que você vê:** o topo com riscos, marcas de arraste do bico ou textura áspera, mesmo com camadas suficientes. **Ajuste primeiro:** troque o padrão de topo para *Monotonic* (seção 4.6) — padrões como *Concentric* e *Hilbert* deixam marcas de mudança de direção mais visíveis. **Depois:** baixe a velocidade das camadas de topo e confira se o *ironing* (alisamento — passar o bico quente sobre o topo já impresso, sem extrudir) está disponível no seu perfil. Custa tempo, mas deixa o topo visivelmente mais liso; use em peças de exposição.
+
+### Costura visível (seam)
+
+**O que você vê:** uma linha vertical de pequenas marcas ao longo da lateral da peça, onde cada camada começa e termina. **Ajuste primeiro:** a costura é inevitável — toda camada começa em algum lugar — mas dá para escondê-la. O campo *Seam position* controla onde ela fica: *Aligned* (num só lugar), *Rear* (atrás da peça) ou *Random* (espalhada pela peça). Para peças de exposição, *Rear* ou *Aligned* num canto escondido é o melhor. Para peças funcionais, *Random* distribui o defeito e evita um ponto fraco alinhado.
+
+> **Regra de ouro da correção de defeitos:** um parâmetro por vez, uma peça de teste pequena por vez. Quem muda cinco coisas de uma vez nunca sabe qual delas resolveu — e quando o defeito volta, não sabe o que desfazer.
+
+## 4.10 Checklist de qualidade antes de imprimir
+
+Antes de apertar *Slice* e enviar uma peça importante, passe por esta lista:
+
+- [ ] Altura de camada: fina para curvas e exposição; grossa para peças retas e funcionais.
+- [ ] Primeira camada em 0,20 mm (ou no valor que você testou e aprovou)?
+- [ ] Paredes: 2 para decorativo, 3 para uso diário, 4 ou mais para esforço.
+- [ ] Gerador de paredes em *Arachne*?
+- [ ] Ordem das paredes em *Inner/Outer* (o padrão)?
+- [ ] Topo com espessura suficiente (em torno de 0,8 mm a 1,0 mm de material sólido)?
+- [ ] Padrão de topo *Monotonic* — ou outro, por decisão consciente?
+- [ ] Costura (*Seam position*) num lugar escondido?
+- [ ] Prévia conferida — primeira camada, paredes finas, topo fechado?
+- [ ] Camadas adaptativas consideradas, se a peça mistura curvas e retas e vai ficar à vista?
+
+Se alguma for "não", volte na seção correspondente antes de imprimir — é mais barato que reimprimir.
+
+## 4.11 Erros comuns (e como evitar)
+
+**"Baixei a camada para 0,08 mm e a peça ficou igual."** Em paredes verticais e superfícies planas, a diferença entre 0,20 mm e 0,08 mm é quase invisível — a camada fina só aparece nas curvas. Se a sua peça é reta, você pagou o tempo extra sem ganhar nada.
+
+**"Aumentei as paredes para 6 e a peça continua quebrando."** Paredes resolvem fragilidade de casca, não fragilidade entre camadas. Se a peça quebra sempre no mesmo lugar, entre duas camadas, o problema é adesão entre camadas — ou orientação (Capítulo 5, seção 5.4). Mais paredes não colam camadas.
+
+**"Copiei os parâmetros de um vídeo e ficou pior."** Os parâmetros de outra pessoa foram calibrados para a impressora, o filamento e a peça dela. Use-os como ponto de partida, nunca como verdade final.
+
+**"Mudei cinco coisas e agora não sei o que deu certo."** Volte ao perfil *Standard*, imprima uma peça de teste e recomece os ajustes um a um (seção 4.9).
+
+## 4.12 Glossário rápido do capítulo
+
+- **Altura de camada (Layer height):** espessura de cada fatia. Controla acabamento e tempo.
+- **Primeira camada (Initial layer height):** a camada em contato com a mesa — mais grossa que as demais.
+- **Largura de linha (Line width):** largura de cada linha de filamento. Em torno de 0,42 mm para bico de 0,4 mm.
+- **Parede (Wall loop):** cada contorno sólido ao redor da camada.
+- **Parede externa (Outer wall):** a linha mais de fora, a superfície visível. É impressa mais devagar.
+- **Arachne:** gerador de paredes que varia a largura da linha para preencher a espessura da parede.
+- **Topo e base (Top/Bottom shell):** as camadas sólidas que fecham a peça por cima e por baixo.
+- **Pillowing:** defeito do topo fino — ondulações e furinhos porque o topo afundou sobre o preenchimento.
+- **Monotonic:** padrão de topo/base em que as linhas seguem sempre a mesma direção.
+- **Camadas adaptativas (Adaptive layer height):** altura de camada que varia ao longo da peça — fina nas curvas, grossa nas retas.
+- **Costura (Seam):** o ponto onde cada camada começa e termina.
+- **Efeito escada:** degraus visíveis em superfícies curvas.
+
+## 4.13 O que vem a seguir
+
+Você já sabe controlar o acabamento: altura de camada, paredes, topo e base. Mas uma peça bonita por fora pode ser fraca por dentro — e é disso que trata o **Capítulo 5**: preenchimento, paredes como estrutura e, principalmente, a orientação da peça na mesa — o ajuste que mais muda a resistência de uma peça funcional, e que não custa um minuto a mais de impressão.
