@@ -3825,3 +3825,1031 @@ Economizar é bom — até o ponto em que a peça deixa de cumprir a função de
 ## 12.10 O que vem a seguir
 
 Você já sabe onde o filamento vai e como cortar o gasto sem enfraquecer a peça. No **Capítulo 13**, vamos juntar tudo: cinco projetos completos, passo a passo, do chaveiro à plaquinha multicolor, com os perfis, os ajustes e os resultados esperados — e um roteiro de treino de 7 dias para praticar.
+
+---
+
+# Capítulo 13 — Exemplos práticos passo a passo
+
+> **Sobre os nomes em inglês:** neste capítulo (e em todo o guia), os menus, botões e abas do Bambu Studio aparecem em inglês, como são exibidos no programa — por exemplo, *Prepare*, *Preview*, *Support*, *Vase Mode* e *Paint*. Dependendo do idioma configurado no seu Bambu Studio, esses nomes podem aparecer traduzidos para o português. O conteúdo é o mesmo; só a etiqueta muda.
+
+Os capítulos anteriores explicaram os conceitos. Este capítulo junta tudo em cinco projetos completos, do início ao fim. Cada projeto tem o mesmo roteiro: objetivo, modelo, perfis, ajustes (e o porquê), tempo e consumo estimados, e o que observar no resultado.
+
+Os modelos são genéricos — "suporte de celular", "vaso", "plaquinha com nome" — e estão nas bibliotecas gratuitas do Capítulo 1 (MakerWorld, Printables, Thingiverse). Sem links de propósito: procure o modelo que mais gostar, leia os comentários e escolha um arquivo bem avaliado.
+
+Tempos e consumos são estimativas aproximadas, para impressoras Bambu Lab com bico de 0,4 mm e PLA. O seu resultado vai variar conforme o modelo, a impressora e o perfil. Para os números reais: fatie e leia o tempo e o consumo na aba *Preview*.
+
+## 13.1 Projeto 1 — Chaveiro simples em PLA (primeira peça decorativa)
+
+### Objetivo
+
+Fazer a primeira peça decorativa completa — do modelo à mesa — e aprender o fluxo básico: importar, posicionar, fatiar, imprimir e avaliar. Ideal para quem acabou de instalar o Bambu Studio e quer uma peça pronta no mesmo dia.
+
+### Modelo sugerido
+
+Um chaveiro simples: plaquinha arredondada ou em formato de objeto (pata, estrela, coração) com um furo para a argola. Busque "chaveiro" ou "keychain". Espessura em torno de 3 mm a 5 mm, sem detalhes menores que 1 mm — detalhes muito finos somem na impressão.
+
+### Perfis escolhidos
+
+- **Impressora:** o modelo da sua Bambu Lab (ou o perfil genérico, se for outra marca).
+- **Filamento:** PLA, na cor que você tiver carregada.
+- **Processo:** *Standard* (0,20 mm), sem nenhuma mudança. A primeira peça não precisa de ajuste — o perfil padrão existe para isso.
+
+### Ajustes feitos (e por quê)
+
+Nenhum ajuste de processo. Só preparação:
+
+1. Importe o modelo na aba *Prepare*.
+2. Deite o modelo sobre a mesa, com a face maior para baixo. Em pé, o chaveiro cai fácil e demora mais.
+3. Se o furo da argola estiver na horizontal, gire o modelo para o furo ficar na vertical em relação à mesa — assim o furo sai redondo, sem suporte dentro dele.
+4. Fatie e confira a prévia: a primeira camada deve cobrir bem a mesa e não deve haver suporte (um chaveiro bem orientado não precisa de suporte).
+
+A ideia é deliberada: **a primeira peça deve ser fácil**. Todo ajuste agora é uma variável a mais para confundir o diagnóstico, se algo der errado. Aprenda o fluxo primeiro; os ajustes vêm nos próximos projetos.
+
+### Tempo e consumo estimados
+
+- **Tempo:** em torno de 20 a 40 minutos, para um chaveiro de 4 cm a 6 cm.
+- **Consumo:** em torno de 5 g a 10 g de PLA.
+- **Custo de filamento:** menos de R$ 1,00, com PLA a cerca de R$ 100 o quilo.
+
+### O que observar no resultado
+
+- **Primeira camada:** fundo liso, linhas bem unidas. Falhada = nivelamento ou mesa suja (Capítulo 1).
+- **O furo:** passe a argola. Menor ou com rebarba: lixe levemente ou alargue com broca manual. Furos impressos saem um pouco menores que o modelo (Capítulo 4).
+- **As bordas:** passe o dedo. Rebarbas ou fios finos: remova com estilete. Um pouco de rebarba é normal na primeira peça.
+- **Resistência:** tente entortar. Com 3 mm a 5 mm de espessura e 15% a 20% de preenchimento, deve ser rígido. Dobrou fácil demais = preenchimento baixo ou PLA úmido.
+
+Se o chaveiro saiu bom, você já sabe o fluxo inteiro. Guarde-o: é a sua primeira peça de referência.
+
+[ILUSTRAÇÃO: foto de um chaveiro impresso em PLA ao lado da prévia fatiada na aba Preview, mostrando a primeira camada e o tempo estimado]
+
+## 13.2 Projeto 2 — Suporte de celular com encaixe (peça funcional, orientação e paredes)
+
+### Objetivo
+
+Imprimir uma peça funcional — um suporte de celular — e aprender as duas decisões que mais pesam numa peça que sofre esforço: **a orientação** (de que lado a peça trabalha) e **o número de paredes** (o que dá resistência de verdade).
+
+### Modelo sugerido
+
+Um suporte de celular de mesa, do tipo que segura o aparelho inclinado para assistir a vídeos. Busque "suporte de celular" ou "phone stand". Base larga, apoio inclinado e, se possível, um encaixe ou uma trava — é o encaixe que vai ensinar a lição de tolerância deste projeto. Evite modelos com braços finos e longos: eles quebram com facilidade, qualquer que seja o ajuste.
+
+### Perfis escolhidos
+
+- **Impressora:** o modelo da sua Bambu Lab.
+- **Filamento:** PLA. Se o suporte for ficar dentro do carro, no sol, prefira PETG — o PLA deforma com calor (Capítulo 9).
+- **Processo:** *Standard* (0,20 mm), com os ajustes abaixo.
+
+### Ajustes feitos (e por quê)
+
+1. **Orientação — a decisão principal.** Imprima o suporte com a maior face plana na mesa. Na maioria dos modelos, isso significa imprimi-lo deitado, com a parte inclinada para cima. Assim, as camadas ficam perpendiculares à força que o celular faz quando apoiado — e peças impressas resistem muito mais à força perpendicular às camadas do que à força que tenta separar as camadas. Imprimir em pé, com as camadas paralelas ao peso do celular, é o erro clássico: a peça quebra na linha entre duas camadas.
+2. **Paredes — de 2 para 3.** O perfil *Standard* usa 2 paredes. Para uma peça funcional que segura peso, suba para 3 paredes (*Walls* = 3). Como o Capítulo 12 explica, a resistência vem principalmente das paredes — uma parede a mais custa poucos gramas e muda completamente a rigidez do suporte.
+3. **Preenchimento — 20% a 30% com *Gyroid*.** Suba um pouco em relação ao padrão, mas não exagere: acima de 30%, o ganho de resistência por grama cai muito. O *Gyroid* distribui a resistência em todas as direções, o que ajuda num suporte que recebe força em ângulo.
+4. **Suporte — só se o modelo pedir.** Se o modelo tem uma saliência que fica no ar, ative o suporte (*Support*), de preferência em árvore (*Tree*), que usa menos material. Mas antes de ativar, tente girar o modelo: muitas vezes uma rotação de 90° elimina o suporte por completo.
+5. **Brim — só se a base for estreita.** Se o suporte tem base larga, não precisa de *brim*. Se a base for estreita e a peça for alta, ative o *brim* para ela não tombar no meio da impressão.
+
+### Tempo e consumo estimados
+
+- **Tempo:** em torno de 1 a 2 horas, dependendo do tamanho do suporte.
+- **Consumo:** em torno de 40 g a 80 g de PLA.
+- **Custo de filamento:** em torno de R$ 4,00 a R$ 8,00, com PLA a cerca de R$ 100 o quilo.
+
+### O que observar no resultado
+
+- **O encaixe:** teste-o antes de comemorar. Encaixes impressos saem apertados: o plástico expande levemente e o furo sai menor que o modelo. Se não entrar, lixe as superfícies de contato com lixa fina, aos poucos, testando a cada passada. Se entrar folgado demais, o modelo tinha folga de sobra — da próxima, imprima primeiro uma versão de teste pequena só do encaixe, em vez da peça inteira.
+- **Rigidez:** apoie o celular e empurre levemente. Não deve flexionar de forma visível. Se flexionar, a orientação estava errada (camadas paralelas à força) ou as paredes estavam finas demais.
+- **A base:** deve ficar firme na mesa, sem balançar. Se balançar, a base empenou — mesa suja, temperatura errada ou material inadequado (Capítulo 11).
+- **A superfície de apoio:** passe o dedo onde o celular encosta. Se houver rebarba de suporte ali, lixe — é a parte que fica em contato com o aparelho todos os dias.
+
+Este é o projeto que separa a impressão decorativa da impressão funcional. Se o suporte aguentar uma semana de uso diário sem folgar nem quebrar, você já sabe projetar para esforço.
+
+## 13.3 Projeto 3 — Vaso em modo espiral / Vase Mode (paredes, velocidade, acabamento)
+
+### Objetivo
+
+Imprimir um vaso em *Vase Mode* — o modo espiral — e aprender como uma única parede contínua, impressa sem interrupção, produz um acabamento liso e uma peça leve. É também o projeto que ensina que **nem toda peça precisa de preenchimento**.
+
+### Modelo sugerido
+
+Um vaso simples, de paredes lisas ou com uma leve ondulação, com altura em torno de 12 cm a 18 cm. Busque "vaso" ou "vase". Escolha um modelo **sem alças, sem detalhes em relevo e com a boca mais larga que a base** — qualquer saliência fora da parede quebra a lógica do modo espiral.
+
+### Perfis escolhidos
+
+- **Impressora:** o modelo da sua Bambu Lab.
+- **Filamento:** PLA. Um PLA com efeito — seda, mármore ou translúcido — fica especialmente bonito em modo espiral, porque a parede única mostra o efeito do filamento sem interrupção.
+- **Processo:** *Standard* (0,20 mm), com o *Vase Mode* ativado.
+
+### Ajustes feitos (e por quê)
+
+1. **Ativar o *Vase Mode* (*Spiral Vase*).** Nas configurações de processo, ative o modo espiral. Em vez de imprimir camada por camada, com parada e início em cada camada, o bico sobe continuamente em espiral, imprimindo **uma única parede** do início ao fim, sem emenda. O resultado é uma superfície lisa, sem a marquinha de início de camada das impressões normais.
+2. **Altura de camada — 0,20 mm a 0,28 mm.** Camadas mais grossas deixam o vaso mais rápido e dão um efeito de ondas suaves na parede. Camadas finas deixam a parede mais lisa, mas demoram mais. Para um vaso decorativo, 0,20 mm a 0,24 mm é um bom equilíbrio.
+3. **Velocidade — reduza um pouco.** O modo espiral imprime uma parede contínua e fina; velocidade alta demais faz a parede vibrar e o acabamento piora. Reduza a velocidade de parede externa para algo em torno de 60% a 80% do padrão. Se a parede sair lisa, pode subir de novo na próxima.
+4. **Sem preenchimento, sem topo, sem suporte.** O *Vase Mode* já desliga o preenchimento e o topo automaticamente — o vaso é oco, com uma única parede e o fundo fechado. Não ative suporte: qualquer suporte dentro de um vaso em modo espiral é impossível de remover depois.
+5. **Sem *brim* se a base for larga.** Vasos têm base larga e aderem bem. Se o modelo tiver base estreita, ative o *brim* — um vaso que tomba no meio da impressão é uma perda total, porque não dá para retomar do meio.
+
+### Tempo e consumo estimados
+
+- **Tempo:** em torno de 1 a 2 horas, para um vaso de 12 cm a 18 cm de altura.
+- **Consumo:** em torno de 30 g a 60 g de PLA — bem menos do que um vaso impresso do modo normal, porque não há preenchimento nem paredes múltiplas.
+- **Custo de filamento:** em torno de R$ 3,00 a R$ 6,00, com PLA a cerca de R$ 100 o quilo.
+
+### O que observar no resultado
+
+- **A parede:** olhe o vaso contra a luz. Deve ser contínua, sem emendas verticais e sem falhas. Linha vertical = o modo espiral não estava ativado — confira nas configurações.
+- **Transparência:** segure o vaso contra uma luz forte. Com uma única parede, a luz passa levemente pelo PLA — é normal, parte do charme do modo espiral. Para um vaso opaco, imprima com 2 paredes no modo normal (e aceite o tempo maior).
+- **A base:** o fundo deve estar fechado e firme. Se ficou falhado, o preenchimento da base estava leve demais — aumente as camadas de base (*Bottom Layers*) na próxima.
+- **Estanqueidade:** o vaso em modo espiral **não é à prova d'água** — uma única parede deixa passar umidade com o tempo. Use-o como cachepô (com um copo dentro) ou para flores secas, não como vaso direto com água. Para guardar água, passe resina ou verniz no interior.
+
+O modo espiral é a técnica com melhor relação entre esforço e resultado em todo o guia: um ajuste, e a peça sai com acabamento de outro nível.
+
+[ILUSTRAÇÃO: captura da aba Preview mostrando o caminho do bico em espiral contínua num vaso, sem as interrupções de início de camada]
+
+## 13.4 Projeto 4 — Peça com suporte em árvore (escolha do suporte, remoção)
+
+### Objetivo
+
+Imprimir uma peça que **precisa** de suporte — e aprender a escolher o tipo certo, a remover o suporte sem danificar a peça e a avaliar a superfície que ficou por baixo dele. É o projeto que tira o medo do suporte.
+
+### Modelo sugerido
+
+Um objeto com uma saliência clara: uma miniatura de personagem com um braço estendido, um busto com o queixo para fora, um porta-objetos com uma aba, ou uma peça com um arco. Busque "miniatura" ou "busto" e escolha um modelo que, na orientação natural, tenha uma parte flutuando no ar. Se não tiver certeza, fatie o modelo sem suporte e olhe a prévia: as partes em vermelho (ou sem nada por baixo) são as que precisam de suporte.
+
+### Perfis escolhidos
+
+- **Impressora:** o modelo da sua Bambu Lab.
+- **Filamento:** PLA.
+- **Processo:** *Standard* (0,20 mm), com os ajustes abaixo.
+
+### Ajustes feitos (e por quê)
+
+1. **Orientação primeiro, suporte depois.** Antes de ativar o suporte, gire o modelo e veja se alguma orientação elimina ou reduz a área que precisa de suporte. Uma miniatura inclinada para trás pode transformar um braço que precisa de suporte num braço que se sustenta sozinho. Só ative o suporte para o que restar — suporte é filamento jogado fora, e o Capítulo 12 explica a conta.
+2. **Suporte em árvore (*Tree*).** Nas configurações de suporte (*Support*), escolha o tipo *Tree*. O suporte em árvore cresce a partir de poucos pontos na mesa e ramifica até tocar a peça, como galhos. Ele usa menos material que o suporte comum, toca a peça em menos pontos e, na hora de remover, solta-se em pedaços maiores. Para miniaturas e peças com detalhes, é quase sempre a melhor escolha.
+3. **Distância Z do suporte (*Top Z Distance*).** É a folga entre o topo do suporte e a peça — em torno de 0,15 mm a 0,25 mm com camada de 0,20 mm. Essa folga é o que permite remover o suporte depois: sem folga, o suporte gruda na peça e não sai; com folga demais, a superfície da peça afunda sobre o suporte e fica áspera. O valor padrão do Bambu Studio funciona bem na maioria dos casos — mexa nele só se a remoção estiver difícil.
+4. **Ângulo de suporte (*Threshold Angle*).** É o ângulo a partir do qual o programa coloca suporte — em torno de 30° a 45°. Abaixo desse ângulo, a saliência se sustenta sozinha. Se o programa estiver colocando suporte em lugares que não precisam, aumente o ângulo; se estiver deixando de colocar onde precisa, diminua.
+5. **Densidade do suporte.** Para PLA, a densidade padrão (em torno de 15% a 20%) é suficiente. Suporte muito denso gruda mais na peça e é mais difícil de remover; suporte muito ralo pode ceder sob o peso da peça.
+
+### Tempo e consumo estimados
+
+- **Tempo:** em torno de 2 a 4 horas, dependendo do tamanho da peça e da quantidade de suporte.
+- **Consumo:** em torno de 60 g a 150 g de PLA, dos quais 20% a 40% podem ser só suporte.
+- **Custo de filamento:** em torno de R$ 6,00 a R$ 15,00, com PLA a cerca de R$ 100 o quilo.
+
+### O que observar no resultado
+
+- **A remoção:** retire o suporte com as mãos primeiro, puxando com cuidado; só use alicate de corte ou estilete nos pontos que resistirem. Saiu em pedaços grandes e limpos = ajustes certos. Esfarelou em pedacinhos grudados = distância Z pequena demais; superfície da peça afundou = grande demais.
+- **A superfície sob o suporte:** olhe a área que estava apoiada. Nunca fica tão lisa quanto o resto — fica levemente áspera, com as marcas dos pontos de contato. É normal. Uma lixa fina (grão 200 a 400) suaviza bastante. Se ficou muito áspera, a distância Z estava grande demais ou o suporte estava ralo.
+- **Os detalhes:** confira os detalhes finos — dedos de miniatura, pontas, relevos. Suporte mal colocado quebra detalhes na remoção. Se um detalhe quebrou, anote: na próxima, vale pintar o suporte manualmente (o Bambu Studio permite bloquear suporte em áreas e forçar suporte em outras) ou mudar a orientação.
+- **O quanto de suporte foi gasto:** pese a peça e pese o suporte removido, se tiver balança. É o exercício do Capítulo 12 na prática: se o suporte pesou mais que a peça, a orientação estava errada — e o próximo projeto com suporte deve começar pela orientação, não pelo suporte.
+
+Depois deste projeto, o suporte deixa de ser um monstro: é só uma estrutura temporária, com ajustes que você já sabe fazer.
+
+## 13.5 Projeto 5 — Plaquinha multicolor com nome (AMS, pintura, purga)
+
+### Objetivo
+
+Imprimir uma plaquinha com um nome em relevo, em duas cores, usando o AMS — e aprender o fluxo multicolor completo: pintar o modelo, conferir as trocas na prévia e controlar a purga. É o projeto que junta tudo o que o Capítulo 10 ensinou.
+
+### Modelo sugerido
+
+Uma plaquinha retangular ou em formato de nuvem/estrela, com um nome em relevo na superfície. Busque "plaquinha com nome" ou "name plate". O ideal é um modelo em que o nome já está em relevo — letras com 1 mm a 2 mm de altura em relação à base — porque a pintura por altura funciona perfeitamente nesse caso. Se não encontrar com o nome que quer, use um modelo genérico e troque o nome no próprio Bambu Studio: a ferramenta de texto (*Text*) permite adicionar letras em relevo sobre a placa.
+
+### Perfis escolhidos
+
+- **Impressora:** o modelo da sua Bambu Lab, com AMS (ou AMS lite) conectado.
+- **Filamento:** dois PLAs de cores contrastantes — por exemplo, base preta com letras brancas, ou base branca com letras coloridas. O contraste alto é o que faz a plaquinha funcionar; duas cores parecidas somem uma na outra.
+- **Processo:** *Standard* (0,20 mm), com os ajustes abaixo.
+
+### Ajustes feitos (e por quê)
+
+1. **Carregar as duas cores no AMS.** Coloque os dois rolos nas posições do AMS e confira no programa qual cor está em cada posição (o Capítulo 10 explica a conferência). A base vai numa cor e as letras, noutra.
+2. **Pintar por altura (*Height Range*).** Este é o caso perfeito para a pintura por altura: tudo até a altura da base numa cor, tudo acima (as letras) noutra. Defina a faixa de altura no ponto exato em que as letras começam — dá para descobrir olhando a prévia por camada: avance camada por camada até ver as letras aparecerem, anote a altura e use-a como divisão. É a técnica mais previsível de pintura, sem risco de borrar a borda das letras.
+3. **Conferir as trocas na prévia.** Depois de fatiar, olhe a aba *Preview*: a plaquinha deve ter **uma única troca de cor** — a base inteira numa cor, as letras inteiras noutra. Se a prévia mostrar várias trocas, algo está errado na pintura (provavelmente a divisão de altura cortou o meio das letras). Uma troca só é o ideal: purga mínima, tempo mínimo.
+4. **Ativar o *Flush into Infill*.** A plaquinha tem preenchimento suficiente para absorver a purga da única troca. Ative a opção nas configurações de multicolor — a purga vai para dentro da peça e a *Prime Tower* encolhe.
+5. **Primeira camada em cor única.** A base da plaquinha é de uma cor só, então a primeira camada não tem troca — é só a base, lisa. Confira na prévia que a primeira camada está completa e bem aderida, porque a plaquinha é fina e qualquer descolamento estraga a peça.
+
+### Tempo e consumo estimados
+
+- **Tempo:** em torno de 30 minutos a 1 hora, para uma plaquinha de 10 cm a 15 cm.
+- **Consumo:** em torno de 15 g a 30 g de PLA, mais uma pequena quantidade de purga — em torno de 5 g a 10 g, por haver apenas uma troca.
+- **Custo de filamento:** em torno de R$ 2,00 a R$ 4,00, com PLA a cerca de R$ 100 o quilo.
+
+### O que observar no resultado
+
+- **A leitura do nome:** afaste a plaquinha e leia o nome. As letras devem estar nítidas, com as bordas limpas. Bordas borradas ou com a cor da base misturada = purga da troca insuficiente — aumente um pouco o *Flush Volume* da troca escuro-para-claro na próxima impressão.
+- **A contaminação de cor:** olhe as letras de perto. Letras brancas levemente cinzas ou amareladas = a cor da base contaminou a purga. Sintoma clássico de volume de purga baixo demais numa troca de escuro para claro (o Capítulo 10 explica a ordem das cores e os volumes).
+- **A superfície da base:** deve estar lisa, sem marcas da *Prime Tower* — a torre fica ao lado da peça, não em cima dela. Se houver alguma marca, confira o posicionamento da torre na mesa.
+- **A conta da purga:** compare o consumo de purga com o consumo da peça na prévia. Com uma única troca, a purga deve ser uma fração pequena do total. Se a purga estiver maior que a peça, volte ao Capítulo 10 e revise a pintura — quase certamente há trocas demais.
+
+Este projeto é a prova de que multicolor não precisa ser desperdício: com a pintura por altura e uma única troca, a plaquinha sai colorida gastando quase o mesmo filamento que uma peça de uma cor só.
+
+[ILUSTRAÇÃO: captura da aba Preview mostrando a plaquinha fatiada em duas cores, com a torre de purga ao lado e a divisão de cores visível na lateral da peça]
+
+## 13.6 Roteiro de treino — 7 dias para praticar
+
+Os cinco projetos acima são o treino. Abaixo está um roteiro de 7 dias para fazê-los com calma, um conceito por dia, sem pressa. Se você só pode imprimir no fim de semana, faça dois projetos por dia e complete o roteiro em um fim de semana prolongado — a ordem importa mais que o calendário.
+
+### Dia 1 — O fluxo completo (Projeto 1)
+
+Imprima o chaveiro. Objetivo do dia: aprender o caminho inteiro — importar, posicionar, fatiar, conferir a prévia, imprimir, avaliar. Não mexa em nenhum ajuste de processo. No fim do dia, você deve saber responder: quanto tempo levou, quanto filamento gastou, como ficou a primeira camada.
+
+### Dia 2 — Paredes e orientação (Projeto 2, parte 1)
+
+Imprima o suporte de celular com os ajustes do Projeto 2: 3 paredes, preenchimento de 20% a 30% com *Gyroid*, orientação com a maior face na mesa. Use o celular nele por um dia inteiro e observe: ele flexiona? A base balança? Anote o que observou.
+
+### Dia 3 — Suporte em árvore (Projeto 4)
+
+Imprima a peça com suporte em árvore. Objetivo do dia: perder o medo do suporte. Pratique a remoção com as mãos e com o alicate, lixe a superfície que ficou por baixo e avalie: a remoção foi limpa? A superfície ficou aceitável? Se não ficou, ajuste a distância Z e reimprima só a parte que falhou — não a peça inteira.
+
+### Dia 4 — Modo espiral (Projeto 3)
+
+Imprima o vaso em *Vase Mode*. Objetivo do dia: ver uma parede única e contínua saindo do bico e entender o que o modo espiral faz. Compare o tempo e o consumo com um vaso igual impresso no modo normal (fatie os dois e compare na prévia, sem imprimir o segundo). Anote a diferença.
+
+### Dia 5 — Multicolor (Projeto 5)
+
+Imprima a plaquinha com nome em duas cores. Objetivo do dia: pintar por altura, conferir a única troca na prévia e controlar a purga. Depois de pronta, olhe as letras de perto: há contaminação de cor? Se houver, aumente o *Flush Volume* e reimprima — é a forma mais rápida de aprender a calibrar a purga.
+
+### Dia 6 — Economia na prática (revisão)
+
+Escolha um dos projetos anteriores e reimprima-o com os olhos do Capítulo 12: reduza o preenchimento para *Lightning* ou *Gyroid* em baixa densidade, tire o *brim* se não precisou dele, suba a altura de camada se a peça for grande. Compare o tempo, o consumo e o custo com a primeira versão — e compare a resistência com as mãos. Anote quanto economizou e o que mudou na peça.
+
+### Dia 7 — Projeto livre e revisão
+
+Escolha um modelo que você realmente quer — um organizador, um presente, uma peça de reposição — e imprima-o aplicando tudo: orientação sem suporte (ou com suporte em árvore se precisar), paredes conforme o esforço, preenchimento conforme o uso, altura de camada conforme o tamanho. Depois, revise o guia: volte aos capítulos dos ajustes que você usou e confira se entendeu o porquê de cada um. Se algum conceito ainda estiver confuso, reimprima o projeto daquele capítulo.
+
+> **Depois dos 7 dias:** você já sabe o fluxo completo, já imprimiu peça decorativa e funcional, já usou suporte, modo espiral e multicolor, e já sabe calcular o custo de cada peça. O resto do guia — os capítulos de calibração fina, materiais avançados e solução de problemas — existe para quando você quiser ir além. Guarde as peças destes 7 dias: elas são o seu portfólio de aprendizado e a referência para comparar as próximas impressões.
+
+## 13.7 O que vem a seguir
+
+Você completou a parte prática do guia. Nos próximos capítulos, vamos aprofundar: calibração fina de fluxo e pressão avançada, materiais além do PLA e do PETG, e a solução de problemas — o que fazer quando a impressão falha no meio, quando o bico entope e quando a peça descola.
+
+---
+
+# Apêndice A — Os parâmetros do Bambu Studio explicados um a um
+
+Referência de consulta: cada parâmetro em poucas linhas, na ordem das abas de configuração do programa. Se um assunto precisa de contexto, o texto indica o capítulo onde ele é explicado em detalhe.
+
+**Como usar:** cada entrada traz o nome do parâmetro em inglês, como ele aparece no programa, o **valor típico** (ou o padrão) e **quando mexer**. Os valores são faixas aproximadas, para bico de 0,4 mm e PLA, salvo indicação em contrário. Ajuste em passos pequenos, um parâmetro por vez.
+
+**Aviso:** os nomes e a lista exata de parâmetros variam conforme a versão do Bambu Studio e o perfil de impressora selecionado. Alguns só aparecem quando outro está ativado (as opções de *Ironing*, por exemplo, só aparecem com o *Ironing* ligado), e outros só existem em versões recentes. Se um parâmetro deste apêndice não aparecer na sua tela, sua versão provavelmente é mais antiga — ou mais nova — que a usada como referência. Os valores padrão também mudam de um perfil para outro.
+
+Este apêndice cobre os parâmetros de **processo** (as abas *Quality*, *Strength*, *Speed* e *Support*) e os de **filamento, impressora e outros** (*Filament*, *Printer* e *Others*). Ao todo são cerca de 150 parâmetros catalogados aqui — a lista exata varia conforme a versão do programa e o perfil de impressora selecionado.
+
+---
+
+## Quality
+
+A aba *Quality* (Qualidade) controla o acabamento: altura de camada, largura das linhas, paredes e camadas sólidas.
+
+### Layer height
+
+Espessura de cada camada (mm): fina = liso e detalhado; grossa = rápido. **Típico:** 0,20 mm no *Standard*; 0,12 mm detalhe; 0,28 mm rápido.
+**Mexer:** quando o acabamento importar mais (ou menos) que o tempo. Ex.: um cubo de 25 mm em 0,12 mm fica bem mais liso que em 0,28 mm. Não resolve aderência nem resistência.
+
+### Initial layer height
+
+Espessura só da primeira camada, a que gruda na mesa. Um pouco mais grossa perdoa erros de nivelamento e melhora a aderência. **Típico:** 0,20 mm; alguns perfis usam 0,24 mm.
+**Mexer:** se a primeira camada não gruda bem, suba para 0,24–0,28 mm.
+
+### Line width
+
+Largura da linha de filamento que o bico deposita (mm). O padrão é um pouco maior que o diâmetro do bico. **Típico:** 0,42 mm para bico de 0,4 mm.
+**Mexer:** quase nunca no valor geral. Cada tipo de linha pode ser ajustado separadamente:
+
+- **Outer wall line width** (parede externa, a superfície visível): 0,42 mm. Reduzir para 0,40 mm pode melhorar detalhes finos e cantos.
+- **Inner wall line width** (paredes internas): 0,45 mm. Aumentar acelera a impressão e reforça a peça, com pouco efeito no acabamento visível.
+- **Top surface line width** (superfície superior): 0,42 mm. Reduzir levemente pode deixar o topo mais liso.
+- **Sparse infill line width** (preenchimento esparso): 0,45 mm. Aumentar acelera peças grandes com muito preenchimento.
+- **Internal solid infill line width** (preenchimento sólido interno): 0,42 mm. Mexa quase nunca — para um topo mais forte, aumente as camadas de topo (*Top shell layers*).
+- **Support line width** (suportes): 0,42 mm. Aumentar deixa os suportes mais rígidos em peças altas; diminuir facilita a remoção.
+
+### Wall loops
+
+Número de voltas de parede (o perímetro) da peça. Mais voltas = mais forte e laterais mais lisas; menos voltas = menos tempo e filamento. **Típico:** 2 voltas no *Standard*; 3 para peças funcionais que vão sofrer esforço.
+**Mexer:** quando a peça precisa de resistência mecânica ou as paredes ficam com falhas. Ex.: um suporte de celular com 3 paredes, em vez de 2, fica bem mais rígido com poucos gramas a mais.
+
+### Top shell layers
+
+Número de camadas sólidas no topo, que fecham o preenchimento por cima. **Típico:** 5 camadas (cerca de 1 mm com camada de 0,20 mm).
+**Mexer:** se o topo fica com buracos ou o preenchimento aparece através dele, suba para 6–8 camadas.
+**Top shell thickness** é a mesma coisa por espessura, em mm (típico 0,8–1,0 mm): o programa usa o maior dos dois valores, então ajuste um só.
+
+### Bottom shell layers
+
+Número de camadas sólidas no fundo, que fecham o preenchimento por baixo. **Típico:** 3–5 camadas.
+**Mexer:** se o fundo fica com falhas ou o preenchimento aparece, suba para 5–6 camadas.
+**Bottom shell thickness** é a mesma coisa por espessura, em mm (típico 0,6–1,0 mm): o programa usa o maior dos dois valores, então ajuste um só.
+
+### Top surface pattern
+
+Padrão das linhas da camada de topo. Opções mais comuns: *Monotonic* (linhas paralelas num só sentido), *Monotonic line*, *Aligned rectilinear* e *Concentric* (círculos concêntricos). **Típico:** *Monotonic*.
+**Mexer:** para mudar a aparência: *Concentric* fica bonito em peças redondas; *Monotonic* é o mais uniforme em superfícies planas.
+
+### Bottom surface pattern
+
+Padrão das linhas da camada de fundo, vista por baixo. As opções são as mesmas do topo. **Típico:** *Monotonic*.
+**Mexer:** para um acabamento mais bonito em peças redondas vistas por baixo, com *Concentric*.
+
+### Infill pattern
+
+Desenho do preenchimento interno. Os padrões (grade, gyroid, cúbico, favo de mel e os demais) e quando usar cada um estão no **Capítulo 5**. O padrão é escolhido na aba *Strength* — e quase nunca é a causa de um problema de acabamento.
+
+### Ironing
+
+Alisamento do topo: depois da última camada, o bico passa de novo por cima dela, quente e quase sem extrudar. Deixa o topo bem mais liso, mas aumenta o tempo. **Típico:** desligado por padrão.
+**Mexer:** em peças planas onde o topo precisa ficar bonito (tampas, placas, peças de exposição). Em superfícies curvas, o *Ironing* nem faz diferença. As opções só aparecem com o *Ironing* ligado:
+
+- **Ironing type** — em quais superfícies: *All top surfaces* (todas as superiores, o padrão), *Topmost surface only* (só a mais alta — economiza tempo em peças com vários degraus) ou *All solid surfaces* (todas as sólidas, incluindo as internas).
+- **Ironing pattern** — o desenho do movimento: *Rectilinear* (linhas retas, o padrão) ou *Concentric* (círculos, mais bonito em superfícies redondas). Melhora a textura, não fecha buracos.
+- **Ironing line spacing** — distância entre as linhas do alisamento, em mm (típico cerca de 0,1 mm). Menor alisa mais e demora mais.
+- **Ironing flow** — quantidade de filamento durante o alisamento, em % do fluxo normal (típico cerca de 10%). Topo com sulcos ou falhas: aumente para 12–15%. Com excesso e rebarbas: diminua. Teste numa peça pequena primeiro.
+- **Ironing speed** — velocidade do alisamento, em mm/s (típico cerca de 30 mm/s). Diminuir melhora o alisamento em topos grandes.
+- **Ironing inset** — quanto o alisamento recua da borda, em mm (típico cerca de 0,2 mm), para o bico não criar rebarba. Aumente se as bordas do topo ficarem com rebarba.
+
+### Seam position
+
+Onde fica a costura — o ponto onde cada camada começa e termina, que deixa uma marquinha na lateral. Opções: *Nearest* (o ponto mais próximo da camada anterior), *Aligned* (tudo alinhado num canto), *Back* (atrás da peça) e *Random* (aleatório). **Típico:** *Aligned*.
+**Mexer:** para esconder a costura: *Back* a deixa atrás da peça; *Random* espalha as marcas para não formarem uma linha.
+
+### Seam gap
+
+Pequena folga que o fatiador deixa no ponto da costura, em porcentagem, para compensar o excesso de material que se acumula ali. **Típico:** cerca de 10–15%.
+**Mexer:** se a costura fica com um calombo (aumente a folga) ou com um buraco (diminua).
+
+### Wall order
+
+Ordem em que as paredes são impressas em cada camada: *Inner/Outer* (dentro para fora) ou *Outer/Inner* (fora para dentro). **Típico:** *Inner/Outer*.
+**Mexer:** para melhorar o acabamento externo em peças com detalhes finos, com *Outer/Inner*.
+
+### Only one wall on top surfaces
+
+Quando ativada, usa só uma parede nas superfícies superiores, em vez de todas as voltas. Deixa o topo mais limpo, porque as voltas extras não criam marcas na superfície. **Típico:** ativada por padrão.
+**Mexer:** desativando se o topo ficar fraco ou com falhas nas bordas — as voltas extras ajudam a sustentar a borda.
+
+### Detect thin wall
+
+Quando ativada, o fatiador tenta imprimir paredes mais finas que a largura de linha, ajustando o fluxo para caber na geometria. **Típico:** ativada por padrão.
+**Mexer:** desativando se aparecerem artefatos estranhos em paredes finas, ou se o fatiador criar linhas onde não deveria.
+
+### Detect overhang wall
+
+Quando ativada, o fatiador identifica paredes em balanço (inclinadas para fora) e ajusta a impressão delas para reduzir a deformação. **Típico:** ativada por padrão.
+**Mexer:** desativando se as paredes inclinadas saírem com defeito, para testar se a detecção está atrapalhando.
+
+### Slice gap closing radius
+
+Raio, em mm, dentro do qual o fatiador fecha pequenos vãos entre linhas ao fatiar — corrige imperfeições minúsculas do modelo. **Típico:** cerca de 0,05 mm.
+**Mexer:** se o modelo tem falhas pequenas que aparecem como buracos na prévia, aumentando um pouco.
+
+### Resolution
+
+Precisão com que o fatiador simplifica as curvas do modelo, em mm. Valores menores preservam mais detalhe; valores maiores simplificam e aceleram o fatiamento. **Típico:** cerca de 0,01 mm.
+**Mexer:** para 0,02–0,05 mm se o fatiamento de um modelo muito detalhado estiver demorando demais.
+
+### Elephant foot compensation
+
+Compensa o "pé de elefante": a primeira camada tende a ficar um pouco mais larga que o resto, porque o filamento é espremido contra a mesa. O valor encolhe as primeiras camadas para compensar. **Típico:** cerca de 0,15 mm.
+**Mexer:** se a base da peça fica visivelmente mais larga que o resto, aumentando a compensação.
+
+### XY hole compensation
+
+Encolhe ou alarga os furos horizontais da peça, para compensar o fato de que furos impressos tendem a sair menores que o modelo. **Típico:** 0 mm (desligado) nos perfis padrão.
+**Mexer:** se um furo precisa encaixar um parafuso ou um eixo e está saindo apertado, aumentando em passos de 0,05 mm. Ex.: um furo de 3 mm para um parafuso M3 quase sempre precisa de +0,05 a +0,1 mm.
+
+### XY contour compensation
+
+Ajusta o contorno externo da peça no plano XY, encolhendo ou alargando todas as dimensões horizontais. **Típico:** 0 mm (desligado).
+**Mexer:** quando a peça precisa encaixar em outra com precisão e está saindo sistematicamente maior ou menor que o modelo. Meça a peça impressa com paquímetro antes — compensar no escuro só piora o encaixe.
+
+### Precise wall
+
+Quando ativada, o fatiador usa um cálculo mais exato para posicionar as paredes, melhorando a precisão dimensional em peças com paredes finas. **Típico:** desativada por padrão.
+**Mexer:** ativando em peças que precisam de medida exata, como encaixes e peças mecânicas.
+
+### Small area flow compensation
+
+Compensa o fluxo em áreas muito pequenas, onde o bico passa pouco tempo e o filamento tende a acumular ou faltar. **Típico:** ativada por padrão, com valores pequenos.
+**Mexer:** se detalhes minúsculos (letras, relevos, pontas) saem deformados ou com excesso de material, ajustando em passos pequenos.
+
+### Fuzzy skin
+
+Cria uma textura rugosa e fosca na superfície externa da peça, como uma casca. É um efeito estético: o bico faz pequenos desvios aleatórios ao imprimir a parede externa. **Típico:** desligado por padrão.
+**Mexer:** quando você quer esconder as linhas de camada ou dar um acabamento diferente à peça (capas, suportes, peças de exposição). Não use em peças que precisam de medida exata — a textura muda as dimensões externas em alguns décimos de milímetro. As opções, que só fazem sentido com o *Fuzzy skin* ativado, são: **Fuzzy skin thickness** — a amplitude do desvio, em mm (típico cerca de 0,3 mm; aumente para uma textura mais grossa e visível, diminua para um efeito mais sutil); e **Fuzzy skin point distance** — a distância entre os pontos de desvio, em mm (típico cerca de 0,8 mm; diminua para uma textura mais fina e densa, aumente para uma mais grossa e espaçada).
+
+---
+
+## Strength
+
+A aba *Strength* (Resistência) controla o interior da peça: quanto preenchimento, com que padrão, e como ele se liga às paredes. Regra geral: parede e topo/fundo valem mais que o preenchimento.
+
+### Sparse infill density
+
+Porcentagem de preenchimento interno da peça. 0% é oca, 100% é maciça. **Típico:** 15% no perfil *Standard*.
+**Mexer:** subindo para 20–30% em peças que vão sofrer esforço, ou baixando para 5–10% em peças decorativas para economizar tempo e filamento. Ex.: um cubo de 25 mm com 15% de infill é leve e rígido o bastante para decorar; com 30% e 3 paredes, aguenta uso diário.
+
+### Infill pattern
+
+Desenho do preenchimento interno. Os padrões e quando usar cada um estão no **Capítulo 5** — aqui vale o resumo: *Grid* e *Triangles* são rápidos e bons para peças comuns; *Gyroid* distribui o esforço em todas as direções e é o melhor para peças funcionais; *Cubic* e *Adaptive cubic* economizam material em peças grandes. **Típico:** *Grid* ou *Gyroid*, conforme o perfil.
+**Mexer:** quando a peça precisar de resistência em várias direções ou quando quiser economizar filamento.
+
+### Infill direction
+
+Ângulo das linhas do preenchimento em relação à mesa, em graus. O programa alterna o ângulo a cada camada para cruzar as linhas. **Típico:** 45° na primeira camada, alternando com -45° nas seguintes.
+**Mexer:** quase nunca. Para resistência direcional, o padrão *Gyroid* ou mais paredes resolvem melhor.
+
+### Infill wall overlap
+
+Quanto o preenchimento se sobrepõe às paredes, em porcentagem, para garantir que os dois grudem bem um no outro. **Típico:** cerca de 15–25%.
+**Mexer:** se a peça delamina — isto é, se o preenchimento se solta das paredes — aumentando a sobreposição.
+
+### Infill combination
+
+Quando ativada, combina várias camadas de preenchimento numa só camada mais grossa, imprimindo o infill com altura de camada maior que a das paredes. Economiza tempo em peças com preenchimento alto. **Típico:** desligada por padrão.
+**Mexer:** ativando em peças grandes com muito preenchimento, para ganhar velocidade.
+
+### Top/bottom shell
+
+Não é um parâmetro separado nesta aba: é o conjunto das camadas sólidas de topo e de fundo, definido em *Quality* por *Top shell layers*, *Top shell thickness*, *Bottom shell layers* e *Bottom shell thickness*.
+**Mexer:** quando a peça parecer frágil por cima ou por baixo — topo e fundo grossos deixam a peça mais rígida e com melhor acabamento. Veja as entradas correspondentes em *Quality*.
+
+### Wall loops
+
+Também aparece na aba *Quality*, e é o mesmo parâmetro: o número de voltas de parede. Cada volta a mais de parede vale mais do que muito preenchimento a mais.
+**Mexer:** para deixar a peça mais forte, subindo primeiro as voltas de parede (de 2 para 3 ou 4) e só depois pensando no preenchimento. Veja a entrada completa em *Quality*.
+
+### Ensure vertical shell thickness
+
+Quando ativada, garante que as paredes inclinadas tenham a espessura mínima de casca, adicionando material onde a inclinação deixaria a parede fina demais. **Típico:** ativada por padrão.
+**Mexer:** desativando se paredes inclinadas saírem com excesso de material ou com aparência estranha.
+
+### Internal solid infill
+
+Preenchimento sólido interno — as camadas sólidas entre o topo, o fundo e o preenchimento esparso. Nesta aba, o que importa é que ele existe e é controlado pelos mesmos valores de *Quality*: a largura de linha está em *Quality* (*Internal solid infill line width*) e a velocidade, na aba *Speed*.
+**Mexer:** na velocidade ou na largura de linha se as camadas sólidas internas ficarem com falhas — não aqui. Veja as entradas correspondentes em *Quality* e *Speed*.
+
+### Bridge settings
+
+Controlam as pontes — os trechos em que o bico imprime no ar, ligando dois pontos de apoio. **Bridge flow** é a quantidade de filamento nas pontes (típico cerca de 90–100% do fluxo normal — pontes precisam de menos fluxo, porque o filamento é esticado no ar; diminua se as pontes caem ou ficam com fios soltos, aumente se ficam finas demais e quebram). **Bridge speed** é a velocidade das pontes, em mm/s (típico cerca de 30–50 mm/s — pontes precisam ser rápidas, para o filamento não ter tempo de cair; aumente se as pontes caem no meio, diminua se ficam cheias de falhas).
+**Atenção:** estes parâmetros podem não aparecer na sua versão do programa — em algumas versões, as configurações de ponte ficam em outras abas ou não são expostas.
+
+### Infill anchor
+
+Comprimento de ancoragem do preenchimento nas paredes: o quanto a linha de infill entra dentro da parede para grudar nela. **Típico:** cerca de 1–2 mm.
+**Mexer:** se o preenchimento se solta das paredes em peças com paredes finas, aumentando a ancoragem.
+**Infill anchor max length** é o comprimento máximo dessa ancoragem (típico cerca de 5 mm): limita o quanto a linha pode entrar na parede, para não desperdiçar material nem deformar a parede. Mexa quase nunca — o padrão já é um limite seguro.
+
+---
+
+## Speed
+
+A aba *Speed* (Velocidade) controla o quão rápido o bico se move em cada parte da impressão. Velocidade demais causa defeitos; velocidade de menos só gasta tempo. Ajuste com calma, um valor por vez.
+
+### Initial layer speed
+
+Velocidade da primeira camada (mm/s), impressa devagar para grudar bem na mesa. **Típico:** 20–30 mm/s no *Standard*.
+**Mexer:** baixar para 15–20 mm/s se a primeira camada não gruda ou fica com falhas.
+
+### Outer wall speed
+
+Velocidade da parede externa (mm/s) — a que mais afeta o acabamento visível da peça. **Típico:** 30–60 mm/s, conforme o perfil.
+**Mexer:** baixar para 20–30 mm/s quando o acabamento lateral importar (peças de exposição); subir quando a peça é funcional e o tempo importa.
+
+### Inner wall speed
+
+Velocidade das paredes internas (mm/s). Como elas não aparecem, podem ser mais rápidas que a parede externa. **Típico:** 80–150 mm/s.
+**Mexer:** subir para ganhar tempo em peças grandes; baixar se as paredes internas tiverem falhas que afetam a parede externa.
+
+### Sparse infill speed
+
+Velocidade do preenchimento esparso (mm/s) — uma das mais altas da impressão, porque o preenchimento não aparece. **Típico:** 150–270 mm/s, conforme o perfil.
+**Mexer:** baixar se o preenchimento sair com falhas ou se a impressora vibrar demais; subir se a peça é grande e o preenchimento está bom.
+
+### Internal solid infill speed
+
+Velocidade do preenchimento sólido interno (mm/s). **Típico:** 150–250 mm/s.
+**Mexer:** baixar se as camadas sólidas internas ficarem com falhas que aparecem no topo.
+
+### Top surface speed
+
+Velocidade da camada de topo (mm/s). O topo é a parte mais visível, então é impresso mais devagar que o preenchimento. **Típico:** 50–100 mm/s.
+**Mexer:** baixar para 30–50 mm/s se o topo ficar áspero ou com falhas entre as linhas.
+
+### Support speed
+
+Velocidade com que os suportes são impressos (mm/s). **Típico:** 50–150 mm/s.
+**Mexer:** baixar se os suportes ficarem fracos ou caírem; subir se os suportes estão bons e a peça tem muito suporte. É o mesmo valor da aba *Support* — mudar num lugar muda no outro. Não resolve suporte que não gruda na peça: isso é trabalho das distâncias de suporte (*Top/Bottom Z distance*).
+
+### Travel speed
+
+Velocidade dos deslocamentos sem extrusão, quando o bico se move de um ponto a outro sem imprimir (mm/s). **Típico:** 200–500 mm/s, conforme a impressora.
+**Mexer:** baixar se a impressora vibrar muito nos deslocamentos ou se aparecerem fios finos entre as partes (*stringing*).
+
+### Acceleration
+
+Aceleração do bico em cada tipo de movimento (mm/s²) — o quão rápido ele ganha velocidade. Há uma aceleração para cada parte da impressão: *Initial layer*, *Outer wall*, *Inner wall*, *Top surface*, *Sparse infill*, *Internal solid infill* e *Travel*. **Típico:** 500–1.000 mm/s² para a parede externa e a primeira camada, e até 5.000–10.000 mm/s² para preenchimento e deslocamentos, conforme a impressora.
+**Mexer:** baixar a aceleração da parede externa se as laterais ficarem com ondulações (*ringing*), ou a do preenchimento se a impressora vibrar demais. Não mexa em todas de uma vez — ajuste uma, imprima e compare.
+
+### Jerk
+
+Limite de variação brusca de velocidade nas mudanças de direção (mm/s). Valores altos deixam a impressão mais rápida, mas com mais vibração; valores baixos deixam tudo mais suave. **Típico:** 8–12 mm/s, conforme o perfil.
+**Mexer:** baixar se aparecerem ondulações nas laterais perto dos cantos.
+**Atenção:** pode não aparecer na sua versão do programa ou no seu perfil de impressora — em algumas versões, o controle de vibração é feito por outros meios e o *Jerk* não é exposto.
+
+### Max volumetric speed
+
+Velocidade volumétrica máxima (mm³/s) — o quanto de filamento pode sair do bico por segundo. É um teto de segurança: se a combinação de velocidade, altura de camada e largura de linha pedir mais filamento do que o bico consegue derreter, o programa reduz a velocidade. **Típico:** 12–20 mm³/s para PLA em bico de 0,4 mm.
+**Mexer:** subir se você trocou para um bico de alto fluxo ou um filamento que derrete mais rápido; baixar se aparecer subextrusão em velocidades altas.
+
+### Slow down for overhangs
+
+Quando ativada, o programa reduz a velocidade automaticamente nas partes em balanço (overhangs), para o filamento ter tempo de esfriar e não cair. **Típico:** ativada por padrão.
+**Mexer:** desativar se os balanços já saem bons e você quer ganhar tempo, ou ajustar os limites de ângulo se os balanços saírem deformados.
+
+### Slow down for curled perimeters
+
+Quando ativada, reduz a velocidade nos perímetros que tendem a enrolar — cantos e curvas pequenas que se deformam com o calor. **Típico:** ativada por padrão.
+**Mexer:** desativar para testar se ela está deixando a impressão lenta sem necessidade; mantenha ativada em peças com muitos cantos pequenos.
+
+### Small perimeters speed
+
+Velocidade dos perímetros pequenos — contornos curtos, como furos pequenos e detalhes finos — em mm/s. Eles são impressos mais devagar para não deformar. **Típico:** cerca de 50% da velocidade da parede externa.
+**Mexer:** baixar se os detalhes pequenos saírem deformados ou com excesso de material.
+
+### Small area speed
+
+Velocidade das áreas pequenas — regiões com pouca área por camada, como pontas e torres finas — em mm/s. Áreas pequenas acumulam calor, então imprimir devagar dá tempo de esfriar. **Típico:** cerca de 50% da velocidade normal.
+**Mexer:** baixar se pontas e torres finas derreterem ou deformarem.
+
+---
+
+## Support
+
+A aba *Support* (Suporte) controla as estruturas temporárias que sustentam as partes da peça que ficariam no ar. O Capítulo 6 explica quando usar suporte e como escolher o tipo — aqui ficam os parâmetros, um a um.
+
+### Enable support
+
+Liga ou desliga os suportes. **Típico:** desligado por padrão; o programa não coloca suporte sozinho.
+**Mexer:** ativando sempre que a peça tiver partes em balanço com ângulo maior que o limite do seu filamento (em geral, acima de 45–60° a partir da vertical) ou partes flutuando no ar. Ative, fatie, confira na aba *Pré-visualizar* onde os suportes apareceram e só então imprima.
+
+### Support type
+
+Tipo de suporte: *Normal* (o clássico, em grade ou em linhas, que sobe em coluna), *Tree* (em árvore, com galhos que se ramificam e tocam a peça em poucos pontos) ou *Organic* (o nome que algumas versões dão ao suporte em árvore). **Típico:** *Normal*.
+**Mexer:** usando *Tree* em peças orgânicas ou com superfícies curvas — ele marca menos a peça e usa menos material; *Normal* em peças com balanços grandes e planos, onde a sustentação precisa ser uniforme.
+
+### Support threshold angle
+
+Ângulo a partir do qual o programa coloca suporte, em graus medidos a partir da vertical. Ângulos menores que o limite não recebem suporte. **Típico:** 30°.
+**Mexer:** subir para 45–60° se a sua impressora imprime balanços bem e você quer menos suporte; baixar para 20° se os balanços saírem deformados.
+
+### Support on build plate only
+
+Quando ativada, os suportes só nascem na mesa, nunca sobre a própria peça. **Típico:** desligada por padrão.
+**Mexer:** ativando quando a peça tem balanços que podem ser sustentados a partir da mesa — evita marcas de suporte sobre a peça. Não use se a peça tem balanços no meio do ar sem mesa embaixo: sem suporte sobre a peça, esses balanços não terão sustentação nenhuma.
+
+### Support critical regions only
+
+Quando ativada, o programa coloca suporte só nas regiões críticas — os balanços mais difíceis — e ignora os balanços leves. **Típico:** desligada por padrão.
+**Mexer:** ativando para economizar material e tempo em peças com muitos balanços leves que a impressora aguenta sozinha.
+
+### Support top Z distance
+
+Distância vertical entre o topo do suporte e a peça, em mm. Essa folga é o que permite remover o suporte depois. **Típico:** cerca de 0,2 mm (uma camada).
+**Mexer:** baixar para 0,1 mm se o balanço ficar com a parte de baixo deformada (o suporte estava longe demais), ou subir para 0,3 mm se o suporte grudar na peça e for difícil de remover. É o ajuste que mais afeta a facilidade de remoção do suporte.
+
+### Support bottom Z distance
+
+Distância vertical entre a base do suporte e a mesa (ou a peça, quando o suporte nasce sobre ela), em mm. **Típico:** cerca de 0,2 mm.
+**Mexer:** ajustar junto com o *Top Z distance*: os dois trabalham em par.
+
+### Support X-Y distance
+
+Distância horizontal entre o suporte e a peça, em mm. Evita que o suporte grude na lateral da peça. **Típico:** cerca de 0,2–0,5 mm.
+**Mexer:** subir se o suporte grudar nas laterais da peça; baixar se o suporte ficar longe demais e não sustentar a borda do balanço.
+
+### Support density
+
+Porcentagem de preenchimento do suporte. Suportes mais densos sustentam melhor, mas gastam mais material e são mais difíceis de remover. **Típico:** cerca de 15%.
+**Mexer:** subir para 20–25% em balanços grandes e pesados; baixar para 5–10% em balanços leves, para facilitar a remoção. Não adianta mexer só na densidade esperando facilitar a remoção — a distância Z é o que mais importa para isso.
+
+### Support pattern
+
+Desenho do preenchimento do suporte: *Rectilinear* (grade reta), *Grid*, *Honeycomb* e outros, conforme o tipo de suporte. **Típico:** *Rectilinear*.
+**Mexer:** para mudar o equilíbrio entre sustentação e remoção: *Honeycomb* sustenta bem com pouco material; *Rectilinear* é o mais fácil de remover.
+
+### Support interface
+
+Camada de interface entre o suporte e a peça — uma ou mais camadas mais densas no topo e na base do suporte, que dão uma superfície lisa para o balanço apoiar. As opções são: *Top interface layers* e *Bottom interface layers* (quantas camadas de interface, em geral 2–3), *Top interface spacing* e *Bottom interface spacing* (a distância entre as linhas da interface, em geral 0,2–0,5 mm — espaçamento maior facilita a remoção) e *Interface pattern* (o desenho da interface, em geral *Rectilinear* ou *Concentric*). **Típico:** 2–3 camadas de interface no topo, 2 na base.
+**Mexer:** aumentar as camadas se a parte de baixo do balanço sair áspera, ou aumentar o espaçamento se a interface grudar na peça.
+
+### Support speed
+
+Velocidade com que os suportes são impressos, em mm/s. É o mesmo valor que aparece na aba *Speed* — mudar num lugar muda no outro. **Típico:** cerca de 50–150 mm/s.
+**Mexer:** baixar se os suportes ficarem fracos ou caírem durante a impressão.
+
+### Tree support branch diameter
+
+Diâmetro dos galhos do suporte em árvore, em mm. Galhos mais grossos sustentam mais peso; galhos mais finos marcam menos a peça. **Típico:** cerca de 2–5 mm.
+**Mexer:** subir em peças pesadas ou com balanços grandes; baixar em peças leves para deixar menos marca. Só existe para o tipo *Tree*.
+
+### Tree support branch angle
+
+Ângulo máximo de inclinação dos galhos do suporte em árvore, em graus. Galhos mais inclinados alcançam balanços mais distantes, mas sustentam menos peso. **Típico:** cerca de 40–45°.
+**Mexer:** subir se os galhos não alcançarem o balanço; baixar se os galhos inclinados dobrarem ou falharem. Só existe para o tipo *Tree*.
+
+### Tree support wall loops
+
+Número de voltas de parede dos galhos do suporte em árvore. Mais voltas deixam os galhos mais rígidos. **Típico:** 1 volta.
+**Mexer:** subir para 2 voltas em peças altas ou pesadas, quando os galhos balançarem ou dobrarem.
+
+### Support painting
+
+Ferramenta de pintura de suporte: em vez de deixar o programa decidir onde vai suporte, você pinta diretamente no modelo as áreas que precisam de suporte (ou as que não precisam). Funciona com o pincel na aba *Preparar*: escolha o tamanho do pincel, pinte as regiões e fatie — o suporte aparece só onde você pintou.
+**Usar:** quando o suporte automático coloca suporte onde não precisa, ou não coloca onde precisa.
+**Não usar:** em peças simples, onde o suporte automático já acerta — pintar à mão em peça simples é trabalho à toa.
+
+### Support base pattern
+
+Desenho da base do suporte, a primeira camada dele sobre a mesa. Uma base bem desenhada evita que o suporte descole da mesa no meio da impressão. **Típico:** *Rectilinear* ou o padrão da primeira camada.
+**Mexer:** se os suportes descolarem da mesa, mudando o padrão da base ou aumentando a área de contato.
+
+---
+
+## Filamento, impressora e outros
+
+Os parâmetros abaixo ficam nos perfis de filamento e de impressora e na aba *Others*. O formato é o mesmo da primeira parte: o que faz, um valor típico ou padrão, e quando mexer (e quando não mexer).
+## Filament — Temperature
+
+Os parâmetros de temperatura ficam na aba *Filament*, seção *Temperature*: em que temperatura o bico, a mesa e a câmara trabalham para aquele material. São os primeiros valores a conferir quando se troca de filamento.
+
+### Nozzle temperature (first layer)
+
+Temperatura do bico na primeira camada, em geral igual à das outras camadas ou 5 °C acima, para ajudar a aderência: PLA 205–220 °C, PETG 235–250 °C.
+**Mexer:** se a primeira camada não grudar mesmo com a mesa limpa e nivelada, subindo 5–10 °C.
+
+### Nozzle temperature (other layers)
+
+Temperatura do bico da segunda camada até o fim: PLA 200–220 °C, PETG 230–250 °C, ABS e ASA 250–270 °C, TPU 220–240 °C.
+**Mexer:** se houver falha de adesão entre camadas (suba 5–10 °C) ou muitos fios e brilho exagerado (desça 5 °C). Ajuste de 5 em 5 °C e teste antes de decidir.
+
+### Bed temperature (first layer)
+
+Temperatura da mesa na primeira camada, em geral igual à das outras camadas ou 5 °C acima: PLA 55–65 °C, PETG 70–80 °C, ABS 90–110 °C.
+**Mexer:** se a peça descolar no começo da impressão, subindo a mesa em 5 °C.
+
+### Bed temperature (other layers)
+
+Temperatura da mesa durante o resto da impressão, mantendo a base aquecida para não contrair e descolar: em geral os mesmos valores da primeira camada, ou 5 °C abaixo.
+**Mexer:** se a peça empenar no meio da impressão (suba 5 °C) ou se a base ficar mole e deformada (desça 5 °C). Em PLA, acima de 65 °C o PLA amolece e a base da peça pode deformar.
+
+### Chamber temperature
+
+Temperatura alvo dentro da câmara fechada da impressora. Só existe em impressoras com câmara aquecida e controlada, como a X1C — em impressoras abertas, o campo nem aparece ou fica sem efeito. **Típico:** desligada ou ambiente para PLA, 40–50 °C para PETG, 50–65 °C para ABS e ASA.
+**Mexer:** ao imprimir ABS ou ASA: câmara quente reduz empenamento e rachaduras entre camadas. Não mexa para PLA: câmara quente com PLA pode amolecer o filamento no tubo e entupir o bico.
+
+### Nozzle temperature range
+
+Faixa de temperatura do bico considerada válida para aquele filamento — um mínimo e um máximo. O programa usa essa faixa como referência para as funções automáticas da impressora e para avisar quando um valor está fora do recomendado: PLA 190–230 °C, ABS 240–280 °C.
+**Mexer:** só se o fabricante do filamento recomendar uma faixa diferente da que está no perfil. O valor que manda na impressão é o *Nozzle temperature*, não esta faixa.
+
+### Softening temperature
+
+Temperatura em que o filamento começa a amolecer. O programa usa esse valor nas operações de carga e descarga do filamento — para amolecer a ponta antes de puxar ou empurrar o material — e não durante a impressão. **Típico:** um pouco abaixo da temperatura de impressão: PLA 180–200 °C, PETG 210–230 °C, ABS 230–250 °C.
+**Mexer:** apenas se a troca de filamento falhar, com a ponta saindo deformada ou travando no tubo.
+
+### Max temperature
+
+Temperatura máxima do bico permitida para aquele filamento — um teto de segurança que o programa não ultrapassa ao calcular a impressão. **Típico:** acima da temperatura de impressão, com margem: PLA 240–250 °C, ABS 280–300 °C.
+**Mexer:** somente se o perfil estiver limitando uma temperatura que o fabricante recomenda, e você souber que sua impressora suporta. Não use para "liberar" temperaturas altas em impressoras com tubo de PTFE, que não aguentam acima de 260 °C por muito tempo: passar desse limite degrada o tubo e solta fumaça tóxica.
+
+## Filament — Cooling
+
+Os parâmetros de resfriamento ficam na aba *Filament*, seção *Cooling*: quanto vento, quando começa e quando para. Regra geral: PLA gosta de muito vento, ABS e ASA gostam de pouco ou nenhum.
+
+### Min fan speed
+
+Velocidade mínima do ventilador de resfriamento da peça, em porcentagem. O ventilador trabalha entre esse mínimo e o máximo, variando conforme o tempo de cada camada: camadas rápidas usam mais vento, camadas lentas usam menos. **Típico:** PLA 50–100%, PETG 30–60%, ABS e ASA 0–25%.
+**Mexer:** se os balanços saírem caídos (suba o mínimo) ou se as camadas não grudarem umas nas outras (desça o mínimo). Em ABS e ASA, vento demais causa rachadura entre camadas.
+
+### Max fan speed
+
+Velocidade máxima do ventilador de resfriamento da peça, em porcentagem — o teto que o ventilador atinge nas camadas mais rápidas ou mais delicadas. **Típico:** PLA 100%, PETG 60–100%, ABS e ASA 0–30%.
+**Mexer:** junto com o mínimo: os dois formam a faixa de trabalho do ventilador, e o programa ajusta a velocidade dentro dela conforme o tempo de camada. Não resolve empenamento: ventilador no máximo piora o empenamento em ABS.
+
+### Fan speed for overhangs
+
+Velocidade do ventilador quando o bico imprime um balanço — uma parte da peça que fica suspensa no ar, sem apoio embaixo. Balanços precisam de resfriamento forte para o filamento endurecer antes de cair. **Típico:** 100% para PLA e PETG, e 50–100% para ABS e ASA, mesmo que o resto da peça use pouco vento.
+**Mexer:** se os balanços saírem caídos ou com aspecto derretido: suba para 100%.
+
+### Fan speed for bridges
+
+Velocidade do ventilador quando o bico imprime uma ponte — um trecho de filamento esticado entre dois apoios, sem nada embaixo. Pontes são o caso mais extremo de resfriamento: sem vento forte, o filamento cai no meio do vão. **Típico:** 100% para quase todos os materiais.
+**Mexer:** se as pontes saírem com barriga ou caindo: confirme que está em 100% e reduza a velocidade de impressão da ponte. Nunca mexa para baixo: ponte com pouco vento quase sempre falha.
+
+### Close fan for the first X layers
+
+Número de camadas iniciais impressas com o ventilador desligado. As primeiras camadas precisam de calor para grudar na mesa — vento nelas esfria o filamento antes da hora e a peça descola. **Típico:** 2–3 camadas para PLA e PETG, e 4–5 ou mais para ABS e ASA.
+**Mexer:** se a primeira camada descolar com frequência: aumente para 3–4 camadas. Não zere em peças pequenas: sem vento nas primeiras camadas, a base pode ficar mole e deformada.
+
+### Auxiliary part cooling fan
+
+Ventilador auxiliar de resfriamento da peça, presente em algumas impressoras Bambu Lab (como X1 e P1) — um ventilador extra na lateral da câmara, que sopra ar sobre a peça de lado. **Típico:** 70–100% para PLA e 0% (desligado) para ABS e ASA.
+**Mexer:** se a peça tiver balanços ruins mesmo com o ventilador principal no máximo: o auxiliar ajuda nesses casos. Em ABS e ASA, o vento lateral esfria a peça de forma desigual e piora o empenamento.
+
+### Chamber fan
+
+Ventilador da câmara — o exaustor que tira o ar quente de dentro da impressora fechada. Ele ajuda a controlar a temperatura interna e a retirar fumos, mas também esfria a câmara. **Típico:** baixo ou desligado para ABS e ASA (para manter a câmara quente) e moderado para PLA.
+**Mexer:** se a câmara esquentar demais imprimindo PLA, ou se houver cheiro forte de filamento no ambiente: aumente a exaustão. Não aumente durante uma impressão de ABS: tirar o ar quente da câmara no meio da peça é um convite ao empenamento.
+
+### Nozzle fan
+
+Ventilador do bico — o ventilador que resfria a região do bico e do bloco aquecedor, diferente do ventilador que sopra na peça. Ele evita que o calor suba pelo tubo e amoleça o filamento antes da hora, o que causaria entupimento. Na prática, ele é automático: liga quando o bico esquenta e desliga quando esfria.
+**Mexer:** somente se o perfil da sua impressora oferecer o ajuste e você estiver com entupimentos por calor subindo no tubo (*heat creep*). No dia a dia, não mexa: desligar esse ventilador é uma das formas mais rápidas de entupir o bico.
+
+## Filament — Retraction & Flow
+
+Os parâmetros de retração e fluxo ficam na aba *Filament*, nas seções *Retraction* e *Flow*: quanto filamento entra e sai do bico, e como o programa compensa o atraso entre o comando e a saída real do material. Em impressoras Bambu Lab, boa parte já vem calibrada de fábrica.
+
+### Retraction length
+
+O quanto o filamento é puxado para trás quando o bico vai se deslocar sem imprimir — o "recuo" que impede o plástico derretido de vazar e formar fiozinhos. **Típico:** depende do tipo de extrusora: em *direct drive* (como nas Bambu Lab), 0,5–1 mm; em Bowden (tubo longo entre o motor e o bico), 3–6 mm.
+**Mexer:** se houver muitos fiozinhos entre as partes da peça: aumente em passos de 0,2–0,5 mm. Retração longa demais puxa ar para dentro do bico e causa falhas no recomeço da linha.
+
+### Retraction speed
+
+Velocidade com que o filamento é puxado para trás durante a retração, em milímetros por segundo. **Típico:** 30–40 mm/s em *direct drive* e 40–60 mm/s em Bowden.
+**Mexer:** se os fiozinhos persistirem mesmo com o comprimento certo: subir a velocidade ajuda a cortar o fio de plástico derretido. Retração rápida demais desgasta o filamento e pode moê-lo na engrenagem.
+
+### Deretraction speed
+
+Velocidade com que o filamento volta para frente depois da retração, retomando a extrusão. Costuma ser igual ou um pouco menor que a velocidade de retração. **Típico:** 20–40 mm/s.
+**Mexer:** se aparecerem falhas ou bolhas no ponto onde cada linha recomeça: deretração mais lenta empurra o filamento com mais controle.
+
+### Retraction minimum travel
+
+Distância mínima de deslocamento sem imprimir para que a retração aconteça. Deslocamentos menores que esse valor não retraem, porque o risco de fiozinho é pequeno e retrair toda hora desgasta o filamento. **Típico:** 1–2 mm.
+**Mexer:** se houver fiozinhos em deslocamentos curtos, dentro de detalhes pequenos: reduza para 0,5–1 mm. Não zere: retrair em todo deslocamento aumenta o desgaste do filamento e o tempo de impressão sem ganho visível.
+
+### Z-hop type
+
+Estilo do levantamento do bico durante os deslocamentos sem imprimir. As opções são *Normal* (sobe reto e desce reto), *Spiral* (sobe em espiral, mais suave) e *Slope* (sobe em rampa, acompanhando o movimento). **Típico:** *Normal*.
+**Mexer:** para *Spiral* ou *Slope* se o bico estiver batendo nas partes já impressas e deixando marcas, ou se você ouvir o bico raspando na peça.
+
+### Z-hop height
+
+Altura que o bico levanta durante os deslocamentos, em milímetros. **Típico:** 0,2–0,6 mm — o suficiente para passar por cima da camada sem encostar.
+**Mexer:** se o bico arrastar na peça durante os deslocamentos: suba para 0,4–0,6 mm. Altura exagerada custa tempo e aumenta o risco de fiozinhos.
+
+### Wipe
+
+Limpeza do bico no fim de cada linha: antes de retrair, o bico faz um pequeno movimento de volta sobre a linha que acabou de imprimir, "limpando" o plástico que sobrou na ponta. Vem ativado na maioria dos perfis.
+**Mexer (ative):** se houver fiozinhos no ponto onde as linhas terminam, mesmo com a retração ajustada. Não desative sem motivo: a limpeza custa quase nada e ajuda a manter as costuras discretas.
+
+### Flow ratio
+
+Quantidade de filamento extrudado em relação ao calculado — o ajuste fino de fluxo. O valor padrão é 1,00 (ou 0,95–1,00, conforme o filamento): 1,00 significa "extrude exatamente o calculado".
+**Mexer:** depois de calibrar o fluxo (o Capítulo 8 mostra como): se a peça sair com excesso de material e linhas inchadas, desça para 0,95–0,98; se sair com falhas e linhas separadas, suba para 1,02–1,05. Nunca mexa no chute: fluxo errado estraga tudo ao mesmo tempo. Calibre com um cubo de teste antes.
+
+### Pressure advance (Flow dynamics — K factor)
+
+Compensação do atraso entre o comando de extrusão e a saída real do filamento — o famoso *pressure advance*, que no Bambu Studio aparece como *Flow dynamics* e é medido pelo fator K. Quando está certo, os cantos ficam retos e as mudanças de velocidade não deixam falhas nem excessos. **Típico:** em *direct drive*: K entre 0,02 e 0,05 para PLA; cada material e cada bico têm o seu.
+**Mexer:** somente através da calibração do programa (menu *Calibração*): nunca chute o valor. Cantos inchados podem ser velocidade alta, não pressão avançada — e um K errado piora a impressão inteira.
+
+### Max volumetric speed
+
+Velocidade máxima de extrusão que o filamento aguenta, em milímetros cúbicos por segundo — o limite de quanto plástico o bico consegue derreter. O programa usa esse valor para limitar a velocidade real de impressão: não adianta pedir 300 mm/s se o filamento só derrete 12 mm³/s. **Típico:** PLA 12–21 mm³/s, PETG 8–15 mm³/s, ABS 10–18 mm³/s, conforme o material e o bico.
+**Mexer:** se a impressão sair com falhas em velocidades altas (desça o valor) ou se você tiver um bico de alto fluxo e quiser aproveitar (suba com teste). Não suba sem testar: passar do limite derrete mal o filamento e a peça sai fraca.
+
+### Filament shrinkage
+
+O quanto o filamento encolhe ao esfriar, em porcentagem — a compensação que o programa aplica no tamanho da peça para ela sair na medida certa. **Típico:** PLA perto de 0%, PETG 0,2–0,5%, ABS e ASA 0,5–1%.
+**Mexer:** se suas peças saírem sistematicamente menores que o modelo, sempre na mesma proporção: ajuste em passos de 0,1%. Não resolve peça torta ou empenada: encolhimento é uniforme, empenamento não.
+
+### Filament density
+
+Densidade do material, em gramas por centímetro cúbico. O programa usa esse valor para calcular o peso da peça e o custo do filamento gasto. **Típico:** PLA 1,24 g/cm³, PETG 1,27 g/cm³, ABS 1,04 g/cm³, TPU 1,21 g/cm³.
+**Mexer:** somente se você souber a densidade exata informada pelo fabricante do seu rolo — ela varia um pouco entre marcas. Não muda nada no G-code, só no cálculo de peso e custo que aparece no resumo.
+
+### Filament cost (price and weight)
+
+Preço do filamento e o peso do rolo, usados só para estimar o custo de cada impressão. O preço típico é o valor do quilo — por exemplo, PLA entre R$ 80 e R$ 150 o quilo no Brasil, conforme a marca — e o peso é o do rolo cheio (geralmente 1 kg).
+**Mexer:** para deixar a estimativa de custo certa: coloque o preço real que você pagou. Esses campos não afetam temperatura, velocidade nem qualidade — só o valor em reais que aparece no resumo depois de fatiar.
+
+## Filament — Advanced
+
+A seção *Advanced* do perfil de filamento guarda os ajustes que não cabem nas outras seções: os códigos de início e fim do filamento, a troca de filamento por objeto e o uso de um material como suporte. A maioria das pessoas nunca precisa mexer neles.
+
+### Start G-code (filament)
+
+Trecho de comandos G-code executado sempre que esse filamento começa a ser usado — por exemplo, na troca de cor ou de material no meio da impressão. Não é o G-code inicial da impressora, e sim o específico do filamento: ele pode ajustar temperatura, fazer uma purga ou preparar o bico para aquele material.
+**Mexer:** somente se você souber exatamente qual comando quer adicionar e por quê — por exemplo, um comando de purga extra para um filamento que mancha o próximo. Sem entender G-code, não mexa: um comando errado aqui se repete a cada troca de filamento e pode arruinar a impressão inteira.
+
+### End G-code (filament)
+
+Trecho de comandos G-code executado quando o uso desse filamento termina — por exemplo, ao final da impressão ou antes de trocar para outro material. Assim como o de início, ele serve para ações específicas daquele material, como baixar a temperatura ou retrair o filamento de um jeito próprio.
+**Mexer:** somente para uma necessidade específica e documentada do material. No dia a dia, não mexa: os perfis prontos já trazem os comandos necessários, e o G-code de fim da impressora (que é outro parâmetro) cuida do desligamento geral.
+
+### Filament settings override
+
+Possibilidade de usar configurações de filamento diferentes das do perfil, para um objeto específico ou uma placa específica. No Bambu Studio, isso acontece quando você seleciona um objeto e muda o filamento dele, ou quando ajusta um parâmetro só para aquela impressão sem salvar no perfil.
+**Usar:** quando uma peça precisa de um ajuste pontual — por exemplo, mais temperatura para um objeto específico — sem estragar o perfil que funciona para todo o resto.
+**Não usar:** como forma de "consertar" um perfil ruim: se o ajuste vale para todas as impressões, salve no perfil; se ficar só no objeto, você vai esquecer dele na próxima vez.
+
+### Support material interface
+
+Uso de um filamento como camada de interface do suporte — a camada entre o suporte e a peça, que precisa descolar com facilidade. O caso clássico é imprimir a peça em PETG com a interface do suporte em PLA (ou o contrário), porque os dois materiais não grudam bem um no outro e o suporte sai limpo.
+**Usar:** quando o suporte grudar demais na peça e estragar o acabamento: escolha o filamento de interface na aba de suportes e ajuste o perfil dele aqui.
+**Não usar:** sem testar: a combinação errada de materiais pode grudar mais que o suporte comum — e filamento de suporte dedicado existe justamente para os casos difíceis.
+
+### Flush volumes
+
+Quantidade de filamento purgada a cada troca de material ou de cor em impressoras multimaterial — o volume que o bico joga fora (na torre de purga ou no balde de purga) para limpar o material anterior antes de continuar. **Típico:** varia com o contraste entre as cores: 100–200 mm³ para cores parecidas, 300 mm³ ou mais ao trocar de uma cor escura para uma clara.
+**Mexer:** quando houver contaminação de cor na peça — por exemplo, o branco saindo amarelado depois do preto: aumente o volume daquela troca específica. Não baixe só para economizar filamento: purga curta demais mancha a peça, e o prejuízo é maior que a economia.
+
+## Printer — Machine
+
+Os parâmetros de impressora ficam na aba *Printer*, seção *Machine*: tamanho, bico, mesa, câmara. O perfil de impressora muda raramente: só quando você troca de máquina ou de bico.
+
+### Build volume
+
+Volume de impressão da máquina — a área da mesa e a altura máxima, que definem o maior objeto que cabe nela. **Exemplos:** X1C e P1S, 256 × 256 × 256 mm; A1, 256 × 256 × 256 mm; A1 mini, 180 × 180 × 180 mm.
+**Mexer:** somente se você estiver criando um perfil para uma impressora que não está na lista, informando as medidas reais da sua máquina. Não mexa para "aumentar" o volume da sua impressora: o programa passaria a fatiar peças maiores que a mesa, e o bico bateria no limite da máquina.
+
+### Nozzle diameter
+
+Diâmetro do bico instalado na impressora, em milímetros. O padrão é 0,4 mm — o que vem instalado na maioria das impressoras — e as opções comuns são 0,2 mm (detalhes finos), 0,6 mm e 0,8 mm (peças grandes e rápidas).
+**Mexer:** sempre que trocar o bico fisicamente: o programa precisa saber o diâmetro real para calcular a largura das linhas e a altura máxima de camada. Não mexa sem trocar o bico: informar 0,6 mm com um bico de 0,4 mm instalado faz o programa extrudir mais plástico do que o bico consegue derreter.
+
+### Extruder type (direct drive vs. Bowden)
+
+Tipo de extrusora da impressora — não um campo que se digita, e sim uma característica da máquina que explica vários outros valores. Em *direct drive*, o motor que empurra o filamento fica junto ao bico, com um caminho curto: a retração é pequena (0,5–1 mm) e a resposta é rápida. Em Bowden, o motor fica longe e empurra o filamento por um tubo: a retração é longa (3–6 mm) e há mais atraso. As Bambu Lab são *direct drive*.
+**Considere:** esse tipo ao copiar valores de retração e de pressão avançada de outra pessoa: um valor de Bowden aplicado numa *direct drive* (ou o contrário) vai dar errado.
+**Não tente mudar:** o tipo no programa: ele é da máquina, não da configuração.
+
+### Machine limits (max speed and acceleration)
+
+Limites físicos da máquina — a velocidade e a aceleração máximas que a impressora aguenta, em milímetros por segundo e milímetros por segundo ao quadrado. O programa usa esses limites como teto: nenhum perfil de processo pode pedir mais do que a máquina suporta. **Exemplos:** uma X1C chega a 500 mm/s e 20.000 mm/s² de aceleração; impressoras mais simples ficam em 150–250 mm/s.
+**Mexer:** somente ao criar um perfil para uma impressora que não está na lista, colocando os limites reais do fabricante. Não mexa para "deixar a impressora mais rápida": o limite é da máquina, e passar dele causa perda de passos, vibração e peças tortas.
+
+### Retraction (printer)
+
+Retração definida no perfil da impressora — quando existir. No Bambu Studio, os valores de retração vivem no perfil de **filamento** (veja *Filament — Retraction & Flow*), não no da impressora: cada material retrai de um jeito, então o ajuste acompanha o rolo. O perfil de impressora pode trazer valores padrão que servem de base, mas o que vale na impressão é o do filamento.
+**Mexer:** no perfil de filamento, não no da impressora.
+**Não procure:** a retração nas configurações da máquina esperando encontrá-la lá: se o campo não existir no seu perfil, não é erro — é o programa organizando o ajuste onde ele faz mais sentido.
+
+### Bed type
+
+Tipo de mesa de impressão instalada — a superfície sobre a qual a peça é impressa. As opções comuns nas Bambu Lab são *Textured PEI Plate* (texturizada, a mais usada), *Smooth PEI Plate* (lisa, para acabamento liso na base), *Cool Plate* (para PLA em temperatura mais baixa) e *Engineering Plate* (para materiais de engenharia).
+**Mexer:** sempre que trocar a mesa fisicamente: o tipo de mesa muda a temperatura recomendada e o cuidado na limpeza. Não mexa sem trocar a mesa: informar o tipo errado faz o programa sugerir temperaturas inadequadas para a superfície real.
+
+### Chamber (enclosed vs. open)
+
+Fato de a impressora ter câmara fechada ou aberta — também uma característica da máquina, não um campo digitado. Impressoras fechadas (X1C, P1S) mantêm o ar quente lá dentro e imprimem ABS e ASA com menos empenamento; impressoras abertas (A1, A1 mini, P1P) ventilam melhor e são mais adequadas para PLA.
+**Considere:** a câmara ao escolher o material: ABS e ASA pedem câmara fechada, PLA funciona em qualquer uma.
+**Não tente:** "fechar" uma impressora aberta só no programa: a câmara é física, e o programa apenas adapta os perfis ao que a máquina realmente tem.
+
+## Printer — Extruder & Motion
+
+A seção de extrusora e movimento do perfil de impressora define o que o bico pode fazer: menor e maior altura de camada, como a máquina se movimenta e quais comandos ela executa no começo e no fim da impressão. Ajustes de uma vez só, ao configurar a máquina.
+
+### Nozzle diameter (layer height and line width)
+
+O mesmo diâmetro do bico da seção anterior, visto pelo lado do que ele permite fazer. O diâmetro do bico limita a altura de camada: a camada mais alta que um bico imprime bem é cerca de 75–80% do diâmetro — para um bico de 0,4 mm, algo como 0,28–0,32 mm — e a largura de linha típica fica perto do próprio diâmetro.
+**Considere:** essa relação ao escolher a altura de camada: pedir 0,3 mm num bico de 0,2 mm não funciona, e o programa vai avisar.
+**Não force:** camadas acima do limite: o filamento não adere direito e a peça sai fraca.
+
+### Min layer height
+
+Menor altura de camada que o bico consegue imprimir com qualidade. **Típico:** para um bico de 0,4 mm, 0,08 mm; para um bico de 0,2 mm, 0,05 mm.
+**Mexer:** somente ao criar um perfil para um bico diferente, informando o mínimo real dele. Não tente imprimir mais fino que o mínimo: abaixo dele, o filamento sai irregular, o tempo de impressão explode e o ganho de detalhe é mínimo.
+
+### Max layer height
+
+Maior altura de camada que o bico consegue imprimir com qualidade — o teto da seção anterior. **Típico:** para um bico de 0,4 mm, 0,28–0,32 mm; para um bico de 0,6 mm, 0,45 mm; para um bico de 0,8 mm, 0,6 mm.
+**Mexer:** somente ao trocar de bico, ajustando o teto para o novo diâmetro. Não acelere uma impressão pedindo camadas acima do máximo: a adesão entre camadas cai, a peça fica frágil e o acabamento piora muito.
+
+### Retraction settings (printer)
+
+Ajustes de retração que pertencem à impressora — na prática, os valores padrão que o perfil da máquina sugere e que o perfil de filamento pode substituir. Em impressoras de outras marcas, configuradas com perfil genérico, pode haver campos de retração próprios da extrusora, como o comprimento máximo que o motor aguenta.
+**Mexer:** aqui somente se o seu perfil de impressora trouxer esses campos e você souber o limite da sua extrusora. No dia a dia, não mexa: o ajuste que vale é o do filamento, explicado na seção *Filament — Retraction & Flow* — mexer nos dois lugares ao mesmo tempo é a receita para não saber o que mudou.
+
+### Z-hop (printer)
+
+Levantamento do bico definido no perfil da impressora — o valor padrão que a máquina usa quando o perfil de filamento não define outro. Assim como a retração, o Z-hop do dia a dia é ajustado no perfil de filamento (*Z-hop type* e *Z-hop height*, explicados acima).
+**Mexer:** no perfil da impressora somente se você quiser um comportamento padrão diferente para todos os filamentos — por exemplo, sempre levantar o bico em impressoras que raspam na peça. Sem necessidade, não mexa: dois valores diferentes (impressora e filamento) brigando entre si confundem mais do que ajudam.
+
+### Homing
+
+Movimento de busca da origem — a operação em que a impressora leva o bico e a mesa até os sensores de fim de curso para saber onde está o ponto zero. O *homing* acontece no início de cada impressão, automaticamente, e é definido pelos comandos de início da impressora.
+**Mexer:** somente se a sua impressora tiver sensores em posições incomuns e o *homing* padrão falhar — nesse caso, o ajuste é feito no G-code inicial, não num campo próprio. No uso normal, não mexa: *homing* errado faz o bico bater no limite da máquina e pode danificar a impressora.
+
+### Start G-code (printer)
+
+Trecho de comandos G-code que a impressora executa antes de começar a imprimir — o ritual de abertura: aquecer o bico e a mesa, fazer o *homing*, nivelar a mesa, limpar o bico e purgar um pouco de filamento. Cada modelo de impressora tem o seu, e o Bambu Studio já traz o correto para cada perfil.
+**Mexer:** somente se você souber exatamente qual comando quer mudar e tiver lido o G-code atual com atenção — por exemplo, para pular uma etapa que sua impressora não precisa. Não copie G-code inicial de outra impressora ou da internet: comandos de um modelo podem mandar o bico para o lugar errado em outro.
+
+### End G-code (printer)
+
+Trecho de comandos G-code executado quando a impressão termina — o ritual de fechamento: retrair o filamento, desligar o aquecimento do bico e da mesa, levar o bico para uma posição segura e desligar os ventiladores. Também já vem correto para cada perfil de impressora.
+**Mexer:** somente para um ajuste pequeno e consciente — por exemplo, mudar a posição final do bico para facilitar a retirada da peça. Não remova comandos de desligamento: bico quente esquecido ligado depois da impressão é risco de queimadura e de dano à máquina.
+
+## Others (Outros)
+
+A aba *Others* do perfil de processo reúne os ajustes que não cabem em *Quality*, *Strength*, *Speed* nem *Support*: aderência à mesa (*brim*, *skirt*, *raft*), torre de purga, modo vaso, *timelapse* e a ordem de impressão dos objetos. Mexem-se por peça, conforme o modelo e o material.
+
+### Brim type
+
+Tipo de *brim* — a aba fina de filamento impressa ao redor da base da peça para aumentar a área de contato com a mesa e evitar que ela descole. As opções são *Auto* (o programa decide), *Outer brim only* (só por fora), *Inner brim only* (só nos buracos internos) e *Outer and inner brim* (por fora e por dentro).
+**Usar:** *brim* em peças com base pequena, cantos finos ou materiais que empenam, como ABS.
+**Não usar:** em peças com base larga que já grudam bem: o *brim* precisa ser removido depois e deixa marca na borda.
+
+### Brim width
+
+Largura da aba do *brim*, em milímetros. **Típico:** 5–10 mm: 5 mm já ajuda bastante, 10 mm segura peças teimosas.
+**Mexer:** se a peça descolar mesmo com *brim*: aumente para 10–15 mm. Não use valores muito grandes em peças pequenas: o *brim* passa a gastar mais filamento e tempo que a própria peça, e a remoção fica trabalhosa.
+
+### Brim-object gap
+
+Distância entre o *brim* e a peça, em milímetros. Com folga zero, o *brim* gruda firme na peça e segura bem, mas é mais difícil de remover; com folga de 0,1–0,2 mm, ele solta com mais facilidade, mas segura um pouco menos. **Típico:** 0–0,1 mm.
+**Mexer:** se o *brim* estiver difícil demais de tirar e deixando a borda feia: aumente a folga para 0,1–0,2 mm. Acima de 0,3 mm o *brim* praticamente não segura mais nada.
+
+### Skirt loops
+
+Número de voltas da *skirt* — o contorno impresso ao redor da peça, sem encostar nela, antes de começar a impressão. A *skirt* serve para purgar o bico e confirmar que o filamento está saindo bem. **Típico:** 1–3 voltas.
+**Mexer:** para 2–3 voltas quando trocar de filamento ou de cor: mais voltas purgam melhor o material anterior. Não use muitas voltas sem motivo: a *skirt* é descartada, e cada volta a mais é filamento e tempo jogados fora.
+
+### Skirt distance
+
+Distância entre a *skirt* e a peça, em milímetros. **Típico:** 2–6 mm.
+**Mexer:** se a *skirt* estiver grudando na peça: aumente a distância. Não zere: sem distância, a *skirt* vira *brim*, e o propósito dela — purgar o bico sem tocar na peça — se perde.
+
+### Skirt height
+
+Altura da *skirt*, em número de camadas. **Típico:** 1 camada — o suficiente para purgar o bico e verificar a extrusão.
+**Mexer:** para 2–3 camadas se quiser observar a extrusão por mais tempo antes da peça começar, ou para purgar mais material. Não use muitas camadas: a *skirt* alta não ajuda a peça em nada e só gasta filamento.
+
+### Raft layers
+
+Número de camadas do *raft* — a "jangada" de filamento impressa sob a peça, usada quando a aderência à mesa é muito difícil. O *raft* cria uma base grossa e nivelada sobre a qual a peça é construída. **Típico:** de 3 a 6 camadas no total, contando base e interface.
+**Usar:** *raft* em peças com base muito pequena ou irregular, ou em materiais que não grudam na mesa de jeito nenhum.
+**Não usar:** como solução padrão: o *raft* gasta muito filamento, demora, e a base da peça fica com acabamento ruim onde encosta nele.
+
+### Raft expansion
+
+O quanto o *raft* se estende para além da peça, em milímetros — a margem da jangada ao redor do objeto. **Típico:** 2–5 mm.
+**Mexer:** se as bordas do *raft* descolarem da mesa: aumentar a expansão distribui melhor a aderência. Expansão exagerada só aumenta o gasto de filamento e o tempo, sem segurar melhor a peça.
+
+### Prime tower
+
+Torre de purga — uma torre impressa ao lado da peça em impressões multimaterial, onde o bico purga o filamento antigo antes de trocar de cor ou de material. Sem ela, a troca aconteceria dentro da peça e mancharia as cores.
+**Ativar:** sempre que imprimir com duas ou mais cores ou materiais.
+**Não ativar:** em impressões de um único filamento: sem troca de material, a torre é só gasto de filamento e tempo.
+
+### Prime tower width
+
+Largura da torre de purga, em milímetros. **Típico:** 20–40 mm — o suficiente para a purga caber dentro da torre sem transbordar.
+**Mexer:** se a torre estiver transbordando ou desmoronando: aumente a largura para dar mais base a ela. Torre estreita demais cai no meio da impressão e a purga vai parar dentro da peça.
+
+### Prime tower volume
+
+Volume de filamento purgado dentro da torre a cada troca de material, em milímetros cúbicos. Ele trabalha junto com o *Flush volumes*: parte da purga vai para a torre, parte para o balde de purga. **Típico:** varia com o contraste entre as cores, como no *Flush volumes*.
+**Mexer:** se a cor nova sair contaminada pela antiga mesmo com a torre ativada: aumente o volume. Não baixe só para economizar: purga curta na torre mancha a peça do mesmo jeito que purga curta no balde.
+
+### Spiral vase
+
+Modo vaso — a impressão em espiral contínua, em que a peça é feita de uma única parede, sem costura e sem troca de camada visível. O bico sobe aos poucos, em espiral, em vez de subir de camada em camada. Para funcionar, a peça precisa ter uma única parede, sem topo e com preenchimento zero.
+**Usar:** para vasos, copos e objetos decorativos de parede única: o acabamento fica liso e sem costura.
+**Não usar:** em peças que precisam de resistência, topo ou mais de uma parede: o modo vaso não faz nada disso, e a peça sai frágil e aberta em cima.
+
+### Timelapse
+
+Vídeo em *timelapse* que a impressora grava durante a impressão, quando há câmera. As opções são *Traditional* (uma foto por camada, com o bico parado no mesmo lugar) e *Smooth* (o bico estaciona numa posição fixa a cada camada, para o vídeo ficar sem o bico atravessando a cena).
+**Usar:** *Smooth* quando quiser um vídeo bonito para mostrar: o resultado é muito mais limpo.
+**Não usar:** *timelapse* quando o tempo importar: o modo *Smooth* para o bico a cada camada e alonga a impressão, e o *Traditional* também adiciona pausas.
+
+### Print sequence
+
+Ordem em que os objetos da mesa são impressos. As opções são *By layer* (o padrão: a impressora imprime uma camada de todos os objetos, depois a próxima camada de todos) e *By object* (imprime um objeto inteiro antes de passar para o próximo).
+**Usar:** *By object* quando quiser retirar as peças prontas uma a uma, ou quando um objeto alto não puder esperar os outros.
+**Não usar:** *By object* com objetos altos e próximos: o bico pode bater num objeto já impresso ao passar para o próximo — o programa avisa, mas a margem de segurança é sua.
+
+### Avoid crossing wall
+
+Opção que faz o bico evitar atravessar as paredes da peça durante os deslocamentos sem imprimir. Em vez de cortar caminho por dentro da peça, o bico contorna as paredes por fora — o que evita marcas e fiozinhos na superfície, mas aumenta o tempo de deslocamento. É o mesmo comportamento que outros fatiadores chamam de evitar cruzar perímetros.
+**Ativar:** em peças com acabamento visível e muitos deslocamentos internos: a superfície fica mais limpa.
+**Não ativar:** quando o tempo for crítico: os desvios alongam os deslocamentos e a impressão fica mais lenta.
+
+### G-code flavor
+
+Dialeto de G-code que o programa gera — o conjunto de comandos que a impressora entende. O padrão para a maioria das impressoras é *Marlin*; outras opções são *Klipper*, *RepRap* e *MakerBot*, conforme o firmware da máquina.
+**Mexer:** somente ao criar um perfil para uma impressora com firmware diferente do padrão — o *flavor* precisa combinar com o firmware real. Não mexa por curiosidade: G-code no dialeto errado pode ser ignorado pela impressora ou, pior, interpretado de forma diferente do esperado.
+
+### Post-processing scripts
+
+Possibilidade de rodar um script sobre o G-code depois do fatiamento — um programa externo que lê o arquivo gerado, modifica o que precisar e salva de volta. Serve para automações avançadas, como inserir comandos personalizados em pontos específicos da impressão ou adaptar o G-code para um acessório.
+**Usar:** somente se você souber programar e tiver uma necessidade que nenhum parâmetro do programa resolve.
+**Não usar:** sem testar o resultado: um script com erro pode corromper o G-code inteiro, e o problema só aparece no meio da impressão.
+
+## Como continuar aprendendo
+
+Mude um parâmetro por vez e imprima uma peça de teste antes de mudar o próximo — assim você sabe o que fez diferença. Guarde os perfis que funcionaram: quando uma combinação de filamento e configuração der certo, salve com um nome claro e não mexa mais nela. E quando travar num problema, leve a peça, o perfil usado e uma foto para o grupo Impressão 3D Brasil: com essas três informações, alguém consegue ajudar em minutos.
+
+---
+
+*Grátis — CC BY-NC-SA 4.0 — impressao3dbr.com.br*
