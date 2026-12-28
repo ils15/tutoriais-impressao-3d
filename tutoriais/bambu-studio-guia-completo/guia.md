@@ -1,7 +1,6 @@
 ---
 title: "Bambu Studio — Guia Completo"
 subtitle: "Do primeiro fatiamento ao domínio das configurações"
-author: "Igor Leite da Silva"
 lang: pt-BR
 date: 2026-12-27
 ---
