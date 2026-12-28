@@ -84,14 +84,16 @@
 \let\ocOldToprule\toprule
 \renewcommand{\toprule}{\ocOldToprule\rowcolor{ocnavy}}
 
-% --- capa: página própria, dentro da identidade, sem logotipo inventado ---
+% --- capa: página própria, com o logotipo oficial (logo-3d-ofertas.jpg) ---
 \makeatletter
 \renewcommand{\maketitle}{%
 \begin{titlepage}
 \centering
 \vspace*{2cm}
 {\color{ocnavy}\rule{\textwidth}{2.5pt}\par}
-\vspace{1.2cm}
+\vspace{1.0cm}
+\includegraphics[width=3.2cm]{imagens/logo-3d-ofertas.jpg}
+\vspace{1.0cm}
 {\Huge\bfseries\color{ocnavy}\@title\par}
 \vspace{0.7cm}
 {\color{ocred}\rule{0.35\textwidth}{1.5pt}\par}
