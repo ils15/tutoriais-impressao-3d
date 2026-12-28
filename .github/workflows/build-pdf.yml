@@ -49,6 +49,7 @@ jobs:
             slug=$(basename "$dir")
             if [ -f "$dir/guia.md" ]; then
               pandoc "$dir/guia.md" -o "pdf/$slug.pdf" \
+                --resource-path="$dir" \
                 --pdf-engine=xelatex -V lang=pt-BR -V geometry:margin=2.5cm \
                 -V titlepage=true -V fontsize=11pt \
                 -V mainfont="Inter" -V sansfont="Inter" \
