@@ -1893,3 +1893,1340 @@ O ângulo estava acima do limite do seu material e da sua altura de camada: ativ
 ## 6.14 O que vem a seguir
 
 Você já sabe quando o suporte é necessário, como escolher entre *Normal*, *Tree* e *Organic*, e como ajustar distância Z, densidade e interface para equilibrar sustentação e remoção. No **Capítulo 7**, velocidade e aceleração: onde dá para ganhar tempo sem perder qualidade — e por que dobrar a velocidade quase nunca corta o tempo da impressão pela metade.
+
+---
+
+# Capítulo 7 — Velocidade e aceleração: onde ganhar tempo sem perder qualidade
+
+> **Uma nota sobre os nomes:** neste capítulo, menus, botões e abas
+> aparecem em inglês, como no Bambu Studio (*Speed*, *Outer wall*,
+> *Infill*, *Travel*, *Silent*, *Ludicrous*). Se o seu programa
+> estiver em português, os nomes podem aparecer traduzidos — a posição
+> e o funcionamento são os mesmos.
+
+Dá para imprimir mais rápido sem estragar a peça? Sim — mas não é só
+subir o número da velocidade. Dobrar a velocidade não corta o tempo
+pela metade, e a impressora quase nunca anda na velocidade máxima.
+Velocidade é um sistema: cada parte da peça tem a sua, a aceleração
+limita os trechos curtos, e o bico só derrete uma certa quantidade de
+plástico por segundo.
+
+Aqui: quais velocidades importam, o que a aceleração muda, o limite
+físico da velocidade e onde acelerar — e onde não.
+
+## 7.1 As velocidades que importam
+
+Não existe uma velocidade só: há uma para cada tipo de movimento, em
+*Process → Speed*. Cada uma protege uma parte da peça.
+
+### Outer wall (perímetro externo)
+
+A parede mais externa, a face que você vê. Rápido demais: ondula,
+falha nos cantos, brilha irregular. PLA: 100 a 200 mm/s. Peça exposta:
+mantenha baixo.
+
+### Inner wall (perímetro interno)
+
+Paredes escondidas, entre o perímetro externo e o preenchimento.
+Ninguém vê: 200 a 300 mm/s. Acelerar aqui é um dos ganhos mais
+seguros de tempo.
+
+### Infill (preenchimento)
+
+Estrutura interna, escondida: 250 a 400 mm/s. Em peças grandes, é aqui
+que está boa parte do tempo. São trechos curtos: a impressora
+raramente chega ao máximo (seção 7.2).
+
+### Top surface (topo)
+
+A última camada, a face de cima. Visível como o perímetro externo:
+100 a 200 mm/s. Rápido demais: falhas, linhas separadas, superfície
+áspera.
+
+### Support (suporte)
+
+Sem acabamento: 200 a 300 mm/s. Rápido demais, vibra — cuidado com o
+suporte em árvore de tronco fino (Capítulo 6).
+
+### Travel (deslocamento)
+
+O bico se movendo sem extrudar: 400 a 500 mm/s. Economiza tempo sem
+afetar a qualidade.
+
+### First layer (primeira camada)
+
+A mais importante para a aderência: 20 a 50 mm/s, devagar de propósito.
+O ganho é de segundos; o prejuízo é a impressão inteira.
+
+### A hierarquia em resumo
+
+Visível vai devagar. Interno pode ir rápido. Sem plástico, mais rápido
+ainda. Primeira camada: devagar sempre.
+
+![Aba Speed do perfil de processo, com as velocidades da primeira camada, das paredes e do preenchimento](imagens/cap-07-01.png)
+
+## 7.2 Aceleração: o que ela muda no tempo real
+
+A velocidade é o teto; a aceleração é o tempo para chegar lá. Nenhuma
+impressora vai de 0 a 300 mm/s num instante: acelera, mantém, freia.
+Em peças de trechos curtos — a maioria — ela passa mais tempo
+acelerando e freando do que no máximo.
+
+### Por que o tempo estimado nem sempre cai quando você sobe a velocidade
+
+Num trajeto de 10 mm a 300 mm/s e 5.000 mm/s² de aceleração, a
+impressora mal chega ao máximo antes de frear. Com 10.000 mm/s², chega
+mais cedo: a média sobe, o tempo cai. Em peças pequenas, subir a
+aceleração economiza mais que subir a velocidade — a velocidade só
+aparece em trechos longos e retos.
+
+### Os valores de aceleração no Bambu Studio
+
+Fica em *Acceleration*, por tipo de movimento, como as velocidades.
+Padrão Bambu: 5.000 a 10.000 mm/s² para perímetros e preenchimento;
+menos no perímetro externo.
+
+### Aceleração alta demais tem preço
+
+Acelerar e frear com força sacode a máquina: vibração e *ringing* —
+ondulações perto de cantos (seção 7.8). Suba a aceleração em peças
+grandes e simples; mantenha o padrão em peças pequenas ou decorativas.
+
+> **Teste:** fatie a mesma peça com a aceleração padrão e com o dobro,
+> e compare o tempo estimado. Diferença pequena: a peça é feita de
+> trechos curtos, e a aceleração não é o gargalo. Diferença grande: a
+> peça tem trechos longos, e a aceleração limitava o tempo.
+
+## 7.3 Velocidade volumétrica máxima: o limite que manda em tudo
+
+Um limite pouco conhecido manda mais na velocidade real que qualquer
+número de *Speed*: a velocidade volumétrica máxima (*Max volumetric
+speed*), em mm³/s — quanto plástico derretido o bico entrega por
+segundo.
+
+### O que ela significa na prática
+
+O aquecedor tem potência limitada. Pedir plástico mais rápido do que
+ele derrete: filamento frio, mal fundido, peça fraca, camadas sem
+aderência. Acima do limite, o Bambu Studio reduz a velocidade sozinho,
+não importa o *Speed*.
+
+Exemplo: bico de 0,4 mm, camada de 0,2 mm, linha de 0,45 mm — cada
+milímetro deposita ~0,09 mm³. Com PLA de 20 mm³/s, o máximo real é
+~220 mm/s, mesmo com 300 mm/s no perfil. O fatiador corta sozinho.
+
+### Os valores por material
+
+Cada material tem a sua, no perfil do filamento (*Filament → Max
+volumetric speed*):
+
+- **PLA:** 15 a 25 mm³/s, conforme a marca — o mais permissivo.
+- **PETG:** 10 a 18 mm³/s.
+- **ABS/ASA:** 12 a 20 mm³/s.
+- **TPU:** 3 a 8 mm³/s — o flexível é difícil de empurrar rápido.
+
+Bicos de alto fluxo (*high flow*) e bicos maiores (0,6 mm, 0,8 mm)
+derretem mais e aceitam valores maiores.
+
+### Como saber se é ela que está limitando
+
+Depois de fatiar, a aba *Preview* mostra a velocidade real de cada
+trecho (por *Speed*). Colocou 300 mm/s no preenchimento e a prévia
+mostra 200 mm/s? O limite está atuando. Subir *Speed* não adianta:
+aceite o limite, troque de filamento ou use um bico de alto fluxo.
+
+## 7.4 Quando acelerar — e quando não acelerar
+
+Acelerar é uma decisão por peça. O mesmo perfil que imprime um suporte
+em tempo recorde pode estragar uma miniatura.
+
+### Quando acelerar
+
+- **Peças grandes e simples:** caixas, suportes, paredes retas, poucos
+  detalhes. Trechos longos: a impressora chega ao máximo e o ganho é
+  real.
+- **Rascunhos e protótipos:** a primeira versão, para testar encaixe e
+  tamanho, dispensa acabamento perfeito.
+- **Preenchimento e suporte:** invisíveis — subir a velocidade deles
+  quase nunca aparece no acabamento, e é onde está a maior parte do
+  tempo em peças grandes.
+
+### Quando não acelerar
+
+- **Detalhes pequenos:** texto em relevo, miniaturas, engrenagens,
+  paredes finas — em velocidade alta, os detalhes arredondam e o
+  texto fica ilegível.
+- **Primeira camada:** nunca. A primeira camada devagar garante a
+  aderência (seção 7.1).
+- **Perímetro externo e topo:** faces visíveis — subir a velocidade
+  aparece na hora: ondulações, brilho irregular, falhas no topo.
+- **Peças altas e finas:** torres, vasos e peças esbeltas vibram mais,
+  e a vibração se acumula com a altura.
+- **Materiais difíceis:** TPU e filamentos de limite volumétrico baixo
+  não aceitam pressa — acelerar TPU é o jeito mais rápido de entupir
+  o bico.
+
+### A regra de ouro
+
+Acelere o que é invisível e estrutural; preserve o que é visível e
+detalhado. O tempo está no preenchimento e no perímetro interno; a
+qualidade, no perímetro externo e no topo.
+
+## 7.5 O mito da "impressora rápida"
+
+Toda impressora nova promete 500 mm/s, 600 mm/s, até mais. São
+velocidades máximas teóricas, em condições ideais e trechos longos e
+retos. Na impressão real, a média é bem menor.
+
+### Por que dobrar a velocidade não corta o tempo pela metade
+
+O tempo de uma impressão tem três partes:
+
+1. **Extrudando:** o bico depositando plástico. Cai quando a velocidade
+   sobe — mas só até o limite volumétrico (seção 7.3).
+2. **Acelerando e freando:** em peças de trechos curtos, essa parte
+   domina — e cai com a aceleração, não com a velocidade máxima.
+3. **Parado ou quase:** deslocamentos, retrações, trocas de camada
+   (*Z hop*), trocas de filamento, aquecimento. Não cai quando você
+   sobe a velocidade de impressão.
+
+Se extrudar é metade do tempo, dobrar a velocidade corta essa metade
+pela metade — e o total cai só 25%, no melhor cenário. Na prática,
+subir de 200 para 400 mm/s numa peça comum corta o tempo em 15% a
+30% — nunca 50%. Em peças pequenas e detalhadas, menos de 10%.
+
+### O que realmente corta o tempo
+
+As medidas com maior retorno, em ordem:
+
+1. **Altura de camada:** 0,28 mm em vez de 0,20 mm reduz as camadas em
+   ~30% — e o tempo acompanha, quase na mesma proporção. O maior
+   ganho que existe; o custo é uma superfície com degraus mais
+   visíveis.
+2. **Preenchimento:** de 20% para 10% corta o tempo do interior quase
+   pela metade — e em muitas peças funcionais, 10% a 15% já basta.
+3. **Largura de linha:** linhas mais largas depositam mais plástico
+   por passada. Com bico de 0,4 mm, use 0,5 a 0,6 mm em paredes
+   internas e preenchimento.
+4. **Preenchimento e perímetro interno mais rápidos:** o tempo grátis
+   da seção 7.1.
+5. **Só então, a velocidade máxima:** depois que todo o resto já foi
+   otimizado.
+
+[ILUSTRAÇÃO: gráfico simples comparando o tempo estimado da mesma peça em quatro configurações — perfil padrão, velocidade dobrada, camada de 0,28 mm, e camada de 0,28 mm com preenchimento de 10% — mostrando que a camada e o preenchimento cortam mais tempo que a velocidade]
+
+## 7.6 Modo Silent e Ludicrous — e os perfis de velocidade prontos
+
+Os modos de velocidade — na tela da impressora e na aba *Device* —
+multiplicam as velocidades do perfil durante a impressão, sem fatiar
+de novo: *Silent*, *Standard*, *Sport* e *Ludicrous*.
+
+### O que cada modo faz
+
+- **Silent:** metade do perfil. Mais silenciosa, vibra menos,
+  acabamento melhor — ideal à noite ou para peças delicadas. O preço:
+  a impressão pode levar quase o dobro.
+- **Standard:** as velocidades do perfil, sem mudança. O modo do dia
+  a dia.
+- **Sport:** +20% a 30%. Ganho moderado, pouco risco em peças simples.
+- **Ludicrous:** +60% a 70%, o máximo que a impressora aceita. Para
+  rascunhos e peças simples, onde a qualidade pode cair.
+
+A vantagem é a flexibilidade: comece em *Standard* e mude para
+*Silent* na hora de dormir, ou para *Sport* quando a peça é simples e
+está indo bem. A desvantagem: multiplicam tudo junto — inclusive o
+perímetro externo e o topo, que você talvez quisesse preservar.
+
+### Perfis de velocidade prontos
+
+O Bambu Studio já traz perfis de processo prontos que variam
+principalmente a velocidade e a altura de camada:
+
+- **Standard (0,20 mm):** o equilíbrio entre qualidade e tempo. O
+  ponto de partida.
+- **0,28 mm (Extra Draft / Rascunho):** camadas grossas, bem mais
+  rápida, degraus visíveis. Para peças funcionais e rascunhos.
+- **0,12 mm ou 0,16 mm (Fine / Fino):** camadas finas, mais lenta,
+  acabamento suave. Para peças decorativas e miniaturas.
+- **0,08 mm (Extra Fine):** o máximo de detalhe e de tempo. Só para
+  peças muito pequenas e detalhadas.
+
+Na dúvida, comece pelo *Standard* e mude só a altura de camada: é o
+ajuste de velocidade com melhor retorno (seção 7.5).
+
+## 7.7 Como medir o ganho real
+
+Ajustar velocidade sem medir é como fazer dieta sem pesar. O Bambu
+Studio dá o número — o tempo estimado — mas é preciso compará-lo do
+jeito certo.
+
+### O método: compare antes e depois, no mesmo arquivo
+
+1. **Fatie com o perfil atual** e anote o tempo estimado e o consumo
+   de filamento na aba *Preview*.
+2. **Mude uma coisa por vez:** só o preenchimento, só a altura de
+   camada, ou só a aceleração. Nunca mude três coisas juntas — se o
+   tempo cair, você não saberá qual causou o ganho; se a qualidade
+   piorar, não saberá qual causou o defeito.
+3. **Fatie de novo** e anote o novo tempo.
+4. **Compare:** a diferença é o ganho real daquela mudança, naquela
+   peça.
+
+**Exemplo:** um cubo de 25 mm, camada de 0,2 mm, 2 paredes,
+preenchimento de 15%, em PLA. Fatie com o *Standard* e anote o tempo.
+Suba só o *Infill* de 250 para 350 mm/s e fatie de novo. Caiu pouco?
+O cubo é pequeno demais para o preenchimento mandar no tempo — teste
+numa peça maior. Caiu bastante? Ganho real, sem tocar no visível.
+Repita com a camada de 0,28 mm: em geral, a camada ganha mais que a
+velocidade.
+
+### O tempo estimado é confiável?
+
+Sim, para comparar duas configurações. O estimado é bem preciso — o
+tempo real fica dentro de poucos por cento dele. O erro é o mesmo nos
+dois lados, então a diferença é real.
+
+### Quanto ganho vale a pena?
+
+Nem todo ganho vale o risco. Acima de 20% vale quase sempre, se a
+qualidade não piorar visivelmente — é o caso de subir a altura de
+camada ou reduzir o preenchimento. Entre 5% e 20% vale quando a peça é
+simples e o acabamento não é crítico. Abaixo de 5% raramente vale
+mexer na qualidade — é o caso típico de subir a velocidade máxima numa
+peça pequena e detalhada, onde o número na tela sobe, o tempo quase
+não muda e o acabamento piora.
+
+Anote os ganhos por peça e por ajuste, num caderno ou planilha. Em
+poucas semanas você tem um mapa pessoal do que funciona na sua
+impressora.
+
+## 7.8 Vibração e ringing em velocidades altas
+
+O limite final da velocidade não é o bico nem o filamento: é a
+estrutura da impressora. O cabeçote muda de direção rápido demais, a
+máquina vibra — e a vibração aparece na peça.
+
+### Ringing (ondulação fantasma)
+
+O defeito mais característico da velocidade alta é o *ringing* (ou
+*ghosting*): ondulações na superfície logo depois de um canto ou
+detalhe, como ondas na água depois de jogar uma pedra. Ao frear
+bruscamente num canto, a estrutura continua vibrando por alguns
+milímetros — e o bico deposita o filamento acompanhando a vibração.
+
+É mais visível em superfícies lisas e brilhantes, e pior em peças
+altas. Para identificar: imprima um cubo de calibração — ondulações
+regulares saindo dos cantos são *ringing*.
+
+### Como reduzir
+
+- **Baixe a aceleração do perímetro externo:** o ajuste com maior
+  efeito — é a aceleração que provoca a vibração. Ir para 2.000 a
+  3.000 mm/s² já suaviza muito as ondulações.
+- **Baixe a velocidade do perímetro externo:** menos velocidade,
+  menos energia na mudança de direção.
+- **Firme a base:** impressora sobre mesa bamba vibra mais. Uma base
+  pesada e estável — pedra de granito ou tábua grossa — absorve parte
+  da vibração.
+- **Evite cantos vivos em velocidade alta:** cantos de 90° exigem
+  frenagem brusca. Um pequeno arredondamento reduz o *ringing* sem
+  mudar a função da peça.
+- **Use o modo Silent em peças críticas:** a redução de velocidade
+  corta a vibração na raiz.
+
+### Vibração geral e barulho
+
+Velocidade alta também é mais barulho e desgaste: a impressora treme,
+os parafusos afrouxam e as correias esticam mais rápido. As Bambu
+foram projetadas para isso — mas não deixe o *Ludicrous* ligado
+sempre. Velocidade máxima é ferramenta de rascunho, não configuração
+do dia a dia.
+
+## 7.9 Checklist de velocidade
+
+Antes de enviar uma impressão rápida, passe por esta lista:
+
+- [ ] Altura de camada e preenchimento otimizados? (Os maiores
+      ganhos — seção 7.5.)
+- [ ] Perímetro externo e topo em velocidade moderada?
+- [ ] Primeira camada devagar (20 a 50 mm/s)?
+- [ ] A velocidade volumétrica máxima permite a velocidade pedida?
+      (Confira a prévia por *Speed*.)
+- [ ] Aceleração do perímetro externo moderada, sem *ringing*?
+- [ ] Peça grande e simples (pode acelerar) ou pequena e detalhada
+      (devagar)?
+- [ ] Tempo estimado anotado antes e depois da mudança?
+
+## 7.10 Erros comuns (e como evitar)
+
+**"Dobrei a velocidade e o tempo quase não mudou."**
+
+O gargalo não é a velocidade máxima: é a aceleração, o limite
+volumétrico ou os trechos curtos. Confira a prévia por *Speed* e
+otimize camada e preenchimento antes de subir a velocidade (seção
+7.5).
+
+**"A peça saiu com ondulações depois dos cantos."**
+
+É *ringing* (seção 7.8). Baixe a aceleração e a velocidade do
+perímetro externo, e confira se a impressora está sobre uma base firme.
+
+**"A peça ficou fraca e separa fácil entre as camadas."**
+
+Você passou do limite volumétrico — o plástico saiu frio e mal
+fundido. Baixe a velocidade volumétrica máxima no perfil do filamento
+para o valor recomendado, ou reduza as velocidades.
+
+**"A primeira camada descolou no meio da impressão."**
+
+A primeira camada estava rápida demais, ou a mesa estava suja. Volte
+a primeira camada para 20 a 50 mm/s, limpe a mesa e refaça o
+nivelamento (Capítulo 4).
+
+## 7.11 Glossário rápido do capítulo
+
+- **Outer wall (perímetro externo):** a parede mais externa, a face
+  visível. Vai devagar para proteger o acabamento.
+- **Inner wall (perímetro interno):** as paredes internas, escondidas;
+  podem ser mais rápidas.
+- **Infill (preenchimento):** a estrutura interna da peça, definida
+  em porcentagem.
+- **Top surface (topo):** a última camada da peça, a face de cima.
+- **Travel (deslocamento):** o movimento do bico sem extrudar.
+- **First layer (primeira camada):** a camada em contato com a mesa;
+  vai devagar para garantir a aderência.
+- **Aceleração:** o quanto a impressora demora para chegar à
+  velocidade máxima — e para frear.
+- **Velocidade volumétrica máxima (Max volumetric speed):** quanto
+  plástico derretido o bico entrega por segundo, em mm³/s.
+- **Ringing (ghosting):** ondulações na superfície depois de cantos e
+  detalhes, causadas pela vibração da impressora.
+- **Silent / Sport / Ludicrous:** modos de velocidade da impressora,
+  que multiplicam as velocidades do perfil durante a impressão.
+- **Z hop:** a elevação do bico ao se deslocar, para não bater na peça.
+
+## 7.12 O que vem a seguir
+
+Você já sabe quais velocidades importam, por que a aceleração e o
+limite volumétrico mandam mais no tempo real que o número da tela, e
+onde acelerar sem perder qualidade. No **Capítulo 8**: temperatura,
+retração e fluxo — o trio do acabamento.
+
+
+
+---
+
+# Capítulo 8 — Temperatura, retração e fluxo: o trio do acabamento
+
+> **Nota sobre os nomes:** neste capítulo, menus, botões e abas
+> aparecem em inglês, como no Bambu Studio original — por exemplo,
+> *Retraction*, *Flow Dynamics* e *Calibration*. Dependendo do idioma
+> configurado, eles podem aparecer traduzidos. O conteúdo é o mesmo;
+> só muda o rótulo.
+
+Os capítulos anteriores ensinaram a montar a peça — camada, parede,
+preenchimento, suporte. Este ensina a fazer a peça sair **bonita**.
+Temperatura, retração e fluxo são os três ajustes que mais afetam o
+acabamento: decidem se a superfície fica lisa ou cheia de falhas, se
+aparecem fios, se os cantos ficam certos ou inchados. Nenhum trabalha
+sozinho.
+
+Os perfis prontos já trazem valores razoáveis para os filamentos mais
+comuns. Este capítulo é para quando a peça **não** sai bem: como ler
+o defeito e descobrir qual ajuste está errado.
+
+A regra de ouro: **mude uma coisa por vez**. Se mudar os três juntos e
+a peça melhorar, você não saberá o que resolveu — e na próxima peça o
+problema volta. Um ajuste por vez, uma peça de teste por ajuste, e
+anote o que mudou.
+
+## 8.1 Temperatura do bico: cada material tem a sua faixa
+
+Quente demais: o filamento escorre, cria fios, perde detalhe. Frio
+demais: não funde, as camadas não grudam, a peça fica fraca. Entre os
+extremos há uma faixa, com um ponto ideal que depende do filamento, da
+marca e do lote.
+
+### As faixas típicas por material
+
+Valores aproximados, como ponto de partida. O rótulo do rolo quase
+sempre traz a faixa do fabricante — comece pelo meio dela.
+
+- **PLA:** 190 a 220 °C. O mais tolerante. Branco e preto pedem um
+  pouco mais de calor; o silk gosta da parte mais quente. PLA bom em
+  200–210 °C: não mude.
+- **PETG:** 230 a 250 °C. Mais calor que o PLA. Frio demais, delamina
+  — as camadas separam e a peça quebra na mão. Quente demais, vira um
+  pesadelo de fios: é mais "grudento" e escorre fácil.
+- **ABS e ASA:** 240 a 260 °C. Temperatura alta e ambiente quente —
+  melhor em impressora fechada. Frio demais, empena e racha entre
+  camadas; quente demais, solta mais cheiro e pode amarelar. ASA é
+  parecido, mais resistente ao sol e à chuva.
+- **TPU (flexível):** 210 a 230 °C. Faixa parecida com a do PLA, mas o
+  desafio é a alimentação: flexível, ele dobra no tubo se for
+  empurrado rápido demais. O que manda é a velocidade baixa — o
+  Capítulo 11 volta a ele.
+
+### A torre de temperatura: o teste que escolhe por você
+
+Em vez de adivinhar, imprima uma **torre de temperatura**: uma peça de
+teste pequena, com vários andares, cada um numa temperatura diferente.
+No final, escolha o andar mais bonito: superfície mais lisa, pontes
+mais firmes, cantos mais definidos, nenhum fio.
+
+Como fazer:
+
+1. Baixe um modelo de torre de temperatura de uma biblioteca gratuita
+   (MakerWorld e Printables têm vários).
+2. Fatie a torre com a temperatura inicial no topo da faixa — por
+   exemplo, 220 °C para um PLA.
+3. Use a mudança de temperatura por altura (*Change temperature* por
+   camada, ou os modelos que já trazem o G-code com as trocas): cada
+   andar baixa alguns graus — por exemplo, 5 °C por andar.
+4. Imprima e compare os andares com boa luz: **stringing** (andares
+   quentes têm mais fios); **brilho** (quentes, mais brilhantes;
+   frios, mais foscos); **pontes** (o andar de pontes mais retas está
+   na temperatura certa); **aderência** (quebre um andar frio com a
+   mão — se separar fácil, está frio demais).
+
+[ILUSTRAÇÃO: torre de temperatura impressa em PLA, com os andares numerados e as temperaturas anotadas ao lado de cada um, mostrando a diferença de brilho e de fios entre o andar mais quente e o mais frio]
+
+Use a temperatura do andar mais bonito como base e guarde a torre
+— é a referência daquele filamento. Outro rolo da mesma marca e cor tem
+temperatura parecida, mas não idêntica.
+
+**Velocidade e temperatura andam juntas.** Imprimir mais rápido exige
+mais calor, porque o filamento passa menos tempo no bico. Subir muito
+a velocidade sem subir a temperatura: o filamento sai "meio cru" —
+*under-extrusion* por falta de fusão. Os perfis prontos já equilibram
+as duas; num perfil próprio, teste as duas juntas.
+
+## 8.2 Temperatura da mesa e aderência
+
+A mesa aquecida só precisa segurar a primeira camada no lugar. Fria
+demais: a peça descola no meio da impressão. Quente demais: a base
+fica "mole" — as primeiras camadas escorrem para os lados, o
+*elephant's foot* (pé de elefante).
+
+### As faixas típicas por material
+
+- **PLA:** 55 a 65 °C. Muitos perfis usam 55–60 °C. Acima disso, o
+  ganho é pequeno e o risco de pé de elefante aumenta.
+- **PETG:** 70 a 85 °C. Mais quente que o PLA — e gruda até demais:
+  em mesa lisa, pode arrancar pedaços do revestimento ao soltar a
+  peça. Prefira a mesa texturizada ou cola bastão como separador.
+- **ABS e ASA:** 90 a 110 °C. Sem mesa bem quente, o ABS empena: os
+  cantos da base sobem e a peça descola.
+- **TPU:** 50 a 60 °C. Gruda bem sem muito calor. Fique na parte
+  baixa da faixa.
+
+### Quando a peça descola: o que verificar, em ordem
+
+1. **Mesa limpa?** Poeira, gordura dos dedos e resíduo de impressão
+   anterior são a causa número um. Lave com água e detergente neutro,
+   enxágue e seque — ou limpe com álcool isopropílico. Não toque na
+   área de impressão depois de limpar.
+2. **Primeira camada certa?** Bico longe demais: o filamento não é
+   "apertado" contra a mesa e não gruda. Perto demais: é esmagado e
+   a primeira camada fica falhada.
+3. **Temperatura da mesa na faixa?** Confira o perfil do filamento:
+   ABS com perfil de PLA deixa a mesa em ~55 °C, e o ABS descola.
+4. **Corrente de ar?** Janela aberta ou ventilador apontado para a
+   impressora esfria a peça e provoca descolamento, principalmente em
+   ABS e ASA.
+
+Se tudo estiver certo e a peça ainda descolar, use *brim* (aba fina em
+volta da base) ou *raft* (base completa sob a peça) — como remédio,
+não como rotina.
+
+### Pé de elefante: mesa quente demais
+
+Se a base sai mais larga que o resto, com uma "saia" de plástico
+escorrido, a mesa está quente demais — ou a primeira camada está
+apertada demais. Baixe a mesa ~5 °C. O Bambu Studio também tem o
+*Elephant foot compensation*, que recua levemente as primeiras
+camadas; ele ajuda, mas não substitui a temperatura certa.
+
+## 8.3 Resfriamento (cooling): vento na medida certa
+
+O *part cooling fan* sopra ar sobre o filamento recém-depositado para
+endurecê-lo rápido — é ele que permite pontes, balanços (*overhangs*)
+e detalhes pequenos sem que o plástico mole escorra. Mas vento demais
+enfraquece a aderência entre camadas e pode empenar a peça. A lógica é
+simples: **quem precisa de detalhe gosta de vento; quem precisa de
+aderência entre camadas e ambiente quente odeia vento.**
+
+### Por material
+
+- **PLA:** ventilador forte, 80 a 100% na maior parte da peça. O PLA
+  endurece rápido e fica bonito com bastante vento — é o que permite
+  pontes longas e balanços acentuados. Só a primeira camada foge à
+  regra: ventilador desligado ou bem baixo.
+- **PETG:** ventilador moderado, 30 a 60%. Algum vento para os
+  detalhes não escorrerem; demais, e as camadas ficam fracas.
+  Quebrando entre camadas? Baixe o ventilador antes de mexer em
+  qualquer outra coisa.
+- **ABS e ASA:** quase sem vento — 0 a 20%, muitas vezes desligado.
+  Precisa esfriar devagar, com o ambiente quente da impressora
+  fechada. Ventilador forte é receita para rachadura entre camadas e
+  empenamento. Use vento só em detalhes muito pequenos.
+- **TPU:** ventilador moderado, 50 a 80%. Flexível, demora a
+  endurecer; um vento moderado ajuda os detalhes sem prejudicar a
+  aderência.
+
+### Onde o resfriamento mora no programa
+
+Fica nas configurações de filamento (aba *Filament*, seção de
+*Cooling*) e nas de processo: velocidade do ventilador por fase,
+camadas iniciais sem vento e redução de velocidade em camadas rápidas
+(*Slow down for better layer cooling*).
+
+> **Peças pequenas derretem:** uma peça minúscula deformada ou com a
+> ponta derretida é quase sempre falta de tempo de resfriamento, não
+> temperatura: o bico volta à mesma região antes do plástico
+> endurecer. Imprima duas peças iguais ao mesmo tempo ou ative a
+> redução de velocidade por camada. Não baixe a temperatura do bico —
+> o defeito é de tempo, não de calor.
+
+### O ventilador auxiliar e a câmara
+
+Nas Bambu fechadas (X1C, P1S), há o ventilador auxiliar e o controle
+da câmara. Para PLA, câmara muito quente é ruim: a câmara fechada e
+quente deixa os balanços moles — imprima com a porta ou a tampa
+entreaberta. Para ABS e ASA, é o contrário: câmara quente, ~40 a 50 °C,
+e a porta fechada.
+
+## 8.4 Retração (retraction): o fim dos fios
+
+*Stringing* são os fiozinhos finos de plástico que ligam uma parte da
+peça à outra, como teias de aranha entre duas torres. Aparecem quando
+o bico se move sem imprimir: o filamento derretido continua escorrendo
+pela ponta. A **retração** resolve isso: antes do deslocamento, o
+extrusor puxa o filamento um pouco para trás, tirando a pressão do
+bico; no destino, empurra de volta e a impressão continua.
+
+### Distância e velocidade
+
+- **Retraction length (distância):** o quanto o filamento é puxado
+  para trás. Pouco, e o fio continua escorrendo; demais, e o filamento
+  demora a voltar, deixando falhas onde a impressão recomeça — e
+  aumenta o risco de entupimento.
+- **Retraction speed (velocidade):** a rapidez do puxão. Rápida
+  demais, tritura o filamento ou puxa ar para dentro; devagar demais,
+  o filamento continua escorrendo antes de ser puxado.
+
+Nas Bambu, de extrusão direta (extrusor logo acima do bico), as
+distâncias são curtas: 0,5 a 1,0 mm para PLA e PETG. Com tubo Bowden
+(extrusor longe do bico), são bem maiores, 4 a 6 mm. Não copie os
+valores de uma Bambu para outra marca: use os do perfil da sua
+impressora. A velocidade fica em torno de 30 a 45 mm/s — mexa na
+distância primeiro.
+
+### Por material
+
+- **PLA:** retrai bem e perdoa erros. PLA com muito stringing: o
+  culpado geralmente é temperatura alta ou filamento úmido, não a
+  retração.
+- **PETG:** o campeão do stringing. Grudento por natureza: mesmo com
+  a retração certa, pode deixar alguns fios finos. O que mais ajuda:
+  temperatura na parte baixa da faixa + retração um pouco maior +
+  deslocamento rápido.
+- **ABS e ASA:** retraem bem, com pouco stringing. Quase não usam
+  ventilador, então o filamento fica mole por mais tempo — mas o ABS
+  escorre menos que o PETG.
+- **TPU:** o mais difícil de retrair. Flexível, o filamento comprime
+  em vez de recuar quando puxado — a retração quase não funciona.
+  Imprima devagar, com deslocamentos rápidos, e remova os fios depois
+  com lixa fina.
+
+### O teste de retração
+
+Existe uma peça de teste para retração: duas torres pequenas
+separadas por um vão, impressas várias vezes com distâncias
+diferentes. Imprima, compare e escolha o valor com menos fios e sem
+falhas no recomeço.
+
+[ILUSTRAÇÃO: peça de teste de retração com duas torres e o vão entre elas, comparando uma versão com muitos fios e uma versão limpa]
+
+Antes de culpar a retração, verifique a **temperatura** (filamento
+quente demais escorre mesmo com a retração perfeita) e o **filamento
+úmido** (estala e cria fios e bolhas que nenhuma retração resolve —
+seção 8.7).
+
+### Outros ajustes que ajudam contra o stringing
+
+- **Z-hop:** o bico levanta (0,2 a 0,4 mm) durante os
+  deslocamentos, para não arrastar sobre a peça. Ajuda contra fios,
+  mas aumenta o tempo.
+- **Wipe:** ao terminar um perímetro, o bico faz um movimento de
+  "limpeza" sobre a peça já impressa, tirando o resto de filamento da
+  ponta. Ajuda bastante em PETG.
+- **Travel speed:** quanto mais rápido o bico cruza o vão, menos tempo
+  o filamento tem para escorrer: 150 a 250 mm/s nas Bambu.
+
+## 8.5 Fluxo (flow rate): nem demais, nem de menos
+
+O **fluxo** — *flow rate* ou *extrusion multiplier* — diz quanto
+filamento sai por milímetro de movimento do bico. O padrão é 1,0
+(100%): o programa calcula a quantidade teórica certa. Na prática,
+cada filamento é um pouco diferente, e o fluxo real fica um pouco
+acima ou abaixo do ideal. Calibrar o fluxo é corrigir essa diferença.
+
+### Sinais de fluxo alto (extrusão demais)
+
+- Superfície áspera, com excesso acumulado, principalmente no topo.
+- Cantos e detalhes "estufados", com rebarbas nas bordas.
+- Paredes mais grossas que o modelo: uma parede de 0,8 mm sai com
+  0,9 mm.
+- O bico arrasta sobre o excesso, deixando marcas e, às vezes,
+  derrubando a peça.
+
+### Sinais de fluxo baixo (extrusão de menos)
+
+- Falhas e buracos na superfície, principalmente no topo da peça.
+- Linhas da primeira camada separadas, com vãos entre elas.
+- Paredes fracas, que se separam com a unha.
+- Peça leve e quebradiça, com preenchimento falhado por dentro.
+
+### Calibração por medição: o método do cubo de parede única
+
+Imprima um cubo pequeno com uma única parede, sem topo e sem
+preenchimento. Meça a espessura da parede com um paquímetro e compare
+com o valor que o fatiador pediu:
+
+- Se o fatiador pediu 0,42 mm (bico de 0,4 mm) e a parede mediu
+  0,46 mm, o fluxo está alto: reduza para cerca de 0,91 (0,42 ÷ 0,46).
+- Se mediu 0,38 mm, o fluxo está baixo: aumente para cerca de 1,10
+  (0,42 ÷ 0,38).
+
+Ajuste no perfil do filamento, imprima de novo e confirme. Duas
+rodadas costumam bastar.
+
+### Calibração pelo teste do programa
+
+O Bambu Studio tem uma rotina própria, no menu *Calibration*:
+imprime uma série de padrões com fluxos diferentes — por exemplo, de
+0,90 a 1,10 — e pede para você escolher o mais uniforme, sem falhas e
+sem excesso. É o método mais prático para quem não tem paquímetro.
+
+[ILUSTRAÇÃO: cartela de calibração de fluxo do Bambu Studio com vários quadradinhos lado a lado, um deles marcado como o mais uniforme]
+
+Nas Bambu, a calibração pode ser automática: a máquina mede o fluxo
+sozinha antes de imprimir (sensor de fluxo, nas X1C por exemplo).
+Deixe a automática ligada. A manual vale para impressoras sem esse
+recurso.
+
+**Fluxo é por filamento, não por impressora.** Guarde o valor no perfil
+do filamento: trocar de PLA para PETG troca o fluxo junto.
+
+## 8.6 Pressure advance / flow dynamics: o atraso invisível
+
+O ajuste mais sutil do capítulo. Pense no filamento derretido no bico
+como uma mola: o extrusor empurra, a pressão sobe, mas o filamento não
+sai na hora — há um pequeno atraso. Ao parar, a pressão continua
+empurrando filamento por um instante. O **pressure advance** (no Bambu
+Studio, *Flow Dynamics*) compensa isso: adianta ou atrasa a extrusão
+conforme a velocidade. Com o valor certo, sai a mesma quantidade de
+filamento em qualquer velocidade.
+
+### Cantos inchados
+
+Quando o bico desacelera para um canto, a pressão acumulada continua
+empurrando filamento — e o canto sai com um "caroço". É o defeito mais
+comum de pressure advance baixo demais: cantos estufados, dimensões
+externas maiores que o modelo.
+
+### Falhas no início e no fim das linhas
+
+Quando o bico acelera depois de um canto ou no início de uma linha, o
+filamento demora a chegar — e o começo da linha sai falhado, fino ou
+ausente. Com pressure advance alto demais, o programa "puxa" filamento
+demais nas desacelerações, e aparecem falhas nos cantos. Pouco incha
+os cantos; demais, fura os cantos. O ponto certo fica no meio.
+
+### Calibração automática (Bambu)
+
+Nas Bambu Lab, a calibração de *Flow Dynamics* é automática: na aba
+*Calibration* (ou antes da impressão), a máquina imprime um padrão de
+teste, mede com o sensor e grava o valor no perfil do filamento. Se
+a sua impressora tem esse recurso, use-o.
+
+### Calibração manual
+
+Sem calibração automática, há a rotina manual: uma peça de teste com
+vários segmentos, cada um com um valor diferente — escolha o de cantos
+mais retos e uniformes. Imprima, compare, escolha.
+
+[ILUSTRAÇÃO: peça de teste de pressure advance com vários cantos lado a lado, mostrando um canto inchado, um canto reto e um canto com falha]
+
+Valores típicos: 0,02 a 0,05 para filamentos rígidos em extrusão
+direta — mas não decore números: o valor certo depende do filamento,
+da temperatura e do bico.
+
+### Quando mexer — e quando não mexer
+
+- **Mexa** quando os cantos estão inchados ou falhados e o fluxo já
+  está calibrado — pressure advance errado imita defeito de fluxo.
+- **Não mexa** só porque leu um número na internet: o valor de outra
+  pessoa não é o seu.
+- **Repita a calibração** ao trocar de filamento, de marca ou de bico.
+
+## 8.7 Filamento úmido: o vilão silencioso
+
+Quase todo filamento absorve umidade do ar. O PLA absorve devagar; o
+PETG, o Nylon e o TPU, rápido. Um rolo aberto por semanas,
+principalmente em lugar úmido, vira um rolo problemático — e os
+sintomas aparecem na peça antes de você perceber a causa.
+
+### Como identificar
+
+- **Estalos durante a impressão:** o sintoma mais característico. A
+  água vira vapor no bico quente e explode em microbolhas — você ouve
+  pequenos estalos enquanto a peça imprime. Se a impressão estala, o
+  filamento está úmido. Não é defeito da impressora.
+- **Bolhas e crateras na superfície:** a peça sai com furinhos e
+  bolhas, como se o plástico tivesse fervido.
+- **Acabamento fosco e áspero:** filamento úmido perde o brilho. Um
+  PLA que sempre saiu brilhante e de repente sai fosco provavelmente
+  pegou umidade.
+- **Stringing que não some:** filamento úmido cria fios que nenhuma
+  retração resolve: o vapor empurra o plástico para fora do bico.
+- **Filamento quebradiço:** rolos muito úmidos — principalmente PLA
+  velho — partem com facilidade ao desenrolar.
+
+### Como secar
+
+- **Secador de filamento:** o método mais prático. Coloque o rolo,
+  ajuste a temperatura (~45–50 °C para PLA, 60–65 °C para PETG) e
+  deixe por 4 a 6 horas. Alguns secadores permitem imprimir direto da
+  caixa, mantendo o filamento seco durante a impressão.
+- **Forno elétrico comum:** funciona, mas exige cuidado: a temperatura
+  precisa ser baixa e estável, e muitos fornos passam do ponto no
+  ajuste mínimo. Use um termômetro separado e nunca deixe sem
+  supervisão. Forno a gás não serve: a chama gera umidade.
+
+> **Atenção:** secar demais também faz mal. Temperatura alta demais
+> deforma o rolo e gruda as voltas umas nas outras.
+
+### Como guardar
+
+Depois de seco, o filamento precisa ficar seco: guarde os rolos em
+sacos plásticos bem fechados, com saquinhos de sílica dentro. Troque a
+sílica quando ela mudar de cor. Rolos abertos sobre a mesa, em
+ambiente úmido, duram semanas antes de começar a estalar.
+
+## 8.8 O trio trabalhando junto: um diagnóstico completo
+
+Um exemplo que junta tudo: um suporte de celular em PETG, com o
+perfil padrão, sai ruim de três jeitos ao mesmo tempo — fios, cantos
+inchados e o topo cheio de falhas. Três defeitos, três causas. Não
+mexa em tudo ao mesmo tempo:
+
+### Passo 1 — Olhe a superfície e pergunte pelo fluxo
+
+As falhas no topo são o sintoma mais "estrutural": não está saindo
+filamento suficiente, ou ele sai com bolhas. Verifique o filamento:
+estala durante a impressão? Superfície fosca e com furinhos? Se sim,
+seque o rolo primeiro — nenhum ajuste de fluxo resolve filamento
+úmido. Depois de seco, faça o teste de fluxo do menu *Calibration*.
+Só avance com o fluxo certo e o filamento seco.
+
+### Passo 2 — Olhe os fios e pergunte pela temperatura e pela retração
+
+Com o fluxo resolvido, os fios que sobrarem são problema de
+temperatura e retração. Imprima a torre de temperatura para esse PETG
+e escolha o andar mais limpo — provavelmente na parte baixa da faixa,
+~230–235 °C. Depois, faça o teste de retração e suba a distância um
+pouco, se preciso. PETG sempre deixa alguns fios: o objetivo é poucos
+fios, finos e fáceis de remover.
+
+### Passo 3 — Olhe os cantos e pergunte pelo pressure advance
+
+Com o resto resolvido, os cantos inchados que sobrarem são problema de
+*Flow Dynamics*. Rode a calibração — automática ou manual — e guarde o
+valor no perfil do filamento. Imprima de novo e compare os cantos:
+retos, sem caroço e sem falha.
+
+### Passo 4 — Imprima a peça final e compare
+
+Guarde a primeira peça ruim e coloque ao lado da final: superfície
+lisa, poucos fios, cantos retos. Anote os valores que funcionaram —
+bico, mesa, retração, fluxo e *Flow Dynamics* — no perfil do
+filamento, com o nome da marca.
+
+[ILUSTRAÇÃO: duas versões da mesma peça lado a lado, a primeira com fios, cantos inchados e topo falhado, e a segunda limpa e uniforme, com anotações indicando qual ajuste corrigiu cada defeito]
+
+## 8.9 Checklist do capítulo
+
+- [ ] Sei a faixa de temperatura do bico do meu material e já testei
+      a torre de temperatura.
+- [ ] Sei a temperatura da mesa do meu material e sei limpar a mesa
+      antes de imprimir.
+- [ ] Sei quando usar ventilador forte (PLA) e quando desligar
+      (ABS/ASA).
+- [ ] Sei o que é retração e já testei um material que dá fio
+      (PETG, por exemplo).
+- [ ] Calibrei o fluxo de pelo menos um filamento — por medição ou
+      pelo teste do programa.
+- [ ] Sei o que é *Flow Dynamics* e quando calibrar (cantos inchados
+      ou falhados, fluxo já certo).
+- [ ] Sei identificar filamento úmido (estalos, bolhas, fosco) e sei
+      como secar e guardar.
+- [ ] Anoto os valores que funcionam, por filamento, em vez de
+      confiar na memória.
+
+## 8.10 Glossário rápido do capítulo
+
+- **Stringing:** fios finos de plástico entre partes da peça.
+- **Retração (retraction):** puxar o filamento para trás antes de um
+  deslocamento, para tirar a pressão do bico.
+- **Fluxo (flow rate / extrusion multiplier):** o quanto de filamento
+  sai por milímetro de movimento; 1,0 é o valor teórico ideal.
+- **Pressure advance / Flow Dynamics:** a compensação do atraso entre
+  o comando de extrusão e a saída do filamento.
+- **Torre de temperatura:** peça de teste com cada andar impresso numa
+  temperatura diferente, para escolher a melhor.
+- **Warping:** quando os cantos da base da peça sobem e descolam da
+  mesa.
+- **Elephant's foot:** base mais larga que o resto, por mesa quente
+  demais ou primeira camada apertada demais.
+- **Overhang:** parte da peça que avança sobre o vazio, sem apoio
+  embaixo.
+- **Bridge (ponte):** trecho de filamento impresso no ar, entre dois
+  apoios.
+- **Z-hop:** levantamento do bico durante deslocamentos, para não
+  arrastar sobre a peça.
+
+## 8.11 O que vem a seguir
+
+Com temperatura, retração e fluxo dominados, a peça já sai estruturalmente
+boa. Falta o acabamento fino: a linha da costura, o topo liso, as
+paredes externas sem marcas. É disso que trata o **Capítulo 9** —
+costura, *ironing* e superfícies.
+
+---
+
+# Capítulo 9 — Acabamento: costura, ironing e superfícies
+
+> **Nota sobre os nomes:** neste capítulo, menus, botões e abas
+> aparecem em inglês, como no Bambu Studio original — por exemplo,
+> *Seam*, *Ironing* e *Top surface pattern*. Dependendo do idioma
+> configurado, eles podem aparecer traduzidos. O conteúdo é o mesmo;
+> só muda o rótulo.
+
+No capítulo anterior, a peça saiu estruturalmente boa: temperatura,
+retração e fluxo no lugar. Agora falta o acabamento fino — a diferença
+entre uma peça que "funciona" e uma que parece comprada pronta. O
+acabamento se decide em poucos ajustes: onde fica a costura, se o topo
+é alisado (*ironing*), em que ordem as superfícies são impressas e
+como as paredes externas são feitas.
+
+Nada aqui é obrigatório: uma peça funcional não precisa de topo
+espelhado. Mas quando a peça vai ficar à vista, estes ajustes valem o
+tempo extra — e quase todos são gratuitos ou custam poucos minutos. O
+único caro é o *ironing*, e este capítulo explica quando ele vale a
+pena.
+
+## 9.1 Costura (seam): a cicatriz que toda impressão tem
+
+Toda camada tem um começo e um fim: o bico deposita o perímetro, dá a
+volta completa e volta ao ponto de partida — e ali fica uma pequena
+marca: um pontinho de excesso, uma leve falha, uma mudança sutil de
+textura. Essa marca é a **costura** (*seam*). Ela existe em toda
+impressão FDM e não há como eliminá-la. O que dá para fazer é
+**escolher onde ela fica** — e deixá-la quase invisível.
+
+### Por que a costura aparece
+
+Quando o perímetro termina, o extrusor para (e a pressão residual
+empurra um pouco mais) e o bico retrai. Ao recomeçar na camada
+seguinte, o filamento demora a voltar à pressão ideal. A
+irregularidade — um caroço ou um buraquinho — se repete camada após
+camada, formando uma linha vertical na lateral: o "risco" que você
+sente ao passar o dedo na peça.
+
+A costura é mais visível em peças cilíndricas (sem canto para
+escondê-la), filamentos brilhantes (o *silk* mostra cada defeito) e
+paredes externas finas. Em peças com muitos cantos e detalhes, ela
+quase some sozinha.
+
+### As posições da costura
+
+A posição é escolhida em *Seam position*, nas opções de processo:
+
+- **Aligned (alinhada):** todos os começos e fins ficam no mesmo
+  lugar, formando uma única linha vertical. É a mais comum e a mais
+  recomendada: uma linha só é mais fácil de esconder que marcas
+  espalhadas. Se a peça tem um canto, a costura vai para ele — e ali
+  ela some.
+- **Rear (atrás):** a costura vai para o fundo da peça. Ideal para
+  peças com "frente" óbvia — vaso, miniatura, objeto decorativo.
+  Gire o modelo até a parte de trás ficar para o fundo.
+- **Random (aleatória):** cada camada começa num ponto diferente:
+  dezenas de pontinhos espalhados pela superfície. Parece uma boa
+  ideia, mas costuma ser pior — a peça fica com textura de "pele".
+  Use só quando a peça for lixada e pintada depois.
+- **Nearest (mais próxima):** a costura fica no ponto mais próximo do
+  fim do deslocamento anterior — onde o bico já estava. É a mais
+  rápida, mas a costura fica num lugar imprevisível. Vale para peças
+  funcionais.
+
+**Para começar, use *Aligned*.** Ela resolve a maioria dos casos, e
+quando não resolve, a solução é girar a peça na mesa ou escolher
+outra estratégia de esconderijo — não trocar para aleatório.
+
+### Como esconder a costura
+
+Esconder a costura é um trabalho de posicionamento, não de ajuste fino:
+
+1. **Atrás da peça:** gire o modelo até o lado menos visível ficar
+   para trás e use *Rear* ou *Aligned*. É a solução mais simples e a
+   mais usada.
+2. **Em quinas e cantos:** coloque a costura num canto vivo. O canto
+   já é uma descontinuidade natural, e a costura some nele. A opção
+   *Aligned* já faz isso sozinha na maioria dos casos.
+3. **Embaixo ou em superfícies que serão lixadas:** peças que vão
+   apoiar na mesa, ou que serão lixadas, podem receber a costura na
+   parte de baixo.
+4. **Com *Scarf joint* (junta em bisel):** nas versões mais recentes,
+   a opção *Scarf joint seam* sobrepõe o começo e o fim do perímetro
+   em diagonal, como uma junta em bisel de marcenaria. A costura fica
+   bem mais suave, quase sem caroço. Custa um pouco de tempo e nem
+   sempre está disponível, mas vale testar — principalmente em peças
+   cilíndricas e em filamento brilhante.
+
+[ILUSTRAÇÃO: a mesma peça cilíndrica impressa duas vezes, uma com a costura alinhada visível como linha vertical e outra com scarf joint, com a costura quase imperceptível]
+
+### A costura e a prévia
+
+Antes de imprimir, confira a costura na aba *Preview*: ative o
+marcador de *Seam* e veja onde a linha vai cair. Se cair no meio da
+frente, gire o modelo alguns graus e fatie de novo. São trinta
+segundos que evitam uma peça marcada — muita gente só percebe a
+costura com a peça pronta, e aí só resta reimprimir ou lixar.
+
+> **A costura não é defeito de calibração.** Se está muito marcada —
+> caroço grande ou buraco visível —, pode ser retração ou *Flow
+> Dynamics* desajustados (Capítulo 8). Mas uma costura discreta é
+> normal: é a assinatura do processo FDM. Não persiga a costura zero;
+> persiga a costura no lugar certo.
+
+## 9.2 Ironing: o topo liso como vidro
+
+*Ironing* alisa a camada superior da peça: depois de imprimir o topo
+normalmente, o bico passa de novo por cima dele, bem devagar e bem
+quente, com uma quantidade mínima de filamento — como um ferro de
+passar roupa. O resultado é um topo muito mais liso e uniforme, com as
+linhas entre os traços quase desaparecendo. Em peças com topo plano e
+grande, a diferença é impressionante.
+
+### Quando vale a pena
+
+- **Topos planos e grandes:** tampas, bases, placas, porta-copos.
+  Quanto maior e mais plano o topo, maior o efeito.
+- **Peças à vista:** o topo é a face que mais aparece numa peça sobre
+  a mesa.
+- **Texto em relevo no topo:** letras e números ficam mais legíveis,
+  porque as linhas internas não competem com o relevo.
+
+### Quando não vale a pena
+
+- **Peças funcionais escondidas:** se o topo não aparece, não gaste
+  tempo alisando-o.
+- **Topos pequenos ou irregulares:** o ganho é mínimo, e em
+  superfícies curvas o resultado pode ficar pior que o topo normal.
+- **Peças com pressa:** o *ironing* é o ajuste que mais custa tempo.
+  Se o prazo aperta, desligue.
+
+### O custo em tempo
+
+O *ironing* adiciona uma passada extra sobre o topo, em velocidade
+baixa: numa peça com topo grande, de 10 a 30% a mais no tempo total —
+numa peça de 2 horas, 15 a 30 minutos a mais. Fatie com e sem
+*ironing* e compare na prévia.
+
+**Exemplo:** uma tampa de 80 × 80 mm, camada de 0,2 mm, em PLA.
+Fatie com o *Standard* e anote o tempo. Ligue o *Ironing* só em *Top
+surfaces* e fatie de novo. Se as linhas sumiram e o acréscimo ficou
+aceitável, guarde essa configuração para tampas e placas. Se o topo
+ficou com rebarba, baixe o fluxo do *ironing* antes de desistir dele.
+
+### Os ajustes principais
+
+No Bambu Studio, o *Ironing* fica nas configurações de processo, com
+algumas opções:
+
+- **Ironing type:** quais superfícies são alisadas — só o topo
+  (*Top surfaces*) ou todas as planas. Para começar, use só o topo.
+- **Ironing speed (velocidade):** o bico passa devagar, 15 a 30 mm/s.
+  Mais devagar alisa melhor, mas demora mais.
+- **Ironing flow (fluxo):** a quantidade de filamento na passada —
+  10 a 20% do fluxo normal. Fluxo alto demais cria excesso e
+  rebarbas; baixo demais não preenche nada e o efeito some.
+- **Ironing spacing (espaçamento):** a distância entre as passadas,
+  ~0,1 mm. Menor alisa mais, mas demora mais.
+
+**Comece com os valores padrão do programa.** Eles são conservadores
+e funcionam bem na maioria dos casos. Só ajuste se o resultado não
+agradar: topo ainda com linhas visíveis, baixe um pouco a velocidade;
+topo com excesso e rebarba, baixe o fluxo.
+
+### Ironing e filamento
+
+Funciona melhor em PLA, que funde e realisa com facilidade. Em PETG,
+o resultado também é bom, mas o material grudento pode deixar o bico
+arrastando material — observe a primeira peça. Em ABS e ASA, ajuda
+menos: o material esfria devagar e a passada pode marcar em vez de
+alisar. Em TPU, não use: o flexível não responde bem ao alisamento.
+
+> **Cuidado:** o *ironing* alisa o topo, mas não corrige um topo mal
+> impresso. Se o topo tem falhas, buracos ou linhas separadas, o ferro
+> passa por cima do problema sem resolvê-lo. Antes de ligar o
+> *ironing*, garanta que o topo já sai bom sem ele — fluxo certo e 4 a
+> 6 camadas de topo. O *ironing* é acabamento, não conserto.
+
+## 9.3 Superfícies: a ordem dos traços no topo
+
+Olhe o topo de uma peça impressa e você verá linhas — os traços do
+bico, lado a lado. A forma como esses traços são organizados muda
+completamente a aparência do topo: linhas retas e paralelas, linhas
+concêntricas seguindo o contorno, ou espirais. No Bambu Studio, essa
+escolha é o *Top surface pattern*, nas configurações de processo.
+
+### Monotonic: o padrão recomendado
+
+*Monotonic*: todos os traços do topo vão na mesma direção, sem
+alternar. Em padrões comuns, o bico alterna o sentido a cada faixa —
+e a pequena diferença cria listras sutis, visíveis principalmente em
+filamento brilhante. No *monotonic*, o topo fica uniforme, sem
+listras. É o recomendado para quase tudo.
+
+### Concentric: o topo que segue o contorno
+
+*Concentric* desenha os traços seguindo o contorno da peça, como os
+anéis de uma árvore. Em peças redondas — vasos, tampas, bases
+circulares —, o resultado é bonito e natural. Em peças retangulares ou
+irregulares, os anéis criam cantos estranhos. Use *concentric* quando
+a peça for redonda e o topo for a estrela da peça.
+
+### Outros padrões
+
+- **Rectilinear:** linhas retas que alternam de direção a cada camada.
+  Clássico, rápido e resistente. Pode mostrar listras sutis em
+  filamento brilhante.
+- **Archimedean chords:** uma espiral contínua, do centro para fora.
+  Bonito em peças redondas, mas pode deixar uma marquinha no centro.
+- **Hilbert curve e outros:** padrões decorativos, mais lentos.
+  Curiosos, mas raramente valem o tempo extra.
+
+[ILUSTRAÇÃO: o topo da mesma peça redonda impresso em três padrões — monotonic, concentric e rectilinear — lado a lado, mostrando a diferença de textura]
+
+### Linhas visíveis e como suavizar
+
+Mesmo com o melhor padrão, as linhas do topo continuam existindo — são
+a natureza do processo. Para suavizá-las sem *ironing*:
+
+- **Camada mais fina no topo:** 0,12 a 0,16 mm deixa as linhas menos
+  marcadas. Custa tempo, mas é o mais eficaz depois do *ironing*.
+- **Fluxo do topo um pouco maior:** 2 a 5% a mais só nas camadas
+  superiores, para as linhas se fundirem melhor; demais cria excesso.
+- **Evite filamento brilhante em topos grandes:** o *silk* mostra cada
+  linha — aí o *ironing* passa de opcional a quase obrigatório.
+
+## 9.4 Paredes externas: a ordem importa
+
+As paredes de uma peça são impressas em voltas — geralmente 2 a 4
+voltas, uma dentro da outra. A ordem em que essas voltas são impressas
+muda o acabamento da superfície externa, que é a face mais visível da
+peça.
+
+### A ordem padrão: de dentro para fora
+
+O padrão do Bambu Studio imprime primeiro as paredes internas e por
+último a parede externa. As internas servem de apoio, e a externa,
+impressa por último, fica perfeita. Para a maioria das peças, esta é
+a ordem certa — deixe como está.
+
+### External perimeter first: quando inverter
+
+A opção *External perimeter first* (ou *External perimeters first*)
+inverte a ordem: a parede externa é impressa primeiro, e as internas
+depois. Quando isso ajuda?
+
+- **Detalhes pequenos e textos em relevo:** imprimi-la primeiro — com
+  o bico frio e a superfície limpa — preserva o detalhe. Se as
+  internas forem impressas antes, o calor e a vibração podem deformar
+  a região.
+- **Peças com balanços na parede externa:** impressa primeiro, ela tem
+  o apoio da camada de baixo, sem o peso das internas empurrando.
+
+O preço da inversão é a precisão dimensional: a parede externa,
+impressa sem o apoio das internas, pode sair levemente mais larga ou
+com mais variação. Para peças funcionais com medidas críticas, não
+inverta. Para peças decorativas com detalhes finos, teste e compare.
+
+### Overhangs e velocidade da parede externa
+
+A parede externa é impressa mais devagar que o resto da peça — é o
+ajuste *Outer wall speed*. Devagar, o bico deposita o filamento com
+mais precisão e a superfície fica mais lisa. Se a sua peça tem a
+lateral áspera, experimente baixar a velocidade da parede externa em
+torno de 20 a 30% antes de mexer em qualquer outra coisa. É um dos
+ajustes com melhor retorno em acabamento por minuto de tempo
+adicionado.
+
+## 9.5 Furos e detalhes pequenos: devagar e sempre
+
+Furos, textos pequenos e detalhes finos são os pontos fracos da
+impressão FDM: o bico precisa desacelerar e mudar de direção várias
+vezes num espaço minúsculo, e qualquer excesso de velocidade ou de
+fluxo deforma o detalhe.
+
+### Slow down for holes: devagar nos furos
+
+A opção *Slow down for holes* reduz a velocidade do bico no contorno
+de um furo. Em velocidade normal, os furos saem menores que o modelo —
+o filamento é puxado para dentro da curva — e com a borda irregular.
+Devagar, o furo sai redondo e no tamanho certo. Deixe ligada sempre
+que a peça tiver furos funcionais — parafusos, encaixes, eixos. O custo
+é mínimo, porque só os furos ficam mais lentos.
+
+### Small perimeters: devagar nos detalhes
+
+O *small perimeters speed* faz o mesmo para detalhes pequenos:
+perímetros curtos — textos, relevos, saliências — são impressos mais
+devagar. É o que salva letras em relevo de virarem borrões. Texto
+ilegível? Baixe a velocidade de perímetros pequenos antes de aumentar
+a fonte.
+
+### Furos que precisam de precisão: o truque da folga
+
+Mesmo com tudo certo, furos em FDM saem um pouco menores que o modelo
+— 0,1 a 0,3 mm a menos, conforme o material e o tamanho do furo. Para
+peças funcionais, projete o furo um pouco maior que a medida final, ou
+use a compensação de furos (*Hole compensation* / *XY hole
+compensation*). Se você modela as próprias peças, deixe uma folga de
+pelo menos 0,2 mm em furos para parafusos — e teste com uma peça
+pequena antes de imprimir o projeto inteiro.
+
+## 9.6 Textura da mesa: o fundo da peça também é acabamento
+
+O fundo da peça — a face que fica em contato com a mesa — copia a
+textura da mesa. É um detalhe que muita gente esquece, mas que define
+a aparência da base da peça:
+
+- **Mesa texturizada (textured PEI):** deixa o fundo com uma textura
+  granulada, fosca, que disfarça marcas e esconde pequenas
+  imperfeições da primeira camada. É a mais tolerante: gruda bem,
+  solta fácil depois de fria, e o fundo fica com aspecto profissional.
+  É a melhor escolha para a maioria das peças.
+- **Mesa lisa (smooth PEI):** deixa o fundo liso e brilhante, quase
+  espelhado. É lindo em peças decorativas — o fundo vira uma face de
+  vitrine. Mas mostra cada defeito da primeira camada, e o PETG gruda
+  nela com tanta força que pode danificar o revestimento ao soltar.
+  Use com PETG só com uma fina camada de cola bastão como separador.
+
+A mesa também afeta a aderência (Capítulo 8): a texturizada gruda bem
+com PLA e PETG, e a lisa gruda ainda mais — às vezes demais. Use a
+texturizada no dia a dia e a lisa quando o fundo for aparecer.
+
+**Primeira camada e textura:** na mesa texturizada, a primeira camada
+pode ser um pouco mais "apertada" sem prejuízo, porque a textura
+esconde o excesso. Na mesa lisa, precisa estar perfeita — qualquer
+falha fica visível no fundo espelhado. Se trocar de mesa, revise a
+primeira camada.
+
+## 9.7 Pós-processamento rápido: os últimos 10%
+
+Nenhuma peça sai perfeita da impressora. O pós-processamento é o
+trabalho manual de minutos que transforma uma peça boa numa peça
+ótima — e a maioria dos passos abaixo leva menos de cinco minutos por
+peça.
+
+### Remover os suportes
+
+Retire os suportes com calma, puxando para fora, nunca torcendo. Use
+um alicate de corte pequeno para os pontos de contato mais teimosos, e
+uma espátula fina para levantar a borda do suporte. As marquinhas no
+ponto de contato são normais; elas saem na lixa. Se os suportes estão
+grudados demais, reveja a distância entre suporte e peça no fatiador
+(Capítulo 6) — suporte que não sai é problema de configuração, não de
+força.
+
+### Lixa: pouco e na ordem certa
+
+Lixar é o pós-processamento mais útil e o mais fácil de exagerar.
+Regras práticas:
+
+- Comece com lixa grossa (120 a 180) só nas marcas de suporte e na
+  costura — nunca na peça inteira.
+- Passe para lixa fina (220 a 400) para uniformizar.
+- Lixe com a peça seca e, se possível, com lixa d'água — ela entope
+  menos e deixa a superfície mais uniforme.
+- Lixe em movimentos leves e constantes, sem pressionar num ponto só:
+  o PLA amolece com o calor do atrito. Depois, limpe a peça com um
+  pano úmido para tirar o pó.
+
+Não lixe peças funcionais com medidas críticas: 0,2 mm de lixa já
+estragam um encaixe justo. Lixe só onde a aparência importa.
+
+### Removedor de suporte e acabamento
+
+Para as marquinhas teimosas de suporte, um estilete afiado ou uma
+lima fina resolve melhor que a lixa. Para fios de *stringing*, passe
+rapidamente a chama de um isqueiro a alguns centímetros da peça — os
+fios encolhem e somem. Longe de material inflamável, em passes
+rápidos, sem deixar a chama parada: o objetivo é queimar o fio, não a
+peça.
+
+### Primer: a base para pintura
+
+Se a peça vai ser pintada, o **primer** é o passo que faz a diferença
+entre uma pintura que descasca e uma que dura: uma tinta de fundo, em
+spray, que preenche as microfalhas e dá aderência para a tinta final.
+Aplique em camadas finas, a uns 20 cm, deixe secar entre as demãos e
+lixe levemente com lixa fina entre elas. Duas demãos + lixa fina
+deixam a peça com aparência de injetada. Sem primer, a tinta destaca
+as linhas das camadas.
+
+## 9.8 Checklist do capítulo
+
+- [ ] Sei onde está a costura e já conferi na prévia.
+- [ ] Uso *Aligned* como padrão e sei quando trocar para *Rear* ou
+      *Scarf joint*.
+- [ ] Sei quando o *ironing* vale a pena e quanto tempo ele custa.
+- [ ] Uso *monotonic* no topo e sei quando o *concentric* fica melhor.
+- [ ] Sei que a parede externa é impressa mais devagar.
+- [ ] Deixo o *slow down for holes* ligado em peças com furos.
+- [ ] Sei a diferença de acabamento entre mesa texturizada e mesa lisa.
+- [ ] Tenho lixa fina, alicate e estilete por perto para o
+      pós-processamento.
+
+## 9.9 Glossário rápido do capítulo
+
+- **Costura (seam):** a marca vertical onde cada perímetro começa e
+  termina.
+- **Scarf joint:** junta em bisel no começo e fim do perímetro, que
+  deixa a costura mais suave.
+- **Ironing:** passada extra do bico quente sobre o topo, com pouco
+  filamento, para alisar a superfície.
+- **Monotonic:** padrão de topo em que todos os traços seguem a mesma
+  direção, sem listras.
+- **Concentric:** padrão de topo em que os traços seguem o contorno da
+  peça, em anéis.
+- **External perimeter first:** imprimir a parede externa antes das
+  internas.
+- **Slow down for holes:** redução de velocidade ao imprimir o contorno
+  de furos.
+- **Textured / smooth:** mesa texturizada (fundo fosco e granulado) e
+  mesa lisa (fundo liso e brilhante).
+- **Primer:** tinta de fundo em spray, que prepara a peça para a
+  pintura final.
+
+## 9.10 O que vem a seguir
+
+Acabamento dominado: costura escondida, topo liso, paredes limpas,
+furos redondos e um pós-processamento rápido. No **Capítulo 10**,
+vamos falar de impressão com várias cores e materiais — o AMS, a
+troca de filamento, a torre de purga e como evitar o desperdício que
+acompanha as peças coloridas.
