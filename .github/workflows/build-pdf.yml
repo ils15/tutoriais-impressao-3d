@@ -46,6 +46,10 @@ jobs:
 
       - name: Gerar PDFs
         run: |
+          # Locale UTF-8 obrigatório: sem ele, o pandoc lê o argumento
+          # -V toc-title="Sumário" como bytes e o grava como U+FFFD
+          # (2 avisos "Missing character U+FFFD" no build do Bambu).
+          export LC_ALL=C.UTF-8
           mkdir -p pdf
           for dir in tutoriais/*/; do
             slug=$(basename "$dir")
