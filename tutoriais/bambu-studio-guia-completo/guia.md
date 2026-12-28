@@ -2,7 +2,7 @@
 title: "Bambu Studio — Guia Completo"
 subtitle: "Do primeiro fatiamento ao domínio das configurações"
 lang: pt-BR
-date: 2026-12-27
+date: 2026-12-28
 ---
 
 ---
@@ -15,20 +15,52 @@ foi escrito a partir das dúvidas mais frequentes do grupo Impressão 3D
 Brasil, com linguagem direta e exemplos práticos — não é cópia de nenhum
 material pago.
 
+**Versão coberta: Bambu Studio 02.09.02.65.** Se a sua versão for outra,
+quase tudo aqui continua valendo, mas os nomes de menu e os valores padrão
+podem diferir em detalhes.
+
 Você não precisa ter uma impressora Bambu Lab para acompanhar: o Bambu
 Studio é gratuito e também fatia para impressoras de outras marcas, como
 veremos neste capítulo. O que muda é o tanto de automação disponível —
 impressoras Bambu aproveitam mais recursos do programa, mas os conceitos
-de fatiamento são os mesmos para todas.
+de fatiamento são os mesmos para todas. A impressora de referência usada
+em todo o guia é a **Bambu Lab X1 Carbon, bico 0,4 mm**, com filamento
+**PLA Basic** e o perfil de processo **0.20mm Standard @BBL X1C** — a
+combinação que o próprio assistente de primeiro uso sugere.
+
+Este guia foi escrito com o programa rodando e os valores lidos na tela,
+não decorados de memória: se você repetir os passos com a mesma
+impressora, vai ver os mesmos números. Cada ajuste importante aparece no
+mesmo formato de ficha de consulta — *o que é*, *quando mexer*, *valor
+inicial* e *exemplo concreto* — para que você consiga responder, em
+segundos, "mexo nisso ou deixo quieto?".
 
 **Como usar o guia:** cada capítulo pode ser lido sozinho, mas a ordem foi
 pensada para quem está começando. Se você já imprime há um tempo, pule
 direto para o capítulo do assunto que precisa. O Apêndice A explica os
-parâmetros do programa um a um, para consulta.
+parâmetros do programa um a um, para consulta rápida. O Apêndice B é um
+glossário dos termos do guia, e o Apêndice C reúne os menus principais e
+os atalhos de teclado.
+
+**Identidade visual:** este guia usa sempre a mesma identidade visual do
+Impressão 3D Brasil, igual à de todos os tutoriais da série — a mesma do
+guia do OrcaSlicer e do Anycubic Next Slicer, sem variação por guia. Cores
+oficiais: navy #101D40, vermelho #DC2626, verde de dica #087A2B, âmbar de
+atenção #92400E e azul de exemplo #1D4ED8; ícones Font Awesome 5; caixas
+de Dica, Atenção e Exemplo; fichas como cartões; fonte Inter. A capa traz
+o logotipo oficial da série (marca 3D em quadro de impressora, com selo
+"BR" no canto superior direito), o mesmo em todos os guias. O que muda de
+um guia para outro é só o conteúdo — a cara é sempre a mesma, para você
+reconhecer qualquer tutorial da série de relance.
 
 **Licença:** este guia é gratuito, sob licença CC BY-NC-SA 4.0. Você pode
 baixar, compartilhar e adaptar, desde que dê os créditos, não use para fins
 comerciais e compartilhe adaptações sob a mesma licença.
+
+**Onde encontrar o projeto:** este guia faz parte da série "Tutoriais para
+todos os fatiadores", publicada gratuitamente em impressao3dbr.com.br. O
+Bambu Studio é o primeiro guia da série. Os próximos cobrem OrcaSlicer,
+Anycubic Next Slicer, PrusaSlicer, Cura e, depois, os fatiadores de resina.
 
 ---
 
@@ -272,6 +304,86 @@ Guarde essa primeira peça — mesmo com defeitos. Ela é a sua referência: com
 ## 1.14 O que vem a seguir
 
 Você já sabe instalar o programa, adicionar a impressora, carregar o filamento e fazer a primeira impressão. No **Capítulo 2**, vamos abrir cada tela do Bambu Studio: os painéis da aba *Preparar*, as ferramentas de manipulação do modelo, os atalhos que economizam tempo e as configurações que você só precisa mexer uma vez.
+
+## 1.15 Salvando o projeto: o arquivo .3mf guarda tudo
+
+Quando você importa um modelo e ajusta perfis, o trabalho existe só na memória do programa — se ele fechar, tudo se perde. Salvar o projeto é o que transforma esse trabalho em arquivo. O atalho é *Ctrl + S* (ou *File → Save Project*).
+
+O arquivo salvo é um **.3mf**: ele guarda o modelo, a posição e a rotação na mesa, as placas, os perfis de impressora, filamento e processo escolhidos, as pinturas e os suportes manuais. Reabrir o .3mf devolve o trabalho exatamente como estava — diferente de reabrir o .stl original, que traz só a geometria, sem nenhum ajuste.
+
+Alguns hábitos que valem a pena desde o primeiro dia:
+
+- **Salve antes de fatiar.** Fatiar não salva nada. Se o programa fechar depois de uma hora de ajustes, o .3mf é o que separa "reabrir e continuar" de "começar do zero".
+- **Um .3mf por projeto.** Dê um nome que diga o que é — `suporte-celular-pla-v1.3mf` — e guarde numa pasta de projetos, não na pasta de downloads misturada com os modelos.
+- **Versões quando o ajuste importa.** Antes de uma mudança arriscada (um perfil novo, uma orientação diferente), salve uma cópia com outro nome (*File → Save Project As*). Se a mudança piorar, você volta para a versão anterior sem refazer nada.
+- **O .3mf não é o G-code.** O projeto guardado ainda precisa ser fatiado e enviado para a impressora. O G-code (ou .bgcode) é o arquivo final, gerado pelo fatiamento — e é ele que a impressora executa. Guarde o .3mf para continuar editando; o G-code, só se precisar reimprimir exatamente a mesma coisa sem abrir o programa.
+
+> **Dica:** ao fechar o programa com um projeto não salvo, ele pergunta se você quer salvar. Não confie nesse aviso como rotina — ele só aparece se o programa fechar normalmente. Uma queda de energia ou um travamento não pergunta nada.
+
+## 1.16 Formatos de arquivo que o Bambu Studio abre
+
+O Bambu Studio não abre só .stl. Ele aceita vários formatos de modelo 3D — e cada um guarda uma quantidade diferente de informação. A tabela resume os principais:
+
+| Formato | O que guarda | Quando usar |
+|---|---|---|
+| .stl | Só a geometria (a malha de triângulos) | O formato mais comum nas bibliotecas; funciona em tudo, mas não guarda cor, escala nem configurações |
+| .3mf | Geometria, cores, vários objetos, escala, configurações do projeto | O formato do próprio Bambu Studio: use-o para salvar projetos e para baixar modelos que já vêm configurados |
+| .obj | Geometria e, às vezes, cores e textura | Modelos vindos de programas de modelagem 3D; útil quando o .stl perde a cor |
+| .step / .stp | Geometria exata (CAD), sem malha | Modelos de engenharia vindos de programas CAD; o programa converte para malha ao importar |
+| .amf | Geometria, cores e materiais | Formato aberto parecido com o .3mf, menos comum nas bibliotecas |
+
+Na prática, a regra é simples: **baixe .3mf quando houver, .stl quando não houver**. O .3mf evita dois problemas clássicos do .stl — a escala errada (o modelo chega gigante ou minúsculo, porque o .stl não diz em que unidade foi feito) e a perda de informação (cores e objetos separados somem).
+
+> **Atenção:** ao importar um .stl, confira o tamanho do modelo na mesa antes de fatiar. Se um chaveiro de 5 cm aparecer com 50 cm ou com 0,5 cm, o problema é a unidade do arquivo — ajuste a escala na ferramenta *Scale* e não confie no "parece certo" da vista.
+
+O Bambu Studio também **exporta** G-code: depois de fatiar, *File → Export G-code* grava o arquivo que a impressora executa (nas impressoras Bambu, o formato é o .bgcode, uma versão compactada do G-code). Exportar o G-code serve para imprimir pelo cartão microSD ou para guardar a versão exata que foi impressa — mas, para continuar editando, o arquivo certo é sempre o .3mf.
+
+## 1.17 Os modos Simple e Advanced: ver pouco ou ver tudo
+
+As configurações de processo do Bambu Studio têm dois modos de exibição: *Simple* (simples) e *Advanced* (avançado). O seletor fica no topo do painel de configurações de processo, na aba *Prepare*.
+
+- **Simple:** mostra só os ajustes essenciais — altura de camada, paredes, preenchimento, suporte, *brim* e velocidade, entre poucos outros. É o modo certo para os primeiros meses: tudo o que um iniciante precisa está ali, e nada do que pode estragar uma impressão por acidente.
+- **Advanced:** mostra todas as configurações — centenas de parâmetros, organizados por categoria (*Quality*, *Strength*, *Speed*, *Support*, *Others* e as do filamento). É o modo deste guia: todos os capítulos a partir do 4 pressupõem que você está vendo a lista completa.
+
+Trocar de modo não muda nenhum valor — só o que aparece na tela. Se um parâmetro citado no guia não aparece no seu painel, você provavelmente está no modo *Simple*: mude para *Advanced* e ele vai estar lá.
+
+> **Dica:** comece no *Simple* e mude para *Advanced* quando sentir falta de algum ajuste. A transição é o momento certo para ler o Apêndice A: ele explica os parâmetros um a um, na mesma ordem em que aparecem no painel avançado.
+
+## 1.18 O que fazer quando o programa não abre
+
+De vez em quando, o Bambu Studio não abre — clica no ícone e nada acontece, ou abre e fecha em segundos. Antes de reinstalar, passe por esta lista, na ordem:
+
+1. **Espere e tente de novo.** Depois de uma atualização do sistema ou do próprio programa, a primeira abertura pode demorar. Se nada aparecer em 30 segundos, tente novamente antes de concluir que quebrou.
+2. **Atualize o driver de vídeo.** O Bambu Studio usa aceleração de vídeo (OpenGL) para desenhar a mesa 3D. Driver de vídeo desatualizado é a causa mais comum de o programa fechar ao abrir, principalmente em notebooks. Baixe o driver no site do fabricante da placa (NVIDIA, AMD ou Intel), não no gerenciador automático do sistema.
+3. **Rode como administrador (Windows).** Clique com o botão direito no ícone e escolha "Executar como administrador". Se funcionar assim, o problema era permissão de pasta — e vale reinstalar o programa numa pasta sem restrição.
+4. **Apague a pasta de configuração.** Configuração corrompida (depois de uma atualização mal concluída, por exemplo) impede a abertura e sobrevive à reinstalação — porque a reinstalação não apaga essa pasta. Feche o programa e apague (ou renomeie, por segurança) a pasta de configuração: no Windows, `%APPDATA%\BambuStudio`; no macOS, `~/Library/Application Support/BambuStudio`; no Linux, `~/.config/BambuStudio`. Ao abrir de novo, o programa recria tudo com os padrões — você vai precisar adicionar a impressora novamente, mas os perfis da nuvem voltam ao sincronizar.
+5. **Reinstale a versão atual.** Baixe o instalador no site oficial (bambulab.com) e instale por cima da versão existente. Só desinstale antes se a instalação por cima falhar.
+6. **Confira o antivírus.** Alguns antivírus bloqueiam o programa na primeira execução depois de uma atualização, por não reconhecerem a nova versão. Se o programa sumiu logo depois de atualizar, olhe a quarentena do antivírus antes de qualquer outra coisa.
+
+> **Atenção:** antes de apagar a pasta de configuração (passo 4), salve os seus projetos .3mf e exporte os perfis personalizados (*File → Export → Export Config Bundle*, se conseguir abrir o programa). A pasta de configuração guarda os seus perfis — apagá-la sem backup apaga também os perfis que você criou.
+
+Se nada disso resolver, o lugar certo para pedir ajuda é o fórum oficial da Bambu Lab ou o grupo Impressão 3D Brasil: leve a versão do programa, o sistema operacional e o que acontece exatamente ao tentar abrir (mensagem de erro, se houver).
+
+## 1.19 Recursos oficiais: onde tirar dúvidas e baixar modelos
+
+O Bambu Studio tem documentação oficial e uma comunidade grande. Estes são os recursos que valem guardar nos favoritos:
+
+- **Wiki da Bambu Lab (wiki.bambulab.com):** a documentação oficial — guias de cada impressora, solução de problemas, manutenção e as notas de cada versão do programa. É o primeiro lugar para procurar quando algo da impressora (e não do fatiamento) der errado.
+- **MakerWorld (makerworld.com):** a biblioteca oficial de modelos da Bambu Lab, integrada à aba *Projects* do programa. Os modelos trazem perfis prontos e avaliações de quem já imprimiu — e dá para enviar o modelo direto para a impressora sem baixar arquivo nenhum.
+- **Printables (printables.com) e Thingiverse (thingiverse.com):** as duas maiores bibliotecas gratuitas de modelos 3D, independentes de marca. Quase todo modelo destas bibliotecas abre no Bambu Studio; leia os comentários antes de baixar — eles avisam se o modelo precisa de suporte ou tem erro de malha.
+- **Fórum da Bambu Lab (forum.bambulab.com):** o fórum oficial, em inglês, onde a equipe da Bambu responde dúvidas e anuncia novidades.
+- **Código-fonte (github.com/bambulab/BambuStudio):** o programa é de código aberto. O repositório é útil para acompanhar as notas de cada versão e para confirmar o comportamento exato de um parâmetro — mas não é lugar para tirar dúvida de uso.
+- **Grupo Impressão 3D Brasil:** a comunidade brasileira onde as dúvidas deste guia nasceram. Ao pedir ajuda lá, leve sempre três informações: o modelo da impressora, o filamento e o perfil usado — e, se possível, uma foto da peça com o defeito.
+
+> **Exemplo:** a primeira camada não grudou e você não sabe por quê. Antes de perguntar, anote: impressora (X1 Carbon), filamento (PLA Basic, rolo novo ou aberto há meses?), perfil (0.20mm Standard @BBL X1C, sem mudanças?) e o que a mesa tinha (limpa com água e detergente? com resíduo de cola?). Com essas quatro informações, a resposta chega em minutos — sem elas, a primeira resposta é sempre uma pergunta.
+
+## 1.20 Como este guia foi feito
+
+Este guia foi escrito com o Bambu Studio aberto, ao lado da impressora, e não a partir de lembranças do programa. Cada valor padrão citado foi lido na tela — na aba *Prepare*, com a impressora de referência selecionada — e cada passo foi executado antes de ser escrito. Quando um ajuste é recomendado, é porque ele foi testado numa impressão real; quando um valor é dado como ponto de partida, é o valor que o próprio programa sugere para aquela impressora e aquele filamento.
+
+A ordem dos capítulos segue a ordem em que as dúvidas aparecem na prática: primeiro instalar e imprimir, depois entender a interface, depois os perfis, e só então os ajustes finos — qualidade, resistência, suportes, velocidade, temperatura e acabamento. Os capítulos de solução de problemas (11) e economia (12) vêm depois de todos os conceitos, porque diagnosticar um defeito exige saber o que cada parâmetro faz. O Capítulo 13 junta tudo em projetos completos, para praticar com um objetivo.
+
+As dúvidas que originaram o guia vieram do grupo Impressão 3D Brasil: as perguntas que se repetiam semana após semana viraram seções; as respostas que funcionavam viraram os valores recomendados. Se um conceito parece explicado com detalhe demais, é porque alguém já tropeçou nele — e o detalhe é o que faltava para não tropeçar de novo.
 
 # Capítulo 2 — Interface do Bambu Studio: telas, painéis e atalhos
 
@@ -980,6 +1092,7 @@ Na imensa maioria dos casos, **não mexa**: deixe 0,20 mm. Mexa só nestes três
 
 - **Peça com base muito pequena ou detalhes finos no fundo.** Se a primeira camada é a própria base visível da peça — por exemplo, um chaveiro com texto em relevo no verso — use 0,16 mm ou 0,12 mm. Só faça isso com a mesa bem nivelada e limpa.
 - **Peça grande com risco de descolar (warping).** Uma primeira camada um pouco mais alta, em torno de 0,24 mm, com largura de linha maior, aumenta a área de contato com a mesa e ajuda a segurar as bordas — ajuda em peças grandes de PETG e ABS (o Capítulo 11 trata do warping a fundo).
+- **Mesa levemente desnivelada.** Se a mesa tem uma variação pequena de nivelamento que você ainda não conseguiu eliminar, uma primeira camada mais grossa, entre 0,24 mm e 0,28 mm, é mais tolerante a essa variação: o erro de nivelamento representa uma fração menor da camada, e o filamento continua achatando e grudando por toda a base. É um paliativo, não um conserto — o nivelamento correto continua sendo o ideal (Capítulo 1) — mas salva a impressão enquanto você resolve a causa.
 > **Erro comum:** baixar a primeira camada para 0,08 mm ou 0,10 mm achando que a base vai ficar "mais lisa". Na prática, acontece o oposto: a camada fica tão sensível ao nivelamento que qualquer variação vira falha de aderência. Base lisa se consegue com mesa limpa, nivelamento certo e camada de 0,20 mm — não com camada fina.
 
 ## 4.4 Largura de linha: o filamento achatado
