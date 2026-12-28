@@ -1175,7 +1175,7 @@ Aqui está o uso mais prático da largura de linha: ela decide a espessura míni
 
 ![Gerador de paredes (Wall generator) na aba Quality: Arachne é o padrão — ele ajusta a largura das linhas para caber em paredes finas](imagens/cap-04-10.png)
 
-[ILUSTRAÇÃO: diagrama em corte mostrando o bico de 0,4 mm depositando linhas de 0,42 mm achatadas contra a camada anterior, ao lado de linhas de 0,60 mm e de 0,30 mm para comparação]
+![Diagrama em corte: o bico de 0,4 mm deposita a linha de 0,42 mm achatada contra a camada anterior; à direita, linhas de 0,60 mm (mais larga e achatada — mais rápida, menos detalhe) e de 0,30 mm (mais estreita e arredondada — mais lenta, mais detalhe), na mesma altura de camada](imagens/cap-04-03.png)
 
 ## 4.5 Paredes: o contorno que sustenta a peça
 
@@ -2381,7 +2381,7 @@ As medidas com maior retorno, em ordem:
 5. **Só então, a velocidade máxima:** depois que todo o resto já foi
    otimizado.
 
-[ILUSTRAÇÃO: gráfico simples comparando o tempo estimado da mesma peça em quatro configurações — perfil padrão, velocidade dobrada, camada de 0,28 mm, e camada de 0,28 mm com preenchimento de 10% — mostrando que a camada e o preenchimento cortam mais tempo que a velocidade]
+![Tempo estimado da mesma peça em quatro configurações: perfil padrão (0,20 mm, 15%), velocidade dobrada, camada de 0,28 mm e camada de 0,28 mm com preenchimento de 10% — a camada e o preenchimento cortam mais tempo que a velocidade (estimativas ilustrativas)](imagens/cap-07-02.png)
 
 ## 7.6 Modo Silent e Ludicrous — e os perfis de velocidade prontos
 
