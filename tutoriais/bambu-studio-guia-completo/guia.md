@@ -898,6 +898,7 @@ Atualizações do Bambu Studio podem trazer perfis novos e, às vezes, mudar val
 No próximo capítulo, vamos usar tudo isso na prática: primeira camada, aderência à mesa e os ajustes que fazem uma impressão começar bem — ou que explicam por que ela descolou no meio.
 
 ---
+
 # Capítulo 4 — Qualidade: altura de camada, paredes, topo e base
 
 > **Sobre os nomes dos menus:** neste guia, os nomes de menus, botões e abas do programa aparecem em inglês, como eles vêm no Bambu Studio original — *Prepare*, *Preview*, *Slice*, *Quality*, *Strength* e assim por diante. Dependendo do idioma configurado no seu programa, eles podem aparecer traduzidos para o português. O lugar de cada configuração é o mesmo; só o rótulo muda.
