@@ -2,7 +2,7 @@ Olá, gente! Disponibilizamos algumas apostilas dos fatiadores para vocês. 🖨
 
 São guias completos, feitos com carinho, para dominar os principais fatiadores de impressão 3D:
 
-📘 Bambu Studio — Guia Completo (186 páginas, 40 imagens)
+📘 Bambu Studio — Guia Completo (215 páginas, 42 imagens)
 📗 OrcaSlicer — Guia Completo (201 páginas, 40 imagens)
 📙 Anycubic Next Slicer — Guia Completo (198 páginas, 36 imagens)
 
