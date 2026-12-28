@@ -72,7 +72,8 @@ jobs:
                 --metadata subject="Licença CC BY-NC-SA 4.0 — Grátis — https://impressao3dbr.com.br/tutoriais" \
                 --metadata keywords="CC BY-NC-SA 4.0" \
                 --metadata keywords="grátis" \
-                --metadata keywords="impressão 3D"
+                --metadata keywords="impressão 3D" \
+                --metadata keywords="impressao3dbr.com.br"
             fi
           done
           ls -la pdf
