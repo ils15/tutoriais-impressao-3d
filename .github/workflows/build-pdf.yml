@@ -69,10 +69,9 @@ jobs:
                 -V monofont="JetBrains Mono" \
                 --toc -V toc-title="Sumário" \
                 --metadata author="Impressão 3D Brasil" \
-                --metadata subject="Licença CC BY-NC-SA 4.0 — Grátis, proibida a venda — https://impressao3dbr.com.br/tutoriais" \
+                --metadata subject="Licença CC BY-NC-SA 4.0 — Grátis — https://impressao3dbr.com.br/tutoriais" \
                 --metadata keywords="CC BY-NC-SA 4.0" \
                 --metadata keywords="grátis" \
-                --metadata keywords="proibida a venda" \
                 --metadata keywords="impressão 3D"
             fi
           done
