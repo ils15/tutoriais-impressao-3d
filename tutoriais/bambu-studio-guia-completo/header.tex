@@ -84,7 +84,12 @@
 \let\ocOldToprule\toprule
 \renewcommand{\toprule}{\ocOldToprule\rowcolor{ocnavy}}
 
-% --- capa: página própria, com o logotipo oficial (logo-3d-ofertas.jpg) ---
+% --- capa: página própria, com o logotipo oficial (logo-3d-br.png) ---
+% ATENÇÃO: o caminho é relativo à RAIZ do repo, não à pasta do guia.
+% O pandoc só reescreve os caminhos das imagens do markdown (copia para um
+% diretório temporário); imagens referenciadas aqui no header.tex NÃO são
+% reescritas — um caminho "imagens/..." falharia no build ("Unable to load
+% picture"). Por isso o caminho completo a partir da raiz.
 \makeatletter
 \renewcommand{\maketitle}{%
 \begin{titlepage}
@@ -92,7 +97,7 @@
 \vspace*{2cm}
 {\color{ocnavy}\rule{\textwidth}{2.5pt}\par}
 \vspace{1.0cm}
-\includegraphics[width=3.2cm]{imagens/logo-3d-ofertas.jpg}
+\includegraphics[width=3.2cm]{tutoriais/bambu-studio-guia-completo/imagens/logo-3d-br.png}\par
 \vspace{1.0cm}
 {\Huge\bfseries\color{ocnavy}\@title\par}
 \vspace{0.7cm}
