@@ -19,8 +19,6 @@ O Anycubic Next Slicer é o fatiador oficial da Anycubic para as impressoras Kob
 
 **Licença:** este guia é gratuito, sob licença CC BY-NC-SA 4.0. Você pode baixar, compartilhar e adaptar, desde que dê os créditos, não use para fins comerciais e compartilhe adaptações sob a mesma licença.
 
-**Identidade visual:** este guia usa a identidade visual do Impressão 3D Brasil — a mesma de todos os tutoriais da série (Bambu Studio, OrcaSlicer e os demais). As cores oficiais são navy #101D40, vermelho #DC2626, verde dica #087A2B, âmbar atenção #92400E e azul exemplo #1D4ED8, com ícones Font Awesome 5, caixas Dica/Atenção/Exemplo e fichas como cartões, na fonte Inter. A identidade não varia de um guia para outro: quem lê qualquer tutorial da série reconhece o mesmo visual.
-
 ---
 
 # Capítulo 1 — Começando
@@ -339,7 +337,7 @@ Quando você dominar o Anycubic Next Slicer, o próximo passo é a modelagem:
 - **Fusion 360:** o programa de modelagem profissional — gratuito para uso pessoal, para peças complexas.
 - **Blender:** o programa de modelagem orgânica — gratuito, para miniaturas, personagens e esculturas.
 
-E os outros tutoriais da série — Bambu Studio, OrcaSlicer, PrusaSlicer e Cura — usam a mesma identidade visual (Capítulo 1, seção 1.1) e os mesmos conceitos. Quem domina um fatiador domina todos — e o que muda é a impressora, não o raciocínio.
+Quem domina um fatiador domina todos — e o que muda é a impressora, não o raciocínio.
 
 ## 1.23 Glossário: os termos que você vai ouvir
 
