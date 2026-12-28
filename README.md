@@ -14,9 +14,9 @@ Lychee Slicer, CHITUBOX, Anycubic Photon Workshop (os três últimos são de res
 
 | Tutorial | Nível | Status |
 |---|---|---|
-| [Bambu Studio — Guia Completo](tutoriais/bambu-studio-guia-completo/) | Iniciante ao avançado | Em produção — meta 190+ páginas |
+| [Bambu Studio — Guia Completo](tutoriais/bambu-studio-guia-completo/) | Iniciante ao avançado | Em produção — 186 páginas, 40 imagens |
 | [OrcaSlicer — Guia Completo](tutoriais/orca-slicer/) | Iniciante ao avançado | Planejado — depois do Bambu Studio |
-| [Anycubic Next Slicer — Guia Completo](tutoriais/anycubic-next-slicer/) | Iniciante ao avançado | Planejado — depois do OrcaSlicer |
+| [Anycubic Next Slicer — Guia Completo](tutoriais/anycubic-next-slicer/) | Iniciante ao avançado | Em produção — 198 páginas, 36 imagens |
 | [PrusaSlicer — Guia Completo](tutoriais/prusa-slicer/) | Iniciante ao avançado | Planejado — depois do Anycubic Next Slicer |
 | [Cura — Guia Completo](tutoriais/cura/) | Iniciante ao avançado | Planejado — depois do PrusaSlicer |
 | [Lychee Slicer — Guia Completo](tutoriais/lychee-slicer/) | Iniciante ao avançado | Planejado — depois do Cura (resina) |
