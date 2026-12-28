@@ -21,11 +21,7 @@ Você não precisa ter impressora nenhuma para acompanhar este guia: o OrcaSlice
 
 **A ficha de consulta:** ao longo do guia, cada ajuste importante aparece no mesmo formato — *o que é*, *quando mexer*, *valor inicial* e *exemplo concreto*. A ideia é que você consiga responder, em segundos, "mexo nisso ou deixo quieto?".
 
-**Identidade visual:** este guia usa sempre a mesma identidade visual do Impressão 3D Brasil, igual à de todos os tutoriais da série — a mesma do guia do Bambu Studio, sem variação por guia. Cores oficiais: navy #101D40, vermelho #DC2626, verde de dica #087A2B, âmbar de atenção #92400E e azul de exemplo #1D4ED8; ícones Font Awesome 5; caixas de Dica, Atenção e Exemplo; fichas como cartões; fonte Inter (e JetBrains Mono no código). A capa traz o logotipo oficial da série (marca 3D em quadro de impressora, com selo "BR" no canto superior direito), o mesmo em todos os guias. O que muda de um guia para outro é só o conteúdo — a cara é sempre a mesma, para você reconhecer qualquer tutorial da série de relance.
-
 **Licença:** este guia é gratuito, sob licença CC BY-NC-SA 4.0. Você pode baixar, compartilhar e adaptar, desde que dê os créditos, não use para fins comerciais e compartilhe adaptações sob a mesma licença.
-
-**Onde encontrar o projeto:** este guia faz parte da série "Tutoriais para todos os fatiadores", publicada gratuitamente em impressao3dbr.com.br. O primeiro guia da série cobre o Bambu Studio; este é o segundo. Os próximos cobrem Anycubic Next Slicer, PrusaSlicer, Cura e, depois, os fatiadores de resina.
 
 ---
 
