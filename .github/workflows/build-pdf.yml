@@ -19,7 +19,9 @@ jobs:
       - name: Instalar Pandoc e LaTeX
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq pandoc texlive-xetex texlive-lang-portuguese texlive-fonts-recommended texlive-latex-recommended lmodern fonts-inter
+          sudo apt-get install -y -qq pandoc texlive-xetex texlive-lang-portuguese texlive-fonts-recommended texlive-latex-recommended texlive-latex-extra texlive-fonts-extra lmodern fonts-inter
+          # texlive-latex-extra: tcolorbox (caixas da identidade visual)
+          # texlive-fonts-extra: Font Awesome 5 Free (ícones, carregados via fontspec em header.tex)
 
       - name: Instalar fontes (Inter + JetBrains Mono)
         run: |
@@ -48,7 +50,12 @@ jobs:
           for dir in tutoriais/*/; do
             slug=$(basename "$dir")
             if [ -f "$dir/guia.md" ]; then
-              pandoc "$dir/guia.md" -o "pdf/$slug.pdf" \
+              # identidade visual do guia (opcional por tutorial)
+              extra=""
+              [ -f "$dir/header.tex" ] && extra="$extra -H $dir/header.tex"
+              [ -f "$dir/guia-filtro.lua" ] && extra="$extra --lua-filter=$dir/guia-filtro.lua"
+              # shellcheck disable=SC2086
+              pandoc "$dir/guia.md" -o "pdf/$slug.pdf" $extra \
                 --resource-path="$dir" \
                 --pdf-engine=xelatex -V lang=pt-BR -V geometry:margin=2.5cm \
                 -V titlepage=true -V fontsize=11pt \
