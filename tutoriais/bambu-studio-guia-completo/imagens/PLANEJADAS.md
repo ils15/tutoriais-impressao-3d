@@ -5,9 +5,8 @@ Lista das ilustrações que o `guia.md` pede, por capítulo. Os marcadores
 
 ## Regras
 
-- **Print** = captura REAL do Bambu Studio rodando. O Igor está capturando
-  as telas numa máquina com o programa aberto. Nada de imagem gerada
-  fingindo ser a interface.
+- **Print** = captura REAL do Bambu Studio rodando, numa máquina com o
+  programa aberto. Nada de imagem gerada fingindo ser a interface.
 - **Foto** = foto REAL de peça impressa de verdade, para comparar
   resultados (antes/depois, materiais, padrões).
 - **Diagrama ilustrativo** = desenho explicativo de um conceito, que NÃO
