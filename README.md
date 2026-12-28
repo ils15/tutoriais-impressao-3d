@@ -89,7 +89,7 @@ imagem em [`divulgacao/divulgacao-apostilas.png`](divulgacao/divulgacao-apostila
 ![Apostilas gratuitas — Bambu Studio, OrcaSlicer e Anycubic Next Slicer](divulgacao/divulgacao-apostilas.png)
 
 > Olá, gente! Disponibilizamos algumas apostilas dos fatiadores para vocês.
-> São guias completos: Bambu Studio (186 páginas), OrcaSlicer (201 páginas) e
+> São guias completos: Bambu Studio (215 páginas), OrcaSlicer (201 páginas) e
 > Anycubic Next Slicer (198 páginas). O conteúdo é 100% gratuito, para uso não
 > comercial — e em caso de uso, os devidos créditos devem ser dados
 > (CC BY-NC-SA 4.0). Baixe grátis em
