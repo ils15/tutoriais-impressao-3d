@@ -18,7 +18,7 @@ Lychee Slicer, CHITUBOX, Anycubic Photon Workshop (os três últimos são de res
 | [OrcaSlicer — Guia Completo](tutoriais/orca-slicer/) | Iniciante ao avançado | Em produção — 201 páginas, 40 imagens |
 | [Anycubic Next Slicer — Guia Completo](tutoriais/anycubic-next-slicer/) | Iniciante ao avançado | Em produção — 198 páginas, 36 imagens |
 | [PrusaSlicer — Guia Completo](tutoriais/prusa-slicer/) | Iniciante ao avançado | Em produção — 185 páginas, 40 imagens |
-| [Cura — Guia Completo](tutoriais/cura/) | Iniciante ao avançado | Planejado — depois do PrusaSlicer |
+| [Cura — Guia Completo](tutoriais/cura/) | Iniciante ao avançado | Em produção — 163 páginas, 32 imagens |
 | [Lychee Slicer — Guia Completo](tutoriais/lychee-slicer/) | Iniciante ao avançado | Planejado — depois do Cura (resina) |
 | [CHITUBOX — Guia Completo](tutoriais/chitubox/) | Iniciante ao avançado | Planejado — depois do Lychee Slicer (resina) |
 | [Anycubic Photon Workshop — Guia Completo](tutoriais/photon-workshop/) | Iniciante ao avançado | Planejado — depois do CHITUBOX (resina) |
