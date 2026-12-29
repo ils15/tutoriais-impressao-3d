@@ -10,7 +10,8 @@ automaticamente em cada atualização.
 
 Cada tutorial traz telas do fatiador, exemplos de uso e passo a passo. Ordem de
 produção: Bambu Studio, OrcaSlicer, Anycubic Next Slicer, PrusaSlicer, Cura,
-Lychee Slicer, CHITUBOX, Anycubic Photon Workshop (os três últimos são de resina).
+Lychee Slicer, CHITUBOX, Anycubic Photon Workshop, VoxelDance Tango e Formlabs
+PreForm (os cinco últimos são de resina).
 
 | Tutorial | Nível | Status |
 |---|---|---|
@@ -19,9 +20,11 @@ Lychee Slicer, CHITUBOX, Anycubic Photon Workshop (os três últimos são de res
 | [Anycubic Next Slicer — Guia Completo](tutoriais/anycubic-next-slicer/) | Iniciante ao avançado | Em produção — 198 páginas, 36 imagens |
 | [PrusaSlicer — Guia Completo](tutoriais/prusa-slicer/) | Iniciante ao avançado | Em produção — 185 páginas, 40 imagens |
 | [Cura — Guia Completo](tutoriais/cura/) | Iniciante ao avançado | Em produção — 163 páginas, 32 imagens |
-| [Lychee Slicer — Guia Completo](tutoriais/lychee-slicer/) | Iniciante ao avançado | Planejado — depois do Cura (resina) |
+| [Lychee Slicer — Guia Completo](tutoriais/lychee-slicer/) | Iniciante ao avançado | Em produção — 142 páginas, 55.044 palavras (capturas pendentes de login) |
 | [CHITUBOX — Guia Completo](tutoriais/chitubox/) | Iniciante ao avançado | Planejado — depois do Lychee Slicer (resina) |
 | [Anycubic Photon Workshop — Guia Completo](tutoriais/photon-workshop/) | Iniciante ao avançado | Planejado — depois do CHITUBOX (resina) |
+| [VoxelDance Tango — Guia Completo](tutoriais/voxeldance-tango/) | Iniciante ao avançado | Planejado — depois do Photon Workshop (resina) |
+| [Formlabs PreForm — Guia Completo](tutoriais/preform/) | Iniciante ao avançado | Planejado — depois do VoxelDance Tango (resina) |
 
 ## Como baixar
 
