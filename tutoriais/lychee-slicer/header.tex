@@ -1,0 +1,113 @@
+% Identidade visual do guia Lychee Slicer
+% Paleta a partir dos tokens oficiais do repo ofertachina-identidade-visual
+% (tokens/identidade.json, tema claro). Acentos novos (azul de exemplo)
+% harmonizam com o azul-marinho oficial.
+\usepackage{colortbl}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% --- ícones: Font Awesome 5 Free Solid, carregada direto via fontspec ---
+% O pacote fontawesome5 quebra neste texlive + xdvipdfmx
+% ("xdvipdfmx:fatal: Invalid font: -1"), então os glifos são
+% chamados pelo codepoint. Todos os 6 ícones são da face Solid.
+\newfontfamily\ociconfont{FontAwesome5Free-Solid-900.otf}[
+  BoldFont={FontAwesome5Free-Solid-900.otf},
+  ItalicFont={FontAwesome5Free-Solid-900.otf},
+  BoldItalicFont={FontAwesome5Free-Solid-900.otf},
+]
+\newcommand{\ocLightbulb}{{\ociconfont\mdseries\char"F0EB}}   % Dica
+\newcommand{\ocWarn}{{\ociconfont\mdseries\char"F071}}        % Atenção
+\newcommand{\ocFlask}{{\ociconfont\mdseries\char"F0C3}}       % Exemplo / Na prática
+\newcommand{\ocInfo}{{\ociconfont\mdseries\char"F05A}}        % Nota
+\newcommand{\ocWrench}{{\ociconfont\mdseries\char"F0AD}}      % Problema (cap. 11)
+\newcommand{\ocSliders}{{\ociconfont\mdseries\char"F1DE}}     % Parâmetro (Apêndice A)
+
+% --- paleta (tema claro, tokens oficiais) ---
+\definecolor{ocnavy}{HTML}{101D40}    % pecas.navy — títulos, cabeçalhos de cartão
+\definecolor{ocink}{HTML}{1E293B}      % light.ink — texto
+\definecolor{ocslate}{HTML}{475569}    % light.secondary — texto secundário
+\definecolor{ocpaper}{HTML}{F4F7FC}    % pecas.paper — fundo de cartão claro
+\definecolor{ocfoot}{HTML}{F1F4F8}     % pecas.footer — rodapé neutro
+\definecolor{ocred}{HTML}{DC2626}      % light.brand / accentChina — acento
+\definecolor{occoral}{HTML}{FF4747}    % light.price / markChina — marca
+\definecolor{ocgreen}{HTML}{087A2B}    % regional.brazilTextOnLight — dica / ação
+\definecolor{ocamber}{HTML}{92400E}    % light.alert — atenção
+\definecolor{ocblue}{HTML}{1D4ED8}     % acento novo (exemplo), harmoniza com ocnavy
+
+\AtBeginDocument{\color{ocink}}
+
+% --- sem numeração automática: o texto já traz os números ("Capítulo 1", "1.1", "11.1") ---
+\setcounter{secnumdepth}{0}
+
+% --- títulos de seção em cor, com régua vermelha abaixo do capítulo ---
+\titleformat{\section}{\normalfont\Large\bfseries\color{ocnavy}}{\thesection}{0pt}{}[\vspace{1.5mm}{\color{ocred}\rule{\textwidth}{1.2pt}}]
+\titleformat{\subsection}{\normalfont\large\bfseries\color{ocnavy}}{\thesubsection}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{ocink}}{\thesubsubsection}{0pt}{}
+\titlespacing*{\section}{0pt}{10mm}{4mm}
+\titlespacing*{\subsection}{0pt}{7mm}{2.5mm}
+\titlespacing*{\subsubsection}{0pt}{5mm}{2mm}
+
+% --- cabeçalho e rodapé de página ---
+\setlength{\headheight}{22pt}
+\addtolength{\topmargin}{-10pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ocslate}Lychee Slicer — Guia Completo}
+\fancyhead[R]{\small\color{ocslate}\thepage}
+\fancyfoot[C]{\footnotesize\color{ocslate}Grátis --- CC BY-NC-SA 4.0 --- impressao3dbr.com.br}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ocnavy!30}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- caixas e cartões (tcolorbox, quebráveis entre páginas) ---
+\tcbset{ocbox/.style={breakable, enhanced, arc=2mm, boxrule=0.8pt,
+  left=3mm, right=3mm, top=2mm, bottom=2mm,
+  toptitle=2mm, bottomtitle=2mm, titlerule=0pt,
+  fonttitle=\bfseries, coltitle=white,
+  before skip=4mm, after skip=4mm}}
+\newtcolorbox{tipbox}[1]{ocbox, colback=ocgreen!7, colframe=ocgreen,
+  colbacktitle=ocgreen, title={\ocLightbulb\hspace{0.45em}#1}}
+\newtcolorbox{warnbox}[1]{ocbox, colback=ocamber!8, colframe=ocamber,
+  colbacktitle=ocamber, title={\ocWarn\hspace{0.45em}#1}}
+\newtcolorbox{exbox}[1]{ocbox, colback=ocblue!7, colframe=ocblue,
+  colbacktitle=ocblue, title={\ocFlask\hspace{0.45em}#1}}
+\newtcolorbox{notebox}[1]{ocbox, colback=ocpaper, colframe=ocslate,
+  colbacktitle=ocslate, title={\ocInfo\hspace{0.45em}#1}}
+\newtcolorbox{problemabox}[1]{ocbox, colback=white, colframe=ocnavy,
+  colbacktitle=ocnavy, title={\ocWrench\hspace{0.45em}#1}}
+\newtcolorbox{parambox}[1]{ocbox, colback=ocpaper, colframe=ocnavy!55,
+  colbacktitle=ocnavy, title={\ocSliders\hspace{0.45em}#1}}
+
+% --- tabelas: cabeçalho azul-marinho (o texto branco vem do filtro Lua) ---
+\let\ocOldToprule\toprule
+\renewcommand{\toprule}{\ocOldToprule\rowcolor{ocnavy}}
+
+% --- capa: página própria, com o logotipo oficial (logo-3d-br.png) ---
+% ATENÇÃO: o caminho é relativo à RAIZ do repo, não à pasta do guia.
+% O pandoc só reescreve os caminhos das imagens do markdown (copia para um
+% diretório temporário); imagens referenciadas aqui no header.tex NÃO são
+% reescritas — um caminho "imagens/..." falharia no build ("Unable to load
+% picture"). Por isso o caminho completo a partir da raiz.
+\makeatletter
+\renewcommand{\maketitle}{%
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\color{ocnavy}\rule{\textwidth}{2.5pt}\par}
+\vspace{1.0cm}
+\includegraphics[width=3.2cm]{tutoriais/lychee-slicer/imagens/logo-3d-br.png}\par
+\vspace{1.0cm}
+{\Huge\bfseries\color{ocnavy}\@title\par}
+\vspace{0.7cm}
+{\color{ocred}\rule{0.35\textwidth}{1.5pt}\par}
+\vspace{1.6cm}
+{\Large\color{ocslate}\@author\par}
+\vspace{0.4cm}
+{\color{ocslate}\@date\par}
+\vfill
+{\small\color{ocslate}Grátis --- CC BY-NC-SA 4.0 --- impressao3dbr.com.br\par}
+\vspace*{1.2cm}
+\end{titlepage}}
+\makeatother
