@@ -16,13 +16,14 @@ repassadas por aí podem estar desatualizadas ou alteradas.
 ## Como conferir se o seu PDF é o oficial
 
 Compare o SHA256 do arquivo que você baixou com os valores abaixo
-(atualizados em 2026-12-28):
+(atualizados em 2026-12-29):
 
 | Guia | Páginas | SHA256 |
 |------|---------|--------|
-| `bambu-studio-guia-completo.pdf` | 215 | `f6ba1ffb47b354b9e34a8340bc2bd1ba6cd7859e627d24c232414e2d7631db4f` |
-| `orca-slicer.pdf` | 201 | `f3386ad6ebd3d11838b2038a76238ca9ad09c7cc42d4e52897a6800ff84d2801` |
-| `anycubic-next-slicer.pdf` | 198 | `9127a5c52c470573eb482164043e56c019baf1b3fcccfdbf5978869b0ee7df73` |
+| `bambu-studio-guia-completo.pdf` | 215 | `e81f9f9d925c6059c78210abcbe1ff8c733f0f214df909b1e0fb89488411b319` |
+| `orca-slicer.pdf` | 201 | `017f54efb2f3aae7137ddc7a5b1967215f0d951c1c5070d079ba9c92c0a42281` |
+| `anycubic-next-slicer.pdf` | 198 | `16085a0b0230d9083790f94ce1287931b40686d1ab93344fb8594f2bdbbb844d` |
+| `prusa-slicer.pdf` | 185 | `b0698b828784632f67bea38c32a1f479558e25b923085ab415e489791b2e624b` |
 
 No Linux ou macOS, rode no terminal, na pasta do arquivo:
 
@@ -43,7 +44,5 @@ baixe de novo do link oficial.
 
 A licença proíbe o uso comercial: ninguém pode vender os PDFs nem usá-los
 em curso ou material pago. Se você encontrar uma cópia sendo vendida,
-denuncie:
-
-- Abrindo uma issue neste repositório: https://github.com/ils15/tutoriais-impressao-3d/issues
-- Ou no Telegram: https://t.me/ImpressaoBROfertas
+denuncie abrindo uma issue neste repositório:
+https://github.com/ils15/tutoriais-impressao-3d/issues
