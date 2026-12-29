@@ -20,10 +20,11 @@ Compare o SHA256 do arquivo que você baixou com os valores abaixo
 
 | Guia | Páginas | SHA256 |
 |------|---------|--------|
-| `bambu-studio-guia-completo.pdf` | 215 | `e81f9f9d925c6059c78210abcbe1ff8c733f0f214df909b1e0fb89488411b319` |
-| `orca-slicer.pdf` | 201 | `017f54efb2f3aae7137ddc7a5b1967215f0d951c1c5070d079ba9c92c0a42281` |
-| `anycubic-next-slicer.pdf` | 198 | `16085a0b0230d9083790f94ce1287931b40686d1ab93344fb8594f2bdbbb844d` |
-| `prusa-slicer.pdf` | 185 | `b0698b828784632f67bea38c32a1f479558e25b923085ab415e489791b2e624b` |
+| `bambu-studio-guia-completo.pdf` | 215 | `820783a429f6c02ac7085e9e2b982059e3b66d555580d56038826685961e9f60` |
+| `orca-slicer.pdf` | 201 | `37ab83ac55a0fbd69e464a26eb5e651ff94a8f911088177b2569c15ec64343a5` |
+| `anycubic-next-slicer.pdf` | 198 | `f4d64c66e7ad5b096fdb36470a5afc647b3280d8083a8a6e526e2f2c83fef5bc` |
+| `prusa-slicer.pdf` | 185 | `0a18c8daae9e6062262d5f6f0876c9cdcabbffe468bfcb68098d538544dfe2ae` |
+| `cura.pdf` | 163 | `ce13ce4ee1f698302b11287980418f91215277160076517b89413c9f07f956ce` |
 
 No Linux ou macOS, rode no terminal, na pasta do arquivo:
 
