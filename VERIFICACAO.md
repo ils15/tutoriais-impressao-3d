@@ -20,12 +20,13 @@ Compare o SHA256 do arquivo que você baixou com os valores abaixo
 
 | Guia | Páginas | SHA256 |
 |------|---------|--------|
-| `bambu-studio-guia-completo.pdf` | 215 | `5b7827d709ba4d12c68d34d4d46eb74389a3583c40cef7e2e413167c8d41a965` |
-| `orca-slicer.pdf` | 201 | `cd71dac5c53501fbc924859340ba4959b1b332289bb61a32c3722cd1e9469cbb` |
-| `anycubic-next-slicer.pdf` | 198 | `8ec6ab792ffa370f5124d7e07a45332600c159ab0410b04a4600e7bd34877870` |
-| `prusa-slicer.pdf` | 185 | `5f205fadf4b96735309d765545875183155dcbe87d7eb9abba144afc9c2b0f03` |
-| `cura.pdf` | 163 | `68302d6670efd221128b50955634c0ddbf719bacc437dbc53063ba9fc79516f1` |
-| `lychee-slicer.pdf` | 153 | `e7dc0a722194f9ba3fe821dd601df7c876064de28083371e683fcaddbe6cfcee` |
+| `bambu-studio-guia-completo.pdf` | 215 | `d4e54688bba09fbd52e93d7520eb7e5072f8166f03ba9fcd2d45590e9313a1bb` |
+| `orca-slicer.pdf` | 201 | `cc017108bff5853b2600af748903ead6dbc8f66261cdb0e9e6993cbf1bda41bd` |
+| `anycubic-next-slicer.pdf` | 198 | `73695603c32b5609067281cf79affbc34912e8710bd121357de1d91c0d3601e4` |
+| `prusa-slicer.pdf` | 185 | `707b904edd43cde389840ea31e3780ca21b1a24400c44a791d29d7f783e7700d` |
+| `cura.pdf` | 163 | `93f991d93879e4d54872eb73b4029c526973d7cc5487489f7cdddce9513a7c2d` |
+| `lychee-slicer.pdf` | 153 | `9dd7a068dac9f095142b682f995475effe65c40d0723d69d8083a3d149980afb` |
+| `chitubox.pdf` | 119 | `1b39c7bf9edc1de584b2cd9b12761481df01bc21b37387b4abf1c9eca62eaaba` |
 
 No Linux ou macOS, rode no terminal, na pasta do arquivo:
 
