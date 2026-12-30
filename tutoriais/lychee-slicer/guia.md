@@ -27,7 +27,7 @@ O Lychee Slicer é o fatiador de resina (MSLA) mais recomendado hoje para hobby 
 
 Este guia cobre **só a edição gratuita, o Lychee Lite**. O Lite é grátis para sempre, mas exige uma conta gratuita da Lychee (para baixar e para usar) e mostra anúncios na exportação. A edição paga, o Lychee Plus, custa € 9,99 por mês e destrava recursos como o Magic Button avançado, a biblioteca e a exportação sem anúncios — nada disso é necessário para acompanhar este guia: tudo o que está aqui funciona no Lite gratuito. Quando um recurso for exclusivo do Plus, o guia avisa.
 
-**Impressora de referência: Elegoo Mars 5 Ultra.** É uma impressora MSLA 9K muito popular, com perfil oficial no Lychee, e é a impressora usada em todas as capturas e em todos os valores deste guia. A resina de referência é a **Elegoo Standard Resin, cinza**, uma resina padrão barata e muito comum — o ponto de partida de quase todo mundo que começa em resina. Todos os valores padrão citados foram lidos na tela do programa com essa impressora e essa resina: se você repetir os passos com a mesma combinação, vai ver os mesmos números. Se a sua impressora for outra, os valores de exposição mudam (cada resina e cada impressora têm os seus), mas o caminho para encontrá-los é o mesmo — o Capítulo 7 ensina a calibrar.
+**Impressora de referência: Elegoo Mars 5 Ultra.** É uma impressora MSLA 9K muito popular, com perfil oficial no Lychee, e é a impressora usada em todas as capturas e em todos os valores deste guia. A resina de referência é a **Elegoo Standard Resin, cinza**, uma resina padrão barata e muito comum — o ponto de partida de quase todo mundo que começa em resina. **Atenção aos valores:** o perfil oficial do Lychee para essa combinação ("Default (official) 50 um", lido na tela) traz exposição normal de 2 s, base de 25 s, 4 camadas de base e 6 de transição — valores diferentes da tabela oficial da Elegoo (2,5 a 3 s / 25 a 35 s / 2 camadas de base). Os valores de referência deste guia (2,5 s, 32 s, 2 camadas de base, 6 de transição) são os da tabela da Elegoo, aplicados num perfil próprio criado no programa ("Elegoo Rapid / Standard Grey (Standard cinza) 50 um") — o Capítulo 3, seção 3.7, explica os dois perfis e como criar o seu. Se a sua impressora for outra, os valores de exposição mudam (cada resina e cada impressora têm os seus), mas o caminho para encontrá-los é o mesmo — o Capítulo 7 ensina a calibrar.
 
 **Como usar o guia:** cada capítulo pode ser lido sozinho, mas a ordem foi pensada para quem está começando em resina. Se você já imprime em FDM e está migrando, os Capítulos 1 e 2 situam você no programa, e o Capítulo 8 (segurança) é leitura obrigatória antes da primeira impressão — resina líquida não é filamento, e os cuidados são outros. O Apêndice A explica os parâmetros do programa um a um, para consulta rápida.
 
@@ -49,7 +49,7 @@ O que o Lychee tem de diferente:
 
 - **É feito para resina, e só para resina (na prática).** Os perfis, os suportes, a detecção de ilhas e as ferramentas de escavação nasceram para o fluxo MSLA — não são uma adaptação de um fatiador de filamento.
 - **750+ impressoras com perfil pronto.** Elegoo, Anycubic, Phrozen, Creality, Uniformation, Prusa (SL1/SL1S) e muitas outras: você escolhe o modelo e o Lychee já sabe o tamanho da mesa, a resolução da tela e os tempos de exposição de partida.
-- **Ferramentas que os outros não têm (ou cobram).** Detecção automática de ilhas (as partes que ficariam flutuando sem suporte), suportes automáticos com vários presets, escavação com furos de drenagem, o Magic Button (orientar + suportes + escavar em um clique, no Plus) e o Final Check (revisão da cena antes de exportar, novidade da 8.0.8).
+- **Ferramentas que os outros não têm (ou cobram).** Detecção automática de ilhas (as partes que ficariam flutuando sem suporte), suportes automáticos com vários presets, escavação com furos de drenagem, o Magic Button (orientar + suportes + escavar em um clique, no Plus) e o Final Check (revisão da cena antes de exportar, novidade da 8.0.8 — exclusivo do Plus).
 - **Roda em Windows, macOS e Linux.** É o único dos grandes fatiadores de resina com build atual para Linux — AppImage e pacote `.deb`. O CHITUBOX, o principal concorrente, não tem build Linux atual.
 
 > **Dica:** se você já usou o CHITUBOX ou o Photon Workshop, vai reconhecer o fluxo — importar, orientar, suportar, escavar, fatiar, exportar. Os nomes mudam e os painéis ficam em lugares diferentes, mas a ordem do trabalho é a mesma. Este guia usa os nomes do Lychee 8.0.8.
@@ -125,7 +125,7 @@ Você não precisa entender nada de suportes para o primeiro teste. O Lychee tem
 
 Pronto: o arquivo está pronto para ir para o pendrive e para a impressora. Os capítulos seguintes explicam cada um desses passos em detalhe — o que o suporte automático fez, por que a peça precisa ser inclinada, como escolher o tempo de exposição e como saber, antes de imprimir, se vai dar certo.
 
-> **Exemplo:** no computador usado para este guia, o primeiro fatiamento de teste foi um cubo de calibração de 20 mm na Mars 5 Ultra, com a Elegoo Standard Resin cinza: 0,05 mm de altura de camada, 400 camadas, cerca de 1 hora e 20 minutos de impressão estimada. O arquivo `.ctb` ficou com poucos megabytes. É um bom primeiro teste: barato, rápido e fácil de medir com um paquímetro.
+> **Exemplo:** no computador usado para este guia, o primeiro fatiamento de teste foi um cubo de calibração de 20 mm na Mars 5 Ultra, com a Elegoo Standard Resin cinza: 0,05 mm de altura de camada, 400 camadas, cerca de 50 minutos de impressão estimada (com suportes automáticos e escavação). O arquivo `.ctb` ficou com poucos megabytes. É um bom primeiro teste: barato, rápido e fácil de medir com um paquímetro.
 
 ## 1.7 O projeto de demonstração deste guia
 
@@ -217,14 +217,16 @@ Antes de passar para o Capítulo 2, faça um compromisso consigo: leia o Capítu
 
 ## 2.1 A janela principal, parte por parte
 
-A janela do Lychee 8.0.8 tem três regiões: a **barra superior**, com o menu principal e as ferramentas de cena; a **área 3D central**, onde a mesa e os modelos aparecem; e o **painel direito**, onde ficam as abas de trabalho — Prepare (Preparar), Supports (Suportes), Hollow (Escavar), Slice (Fatiar) e Export (Exportar). Embaixo, a barra de status mostra o que está selecionado, as dimensões do modelo e a estimativa da impressão.
+A janela do Lychee 8.0.8 tem três regiões: a **barra superior**, com o menu principal e as ferramentas de cena; a **área 3D central**, onde a mesa e os modelos aparecem; e o **painel direito**, onde ficam os controles da ferramenta ativa. Embaixo, a barra de status mostra o que está selecionado, as dimensões do modelo e a estimativa da impressão.
 
-A primeira diferença para quem vem do FDM: não há "fatiar e ver o G-code". O Lychee trabalha em **estágios** — você prepara a cena, coloca os suportes, escava, fatia e exporta, sempre nessa ordem, e o painel direito muda conforme o estágio. Não dá para fatiar antes de orientar, nem exportar antes de fatiar: o programa guia o fluxo.
+O fluxo do Lychee é por **estágios**, escolhidos pelos ícones no topo da janela — **Biblioteca** (a loja de modelos), **Layout** (importar, mover, girar, escalar e orientar), **Prepare** (suportes, raft e escavação) e **Exportar** (fatiar, pré-visualizar e exportar). Cada estágio tem a sua própria faixa de ferramentas à esquerda e o seu próprio painel à direita. Não há cinco abas no painel direito, como descreviam as versões antigas do programa: na 8.0.8, os cinco estágios são os ícones do topo e as faixas de ferramentas de cada estágio. Não dá para fatiar antes de orientar, nem exportar antes de fatiar: o programa guia o fluxo.
+
+![A tela inicial do Lychee 8.0.8, com a mesa vazia da Elegoo Mars 5 Ultra e o convite para arrastar arquivos](imagens/cap-01-02.png)
+
+![A Biblioteca do Lychee, com modelos gratuitos e pagos](imagens/cap-01-01.png)
 
 > **Dica:** maximize a janela e use o Lychee em tela cheia nas primeiras semanas. Os painéis são densos e, em janela pequena, os controles de suporte e de exposição ficam escondidos atrás de rolagem. O atalho para tela cheia é F11 na maioria dos sistemas.
 
-
-[ILUSTRAÇÃO: tela inicial do Lychee Slicer 8.0.8 com a mesa vazia da Elegoo Mars 5 Ultra e o painel direito na aba Prepare]
 
 ## 2.2 A barra superior: menu, ferramentas e vista
 
@@ -256,28 +258,35 @@ Os controles de vista:
 
 ## 2.4 O painel direito: os cinco estágios
 
-O painel direito é o coração do Lychee. Ele tem cinco abas, uma por estágio do fluxo:
+O painel direito é o coração do Lychee. Ele mostra os controles da ferramenta ativa — e a ferramenta ativa depende do estágio escolhido no topo da janela:
 
-1. **Prepare (Preparar)** — importar, mover, girar, escalar e orientar o modelo. É onde a peça é posicionada.
-2. **Supports (Suportes)** — suportes automáticos e manuais, ilhas, tipos de suporte e a base (raft).
-3. **Hollow (Escavar)** — escavação, espessura de parede e furos de drenagem.
-4. **Slice (Fatiar)** — parâmetros de exposição, fatiamento e pré-visualização camada por camada.
-5. **Export (Exportar)** — escolha do formato, salvamento do arquivo e o Final Check.
+1. **Layout** — importar, mover, girar, escalar e orientar o modelo. É onde a peça é posicionada. As ferramentas ficam na faixa à esquerda (Seleção, Organizar, Mover, Girar, Escala, Copiar, Simetria, Ferramentas, Medida, Luz e Imagem).
+2. **Prepare (Preparar)** — suportes automáticos e manuais, ilhas, tipos de suporte, a base (raft) e a escavação. A faixa à esquerda tem Suporte, Curso (raft), Escavação (Hollow), Mostrar e Exterior.
+3. **Exportar** — fatiar, pré-visualizar camada por camada e exportar. A faixa à esquerda tem Dividir, Orientar, Fatiar, Imagem, Exportável e Escala IA; o painel direito traz a estimativa de tempo, a impressora, a resina, o formato e o botão de exportação.
 
-Cada aba só mostra os controles do seu estágio — e o programa não deixa você pular: o botão de fatiar só habilita depois que a cena tem pelo menos um modelo, e a exportação só habilita depois do fatiamento. Essa rigidez é proposital: ela impede os erros mais comuns de quem está começando.
+Cada estágio só mostra os controles do seu estágio — e o programa não deixa você pular: o botão de fatiar só habilita depois que a cena tem pelo menos um modelo, e a exportação só habilita depois do fatiamento. Essa rigidez é proposital: ela impede os erros mais comuns de quem está começando.
 
+![O estágio Prepare, com o painel de suportes à direita](imagens/cap-04-01.png)
 
-[ILUSTRAÇÃO: o painel direito com as cinco abas do fluxo: Prepare, Supports, Hollow, Slice e Export]
+![O estágio Exportar, com a estimativa de impressão e as opções de exportação](imagens/cap-06-02.png)
 
-## 2.5 A aba Prepare: mover, girar e escalar
+## 2.5 Mover, girar e escalar: as ferramentas do estágio Layout
 
-Com um modelo selecionado, a aba Prepare mostra três grupos de controles: **Move** (mover), **Rotate** (girar) e **Scale** (escalar). Cada um tem os três eixos (X, Y e Z) e aceita valores digitados — para precisão, digite o número em vez de arrastar na tela.
+Com um modelo selecionado, o estágio **Layout** mostra três grupos de controles na faixa à esquerda: **Mover**, **Girar** e **Escala**. Cada um tem os três eixos (X, Y e Z) e aceita valores digitados — para precisão, digite o número em vez de arrastar na tela.
 
-- **Move:** desloca o modelo na mesa. O Z é a altura: subir o modelo no Z é o mesmo que afastá-lo da plataforma — e em resina, modelo flutuando sem suporte é modelo no fundo do tanque.
-- **Rotate:** gira o modelo. A rotação é o ajuste mais importante do Lychee: inclinar a peça em 30 a 45 graus reduz a área de cada camada (menos sucção no FEP) e esconde as marcas dos suportes. O Capítulo 3 explica a rotação em detalhe.
-- **Scale:** muda o tamanho. O Lychee mostra as dimensões em milímetros em tempo real — confira sempre: um modelo em polegadas chega 25,4 vezes maior que o esperado.
+- **Mover:** desloca o modelo na mesa. O Z é a altura: subir o modelo no Z é o mesmo que afastá-lo da plataforma — e em resina, modelo flutuando sem suporte é modelo no fundo do tanque.
+- **Girar:** gira o modelo. A rotação é o ajuste mais importante do Lychee: inclinar a peça em 30 a 45 graus reduz a área de cada camada (menos sucção no FEP) e esconde as marcas dos suportes. O Capítulo 3 explica a rotação em detalhe.
+- **Escala:** muda o tamanho. O Lychee mostra as dimensões em milímetros em tempo real — confira sempre: um modelo em polegadas chega 25,4 vezes maior que o esperado.
 
 Os gizmos na área 3D fazem o mesmo que os campos digitados: o gizmo de setas move, o de arcos gira, o de cubos escala. Para trabalho preciso, use os campos; para ajuste rápido, use o gizmo.
+
+![O painel Mover, com a posição X/Y/Z e as opções de centralizar e levantar o objeto](imagens/cap-02-05.png)
+
+![O painel Escala, com as dimensões em milímetros e a escala uniforme](imagens/cap-02-06.png)
+
+![O painel Organizar, com a distância entre objetos e o botão "Arrange this plate"](imagens/cap-02-07.png)
+
+![A ferramenta Copiar, com o número de cópias e a auto-organização](imagens/cap-02-08.png)
 
 > **Dica:** ative o "snap" (encaixe) de rotação em 15 graus nas primeiras semanas: ele evita inclinações estranhas como 37,3 graus, que não ajudam em nada e dificultam repetir o posicionamento depois.
 
@@ -326,7 +335,7 @@ A lista completa, com todos os menus e atalhos, está no Apêndice C.
 
 ## 2.10 A pré-visualização de camadas: ver antes de imprimir
 
-Depois de fatiar (aba Slice), a área 3D muda para a **pré-visualização de camadas**: um controle deslizante (slider) permite percorrer as camadas uma a uma, do zero até a última, e ver a imagem que a tela LCD vai projetar em cada camada. É a ferramenta de revisão mais importante do Lychee — e a mais ignorada por quem está começando.
+Depois de fatiar (no estágio Exportar), a área 3D muda para a **pré-visualização de camadas**: um controle deslizante (slider) permite percorrer as camadas uma a uma, do zero até a última, e ver a imagem que a tela LCD vai projetar em cada camada. É a ferramenta de revisão mais importante do Lychee — e a mais ignorada por quem está começando.
 
 O que procurar na pré-visualização:
 
@@ -334,10 +343,9 @@ O que procurar na pré-visualização:
 - **Camadas gigantes:** uma camada que cobre quase toda a mesa de uma vez gera sucção enorme no FEP. Se aparecer, incline mais a peça.
 - **Suportes finos demais:** suportes que aparecem como um fio de um pixel na pré-visualização vão falhar na impressão real.
 
-> **Regra de ouro:** nunca exporte sem percorrer a pré-visualização pelo menos uma vez, do começo ao fim, mesmo que rápido. Dez minutos de revisão economizam horas de impressão falhada e um tanque de resina desperdiçada. A 8.0.8 acrescentou o Final Check justamente para formalizar essa revisão — o Capítulo 9 explica.
+> **Regra de ouro:** nunca exporte sem percorrer a pré-visualização pelo menos uma vez, do começo ao fim, mesmo que rápido. Dez minutos de revisão economizam horas de impressão falhada e um tanque de resina desperdiçada. A 8.0.8 acrescentou o Final Check justamente para formalizar essa revisão — mas atenção: na 8.0.8, o Final Check é exclusivo do Plus (o Capítulo 9 explica). No Lite, a pré-visualização camada por camada é a sua revisão final.
 
-
-[ILUSTRAÇÃO: pré-visualização de camadas após o fatiamento, com o controle deslizante de camadas e uma camada intermediária visível]
+![Pré-visualização de camadas após o fatiamento, com o controle deslizante de camadas à direita](imagens/cap-06-01.png)
 
 ## 2.11 Os modos de vista da pré-visualização
 
@@ -421,7 +429,7 @@ A versão 8.0.8 tem interface em português (Brasil). Se a sua instalação abri
 
 ## 2.21 Capturar a tela: como este guia foi feito
 
-As capturas deste guia foram feitas com o Lychee Slicer 8.0.8 rodando em Linux, com a Elegoo Mars 5 Ultra e a Elegoo Standard Resin cinza. Cada captura mostra a tela real do programa, sem retoque — os valores que você vê nas imagens são os valores que o programa mostra. Quando uma captura não foi possível, o guia traz um marcador [ILUSTRAÇÃO:...] descrevendo o que deveria aparecer — e a lista de capturas pendentes está no repositório, para a próxima revisão do guia.
+As capturas deste guia foram feitas com o Lychee Slicer 8.0.8 rodando em Linux, com a Elegoo Mars 5 Ultra e a Elegoo Standard Resin cinza. Cada captura mostra a tela real do programa, sem retoque — os valores que você vê nas imagens são os valores que o programa mostra. Todas as imagens deste guia são capturas reais do programa em funcionamento; nenhuma imagem foi gerada ou montada.
 
 ## 2.22 O Lychee Viewer: ver o arquivo sem o fatiador
 
@@ -471,7 +479,9 @@ Os três juntos formam o "modo de impressão" de uma peça. Trocar de resina sem
 
 > **Dica:** crie um perfil de exposição com o seu nome para cada combinação impressora + resina que você usa ("Mars 5 Ultra — Standard cinza 0,05 mm"). Quando trocar de resina, troque o perfil junto — leva cinco segundos e evita uma impressão inteira no lixo.
 
-[ILUSTRAÇÃO: seletor de impressora com a Elegoo Mars 5 Ultra escolhida e seus dados de volume e resolução]
+![O gerenciador de impressoras e resinas, com a Elegoo Mars 5 Ultra selecionada](imagens/cap-02-01.png)
+
+![Os dados da Mars 5 Ultra: volume 153,36 × 77,76 × 165 mm e tela de 8520 × 4320 px (18 µm)](imagens/cap-02-02.png)
 
 ## 3.2 A impressora de referência: Elegoo Mars 5 Ultra
 
@@ -514,11 +524,13 @@ A regra de bolso: **incline entre 30 e 45 graus, com o detalhe mais importante v
 
 > **Regra de ouro:** nunca imprima uma superfície grande e plana paralela à plataforma. Uma base de 40 mm de diâmetro, impressa reta, tem uma camada inteira de 40 mm grudando no FEP de uma vez — é a receita para a peça descolar da plataforma e afundar no tanque. Incline 30 graus e a mesma base vira uma sequência de fatias finas.
 
-[ILUSTRAÇÃO: mesma miniatura reta e inclinada a 35 graus, com a área da maior camada destacada]
+![O cubo de calibração de 20 mm reto na mesa](imagens/cap-03-01.png)
+
+![O mesmo cubo inclinado a 35 graus no eixo X — repare na altura maior (27 mm) e no formato em losango](imagens/cap-03-02.png)
 
 ## 3.5 Orientar à mão: rotação nos três eixos
 
-Na aba Prepare, os controles de rotação (Rotate) giram o modelo nos eixos X, Y e Z:
+No estágio Layout, os controles de rotação (Girar) giram o modelo nos eixos X, Y e Z:
 
 - **Rotação em X e Y:** inclinam a peça — é aqui que o ângulo de 30 a 45 graus é aplicado. Gire primeiro em X, depois ajuste em Y.
 - **Rotação em Z:** gira a peça sobre ela mesma, sem inclinar — serve para colocar o detalhe importante para o lado certo e para distribuir os suportes.
@@ -553,6 +565,12 @@ A resina de referência deste guia é a **Elegoo Standard Resin, cinza** — a r
 | Temperatura ambiente ideal | 25 a 30 °C |
 
 Esses são valores de partida do fabricante — o Capítulo 7 ensina a calibrar o valor exato da sua resina, no seu ambiente, com uma matriz de calibração. Duas garrafas da mesma resina, em dias diferentes, podem pedir exposições diferentes: a temperatura da sala muda tudo.
+
+> **O perfil oficial do Lychee traz valores diferentes.** O perfil "Default (official) 50 um" que o Lychee oferece para a Mars 5 Ultra com a Standard cinza mostra, na tela: exposição normal de 2 s, base de 25 s, 4 camadas de base e 6 de transição — ou seja, exposição normal menor e o dobro de camadas de base em relação à tabela da Elegoo. Os valores de referência deste guia (2,5 s, 32 s, 2 camadas de base, 6 de transição) são os da tabela da Elegoo, aplicados num perfil próprio criado no programa: "Elegoo Rapid / Standard Grey (Standard cinza) 50 um". Para criá-lo, duplique o perfil oficial no gerenciador de resinas e ajuste os três valores (exposição normal, exposição da base e número de camadas da base) — o perfil oficial fica intacto, como referência.
+
+![O perfil oficial do Lychee: exposição normal 2 s, base 25 s, 4 camadas de base, 6 de transição](imagens/cap-02-03.png)
+
+![O perfil de referência deste guia, criado a partir da tabela da Elegoo: 2,5 s, 32 s, 2 camadas de base, 6 de transição](imagens/cap-02-04.png)
 
 ## 3.8 Trocar de resina sem trocar de perfil: o erro clássico
 
@@ -654,7 +672,9 @@ Por isso os suportes em resina são estruturais, não opcionais: eles são o ún
 
 > **Na prática:** se você vem do FDM e acha que "suporte é só para balanço", esqueça. Em resina, suporte é o que segura a peça inteira. O Capítulo 4 inteiro existe porque 8 em cada 10 falhas de impressão em resina são falhas de suporte.
 
-[ILUSTRAÇÃO: miniatura inclinada com suportes automáticos, vista de lado, com a base (raft) na plataforma]
+![O cubo inclinado a 35° com os suportes automáticos e a base (raft) na plataforma](imagens/cap-04-02.png)
+
+![O painel de raft (Curso), com os tipos de base disponíveis — alguns são exclusivos do Plus](imagens/cap-04-03.png)
 
 ## 4.2 Anatomia de um suporte: base, haste e ponta
 
@@ -670,7 +690,7 @@ O Lychee permite ajustar cada parte separadamente — e o equilíbrio entre elas
 
 O fluxo certo com os suportes automáticos tem três passos — gerar, conferir, corrigir — e pular o segundo é o erro mais comum:
 
-1. **Gerar.** Na aba Supports, escolha um preset (seção 4.4) e clique em **Gerar suportes automáticos**. O Lychee analisa o modelo e coloca os suportes.
+1. **Gerar.** No estágio Prepare, escolha um preset (seção 4.4) e clique em **Gerar suportes automáticos**. O Lychee analisa o modelo e coloca os suportes.
 2. **Conferir.** Rode o detector de ilhas (Capítulo 2, seção 2.12) e olhe a peça de todos os lados. Procure: ilhas sem suporte, suportes atravessando a peça, suportes no meio de um detalhe fino, suportes que não chegam à plataforma.
 3. **Corrigir.** Apague os suportes ruins e adicione manuais onde falta (seção 4.7). Nunca imprima o resultado do automático sem conferir — ele acerta 90%, e os 10% que ele erra são os que derrubam a peça.
 
@@ -704,7 +724,7 @@ Para miniaturas, os suportes em árvore são os favoritos: vários pontos de apo
 
 ## 4.7 Suportes manuais: colocar onde o automático errou
 
-Para adicionar um suporte manual: na aba Supports, ative a ferramenta de suporte manual, clique no ponto da peça que precisa de apoio e arraste até a base (ou até outro suporte). O Lychee desenha o suporte e mostra a ponta em tempo real. Para apagar um suporte: selecione-o e delete, ou use a ferramenta de apagar.
+Para adicionar um suporte manual: no estágio Prepare, ative a ferramenta de suporte manual, clique no ponto da peça que precisa de apoio e arraste até a base (ou até outro suporte). O Lychee desenha o suporte e mostra a ponta em tempo real. Para apagar um suporte: selecione-o e delete, ou use a ferramenta de apagar.
 
 Os lugares que sempre precisam de suporte manual:
 
@@ -812,7 +832,11 @@ Mas escavar tem um preço: a peça fica mais frágil, o interior precisa de dren
 
 > **Regra de ouro:** peça oca, dreno obrigatório. Sem exceção. Se não houver lugar para furar um dreno que não apareça, não escave — imprima maciça.
 
-[ILUSTRAÇÃO: corte de uma peça escavada, com a parede de 2 mm e os dois drenos visíveis]
+![O cubo escavado com o Oco 2D (parede de 2 mm, 100% de preenchimento), em vista de corte](imagens/cap-05-01.png)
+
+![Os dois furos de drenagem na face oca da peça](imagens/cap-05-02.png)
+
+> **Atenção — o que é grátis e o que é Plus na escavação:** na 8.0.8, a ferramenta **Oco 2D** (na aba "Oco" da ferramenta Escavação) é gratuita e aplica a escavação no momento do fatiamento — é ela que este guia usa. Já a **Escavação 3D** (aba "Escavação 3D", com espessura, qualidade e detector de ventosas) é exclusiva do Plus: ao tentar usá-la no Lite, o programa abre a tela de assinatura. Os drenos ("Buracos", na primeira aba da ferramenta) são gratuitos e funcionam com o Oco 2D.
 
 ## 5.2 A espessura da parede: 1,5 mm, 2 mm ou 3 mm
 
@@ -824,9 +848,11 @@ A espessura da parede (wall thickness) é o quanto de casca sobra depois de esca
 
 A regra: **peças até 50 mm, 2 mm; peças maiores, 3 mm; miniaturas delicadas que não vão ser tocadas, 1,5 mm**. E lembre: a espessura é uniforme — o Lychee escava por igual, e as partes finas do modelo (uma espada de 1 mm) não são escavadas, porque não há interior para tirar.
 
-## 5.3 Como escavar no Lychee: a aba Hollow
+## 5.3 Como escavar no Lychee: a ferramenta Escavação
 
-Na aba Hollow, o fluxo é: selecione o modelo, escolha a espessura da parede e clique em **Escavar**. O Lychee mostra a peça em corte, para você conferir se a parede ficou uniforme e se nenhuma parte fina sumiu. O corte é a ferramenta de conferência — use-o sempre: uma parede que afina até desaparecer num canto é uma parede que vai furar na lavagem.
+Na ferramenta **Escavação** (estágio Prepare, faixa à esquerda), o fluxo gratuito é com o **Oco 2D**: selecione o modelo, vá na aba "Oco", ligue "Tornando oco", ajuste a espessura da parede (2 mm) e o preenchimento (100%) — a escavação é aplicada no momento do fatiamento. O corte mostra a peça com a parede uniforme e o interior oco, para você conferir se nenhuma parte fina sumiu. O corte é a ferramenta de conferência — use-o sempre: uma parede que afina até desaparecer num canto é uma parede que vai furar na lavagem.
+
+Os **drenos** ficam na primeira aba da mesma ferramenta ("Esvaziar" / "Buracos"): escolha o diâmetro (1,5 mm é o padrão) e clique na face oca da peça para furar. Depois de furar, rode a "verificação de furos de drenagem" — ela avisa se algum dreno ficou inválido.
 
 Depois de escavar, o Lychee mostra o volume de resina economizado na barra de status. Compare com a peça maciça: se a economia for menor que 30%, talvez não valha o risco — peças pequenas economizam pouco e complicam muito.
 
@@ -1324,13 +1350,13 @@ O lixo da impressão em resina (papel com resina, luvas, suportes, peças falhad
 
 ## 9.1 O botão Fatiar: o que acontece quando você clica
 
-Ao clicar em **Fatiar** (aba Slice), o Lychee calcula cada camada da peça: para cada altura (de 0,05 em 0,05 mm), ele gera a imagem que a tela LCD vai projetar — os pixels brancos são onde a resina cura, os pretos onde não cura. O processo usa a GPU (por isso o Lychee pede Vulkan) e leva de segundos (peças pequenas) a minutos (peças grandes ou com muitos detalhes).
+Ao clicar em **Fatiar** (no estágio Exportar), o Lychee calcula cada camada da peça: para cada altura (de 0,05 em 0,05 mm), ele gera a imagem que a tela LCD vai projetar — os pixels brancos são onde a resina cura, os pretos onde não cura. O processo usa a GPU (por isso o Lychee pede Vulkan) e leva de segundos (peças pequenas) a minutos (peças grandes ou com muitos detalhes).
 
 Durante o fatiamento, o Lychee mostra o progresso e o número de camadas. Uma miniatura de 30 mm de altura, a 0,05 mm, tem 600 camadas; um busto de 150 mm tem 3.000. O tempo de fatiamento cresce com o número de camadas e com a complexidade da imagem — não com o tamanho do arquivo `.stl`.
 
 > **Dica:** se o fatiamento travar ou demorar demais, o culpado geralmente é o modelo: um `.stl` com milhões de triângulos (um scan 3D sem simplificar, por exemplo) fatia devagar. Simplifique o modelo (o Lychee tem uma ferramenta de simplificação, ou use o Meshmixer) antes de fatiar — um modelo de 100 MB para uma miniatura de 28 mm é desperdício de memória e de tempo.
 
-[ILUSTRAÇÃO: aba Slice durante o fatiamento, com a barra de progresso e o número de camadas]
+> **Nota:** em peças pequenas, o fatiamento é quase instantâneo — o Lychee não mostra uma barra de progresso longa: ele calcula as camadas e já abre a pré-visualização. A barra de progresso só aparece de fato em peças grandes ou muito detalhadas. O que confirma que o fatiamento aconteceu é a pré-visualização camada por camada e a estimativa de tempo atualizada no painel de exportação.
 
 ## 9.2 A pré-visualização camada por camada: a revisão que salva impressões
 
@@ -1342,19 +1368,21 @@ Depois de fatiar, a pré-visualização (Capítulo 2, seção 2.10) permite perc
 
 O Lychee mostra também a **estimativa de tempo e de resina** depois do fatiamento: o tempo (em horas e minutos), o volume (em ml) e o custo (se você informou o preço da resina no perfil). Confira os três antes de exportar — uma estimativa de 8 horas para uma miniatura de 30 mm é sinal de que alguma coisa está errada (provavelmente a altura de camada em 0,02 mm sem você perceber).
 
-## 9.3 O Final Check: a novidade da 8.0.8
+## 9.3 O Final Check: a novidade da 8.0.8 — exclusiva do Plus
 
 O **Final Check** é a novidade da versão 8.0.8: antes de exportar, o Lychee abre uma revisão final da cena — um checklist com os problemas que ele detectou: ilhas sem suporte, modelos fora da área, suportes que atravessam a peça, drenos fechados em peças ocas e parâmetros fora do usual (exposição muito baixa, por exemplo).
+
+> **Atenção — o Final Check é exclusivo do Plus na 8.0.8.** No Lychee Lite, clicar em "Final Check" abre a tela de assinatura do Plus, não o checklist. Este guia cobre só o Lite, então o Final Check não aparece nas capturas — e a revisão final no Lite é a pré-visualização camada por camada (seção 9.2) mais o detector de ilhas (Capítulo 4). Se você assinar o Plus, o Final Check funciona como descrito abaixo.
 
 O Final Check não impede a exportação — ele avisa. Cada item tem três estados: **ok** (verde), **atenção** (amarelo, revise antes de exportar) e **erro** (vermelho, quase certeza de falha). A regra deste guia: **nunca exporte com um item vermelho sem entender o que ele significa**. O amarelo pode ser ignorado com motivo (uma ilha minúscula que você decidiu deixar, por exemplo); o vermelho, não.
 
 > **Na prática:** o Final Check formaliza o que os Capítulos 2 e 4 já ensinam — revisar antes de exportar. Se você já percorreu a pré-visualização e rodou o detector de ilhas, o Final Check vai estar verde. Se ele estiver vermelho, volte dois passos: quase sempre é uma ilha esquecida ou um dreno fechado.
 
-[ILUSTRAÇÃO: tela do Final Check com os itens verificados e um alerta de ilha sem suporte]
+![O botão Final Check no Lite: clicar nele abre a tela de assinatura do Plus](imagens/cap-06-03.png)
 
 ## 9.4 Exportar: o arquivo da impressora
 
-Na aba Export, o Lychee mostra o formato do arquivo (`.ctb` para a Mars 5 Ultra), o tamanho estimado e o local de salvamento. Ao clicar em **Exportar**, o Lychee gera o arquivo e, no Lite, mostra um anúncio antes de liberar o download — é o preço da versão gratuita. O anúncio dura alguns segundos e não pode ser pulado no Lite (no Plus, não há anúncio).
+No estágio Exportar, o Lychee mostra o formato do arquivo (`.ctb` para a Mars 5 Ultra), o tamanho estimado e o local de salvamento. Ao clicar em **Exportar**, o Lychee gera o arquivo e, no Lite, mostra um anúncio antes de liberar o download — é o preço da versão gratuita. O anúncio dura alguns segundos e não pode ser pulado no Lite (no Plus, não há anúncio).
 
 O arquivo exportado vai para o pendrive (formatado em FAT32, que é o que as impressoras leem) ou por Wi-Fi, nas impressoras que suportam transferência sem fio (a Mars 5 Ultra tem Wi-Fi). O nome do arquivo deve ser curto e sem caracteres especiais — algumas impressoras não leem nomes longos ou com acento no visor.
 
@@ -1940,7 +1968,7 @@ Depois dos 11 projetos, o seu caderno de impressão (Capítulo 13, seção 13.13
 
 Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor inicial* e *exemplo concreto*. Os valores iniciais são os do perfil de referência deste guia — Elegoo Mars 5 Ultra com Elegoo Standard Resin cinza, a 0,05 mm — segundo o manual da Mars 5 Ultra e a tabela oficial da Elegoo. Se a sua impressora ou a sua resina for outra, use-os como ponto de partida e calibre com a matriz do Capítulo 7.
 
-> **Atenção:** os valores deste apêndice foram confirmados no manual da Mars 5 Ultra e na tabela oficial da Elegoo (wiki.elegoo.com), e serão conferidos na tela do Lychee 8.0.8 na revisão final do guia. Se o perfil do Lychee trouxer um valor diferente, vale o valor do Lychee — atualize a sua anotação.
+> **Atenção:** os valores deste apêndice foram confirmados no manual da Mars 5 Ultra e na tabela oficial da Elegoo (wiki.elegoo.com), e conferidos na tela do Lychee 8.0.8: o perfil oficial do programa traz valores diferentes (exposição normal 2 s, base 25 s, 4 camadas de base, 6 de transição) — os valores deste apêndice são os da tabela da Elegoo, aplicados no perfil próprio "Standard cinza" (Capítulo 3, seção 3.7). Se o perfil do Lychee trouxer um valor diferente, vale o valor do Lychee — atualize a sua anotação.
 
 ### Altura de camada (Layer Height)
 
@@ -4242,7 +4270,7 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 - **Salvar projeto (Ctrl+S):** salva a cena atual como `.lys`. Salve sempre que terminar uma etapa: depois dos suportes, depois da escavação, depois do fatiamento.
 - **Salvar projeto como:** salva com outro nome ou em outra pasta. Use para guardar uma variação do projeto (a mesma peça com outra orientação, por exemplo).
 - **Importar modelo:** traz um arquivo `.stl`, `.obj`, `.3mf`, `.lys` ou outro formato suportado para a cena. Também funciona arrastar o arquivo para a janela.
-- **Exportar:** gera o arquivo de impressão (`.ctb` para a Mars 5 Ultra) na aba Export. Só habilita depois do fatiamento.
+- **Exportar:** gera o arquivo de impressão (`.ctb` para a Mars 5 Ultra) no estágio Exportar. Só habilita depois do fatiamento.
 - **Preferências:** abre as configurações do programa (idioma, unidades, pasta de projetos, qualidade da pré-visualização, avisos). Ver Capítulo 2, seção 2.8.
 - **Sair:** fecha o Lychee. Se houver trabalho não salvo, o programa pergunta antes de fechar.
 
@@ -4269,7 +4297,7 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 - **Orientação automática:** sugere um ângulo para o modelo selecionado (ou para a cena inteira). Ver Capítulo 3, seção 3.6.
 - **Suportes automáticos:** gera os suportes do modelo selecionado (ou da cena inteira) conforme o preset escolhido. Ver Capítulo 4, seção 4.3.
 - **Detector de ilhas:** marca as ilhas da cena fatiada. Ver Capítulo 2, seção 2.12.
-- **Escavar:** abre a aba Hollow e escava o modelo selecionado. Ver Capítulo 5.
+- **Escavar:** abre a ferramenta Escavação e escava o modelo selecionado. Ver Capítulo 5.
 - **Reparar modelo:** verifica o modelo importado e tenta corrigir buracos e normais invertidas. Use quando o Lychee reclamar na importação.
 - **Simplificar modelo:** reduz o número de triângulos do modelo (para `.stl` muito pesados, que deixam o fatiamento lento).
 
@@ -4321,12 +4349,12 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 ## C.3 O fluxo em uma página (para colar na parede)
 
 1. **Importar** o modelo (Arquivo → Importar, ou arrastar para a janela).
-2. **Orientar** — 30 a 45 graus, detalhe importante para cima (aba Prepare).
-3. **Suportes automáticos** — preset médio (aba Supports).
+2. **Orientar** — 30 a 45 graus, detalhe importante para cima (estágio Layout).
+3. **Suportes automáticos** — preset médio (estágio Prepare).
 4. **Detector de ilhas** — zero ilhas é o objetivo; suportes manuais onde faltar.
-5. **Escavar** — parede de 2 mm (aba Hollow).
+5. **Escavar** — parede de 2 mm (ferramenta Escavação, estágio Prepare).
 6. **Drenos** — dois, de 3 a 5 mm, no ponto mais baixo da cavidade.
-7. **Resina e exposição** — perfil certo, valores calibrados (aba Slice).
+7. **Resina e exposição** — perfil certo, valores calibrados (estágio Exportar).
 8. **Fatiar** — e percorrer a pré-visualização camada por camada.
 9. **Final Check** — verde antes de exportar.
 10. **Exportar** — `.ctb`, nome curto, sem acento.
