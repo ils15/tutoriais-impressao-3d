@@ -21,7 +21,7 @@ PreForm (os cinco últimos são de resina).
 | [PrusaSlicer — Guia Completo](tutoriais/prusa-slicer/) | Iniciante ao avançado | Em produção — 185 páginas, 40 imagens |
 | [Cura — Guia Completo](tutoriais/cura/) | Iniciante ao avançado | Em produção — 163 páginas, 32 imagens |
 | [Lychee Slicer — Guia Completo](tutoriais/lychee-slicer/) | Iniciante ao avançado | Em produção — 142 páginas, 55.044 palavras (capturas pendentes de login) |
-| [CHITUBOX — Guia Completo](tutoriais/chitubox/) | Iniciante ao avançado | Planejado — depois do Lychee Slicer (resina) |
+| [CHITUBOX — Guia Completo](tutoriais/chitubox/) | Iniciante ao avançado | Em produção — CHITUBOX Basic 2.3.1 (119 págs, 36.704 palavras, 35 imagens) |
 | [Anycubic Photon Workshop — Guia Completo](tutoriais/photon-workshop/) | Iniciante ao avançado | Planejado — depois do CHITUBOX (resina) |
 | [VoxelDance Tango — Guia Completo](tutoriais/voxeldance-tango/) | Iniciante ao avançado | Planejado — depois do Photon Workshop (resina) |
 | [Formlabs PreForm — Guia Completo](tutoriais/preform/) | Iniciante ao avançado | Planejado — depois do VoxelDance Tango (resina) |

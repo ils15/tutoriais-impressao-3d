@@ -67,15 +67,15 @@
       "updated_at": "2026-12-29"
     },
     {
-      "description": "Guia completo do CHITUBOX, fatiador de resina (MSLA), com telas, uso e passo a passo. Sétimo tutorial da série, depois do Lychee Slicer.",
+      "description": "Guia completo do CHITUBOX Basic 2.3.1 (último build Linux, jan/2025), fatiador de resina (MSLA), com telas, uso e passo a passo. Sétimo tutorial da série, depois do Lychee Slicer.",
       "estimated_time": null,
       "level": "Iniciante ao avançado",
       "path": "tutoriais/chitubox",
-      "pdf": null,
+      "pdf": "chitubox.pdf",
       "slug": "chitubox",
-      "status": "planejado",
+      "status": "em-producao",
       "title": "CHITUBOX — Guia Completo",
-      "updated_at": "2026-12-28"
+      "updated_at": "2026-12-30"
     },
     {
       "description": "Guia completo do Anycubic Photon Workshop, fatiador de resina (MSLA) da Anycubic, com telas, uso e passo a passo. Oitavo tutorial da série, depois do CHITUBOX.",
