@@ -16,15 +16,16 @@ repassadas por aí podem estar desatualizadas ou alteradas.
 ## Como conferir se o seu PDF é o oficial
 
 Compare o SHA256 do arquivo que você baixou com os valores abaixo
-(atualizados em 2026-12-29):
+(atualizados em 2026-12-30):
 
 | Guia | Páginas | SHA256 |
 |------|---------|--------|
-| `bambu-studio-guia-completo.pdf` | 215 | `820783a429f6c02ac7085e9e2b982059e3b66d555580d56038826685961e9f60` |
-| `orca-slicer.pdf` | 201 | `37ab83ac55a0fbd69e464a26eb5e651ff94a8f911088177b2569c15ec64343a5` |
-| `anycubic-next-slicer.pdf` | 198 | `f4d64c66e7ad5b096fdb36470a5afc647b3280d8083a8a6e526e2f2c83fef5bc` |
-| `prusa-slicer.pdf` | 185 | `0a18c8daae9e6062262d5f6f0876c9cdcabbffe468bfcb68098d538544dfe2ae` |
-| `cura.pdf` | 163 | `ce13ce4ee1f698302b11287980418f91215277160076517b89413c9f07f956ce` |
+| `bambu-studio-guia-completo.pdf` | 215 | `5b7827d709ba4d12c68d34d4d46eb74389a3583c40cef7e2e413167c8d41a965` |
+| `orca-slicer.pdf` | 201 | `cd71dac5c53501fbc924859340ba4959b1b332289bb61a32c3722cd1e9469cbb` |
+| `anycubic-next-slicer.pdf` | 198 | `8ec6ab792ffa370f5124d7e07a45332600c159ab0410b04a4600e7bd34877870` |
+| `prusa-slicer.pdf` | 185 | `5f205fadf4b96735309d765545875183155dcbe87d7eb9abba144afc9c2b0f03` |
+| `cura.pdf` | 163 | `68302d6670efd221128b50955634c0ddbf719bacc437dbc53063ba9fc79516f1` |
+| `lychee-slicer.pdf` | 153 | `e7dc0a722194f9ba3fe821dd601df7c876064de28083371e683fcaddbe6cfcee` |
 
 No Linux ou macOS, rode no terminal, na pasta do arquivo:
 
