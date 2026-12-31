@@ -78,7 +78,18 @@
       "updated_at": "2026-12-30"
     },
     {
-      "description": "Guia completo do Anycubic Photon Workshop, fatiador de resina (MSLA) da Anycubic, com telas, uso e passo a passo. Oitavo tutorial da série, depois do CHITUBOX.",
+      "description": "Guia completo do Creality Print 7.3.3 (última versão estável, nov/2026), fatiador FDM da Creality baseado no OrcaSlicer, com telas, uso e passo a passo. Oitavo tutorial da série, depois do CHITUBOX.",
+      "estimated_time": null,
+      "level": "Iniciante ao avançado",
+      "path": "tutoriais/creality-print",
+      "pdf": "creality-print.pdf",
+      "slug": "creality-print",
+      "status": "em-producao",
+      "title": "Creality Print — Guia Completo",
+      "updated_at": "2026-12-30"
+    },
+    {
+      "description": "Guia completo do Anycubic Photon Workshop, fatiador de resina (MSLA) da Anycubic, com telas, uso e passo a passo. Nono tutorial da série, depois do Creality Print.",
       "estimated_time": null,
       "level": "Iniciante ao avançado",
       "path": "tutoriais/photon-workshop",
@@ -89,7 +100,7 @@
       "updated_at": "2026-12-28"
     },
     {
-      "description": "Guia completo do VoxelDance Tango, fatiador de resina (MSLA) focado em produção, com telas, uso e passo a passo. Nono tutorial da série, depois do Photon Workshop.",
+      "description": "Guia completo do VoxelDance Tango, fatiador de resina (MSLA) focado em produção, com telas, uso e passo a passo. Décimo tutorial da série, depois do Photon Workshop.",
       "estimated_time": null,
       "level": "Iniciante ao avançado",
       "path": "tutoriais/voxeldance-tango",
@@ -100,7 +111,7 @@
       "updated_at": "2026-12-29"
     },
     {
-      "description": "Guia completo do Formlabs PreForm, fatiador de resina (MSLA/SLA) da Formlabs, com telas, uso e passo a passo. Décimo tutorial da série, depois do VoxelDance Tango.",
+      "description": "Guia completo do Formlabs PreForm, fatiador de resina (MSLA/SLA) da Formlabs, com telas, uso e passo a passo. Décimo primeiro tutorial da série, depois do VoxelDance Tango.",
       "estimated_time": null,
       "level": "Iniciante ao avançado",
       "path": "tutoriais/preform",
