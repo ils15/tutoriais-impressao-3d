@@ -16,17 +16,18 @@ repassadas por aí podem estar desatualizadas ou alteradas.
 ## Como conferir se o seu PDF é o oficial
 
 Compare o SHA256 do arquivo que você baixou com os valores abaixo
-(atualizados em 2026-12-30):
+(atualizados em 2026-12-31):
 
 | Guia | Páginas | SHA256 |
 |------|---------|--------|
-| `bambu-studio-guia-completo.pdf` | 215 | `d4e54688bba09fbd52e93d7520eb7e5072f8166f03ba9fcd2d45590e9313a1bb` |
-| `orca-slicer.pdf` | 201 | `cc017108bff5853b2600af748903ead6dbc8f66261cdb0e9e6993cbf1bda41bd` |
-| `anycubic-next-slicer.pdf` | 198 | `73695603c32b5609067281cf79affbc34912e8710bd121357de1d91c0d3601e4` |
-| `prusa-slicer.pdf` | 185 | `707b904edd43cde389840ea31e3780ca21b1a24400c44a791d29d7f783e7700d` |
-| `cura.pdf` | 163 | `93f991d93879e4d54872eb73b4029c526973d7cc5487489f7cdddce9513a7c2d` |
-| `lychee-slicer.pdf` | 153 | `9dd7a068dac9f095142b682f995475effe65c40d0723d69d8083a3d149980afb` |
-| `chitubox.pdf` | 119 | `1b39c7bf9edc1de584b2cd9b12761481df01bc21b37387b4abf1c9eca62eaaba` |
+| `bambu-studio-guia-completo.pdf` | 215 | `07a10e761ae3b30cd86d04ccfaa5b6ce21f2e55fff955c98d1b76974a83bea81` |
+| `orca-slicer.pdf` | 201 | `4659ef0d87c2b99ddf1598c1918d33081ed45f093015c1792bb34e0a399bfffd` |
+| `anycubic-next-slicer.pdf` | 198 | `8f0dc53b09dfbc28ca3ec6192b241e670f02a9b317ed099df6dcf0205a4ff292` |
+| `prusa-slicer.pdf` | 185 | `6394034f171564d982dea3288173244e5b3f00b4e46a899c2ea1d8bf8275b29f` |
+| `cura.pdf` | 163 | `ff12d1ca752d2cf1106e11ae0629c252f0f672e7fc3686013a04daed21044f68` |
+| `lychee-slicer.pdf` | 153 | `04bf3933032ff9ce5f7bcd1d4b13561a2cbea0008a44af1fed7a4a58f42f9879` |
+| `chitubox.pdf` | 119 | `391fc627ce6aea0a69421847c2ed9a8b5ce9f335b0f8bb83f3df008b044c6214` |
+| `creality-print.pdf` | 163 | `b4bc8e06daced386687f29995e7c6d05359bb0b3bbafa9684db780bc01603650` |
 
 No Linux ou macOS, rode no terminal, na pasta do arquivo:
 
