@@ -21,9 +21,9 @@ resina).
 | [Anycubic Next Slicer — Guia Completo](tutoriais/anycubic-next-slicer/) | Iniciante ao avançado | Em produção — 198 páginas, 36 imagens |
 | [PrusaSlicer — Guia Completo](tutoriais/prusa-slicer/) | Iniciante ao avançado | Em produção — 185 páginas, 40 imagens |
 | [Cura — Guia Completo](tutoriais/cura/) | Iniciante ao avançado | Em produção — 163 páginas, 32 imagens |
-| [Lychee Slicer — Guia Completo](tutoriais/lychee-slicer/) | Iniciante ao avançado | Em produção — 142 páginas, 55.044 palavras (capturas pendentes de login) |
+| [Lychee Slicer — Guia Completo](tutoriais/lychee-slicer/) | Iniciante ao avançado | Em produção — 153 páginas, 20 imagens |
 | [CHITUBOX — Guia Completo](tutoriais/chitubox/) | Iniciante ao avançado | Em produção — CHITUBOX Basic 2.3.1 (119 págs, 36.704 palavras, 35 imagens) |
-| [Creality Print — Guia Completo](tutoriais/creality-print/) | Iniciante ao avançado | Em produção — Creality Print 7.3.3 (55.025 palavras, 32 imagens) |
+| [Creality Print — Guia Completo](tutoriais/creality-print/) | Iniciante ao avançado | Em produção — Creality Print 7.3.3 (163 páginas, 55.297 palavras, 32 imagens) |
 | [Anycubic Photon Workshop — Guia Completo](tutoriais/photon-workshop/) | Iniciante ao avançado | Planejado — depois do Creality Print (resina) |
 | [VoxelDance Tango — Guia Completo](tutoriais/voxeldance-tango/) | Iniciante ao avançado | Planejado — depois do Photon Workshop (resina) |
 | [Formlabs PreForm — Guia Completo](tutoriais/preform/) | Iniciante ao avançado | Planejado — depois do VoxelDance Tango (resina) |

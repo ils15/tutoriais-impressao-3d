@@ -56,7 +56,7 @@
       "updated_at": "2026-12-29"
     },
     {
-      "description": "Guia completo do Lychee Slicer v8.0.8 (primeiro guia de resina da série), com telas, uso e passo a passo — 55.044 palavras, 142 páginas, 0 imagens (capturas pendentes de login). Sexto tutorial da série, depois do Cura.",
+      "description": "Guia completo do Lychee Slicer v8.0.8 (primeiro guia de resina da série), com telas, uso e passo a passo — 55.824 palavras, 153 páginas, 20 imagens. Sexto tutorial da série, depois do Cura.",
       "estimated_time": null,
       "level": "Iniciante ao avançado",
       "path": "tutoriais/lychee-slicer",
@@ -64,10 +64,10 @@
       "slug": "lychee-slicer",
       "status": "em-producao",
       "title": "Lychee Slicer — Guia Completo",
-      "updated_at": "2026-12-29"
+      "updated_at": "2026-12-31"
     },
     {
-      "description": "Guia completo do CHITUBOX Basic 2.3.1 (último build Linux, jan/2025), fatiador de resina (MSLA), com telas, uso e passo a passo. Sétimo tutorial da série, depois do Lychee Slicer.",
+      "description": "Guia completo do CHITUBOX Basic 2.3.1 (último build Linux, jan/2025), fatiador de resina (MSLA), com telas, uso e passo a passo — 36.704 palavras, 119 páginas, 35 imagens. Sétimo tutorial da série, depois do Lychee Slicer.",
       "estimated_time": null,
       "level": "Iniciante ao avançado",
       "path": "tutoriais/chitubox",
@@ -75,10 +75,10 @@
       "slug": "chitubox",
       "status": "em-producao",
       "title": "CHITUBOX — Guia Completo",
-      "updated_at": "2026-12-30"
+      "updated_at": "2026-12-31"
     },
     {
-      "description": "Guia completo do Creality Print 7.3.3 (última versão estável, nov/2026), fatiador FDM da Creality baseado no OrcaSlicer, com telas, uso e passo a passo. Oitavo tutorial da série, depois do CHITUBOX.",
+      "description": "Guia completo do Creality Print 7.3.3 (última versão estável, nov/2026), fatiador FDM da Creality baseado no OrcaSlicer, com telas, uso e passo a passo — 55.297 palavras, 163 páginas, 32 imagens. Oitavo tutorial da série, depois do CHITUBOX.",
       "estimated_time": null,
       "level": "Iniciante ao avançado",
       "path": "tutoriais/creality-print",
@@ -86,7 +86,7 @@
       "slug": "creality-print",
       "status": "em-producao",
       "title": "Creality Print — Guia Completo",
-      "updated_at": "2026-12-30"
+      "updated_at": "2026-12-31"
     },
     {
       "description": "Guia completo do Anycubic Photon Workshop, fatiador de resina (MSLA) da Anycubic, com telas, uso e passo a passo. Nono tutorial da série, depois do Creality Print.",
