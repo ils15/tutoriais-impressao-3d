@@ -519,9 +519,9 @@ Use Objects quando precisar que uma peça seja diferente das outras: uma peça c
 No canto inferior direito da área 3D ficam os dois botões que fecham o fluxo:
 
 - **Slice plate** — fatia a placa ativa. O botão fica verde quando há um modelo na mesa e o perfil está completo. Ao clicar, o programa mostra o progresso na barra inferior ("Slicing plate 1: Generating G-code") e abre a aba Preview sozinho quando termina.
-- **Send print** — envia a impressão. O botão tem um menu (a setinha ao lado) com cinco opções: Send print (envia para a impressora conectada), Send to Multi-device (envia para várias impressoras ao mesmo tempo), Export G-code (salva o `.gcode` no disco), Export all sliced file (exporta todos os arquivos fatiados) e Upload to CrealityCloud (envia para a nuvem). Clicar numa opção do menu troca a ação do botão — o botão passa a mostrar o nome da opção escolhida.
+- **Send print** — envia a impressão. O botão tem um menu (a setinha ao lado) com cinco opções: Send print (envia para a impressora conectada), Send to Multi-device (envia para várias impressoras ao mesmo tempo), Export G-code (salva o `.gcode` no disco), Export all sliced file (exporta todos os arquivos fatiados) e Upload to CrealityCloud (envia para a nuvem). Clicar numa opção do menu troca a ação do botão — o botão passa a mostrar o nome da opção escolhida. Clicar no corpo do botão, com a ação Send print, abre a janela de envio: Single Plate ou All Plates, o nome do arquivo `.gcode` (por exemplo, `Block20XY.stl_PLA_13m18s`), a impressora (Creality K2 Plus 0.4 nozzle), a prévia do modelo com peso e tempo, a seleção de impressora em My Device e o botão Start Print. Sem impressora adicionada, a janela avisa "There is currently no printer added. Please go to the device page to add it" — e o botão Start Print fica apagado.
 
-![O menu do botão Send print, com Export G-code entre as opções](imagens/cap-10-01.png)
+![A janela de envio (Send print), com o nome do arquivo .gcode, a seleção de impressora e o botão Start Print](imagens/cap-10-01.png)
 
 > **Atenção:** na sessão deste guia, clicar em "Export G-code" no menu trocou o botão para "Export G-code", mas clicar no botão depois disso não abriu o diálogo de salvar nem gerou arquivo `.gcode` — a busca por arquivos novos voltou vazia. É um comportamento observado na 7.3.3 no Linux, possivelmente ligado ao diálogo de arquivos do sistema. Se acontecer com você, use o caminho alternativo: menu File > Export, que abre o diálogo de exportação do projeto. O Capítulo 9.3 explica os dois caminhos.
 
@@ -1053,9 +1053,9 @@ No diálogo reaberto, marcar a K2 Plus de novo mostra o mesmo visto verde no car
 
 ![A K2 Plus marcada no diálogo de seleção reaberto, com o visto verde](imagens/cap-01-07.png)
 
-A busca filtra a lista: digitar "K2 Plus" no campo de busca deixa só o cartão da K2 Plus — útil quando a lista tem dezenas de impressoras e você quer ir direto à sua. A captura abaixo é a busca filtrada, com a K2 Plus marcada:
+A busca filtra a lista: digitar "K2 Plus" no campo de busca, no topo do diálogo, deixa só o cartão da K2 Plus — útil quando a lista tem dezenas de impressoras e você quer ir direto à sua. A seleção também sobrevive a fechar e reabrir o diálogo: ao reabrir o seletor, o cartão da K2 Plus continua marcado com o visto verde, sem precisar marcar de novo. A captura abaixo é o diálogo reaberto, com a seleção mantida:
 
-![A busca filtrada por "K2 Plus", com só o cartão da K2 Plus marcado](imagens/cap-01-08.png)
+![O diálogo de seleção reaberto, com a K2 Plus ainda marcada — a seleção é mantida entre aberturas](imagens/cap-01-08.png)
 
 > **Atenção:** o botão Confirm do diálogo precisa de um duplo clique com pressão (pressionar, segurar 0,3 a 0,4 segundos e soltar, duas vezes) no centro medido do botão — cliques simples não registraram na sessão deste guia. E o centro do botão muda a cada abertura do diálogo — meça com PIL antes de clicar, em vez de estimar (Capítulo 3.1).
 
@@ -1939,11 +1939,11 @@ Para o cubo de 20 mm com o perfil 0.20mm Standard, a prévia mostra:
 | Campo | Valor (1º fatiamento) | Valor (2º fatiamento) |
 |---|---|---|
 | Printing Time | 13m18s | 13m18s |
-| Filament Wt | 4,35 g | 4,42 g |
-| Filament Length | 1,46 m | 1,48 m |
+| Filament Wt | 4,35 g | 4,35 g |
+| Filament Length | 1,46 m | 1,46 m |
 | Filament Cost | 0,09 | 0,09 |
 
-Os dois fatiamentos deram valores levemente diferentes — 4,35 g contra 4,42 g — porque o segundo fatiamento aconteceu depois de o modelo ter sido movido e selecionado de novo, o que mudou a posição da costura e os caminhos. A diferença é de 1,6% e não significa erro: o fatiamento é determinístico para a mesma posição, mas muda quando a posição muda. O tempo ficou igual (13m18s) nos dois.
+Os dois fatiamentos deram os mesmos valores — 13m18s, 4,35 g, 1,46 m e 0,09 nos dois — mesmo com o modelo movido no segundo fatiamento (o cubo saiu de X 175,00 para X 188,41). Uma translação pura muda as coordenadas do G-code, não os comprimentos de extrusão nem o tempo: o fatiamento é determinístico para o mesmo modelo e o mesmo perfil, e mover a peça na mesa não muda o peso nem o comprimento de filamento. O que muda são as coordenadas X e Y das linhas de G-code — a barra de status mostrou X 182,752 no segundo fatiamento, contra X 169,338 no primeiro.
 
 O custo é calculado a partir do `filament_cost` do perfil (20 por quilo, na moeda configurada) — 4,35 g a 20 por quilo dá 0,087, arredondado para 0,09. Se o seu filamento custar mais, ajuste o custo no perfil do filamento e a prévia mostra o custo real.
 
@@ -1990,7 +1990,7 @@ A vista G-code mostra que o Creality Print gera G-code estilo Klipper para a K2 
 
 O slider vertical na lateral direita da prévia percorre as camadas: o topo mostra a última camada (100 / 20,00 no cubo) e a base mostra a primeira (1 / 0,20). Arrastar o slider muda a camada exibida na vista 3D — a peça aparece "cortada" naquela altura, mostrando o interior.
 
-A barra de Steps, na parte inferior, percorre o G-code passo a passo — 956 passos no cubo de 20 mm, 222 na primeira versão do fatiamento. Cada passo é um movimento do bico; o painel inferior mostra a posição atual (X, Y, Z) e a velocidade (Speed).
+A barra de Steps, na parte inferior, percorre o G-code passo a passo — 222 passos no cubo de 20 mm, tanto no primeiro fatiamento quanto no segundo, depois de mover o modelo. Cada passo é um movimento do bico; o painel inferior mostra a posição atual (X, Y, Z) e a velocidade (Speed).
 
 > **Atenção:** na sessão deste guia, o slider de camadas não respondeu a arrastar, a clicar na trilha, à roda do mouse nem às setas do teclado — ficou parado na camada 1 mesmo com todas as tentativas. A roda do mouse sobre o slider deu zoom na câmera em vez de mover o slider. É um comportamento observado na 7.3.3 no Linux. A prévia continua útil — a vista Color Show e a tabela de tipos de linha funcionam — mas percorrer as camadas pelo slider pode não funcionar. Use o Steps, na barra inferior, como alternativa: ele responde aos cliques e às setas.
 
@@ -2070,13 +2070,13 @@ Some 10% ao peso estimado para planejar — e confira se o rolo tem filamento su
 
 ## 8.11 Comparar dois fatiamentos: o que mudou
 
-Quando você fatia duas vezes e os números mudam — como os 4,35 g e os 4,42 g do cubo neste guia — o que mudou foi a posição do modelo, a costura ou os caminhos. Para comparar dois fatiamentos:
+Quando você fatia duas vezes e os números mudam, o que mudou foi um parâmetro, a costura ou os caminhos — não a posição do modelo sozinha. Neste guia, o segundo fatiamento do cubo, depois de mover o modelo de X 175,00 para X 188,41, deu os mesmos números do primeiro (13m18s, 4,35 g, 1,46 m, 222 passos): uma translação pura não muda o peso nem o tempo. Para comparar dois fatiamentos:
 
 1. **Anote os números da prévia** (tempo, peso, comprimento) de cada fatiamento.
 2. **Veja a tabela de tipos de linha** — qual tipo mudou? Se o preenchimento mudou, a posição mudou; se o Custom mudou, a purga mudou.
-3. **Confira a posição do modelo** — mover o modelo muda os caminhos e a costura, e os números mudam junto.
+3. **Confira a posição do modelo** — mover o modelo muda as coordenadas do G-code, mas não o peso nem o tempo; se os números mudaram, a causa está no perfil, no suporte ou na costura.
 
-A diferença de 1,6% no cubo é normal — não é erro. Diferenças acima de 10% merecem investigação: algo mudou no perfil, no modelo ou na posição.
+Neste guia, a diferença entre os dois fatiamentos do cubo foi de 0% — os números ficaram iguais. Diferenças pequenas (até 2%) são normais e não são erro; diferenças acima de 10% merecem investigação: algo mudou no perfil, no modelo ou no suporte.
 
 ---
 
@@ -2121,13 +2121,13 @@ Se o suporte estiver no lugar errado, volte ao Prepare, ajuste a pintura (Capít
 
 ## 8.16 O segundo fatiamento: o que muda nos números
 
-Fatiar o mesmo modelo duas vezes dá números levemente diferentes — e a captura abaixo é o segundo fatiamento do cubo, depois de o modelo ter sido movido e selecionado de novo:
+Fatiar o mesmo modelo duas vezes dá os mesmos números quando só a posição muda — e a captura abaixo é o segundo fatiamento do cubo, depois de o modelo ter sido movido de X 175,00 para X 188,41:
 
-![A prévia depois do segundo fatiamento, com 4,42 g e 956 passos](imagens/cap-05-02.png)
+![A prévia depois do segundo fatiamento, com os mesmos 4,35 g e 222 passos do primeiro](imagens/cap-05-02.png)
 
-Os números do segundo fatiamento: 13m18s, 4,42 g, 1,48 m, 0,09 — contra 13m18s, 4,35 g, 1,46 m, 0,09 no primeiro. O tempo ficou igual e o peso subiu 0,07 g (1,6%). Os passos subiram de 222 para 956 — porque o segundo fatiamento gerou mais movimentos (a posição da costura e os caminhos mudaram com a nova posição do modelo).
+Os números do segundo fatiamento: 13m18s, 4,35 g, 1,46 m, 0,09 — idênticos aos do primeiro (13m18s, 4,35 g, 1,46 m, 0,09). Os passos ficaram em 222 nos dois, e a tabela de tipos de linha não mudou. O que mudou foi só a posição do modelo — e, com ela, as coordenadas do G-code: a barra de status mostrou X 182,752 no segundo fatiamento, contra X 169,338 no primeiro.
 
-A diferença é normal e não significa erro (Capítulo 8.11). O que importa é a ordem de grandeza: um cubo de 20 mm em 13 minutos e 4,4 g está certo nas duas vezes. Se o segundo fatiamento desse 30 minutos ou 10 g, aí sim haveria algo errado — um parâmetro mudado, um modelo movido para fora da mesa ou um suporte ligado sem querer.
+A igualdade é o comportamento esperado (Capítulo 8.11): mover a peça na mesa não muda o material nem o tempo, só onde as linhas são desenhadas. O que importa é a ordem de grandeza: um cubo de 20 mm em 13 minutos e 4,35 g está certo nas duas vezes. Se o segundo fatiamento desse 30 minutos ou 10 g, aí sim haveria algo errado — um parâmetro mudado, um modelo movido para fora da mesa ou um suporte ligado sem querer.
 
 ## 8.17 A prévia e a realidade: o que a prévia não garante
 
