@@ -20,14 +20,15 @@ Compare o SHA256 do arquivo que você baixou com os valores abaixo
 
 | Guia | Páginas | SHA256 |
 |------|---------|--------|
-| `bambu-studio-guia-completo.pdf` | 215 | `68ad23711ca75f5ba96fe9b3e6f98ff997142e3258a0e395468838514b07bd56` |
-| `orca-slicer.pdf` | 201 | `2a0662c965e36fe8bea2ebd1b4bbe63079337b3fed3f99e23b82d6680f8876cd` |
-| `anycubic-next-slicer.pdf` | 198 | `5cbe166aecd52e350e8c57b8913fc8c38ed8c44c5c7a3298bbbbb76bd1f3eedd` |
-| `prusa-slicer.pdf` | 185 | `8ea781a237312cfa75ae73c260670011a68fb90c23aeb9b32f42911d9b7d4223` |
-| `cura.pdf` | 163 | `fb8dffc11b57589e8bfd3d4ed92c2cc0bb60847e1ade3295c6ec6bf486c230e2` |
-| `lychee-slicer.pdf` | 153 | `909c55989e97f6d2ff8b52b788494bf3fefd76c78ca5e3f70b296b69c0e1b3a1` |
-| `chitubox.pdf` | 119 | `909f614887b521fba83e2120705b629af211eb9da8b906c6dbeb6b1ae2db6450` |
-| `creality-print.pdf` | 163 | `2403b22fb842b063eb3b9d1a29685e12a7a6e5bbc783641d48a2303fadd8c230` |
+| `bambu-studio-guia-completo.pdf` | 215 | `0da8aaedb1de60b12048bffb502017517128b6d6c205999f2ed8e613633d4285` |
+| `orca-slicer.pdf` | 201 | `2d22a9212fcadaf6bed02b05fb7739cea3a3d00ca5cb5ac717b50e6d5239dbd1` |
+| `anycubic-next-slicer.pdf` | 198 | `f2c8876d4921c383d8c9914ef0e4ecba52313497f99ed1b9a485b2a2441564d4` |
+| `prusa-slicer.pdf` | 185 | `83bd461d793bca92cd40040c7fc184f9f04ff19c8eb0593c8a857413cd8daa25` |
+| `cura.pdf` | 163 | `4b1a914042587eacc6d884aaf4f7136fd7e5a4a933e44334f69eac707384b5de` |
+| `lychee-slicer.pdf` | 153 | `812796591f2b9e00cc82c54573faac6bf6494c93b03061277b56ef1f77fcc189` |
+| `chitubox.pdf` | 119 | `dbe25a7c2d79e73f8a8ee3a1005682ecce235d5f5821c13b7963d161e4fcb593` |
+| `creality-print.pdf` | 163 | `9f48f8268b4abed0f78ec01f4ea05003903fc10cd02bcdf26ae5c6b37eae8b1a` |
+| `freecad.pdf` | 101 | `98e638c045b0bfd4f886473da829b011e4206beff0785a0ea86fe3d9c85867ca` |
 
 No Linux ou macOS, rode no terminal, na pasta do arquivo:
 
