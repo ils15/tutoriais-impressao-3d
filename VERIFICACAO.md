@@ -16,18 +16,18 @@ repassadas por aí podem estar desatualizadas ou alteradas.
 ## Como conferir se o seu PDF é o oficial
 
 Compare o SHA256 do arquivo que você baixou com os valores abaixo
-(atualizados em 2026-12-31):
+(atualizados em 2027-01-01):
 
 | Guia | Páginas | SHA256 |
 |------|---------|--------|
-| `bambu-studio-guia-completo.pdf` | 215 | `07a10e761ae3b30cd86d04ccfaa5b6ce21f2e55fff955c98d1b76974a83bea81` |
-| `orca-slicer.pdf` | 201 | `4659ef0d87c2b99ddf1598c1918d33081ed45f093015c1792bb34e0a399bfffd` |
-| `anycubic-next-slicer.pdf` | 198 | `8f0dc53b09dfbc28ca3ec6192b241e670f02a9b317ed099df6dcf0205a4ff292` |
-| `prusa-slicer.pdf` | 185 | `6394034f171564d982dea3288173244e5b3f00b4e46a899c2ea1d8bf8275b29f` |
-| `cura.pdf` | 163 | `ff12d1ca752d2cf1106e11ae0629c252f0f672e7fc3686013a04daed21044f68` |
-| `lychee-slicer.pdf` | 153 | `04bf3933032ff9ce5f7bcd1d4b13561a2cbea0008a44af1fed7a4a58f42f9879` |
-| `chitubox.pdf` | 119 | `391fc627ce6aea0a69421847c2ed9a8b5ce9f335b0f8bb83f3df008b044c6214` |
-| `creality-print.pdf` | 163 | `b4bc8e06daced386687f29995e7c6d05359bb0b3bbafa9684db780bc01603650` |
+| `bambu-studio-guia-completo.pdf` | 215 | `68ad23711ca75f5ba96fe9b3e6f98ff997142e3258a0e395468838514b07bd56` |
+| `orca-slicer.pdf` | 201 | `2a0662c965e36fe8bea2ebd1b4bbe63079337b3fed3f99e23b82d6680f8876cd` |
+| `anycubic-next-slicer.pdf` | 198 | `5cbe166aecd52e350e8c57b8913fc8c38ed8c44c5c7a3298bbbbb76bd1f3eedd` |
+| `prusa-slicer.pdf` | 185 | `8ea781a237312cfa75ae73c260670011a68fb90c23aeb9b32f42911d9b7d4223` |
+| `cura.pdf` | 163 | `fb8dffc11b57589e8bfd3d4ed92c2cc0bb60847e1ade3295c6ec6bf486c230e2` |
+| `lychee-slicer.pdf` | 153 | `909c55989e97f6d2ff8b52b788494bf3fefd76c78ca5e3f70b296b69c0e1b3a1` |
+| `chitubox.pdf` | 119 | `909f614887b521fba83e2120705b629af211eb9da8b906c6dbeb6b1ae2db6450` |
+| `creality-print.pdf` | 163 | `2403b22fb842b063eb3b9d1a29685e12a7a6e5bbc783641d48a2303fadd8c230` |
 
 No Linux ou macOS, rode no terminal, na pasta do arquivo:
 
