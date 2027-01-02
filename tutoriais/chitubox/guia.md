@@ -25,9 +25,9 @@ Encontrou alguém vendendo? Denuncie abrindo uma issue no repositório: github.c
 
 A numeração confunde, então vale explicar: em setembro de 2025 o CHITUBOX unificou o Basic e o Pro num único aplicativo e recomeçou a numeração do zero (1.0, 1.1… 1.4.1). A 1.4.1 é, portanto, **mais nova** que a Basic 2.3.1, apesar do número menor. O salto entre as duas é de aproximadamente 22 meses, e o app novo mudou bastante coisa: interface reorganizada, multi-plataforma (até 100 plataformas nas edições pagas), suportes reformulados com o Magic Support (pago), reparo avançado de modelo, assistente de IA, biblioteca de modelos ChituHive e a loja ChituNest na tela inicial. Onde a 2.3.1 divergir da 1.4.1 de um jeito que afete o que você está lendo, este guia avisa no próprio texto, numa caixa de nota. Se você usa Windows ou macOS e está na 1.4.1, os conceitos continuam valendo — orientação, suportes, escavação, exposição — mas os nomes de menu, a posição dos botões e alguns valores padrão vão diferir. No Linux, tudo o que está aqui é exatamente o que você vai ver na tela.
 
-Este guia cobre **só a edição gratuita, o CHITUBOX Basic**. O Basic é grátis para sempre e não exige conta para fatiar — o botão de Login existe, mas todo o fluxo deste guia funciona sem entrar. As edições pagas (Advanced, a partir de US$ 9,99 por mês, e Pro) destravam recursos como Magic Support, reparo avançado, multi-plataforma e exportação sem limites — nada disso é necessário para acompanhar este guia: tudo o que está aqui funciona no Basic gratuito. Quando um recurso for pago ou não existir na 2.3.1, o guia avisa.
+Este guia cobre **só a edição gratuita, o CHITUBOX Basic**. O Basic é gratuito e não exige conta para fatiar — o botão de Login existe, mas todo o fluxo deste guia funciona sem entrar. As edições pagas (Advanced e Pro) destravam recursos como Magic Support, reparo avançado, multi-plataforma e exportação sem limites — nada disso é necessário para acompanhar este guia: tudo o que está aqui funciona no Basic gratuito. Quando um recurso for pago ou não existir na 2.3.1, o guia avisa.
 
-**Impressora de referência: Elegoo Mars 5 Ultra.** É uma impressora MSLA 9K muito popular, com perfil no assistente de impressoras do CHITUBOX, e é a impressora usada em todas as capturas e em todos os valores deste guia. A resina de referência é a **resina "normal"** — o perfil genérico que o CHITUBOX traz para a Mars 5 Ultra, sem marca específica. **Atenção aos valores:** o padrão do CHITUBOX 2.3.1 para essa combinação é exposição normal de **2,5 s**, base de **32 s**, **2 camadas de base** e **5 de transição**. São os mesmos números da tabela oficial da Elegoo para resina padrão (2,5 a 3 s / 25 a 35 s / 2 camadas de base), com uma diferença de uma camada de transição em relação ao perfil oficial do Lychee para a mesma impressora (que usa 6). O Capítulo 6 explica cada um desses números e o Apêndice A lista todos os parâmetros com os valores exatos do perfil. Se a sua impressora for outra, os valores de exposição mudam (cada resina e cada impressora têm os seus), mas o caminho para encontrá-los é o mesmo — o Capítulo 7 ensina a calibrar.
+**Impressora de referência: Elegoo Mars 5 Ultra.** É uma impressora MSLA 9K com perfil no assistente de impressoras do CHITUBOX, e é a impressora usada em todas as capturas e em todos os valores deste guia. A resina de referência é a **resina "normal"** — o perfil genérico que o CHITUBOX traz para a Mars 5 Ultra, sem marca específica. **Atenção aos valores:** o padrão do CHITUBOX 2.3.1 para essa combinação é exposição normal de **2,5 s**, base de **32 s**, **2 camadas de base** e **5 de transição**. São os mesmos números da tabela oficial da Elegoo para resina padrão (2,5 a 3 s / 25 a 35 s / 2 camadas de base), com uma diferença de uma camada de transição em relação ao perfil oficial do Lychee para a mesma impressora (que usa 6). O Capítulo 6 explica cada um desses números e o Apêndice A lista todos os parâmetros com os valores exatos do perfil. Se a sua impressora for outra, os valores de exposição mudam (cada resina e cada impressora têm os seus), mas o caminho para encontrá-los é o mesmo — o Capítulo 7 ensina a calibrar.
 
 **Como usar o guia:** cada capítulo pode ser lido sozinho, mas a ordem foi pensada para quem está começando em resina. Se você já imprime em FDM e está migrando, os Capítulos 1 e 2 situam você no programa, e o Capítulo 8 (segurança) é leitura obrigatória antes da primeira impressão — resina líquida não é filamento, e os cuidados são outros. O Apêndice A explica os parâmetros do programa um a um, para consulta rápida.
 
@@ -48,11 +48,11 @@ Se você vem do FDM (Bambu Studio, OrcaSlicer, PrusaSlicer, Cura), a lógica é 
 O que o CHITUBOX tem de diferente:
 
 - **É feito para resina, e só para resina.** Os perfis, os suportes, a detecção de ilhas e as ferramentas de escavação nasceram para o fluxo MSLA — não são uma adaptação de um fatiador de filamento.
-- **É o fatiador que as fabricantes entregam junto com a impressora.** Elegoo, Anycubic, Phrozen, Creality, Uniformation e muitas outras incluem o CHITUBOX (ou um perfil pronto para ele) na caixa. O assistente de impressoras traz centenas de modelos prontos, com o tamanho da mesa, a resolução da tela e os tempos de exposição de partida já configurados.
+- **Traz perfis de impressora prontos.** Há fabricantes que entregam o CHITUBOX (ou um perfil para ele) junto com a impressora. O assistente de impressoras traz centenas de modelos prontos, com o tamanho da mesa, a resolução da tela e os tempos de exposição de partida já configurados.
 - **O Basic é gratuito e completo para o fluxo básico.** Orientação, suportes manuais e automáticos com três presets, escavação, furos de drenagem, detecção de ilhas e de cavidades, prévia de camada e exportação em `.ctb` e `.goo` — tudo sem pagar nada e sem precisar de conta.
 - **Roda em Windows, macOS e Linux (na 2.3.1).** A 2.3.1 é a última versão com build Linux, e é a que este guia cobre. A 1.4.1, atual, é só Windows e macOS — veja a seção de versão acima.
 
-> **Dica:** se você já usou o Lychee Slicer ou o Photon Workshop, vai reconhecer o fluxo — importar, orientar, suportar, escavar, fatiar, exportar. Os nomes mudam e os painéis ficam em lugares diferentes, mas a ordem do trabalho é a mesma. Este guia usa os nomes do CHITUBOX Basic 2.3.1.
+> **Dica:** se você já usou o Lychee Slicer ou o Photon Workshop, vai reconhecer o fluxo — importar, orientar, escavar, suportar, fatiar, exportar. Os nomes mudam e os painéis ficam em lugares diferentes, mas a ordem do trabalho é a mesma. Este guia usa os nomes do CHITUBOX Basic 2.3.1.
 
 ## 1.2 Resina (MSLA) em poucas palavras
 
@@ -81,8 +81,8 @@ Este é o caminho mínimo, do zero ao arquivo na impressora. Os capítulos segui
 1. **Abra o CHITUBOX e confirme a impressora.** Na barra inferior, a aba deve mostrar a sua impressora (neste guia, "ELEGOO Mars 5 Ultra"). Se não houver impressora, clique no `+` ao lado e siga o assistente (Capítulo 3).
 2. **Importe um modelo.** `Ctrl+O` (ou o botão Open) e escolha um `.stl`, `.obj` ou `.3mf`. Comece com algo pequeno e simples, como um cubo de calibração de 20 mm.
 3. **Oriente o modelo.** Selecione o modelo e use Rotate (`Ctrl+R`) para incliná-lo — em resina, superfícies planas paralelas à plataforma são um problema. Para um cubo de calibração, a orientação plana serve; para peças reais, incline 30° a 45° (Capítulo 3).
-4. **Adicione suportes.** Abra a aba de suportes (o segundo ícone do painel direito) e clique em Auto Support. Para a primeira peça, o preset Middle serve (Capítulo 4).
-5. **Escave, se a peça for maciça.** Hollow (`Ctrl`+botão Hollow na barra superior) com parede de 1,2 mm, e depois fure drenos com o Dig Hole (Capítulo 5). Um cubo de 20 mm não precisa — pule este passo na primeira vez.
+4. **Escave, se a peça for maciça.** Hollow (botão na barra superior) com parede de 1,2 mm, e depois fure drenos com o Dig Hole (Capítulo 5). Um cubo de 20 mm não precisa — pule este passo na primeira vez.
+5. **Adicione suportes.** Abra a aba de suportes (o segundo ícone do painel direito) e clique em Auto Support. Para a primeira peça, o preset Middle serve (Capítulo 4).
 6. **Confira os parâmetros.** Clique em Slice Settings e confirme a altura de camada (0,05 mm), a exposição (2,5 s) e a base (32 s, 2 camadas) para a sua resina (Capítulo 6).
 7. **Fatie.** Clique no botão azul Slice. O programa gera as imagens de cada camada.
 8. **Revise a prévia.** Na tela de prévia, percorra as camadas, rode o Detect Islands e corrija o que aparecer (Capítulo 9).
@@ -104,10 +104,10 @@ Alguns botões do Basic 2.3.1 levam a funções que não estão incluídas ou qu
 
 ## 1.6 CHITUBOX, Lychee e Photon Workshop: qual usar
 
-Os três grandes fatiadores de resina fazem o mesmo trabalho — importar, orientar, suportar, escavar, fatiar, exportar — e a escolha entre eles é mais de hábito que de capacidade. O que muda:
+Os três fatiadores de resina comparados aqui fazem o mesmo trabalho — importar, orientar, escavar, suportar, fatiar, exportar — e a escolha entre eles é mais de hábito que de capacidade. O que muda:
 
-- **CHITUBOX Basic:** gratuito, sem conta obrigatória, com o maior número de perfis de impressora prontos (é o fatiador que as fabricantes entregam na caixa). A interface é a mais antiga dos três — e a mais estável no Linux, onde é a única opção atual com build nativo na linha 2.3.x. Os suportes automáticos têm três presets e o fluxo é direto. O ponto fraco é o gerenciamento de perfis de resina, que na 2.3.1 é mínimo, e a dependência de conteúdo web em algumas funções.
-- **Lychee Slicer:** gratuito na edição Lite (com conta e anúncios na exportação), com a interface mais moderna, detecção de ilhas mais visível e o Final Check de revisão. É o único com build Linux atual (linha 8). O ponto fraco é a conta obrigatória e os anúncios.
+- **CHITUBOX Basic:** gratuito, sem conta obrigatória, com perfis de impressora prontos. No Linux, a versão disponível com build nativo é da linha 2.3.x. Os suportes automáticos têm três presets e o fluxo é direto. O ponto fraco é o gerenciamento de perfis de resina, que na 2.3.1 é mínimo, e a dependência de conteúdo web em algumas funções.
+- **Lychee Slicer:** gratuito na edição Lite (com conta e anúncios na exportação), com detecção de ilhas e o Final Check de revisão. Tem build Linux atual (linha 8). O ponto fraco é a conta obrigatória e os anúncios.
 - **Photon Workshop:** o fatiador da Anycubic, gratuito, com bom suporte às impressoras da marca e poucos recursos fora dela.
 
 > **Dica:** não existe "o melhor fatiador" — existe o que você domina. Se você já usa o CHITUBOX, este guia tira o máximo dele. Se um dia migrar para o Lychee, o fluxo é o mesmo e os conceitos são os mesmos — só os nomes e os lugares mudam. O que você aprende aqui (orientação, suportes, exposição, segurança) vale em qualquer um dos três.
@@ -118,9 +118,9 @@ O Capítulo 1, seção 1.4, deu o mapa em 10 passos. Aqui, o mesmo mapa com o qu
 
 1. **Confirmar a impressora.** Se a aba inferior mostrar outra impressora, os parâmetros vão estar errados — e a impressão vai sair com a exposição de outra máquina. Confira sempre antes de fatiar.
 2. **Importar o modelo.** Se o modelo chegar minúsculo ou gigante, é a unidade (polegadas vs. milímetros). Se chegar com partes faltando, é o arquivo — repare antes de continuar.
-3. **Orientar.** Se você pular a orientação, a peça imprime — e pode sair com marcas de sucção, ilhas sem suporte ou a base grudada no filme. A orientação é o passo que mais evita retrabalho.
-4. **Suportar.** Se você pular os suportes, as ilhas caem no tanque. Se exagerar nos suportes, a peça sai cheia de marcas. O equilíbrio vem com a prática — e com a detecção de ilhas da prévia.
-5. **Escavar.** Se você escavar e não furar, a peça racha depois. Se furar pouco, a resina fica presa. Dois furos, em pontos opostos, sempre.
+3. **Orientar.** Se você pular a orientação, a peça imprime — e pode sair com marcas de sucção, ilhas sem suporte ou a base grudada no filme. A orientação ajuda a evitar retrabalho.
+4. **Escavar.** Se você escavar e não furar, a peça racha depois. Se furar pouco, a resina fica presa. Dois furos, em pontos opostos, sempre.
+5. **Suportar.** Se você pular os suportes, as ilhas caem no tanque. Se exagerar nos suportes, a peça sai cheia de marcas. O equilíbrio vem com a prática — e com a detecção de ilhas da prévia.
 6. **Conferir os parâmetros.** Se você fatiar com os parâmetros de outra resina, a peça sai mole ou quebradiça. Confira a exposição antes de cada fatiamento — leva 10 segundos.
 7. **Fatiar.** Se o programa travar ao fatiar, feche outros programas e tente de novo — fatiar pede memória.
 8. **Revisar a prévia.** Se você pular a prévia, vai descobrir o erro na impressora — com resina e tempo perdidos. Dois minutos na prévia valem uma impressão.
@@ -133,7 +133,7 @@ O Capítulo 1, seção 1.4, deu o mapa em 10 passos. Aqui, o mesmo mapa com o qu
 
 Antes da primeira impressão, tenha isto em casa:
 
-- **Resina padrão cinza, 1 litro** — a cinza é a mais fácil de calibrar e a mais perdoadora.
+- **Resina padrão cinza, 1 litro** — um bom ponto de partida para calibrar.
 - **Álcool isopropílico 99%, 2 litros** — para a lavagem. O de 70% funciona, mas demora mais e deixa mais resíduo.
 - **Luvas de nitrilo, uma caixa** — use um par por sessão, no mínimo.
 - **Óculos de proteção** — qualquer modelo com proteção lateral serve.
@@ -151,7 +151,7 @@ Antes da primeira impressão, tenha isto em casa:
 Estes são os dez termos que aparecem o tempo todo neste guia — e em qualquer conversa sobre impressão em resina. O glossário completo está no Apêndice B.
 
 - **Camada:** uma fatia horizontal da peça, de 0,05 mm de espessura. A peça é construída camada por camada.
-- **Exposição:** o tempo que a luz UV fica acesa em cada camada. É o parâmetro mais importante.
+- **Exposição:** o tempo que a luz UV fica acesa em cada camada. É um dos parâmetros mais importantes.
 - **Suporte:** um pilar de resina que segura a parte da peça que ficaria no ar.
 - **Raft:** a base larga que os suportes formam na plataforma — a fundação da impressão.
 - **Ilha:** uma parte da peça que começa numa camada sem apoio embaixo — e que cai no tanque se não tiver suporte.
@@ -333,7 +333,7 @@ A File List é mais que uma lista de nomes — é o centro de controle da cena:
 - **Os botões do topo do painel** duplicam, espelham e excluem o modelo selecionado. A exclusão é imediata — não há confirmação. Se excluir sem querer, Ctrl+Z desfaz.
 - **A ordem da lista** é a ordem de importação, não a posição na plataforma. Para achar um modelo numa cena cheia, clique no nome dele na lista — a viewport o destaca em azul.
 
-> **Dica:** numa cena com muitos modelos, renomeie mentalmente pela ordem: o primeiro importado é o original, os seguintes são as cópias (`#1`, `#2`, `#3`). Se você copiar depois de orientar, as cópias herdam a orientação — e a File List é o lugar para conferir que todas herdaram o que deviam.
+> **Dica:** numa cena com muitos modelos, identifique os modelos pela ordem: o primeiro importado é o original, os seguintes são as cópias (`#1`, `#2`, `#3`). Se você copiar depois de orientar, as cópias herdam a orientação — e a File List é o lugar para conferir que todas herdaram o que deviam.
 
 ## 2.12 A câmera: girar, aproximar e voltar
 
@@ -359,7 +359,7 @@ Cada ferramenta da barra esquerda abre um painel flutuante no canto superior esq
 - **Copy:** o campo Number (quantas cópias) e os botões Apply e Cancel. As cópias aparecem no mesmo lugar do original — use o Auto Layout depois.
 - **Auto Layout:** o menu "Layout All" (o modo de organização), o campo Minimum (a distância mínima entre os modelos, em milímetros) e os botões Center, Near X Side e Near Y Side.
 - **Hollow:** o modo "Hollow Out", os campos Wall Thickness (em milímetros) e Precision, o menu Infill Structure (None por padrão) com Infill Density, o checkbox Animation e os botões Start e Cancel.
-- **Dig Hole:** os menus Shape (Circular por padrão), os campos Diameter (em milímetros) e Depth, o menu Perpendicular (Model por padrão) e o checkbox Retain Plug.
+- **Dig Hole:** o menu Shape (Circular por padrão), os campos Diameter (em milímetros) e Depth, o menu Perpendicular (Model por padrão) e o checkbox Retain Plug.
 
 > **Dica:** os painéis flutuantes ficam abertos até você fechar — e você pode abrir um painel, clicar no modelo para ajustar e fechar depois. Não há pressa: o painel não some sozinho.
 
@@ -458,7 +458,7 @@ Três verificações na chegada do modelo:
 
 ## 3.5 Orientar: por que inclinar, e quanto
 
-Em resina, a orientação é a decisão que mais afeta o sucesso da impressão — mais que os suportes e mais que a exposição. A regra é simples: **evite superfícies planas paralelas à plataforma**. Uma face plana paralela à mesa vira, na primeira camada em que aparece, uma área grande de resina curando de uma vez — que gruda com força no filme do tanque, descola com dificuldade e deixa marcas. Inclinada, a mesma face é construída aos poucos, camada por camada, com uma área de contato pequena em cada camada.
+Em resina, a orientação é uma das decisões que mais afetam o sucesso da impressão. A regra é simples: **evite superfícies planas paralelas à plataforma**. Uma face plana paralela à mesa vira, na primeira camada em que aparece, uma área grande de resina curando de uma vez — que gruda com força no filme do tanque, descola com dificuldade e deixa marcas. Inclinada, a mesma face é construída aos poucos, camada por camada, com uma área de contato pequena em cada camada.
 
 O ângulo de partida é **30° a 45° no eixo X** (ou em X e Y, para peças com detalhes nos dois lados). Um cubo girado 35° no eixo X, por exemplo, passa de 400 para 557 camadas e o tempo estimado vai de 0h43m43s para 0h57m06s — o preço da inclinação é mais tempo e mais resina nos suportes, e o prêmio é uma impressão que descola do filme camada a camada sem forçar a peça.
 
@@ -488,7 +488,7 @@ Com 3 cópias de um cubo, a File List mostra o original mais `#1`, `#2` e `#3`, 
 
 ![](imagens/cap-03-07.png)
 
-> **Dica:** as cópias herdam tudo do original — orientação, suportes e escavação. Por isso, a ordem certa é: oriente, suporte e escave **primeiro**, e só depois copie. Copiar antes de orientar significa orientar quatro vezes.
+> **Dica:** as cópias herdam tudo do original — orientação, suportes e escavação. Por isso, a ordem certa é: oriente, escave e suporte **primeiro**, e só depois copie. Copiar antes de orientar significa orientar quatro vezes.
 
 ## 3.7 Auto Layout: organizar a plataforma
 
@@ -514,7 +514,7 @@ A cada camada, a plataforma sobe para descolar a resina curada do filme do tanqu
 
 Três consequências práticas:
 
-- **Peças grandes e planas são as mais difíceis.** Uma tampa de 100 mm de diâmetro, impressa plana, tem uma área de sucção enorme. Inclinada, a mesma tampa imprime sem esforço.
+- **Peças grandes e planas são difíceis.** Uma tampa de 100 mm de diâmetro, impressa plana, tem uma área de sucção enorme. Inclinada, a mesma tampa imprime sem esforço.
 - **A velocidade de subida importa.** Subir rápido demais aumenta o pico de sucção. Se a sua impressora permite ajustar a velocidade de elevação no firmware, suba devagar nas primeiras camadas.
 - **O filme do tanque envelhece.** Um FEP novo descola fácil; um FEP velho e opaco segura mais. Se as impressões começarem a falhar sem motivo aparente, o filme é o suspeito — troque-o.
 
@@ -525,7 +525,7 @@ Três consequências práticas:
 Os modelos 3D para impressão em resina vêm de três fontes:
 
 - **Repositórios gratuitos** (Printables, Thingiverse, MyMiniFactory, Cults3D): milhares de modelos, com licenças variadas. Confira a licença antes de imprimir para vender — muitos modelos são só para uso pessoal.
-- **Lojas de miniaturas** (Patreon, MyMiniFactory Tribes): modelos pagos, geralmente com suporte pré-orientado e testado. São a melhor fonte para quem imprime miniaturas com frequência.
+- **Lojas de miniaturas** (Patreon, MyMiniFactory Tribes): modelos pagos, geralmente com suporte pré-orientado e testado. São uma boa fonte para quem imprime miniaturas com frequência.
 - **Modelagem própria** (Blender, Fusion 360, Tinkercad): para peças funcionais e reposições. Exporte em `.stl` com a malha fechada (manifold) — o CHITUBOX aceita `.stl`, `.obj` e `.3mf`.
 
 **Antes de importar, confira o modelo:**
@@ -552,7 +552,7 @@ O CHITUBOX traz perfis de centenas de impressoras — Elegoo, Anycubic, Phrozen,
 
 - **A resolução e o tamanho da área** — que definem o tamanho do voxel e o tamanho máximo da peça.
 - **A exposição padrão** — cada tela tem uma intensidade de luz diferente. Uma exposição de 2,5 s numa Mars 5 Ultra pode ser 3,5 s numa impressora com tela mais fraca.
-- **O formato de exportação** — a maioria usa `.ctb`, mas algumas pedem `.goo`, `.pwmx` ou outro formato. O CHITUBOX escolhe o formato conforme o perfil.
+- **O formato de exportação** — muitas usam `.ctb`, mas algumas pedem `.goo`, `.pwmx` ou outro formato. O CHITUBOX escolhe o formato conforme o perfil.
 
 > **Atenção:** se a sua impressora não estiver na lista, não invente um perfil copiando o de outra máquina. O perfil errado exporta um arquivo que a impressora não lê — ou, pior, lê errado. Procure o perfil oficial no site da fabricante ou na comunidade antes de imprimir.
 
@@ -567,28 +567,9 @@ O assistente adiciona a impressora — e só isso. Ele não:
 
 > **Dica:** depois de adicionar a impressora, imprima o cubo de 20 mm antes de qualquer peça séria. É o teste que diz se o perfil está certo — e leva 43 minutos.
 
-## 3.14 O primeiro projeto: o "untitled"
+## 3.12 A escala e a unidade: um erro comum
 
-Quando o CHITUBOX abre, ele cria um projeto vazio chamado "untitled" — e é nele que você trabalha até salvar com um nome. O projeto vazio não é um problema: é o estado inicial.
-
-**O que o projeto guarda:**
-
-- Os modelos importados e a posição de cada um na plataforma.
-- A orientação, a escala e os suportes de cada modelo.
-- Os parâmetros de Slice Settings (exposição, altura de camada, resina).
-- O histórico de desfazer (até 20 passos, conforme o Settings).
-
-**O que o projeto não guarda:**
-
-- O arquivo `.ctb` — o fatiamento é gerado na hora, e o `.ctb` é salvo separadamente.
-- A resina do tanque — o projeto não sabe quanta resina há na impressora.
-- O estado da impressora — o nivelamento, o FEP e a tela são da máquina, não do projeto.
-
-> **Dica:** salve o projeto com `Ctrl+S` assim que importar o primeiro modelo — e dê um nome que diga o que é. O projeto "untitled" é fácil de perder: se o programa fechar sem salvar, o autosave recupera — mas o save manual é a garantia.
-
-## 3.12 A escala e a unidade: o erro mais comum
-
-O erro mais comum de quem começa é importar um modelo e descobrir que ele tem 2 mm ou 2 metros. A causa é a unidade: o `.stl` não guarda a unidade — ele guarda só números. Um modelo desenhado em polegadas, importado como milímetros, chega 25,4 vezes menor. Um modelo desenhado em metros, importado como milímetros, chega 1000 vezes maior.
+Um erro comum de quem começa é importar um modelo e descobrir que ele tem 2 mm ou 2 metros. A causa é a unidade: o `.stl` não guarda a unidade — ele guarda só números. Um modelo desenhado em polegadas, importado como milímetros, chega 25,4 vezes menor. Um modelo desenhado em metros, importado como milímetros, chega 1000 vezes menor.
 
 **Como corrigir:**
 
@@ -614,9 +595,28 @@ A seção Resin guarda o que o programa usa para calcular volume, peso e preço:
 - **Resin Type / Resin Name (`normal`):** o nome do tipo de resina. É só um rótulo — o que importa é a densidade e o custo.
 - **Resin Color:** a cor exibida na interface. Não afeta a impressão — é só para você identificar a resina na tela.
 - **Resin Density (1,100 g/ml):** o peso de cada mililitro. É o que o programa usa para calcular o peso da peça (volume × densidade) — e o peso é o que você sente na mão.
-- **Resin Cost (30,000 $/Kg):** o preço por quilo. É o que o programa usa para calcular o preço da peça — e o preço é o que você cobra, se vender.
+- **Resin Cost (30,000 $/Kg):** o preço por quilo. É o que o programa usa para calcular o preço da peça — e serve de referência se você vender.
 
-> **Dica:** atualize a densidade e o custo quando trocar de resina. A densidade varia pouco entre as resinas padrão (1,05 a 1,15 g/ml), mas o custo varia muito — e o preço estimado da peça só está certo se o custo estiver certo.
+> **Dica:** atualize a densidade e o custo quando trocar de resina. O preço estimado da peça só está certo se o custo estiver certo.
+
+## 3.14 O primeiro projeto: o "untitled"
+
+Quando o CHITUBOX abre, ele cria um projeto vazio chamado "untitled" — e é nele que você trabalha até salvar com um nome. O projeto vazio não é um problema: é o estado inicial.
+
+**O que o projeto guarda:**
+
+- Os modelos importados e a posição de cada um na plataforma.
+- A orientação, a escala e os suportes de cada modelo.
+- Os parâmetros de Slice Settings (exposição, altura de camada, resina).
+- O histórico de desfazer (até 20 passos, conforme o Settings).
+
+**O que o projeto não guarda:**
+
+- O arquivo `.ctb` — o fatiamento é gerado na hora, e o `.ctb` é salvo separadamente.
+- A resina do tanque — o projeto não sabe quanta resina há na impressora.
+- O estado da impressora — o nivelamento, o FEP e a tela são da máquina, não do projeto.
+
+> **Dica:** salve o projeto com `Ctrl+S` assim que importar o primeiro modelo — e dê um nome que diga o que é. O projeto "untitled" é fácil de perder: se o programa fechar sem salvar, o autosave recupera — mas o save manual é a garantia.
 
 ---
 
@@ -656,7 +656,7 @@ O CHITUBOX traz três presets de suporte — Light, Middle e Heavy — que defin
 
 - **Light** para miniaturas de até 30 mm, peças leves e detalhadas — as marcas dos suportes são mínimas, mas a sustentação também é.
 - **Middle** para quase tudo. Se você não sabe qual usar, use o Middle.
-- **Heavy** para peças grandes, pesadas ou com muita área de sucção — a base maior (raft Skate) ancora melhor na plataforma.
+- **Heavy** para peças grandes, pesadas ou com muita área de sucção — a base maior que a do Light ancora melhor na plataforma.
 
 > **Exemplo — o cubo inclinado:** com o preset Middle e o Auto Support em modo +All, o CHITUBOX coloca os suportes sob o cubo girado a 35°, com uma jangada (raft) embaixo. O volume passa de 8,00 ml para 10,13 ml (2,13 ml de suportes), o preço vai de US$ 0,26 para US$ 0,33 e o tempo estimado de 0h57m06s para 1h0m09s. É o custo real dos suportes, em números.
 
@@ -688,7 +688,7 @@ No modo de suportes, o teclado vira a ferramenta principal:
 | Setas esquerda / direita | Ir para a área pendurada anterior / seguinte |
 | Alt+S | Trocar o modo de exibição dos suportes |
 
-Clicar duas vezes num nó de suporte no modo de edição gera um **suporte em árvore** (um pilar que se ramifica em vários pontos de contato) — disponível a partir da versão 1.7.0. O suporte em árvore usa menos resina que vários pilares separados e é a melhor escolha quando vários pontos próximos precisam de apoio.
+Clicar duas vezes num nó de suporte no modo de edição gera um **suporte em árvore** (um pilar que se ramifica em vários pontos de contato). O suporte em árvore usa menos resina que vários pilares separados e é a melhor escolha quando vários pontos próximos precisam de apoio.
 
 **Onde colocar suportes à mão:**
 
@@ -704,7 +704,7 @@ A base do suporte — a parte que toca a plataforma — é a **raft** (a jangada
 
 A raft existe por um motivo: a primeira camada de resina precisa grudar na plataforma com força, e uma área grande e contínua gruda melhor que vários pontos pequenos. Sem raft, cada pilar começa sozinho na plataforma — e um pilar que descola no meio da impressão derruba tudo o que ele segurava.
 
-> **Dica:** se a impressão descolar da plataforma, o primeiro suspeito é a exposição da base (Capítulo 6), e o segundo é a raft. Aumente a espessura da raft para 1,2 mm e a área para 130% antes de mexer em qualquer outra coisa — é o ajuste mais barato que existe.
+> **Dica:** se a impressão descolar da plataforma, o primeiro suspeito é a exposição da base (Capítulo 6), e o segundo é a raft. Aumente a espessura da raft para 1,2 mm e a área para 130% antes de mexer em qualquer outra coisa — é um ajuste barato.
 
 ## 4.7 Suportes e orientação: a dupla que decide a impressão
 
@@ -775,7 +775,7 @@ Texto em relevo e detalhes finos são os primeiros a sofrer com os suportes — 
 
 O Auto Support tem um parâmetro que não aparece como campo na tela de suportes, mas está no perfil: a densidade de 50% (e a distância de 8,0 mm entre os suportes do meio). A pergunta é: quantos suportes são suficientes?
 
-**Poucos suportes demais:**
+**Suportes de menos:**
 
 - A peça afunda entre os suportes — a superfície fica ondulada.
 - As ilhas ficam sem apoio — e caem no tanque.
@@ -792,7 +792,7 @@ O Auto Support tem um parâmetro que não aparece como campo na tela de suportes
 - Comece com o Auto Support no preset Middle e a densidade padrão (50%).
 - Olhe a prévia: se houver uma área grande sem suporte no meio, adicione um suporte à mão (tecla A).
 - Se houver suportes muito juntos (menos de 3 mm entre eles), remova um (tecla D).
-- A regra prática: um suporte a cada 5 a 10 mm de superfície suspensa — menos que isso é pouco, mais que isso é exagero.
+- A regra prática: um suporte a cada 5 a 10 mm de superfície suspensa — com espaçamento maior são poucos; com menor, é exagero.
 
 > **Dica:** a densidade certa se aprende com a peça na mão. Imprima a mesma peça duas vezes — uma com o Auto Support padrão e outra com metade dos suportes removidos à mão. Compare: se a segunda sair igual à primeira, você estava colocando suportes demais. Se sair pior, você estava no ponto certo.
 
@@ -806,7 +806,7 @@ O Auto Support faz o grosso do trabalho — mas os suportes manuais são o que s
 4. **Remova os suportes inúteis com a tecla D.** Um suporte que toca uma área que já tem outro suporte perto é redundância — e cada redundância é uma marca a mais.
 5. **Edite com a tecla E.** O modo de edição permite arrastar o suporte, mudar a sua altura e converter em árvore (duplo clique no nó).
 
-> **Dica:** o suporte manual é lento — e é por isso que ele é bom. Cada suporte colocado à mão é um suporte pensado: você sabe por que ele está ali. O Auto Support coloca cem suportes em um segundo; você coloca dez em um minuto — e os seus dez seguram mais que os cem dele.
+> **Dica:** o suporte manual é lento — e é por isso que ele é bom. Cada suporte colocado à mão é um suporte pensado: você sabe por que ele está ali.
 
 ---
 
@@ -816,7 +816,7 @@ O Auto Support faz o grosso do trabalho — mas os suportes manuais são o que s
 
 Uma peça maciça de resina consome muito material, pesa muito e — o pior — cura de forma desigual: a resina do interior cura depois da casca, encolhe e pode rachar a peça dias depois da impressão. Escavar (o **Hollow**) transforma a peça maciça numa casca oca, com uma espessura de parede definida por você. O resultado é menos resina, menos peso, menos tempo e menos risco de trinca.
 
-Os números do cubo de 20 mm mostram o efeito: maciço, ele tem 8,00 ml e custa US$ 0,26; oco com parede de 1,20 mm, o volume cai para 4,69 ml e o preço para US$ 0,15 — quase metade. Numa peça grande, a economia passa de 50% com facilidade.
+Os números do cubo de 20 mm mostram o efeito: maciço, ele tem 8,00 ml e custa US$ 0,26; oco com parede de 1,20 mm, o volume cai para 4,69 ml e o preço para US$ 0,15 — quase metade.
 
 > **Atenção:** escavar cria uma cavidade — e uma cavidade fechada é uma armadilha. A resina líquida fica presa lá dentro, e a peça pode rachar ou vazar depois de pronta. Toda peça escavada precisa de **furos de drenagem** (seção 5.3). O CHITUBOX avisa: o Cavity Detector detecta a cavidade fechada e mostra o alerta.
 
@@ -826,7 +826,7 @@ O botão **Hollow** da barra superior abre o painel de escavação: o modo (Holl
 
 ![](imagens/cap-05-01.png)
 
-- **Wall Thickness (1,20 mm):** a espessura da casca. É o parâmetro mais importante: fina demais, a peça quebra na lavagem; grossa demais, a economia some. Para peças decorativas, 1,2 mm a 1,5 mm serve; para peças que vão sofrer esforço, 2,0 mm a 3,0 mm.
+- **Wall Thickness (1,20 mm):** a espessura da casca. É um parâmetro decisivo: fina demais, a peça quebra na lavagem; grossa demais, a economia some. Para peças decorativas, 1,2 mm a 1,5 mm serve; para peças que vão sofrer esforço, 2,0 mm a 3,0 mm.
 - **Precision (0,2):** a precisão do cálculo da cavidade. Valores menores são mais precisos e mais lentos; 0,2 é o equilíbrio.
 - **Infill Structure (None):** a estrutura interna de reforço. "None" deixa a cavidade vazia — o padrão. As outras opções criam uma treliça interna, que reforça a peça ao custo de mais resina.
 - **Infill Density (30%):** a densidade da treliça, quando há uma.
@@ -867,7 +867,7 @@ Nem toda peça deve ser oca:
 - **Peças que vão sofrer esforço** (engrenagens, conectores, suportes funcionais): a casca oca é mais fraca que a peça maciça. Para essas, use preenchimento interno ou não escave.
 - **Peças com detalhes internos** (roscas, encaixes): a escavação pode comer o detalhe por dentro. Confira o interior na prévia antes de exportar.
 
-> **Exemplo — o cubo de 20 mm:** o cubo escavado neste capítulo é um exercício, não uma recomendação. Na prática, um cubo de 20 mm imprime maciço: a economia é pequena, a peça fica frágil e o furo de drenagem seria maior que a própria peça. Escave peças a partir de 40 mm — é nelas que a economia aparece.
+> **Exemplo — o cubo de 20 mm:** o cubo escavado neste capítulo é um exercício, não uma recomendação. Na prática, um cubo de 20 mm imprime maciço: a economia é pequena e a peça fica frágil. Escave peças a partir de 40 mm — é nelas que a economia aparece.
 
 ## 5.5 A lavagem de peças ocas: tirar a resina de dentro
 
@@ -973,7 +973,7 @@ A seção Print é o coração do fatiamento. Os valores padrão da Mars 5 Ultra
 
 **Bottom Layer Count (2):** quantas camadas formam a base — as primeiras camadas, que grudam na plataforma. Duas é o padrão da Elegoo para a Mars 5 Ultra. Se a peça descolar da plataforma, suba para 3 ou 4 antes de mexer na exposição.
 
-**Exposure Time (2,5 s):** o tempo que cada camada normal fica exposta à luz UV. É o parâmetro que mais afeta a qualidade: pouco tempo e a resina não cura direito (a peça sai mole e os detalhes somem); tempo demais e a resina cura além do desenho (os detalhes engrossam e os furos fecham). 2,5 s é o ponto de partida da tabela da Elegoo para resina padrão — calibre para a sua resina (Capítulo 7).
+**Exposure Time (2,5 s):** o tempo que cada camada normal fica exposta à luz UV. É um dos parâmetros que mais afetam a qualidade: pouco tempo e a resina não cura direito (a peça sai mole e os detalhes somem); tempo demais e a resina cura além do desenho (os detalhes engrossam e os furos fecham). 2,5 s é o ponto de partida da tabela da Elegoo para resina padrão — calibre para a sua resina (Capítulo 7).
 
 **Bottom Exposure Time (32 s):** a exposição das camadas de base — mais de dez vezes a exposição normal. A base precisa grudar com força na plataforma e resistir a todos os movimentos de descolagem da impressão inteira. Se a base estiver fraca, a peça descola; se estiver forte demais, a base fica difícil de remover da plataforma depois.
 
@@ -1005,7 +1005,7 @@ A seção Advance reúne os ajustes que quase ninguém precisa mexer — e os qu
 
 **Anti-aliasing (None):** a suavização das bordas dos pixels. Com "None", cada pixel é preto ou branco — as bordas curvas saem serrilhadas. Com antisserrilhamento, os pixels da borda ficam em tons de cinza, e a borda sai mais lisa. O custo é uma leve perda de nitidez nos detalhes finos. Para miniaturas com curvas, experimente ligar; para peças com texto pequeno, deixe desligado.
 
-**Shrinkage Compensation:** a resina encolhe ao curar — tipicamente 0,5% a 1%. Se as suas peças saem sistematicamente menores que o modelo, ligue a compensação e informe o percentual (100% significa sem compensação; 101% aumenta o modelo em 1%). Meça uma peça de calibração antes de mexer aqui.
+**Shrinkage Compensation:** a resina encolhe ao curar. Se as suas peças saem sistematicamente menores que o modelo, ligue a compensação e informe o percentual (100% significa sem compensação; 101% aumenta o modelo em 1%). Meça uma peça de calibração antes de mexer aqui.
 
 **Mask:** a máscara de exposição, para impressoras que precisam de uma imagem de máscara. Desligado na Mars 5 Ultra — não ligue sem saber o que está fazendo.
 
@@ -1017,7 +1017,7 @@ O perfil genérico "normal" serve para começar — mas, assim que você encontr
 
 > **Dica:** o jeito mais simples de "criar um perfil" na 2.3.1 é manter um projeto-modelo: um arquivo `.ctp` com a sua impressora, a sua resina e os seus parâmetros, sem nenhum modelo. Para uma peça nova, abra o projeto-modelo, importe o modelo e salve como outro nome. É um improviso — mas funciona, e é melhor que reconfigurar tudo a cada peça.
 
-> **Nota:** na 1.4.1, o sistema de perfis foi reformulado, com biblioteca de resinas e perfis por marca. Na 2.3.1, o gerenciamento de perfis é o que você viu aqui: a lista de Profile vazia e os valores editados direto nos campos. Se você migrar para a 1.4.1 no Windows ou macOS, vai encontrar um sistema diferente — e melhor.
+> **Nota:** na 1.4.1, o sistema de perfis foi reformulado, com biblioteca de resinas e perfis por marca. Na 2.3.1, o gerenciamento de perfis é o que você viu aqui: a lista de Profile vazia e os valores editados direto nos campos. Se você migrar para a 1.4.1 no Windows ou macOS, vai encontrar um sistema diferente.
 
 ## 6.7 Ajustes por sintoma: o que mexer quando algo sai errado
 
@@ -1037,6 +1037,18 @@ Em vez de decorar os parâmetros, memorize esta tabela — ela diz o que mexer p
 | Suportes não seguram | Preset (Light → Middle → Heavy) | Suba |
 
 > **Dica:** mexa em **um parâmetro por vez** e imprima de novo. Mexer em três coisas ao mesmo tempo e ver a peça melhorar não diz qual das três resolveu — e, na próxima peça, você não sabe o que repetir.
+
+## 6.8 A altura de camada e o tempo: a conta
+
+A altura de camada decide o tempo de impressão quase sozinha: o número de camadas é a altura da peça dividida pela altura da camada, e o tempo é o número de camadas multiplicado pelo tempo por camada (exposição + movimentos + pausas).
+
+| Altura da peça | 0,025 mm | 0,05 mm | 0,1 mm |
+|---|---|---|---|
+| 20 mm | 800 camadas | 400 camadas | 200 camadas |
+| 50 mm | 2000 camadas | 1000 camadas | 500 camadas |
+| 100 mm | 4000 camadas | 2000 camadas | 1000 camadas |
+
+A 0,025 mm, a peça fica com a superfície quase lisa — e leva o dobro do tempo da 0,05 mm. A 0,1 mm, a peça fica com as camadas visíveis — e leva metade do tempo. Para miniaturas, 0,05 mm é o equilíbrio; para peças grandes e funcionais, 0,1 mm economiza horas; para peças de exposição (que vão ser fotografadas de perto), 0,025 mm vale o tempo.
 
 ## 6.9 Quando a tabela da fabricante discorda do perfil
 
@@ -1062,7 +1074,7 @@ A cor da resina muda a exposição — e muito. A luz UV precisa atravessar a re
 | Transparente | 2,0 s a 3,0 s | A luz atravessa, mas dispersa — calibre |
 | Vermelha / azul / verde | 2,5 s a 3,5 s | Depende do pigmento — calibre sempre |
 
-> **Atenção:** trocar a cor da resina sem recalibrar é a causa mais comum de "a peça que sempre saía boa começou a sair ruim". A resina cinza e a resina preta da mesma marca não têm a mesma exposição — e a diferença pode ser de 1 segundo inteiro. Calibre para cada cor que você usar.
+> **Atenção:** trocar a cor da resina sem recalibrar é uma causa comum de "a peça que sempre saía boa começou a sair ruim". A resina cinza e a resina preta da mesma marca não têm a mesma exposição — e a diferença pode ser de 1 segundo inteiro. Calibre para cada cor que você usar.
 
 ## 6.11 Os parâmetros que não aparecem na tela
 
@@ -1094,7 +1106,7 @@ A exposição de base (32 s) é mais de doze vezes maior que a exposição norma
 
 **O que acontece com a base:**
 
-- **Exposição curta demais:** a base não gruda — a peça descola nas primeiras camadas e cai no tanque. É a falha mais comum de quem começa.
+- **Exposição curta demais:** a base não gruda — a peça descola nas primeiras camadas e cai no tanque. É uma falha comum de quem começa.
 - **Exposição certa (32 s):** a base gruda firme e solta com a espátula, sem quebrar a peça.
 - **Exposição longa demais:** a base gruda demais — e soltar a peça da plataforma vira uma luta, com risco de quebrar a peça ou a plataforma.
 
@@ -1103,18 +1115,6 @@ A exposição de base (32 s) é mais de doze vezes maior que a exposição norma
 Duas camadas de base são o suficiente para a maioria das peças — a primeira gruda na plataforma, a segunda gruda na primeira. Peças muito pesadas ou com área grande podem pedir 3 ou 4 camadas de base. Peças leves podem funcionar com 2 — e é o padrão do perfil por um motivo: funciona.
 
 > **Dica:** se a sua peça descolar da plataforma, suba a exposição de base em 5 segundos por vez (32 → 37 → 42) antes de mexer em qualquer outra coisa. A base é o alicerce — e um alicerce fraco derruba a casa inteira.
-
-## 6.8 A altura de camada e o tempo: a conta
-
-A altura de camada decide o tempo de impressão quase sozinha: o número de camadas é a altura da peça dividida pela altura da camada, e o tempo é o número de camadas multiplicado pelo tempo por camada (exposição + movimentos + pausas).
-
-| Altura da peça | 0,025 mm | 0,05 mm | 0,1 mm |
-|---|---|---|---|
-| 20 mm | 800 camadas | 400 camadas | 200 camadas |
-| 50 mm | 2000 camadas | 1000 camadas | 500 camadas |
-| 100 mm | 4000 camadas | 2000 camadas | 1000 camadas |
-
-A 0,025 mm, a peça fica com a superfície quase lisa — e leva o dobro do tempo da 0,05 mm. A 0,1 mm, a peça fica com as camadas visíveis — e leva metade do tempo. Para miniaturas, 0,05 mm é o equilíbrio; para peças grandes e funcionais, 0,1 mm economiza horas; para peças de exposição (que vão ser fotografadas de perto), 0,025 mm vale o tempo.
 
 ---
 
@@ -1128,7 +1128,7 @@ A exposição certa depende de três coisas: a resina, a impressora e a temperat
 
 ## 7.2 O teste de exposição: como calibrar em uma tarde
 
-O método padrão é imprimir uma **peça de calibração** — um modelo pequeno, com detalhes de vários tamanhos, que mostra se a exposição está curta, certa ou longa. O mais conhecido é o "AmeraLabs Town" e o "Siraya Tech Test", mas qualquer modelo com os seguintes elementos serve:
+O método padrão é imprimir uma **peça de calibração** — um modelo pequeno, com detalhes de vários tamanhos, que mostra se a exposição está curta, certa ou longa. Exemplos conhecidos são o "AmeraLabs Town" e o "Siraya Tech Test", mas qualquer modelo com os seguintes elementos serve:
 
 - **Furos de vários diâmetros** (0,5 mm a 3 mm): com exposição longa demais, os furos pequenos fecham; com exposição curta, os furos grandes ficam maiores que o modelo.
 - **Pinos e paredes finas** (0,2 mm a 1 mm): com exposição curta, os detalhes finos não formam ou quebram na lavagem; com exposição longa, eles engrossam.
@@ -1177,9 +1177,16 @@ Dois fatores que não aparecem em nenhum parâmetro do CHITUBOX afetam a impress
 
 > **Dica:** anote a temperatura ambiente junto com a exposição calibrada. "2,5 s a 24 °C" é uma informação completa; "2,5 s" sozinho não é — no inverno, a mesma resina pode pedir 2,8 s.
 
-## 7.7 O teste de exposição em 15 minutos
+## 7.6 Guardar a resina: validade e armazenamento
 
-Você não precisa de um modelo de teste comprado para calibrar — um cubo de 20 mm e um furo fazem o trabalho. O teste é simples e leva 15 minutos de impressão:
+- **Na garrafa:** em lugar fresco e escuro, bem fechada, na posição vertical. Confira a validade no rótulo.
+- **No tanque:** a resina pode ficar no tanque por dias, se a tampa UV estiver fechada e o ambiente escuro. Mexa antes de imprimir de novo — os pigmentos decantam.
+- **Nunca devolva resina contaminada para a garrafa.** Se a resina do tanque tem pedaços curados ou poeira, filtre antes de guardar — ou descarte. Um pedaço curado na garrafa contamina o resto.
+- **Resina vencida:** não jogue fora sem testar — uma resina pouco vencida ainda imprime, com mais exposição. Mas não use resina vencida numa peça importante: o risco de falha é maior que a economia.
+
+## 7.7 O teste de exposição com o cubo de 20 mm
+
+Você não precisa de um modelo de teste comprado para calibrar — um cubo de 20 mm faz o trabalho. O teste é simples:
 
 1. **Imprima o cubo de 20 mm** com a exposição do perfil (2,5 s).
 2. **Meça as três dimensões** com um paquímetro. Anote: X, Y e Z.
@@ -1210,40 +1217,29 @@ Nem toda resina serve para toda peça. Os tipos mais comuns:
 | Transparente | Peças óticas, janelas, efeitos | Amarela com o tempo; calibre — a luz dispersa |
 | Lavável em água | Quem não quer lidar com álcool | Menos resistente à água depois de curada |
 
-> **Dica:** comece com a resina padrão cinza. Ela é a mais documentada, a mais perdoadora e a mais barata — e tudo que você aprender com ela vale para as outras. Troque de tipo só quando tiver uma peça que a resina padrão não resolve.
+> **Dica:** comece com a resina padrão cinza. Ela é um bom ponto de partida — e o que que você aprender com ela vale para as outras. Troque de tipo só quando tiver uma peça que a resina padrão não resolve.
 
 ## 7.9 A calibração por marca de resina
 
-Cada marca de resina tem a sua exposição — e a diferença entre marcas pode ser maior que a diferença entre cores. Estes são os pontos de partida mais comuns para a Mars 5 Ultra, a 0,05 mm, com resina padrão cinza:
+Cada marca de resina tem a sua exposição. Este é o ponto de partida da tabela da Elegoo para a Mars 5 Ultra, a 0,05 mm, com resina padrão; para outras marcas, consulte a tabela da fabricante:
 
 | Marca (resina padrão) | Exposição de partida | Base |
 |---|---|---|
 | Elegoo Standard | 2,5 s | 30–35 s |
-| Anycubic Standard | 2,5 s a 3,0 s | 30–35 s |
-| Siraya Tech Fast | 2,0 s a 2,5 s | 25–30 s |
-| Phrozen Aqua | 2,0 s a 2,5 s | 25–30 s |
-| Sunlu Standard | 2,5 s a 3,0 s | 30–35 s |
 
-> **Atenção:** estes valores são pontos de partida, não verdades — e vêm das tabelas das fabricantes e da experiência da comunidade, não de medição neste guia. A exposição certa para a sua resina, na sua impressora, na sua temperatura, é a que o teste da seção 7.7 confirmar. Use a tabela para começar perto do ponto certo — e calibre para chegar nele.
+> **Atenção:** estes valores são pontos de partida, não verdades — e não foram medidos neste guia. A exposição certa para a sua resina, na sua impressora, na sua temperatura, é a que o teste da seção 7.7 confirmar. Use a tabela para começar perto do ponto certo — e calibre para chegar nele.
 
 ## 7.10 O teste da resina nova: o protocolo
 
 Toda vez que você abrir uma garrafa nova — de outra marca, de outra cor ou de outro tipo — siga este protocolo antes de imprimir uma peça séria:
 
-1. **Leia o rótulo.** A fabricante informa a exposição recomendada para a impressora mais comum — e, às vezes, para a sua.
+1. **Leia o rótulo.** A fabricante informa a exposição recomendada para algumas impressoras — às vezes, para a sua.
 2. **Imprima o cubo de 20 mm** com a exposição recomendada (ou com a da tabela da seção 7.9, se o rótulo não disser).
 3. **Meça o cubo.** Se medir 20,00 mm, a exposição está certa. Se medir menos, suba 0,2 s; se medir mais, desça 0,2 s.
 4. **Imprima o cubo de novo** com a exposição ajustada e meça outra vez.
 5. **Anote o resultado** — marca, cor, tipo, temperatura e exposição final — e guarde junto com os cubos de referência (seção 7.7).
 
-O protocolo leva duas impressões e uma hora — e evita uma semana de peças falhadas com a resina nova. É o investimento mais barato da impressão em resina.
-
-## 7.6 Guardar a resina: validade e armazenamento
-
-- **Na garrafa:** em lugar fresco e escuro, bem fechada, na posição vertical. A validade típica é de 12 meses fechada e 6 meses depois de aberta — confira o rótulo.
-- **No tanque:** a resina pode ficar no tanque por dias, se a tampa UV estiver fechada e o ambiente escuro. Mexa antes de imprimir de novo — os pigmentos decantam.
-- **Nunca devolva resina contaminada para a garrafa.** Se a resina do tanque tem pedaços curados ou poeira, filtre antes de guardar — ou descarte. Um pedaço curado na garrafa contamina o resto.
-- **Resina vencida:** não jogue fora sem testar — uma resina pouco vencida ainda imprime, com mais exposição. Mas não use resina vencida numa peça importante: o risco de falha é maior que a economia.
+O protocolo leva pelo menos duas impressões do cubo (cerca de 43 minutos cada) — e evita peças falhadas com a resina nova.
 
 ---
 
@@ -1251,7 +1247,7 @@ O protocolo leva duas impressões e uma hora — e evita uma semana de peças fa
 
 ## 8.1 A resina não é filamento
 
-A resina líquida não curada é um sensibilizante: o contato repetido com a pele pode desenvolver alergia — e, uma vez desenvolvida, a alergia não some. Não é um risco teórico: é o motivo número um de abandono da impressão em resina. Tudo neste capítulo existe para que você imprima por anos, não por meses.
+A resina líquida não curada é um sensibilizante: o contato repetido com a pele pode desenvolver alergia — e, uma vez desenvolvida, a alergia não some. Não é um risco teórico. Tudo neste capítulo existe para que você imprima por anos, não por meses.
 
 **As regras que não se negociam:**
 
@@ -1297,6 +1293,13 @@ Um canto de impressão em resina precisa de cinco coisas:
 
 > **Dica:** deixe uma garrafa de álcool isopropílico e um rolo de papel absorvente **na** bancada, não guardados. Limpar um respingo na hora leva 10 segundos; limpar depois que curou leva 10 minutos — e às vezes não sai.
 
+## 8.6 Derramou resina: o que fazer
+
+- **Na bancada ou no chão:** absorva com papel, limpe com álcool e descarte o papel como resíduo químico. Não use água — a água espalha a resina sem dissolver.
+- **Na roupa:** tire a roupa, limpe a pele com água e sabão e lave a roupa separadamente. A resina curada na roupa não sai — considere a peça perdida.
+- **No tanque (fora do filme):** limpe com papel e álcool, com luvas. Se a resina escorreu para dentro da impressora (embaixo do tanque), desligue, limpe com cuidado e não ligue até secar.
+- **No olho ou na boca:** siga a seção 8.4 — água corrente e atendimento médico. Não espere para ver se melhora.
+
 ## 8.7 O que fazer com os resíduos
 
 Tudo que tocou resina líquida é resíduo químico — e não vai para o lixo comum nem para a pia:
@@ -1332,20 +1335,13 @@ A cura é o banho de luz UV depois da impressão — e é ela que transforma a p
 
 > **Dica:** cure em duas etapas — metade do tempo de um lado, vire a peça, metade do tempo do outro. A luz UV não atravessa a peça: o lado que ficou para baixo não curou. Girar é o que garante a cura uniforme.
 
-## 8.6 Derramou resina: o que fazer
-
-- **Na bancada ou no chão:** absorva com papel, limpe com álcool e descarte o papel como resíduo químico. Não use água — a água espalha a resina sem dissolver.
-- **Na roupa:** tire a roupa, limpe a pele com água e sabão e lave a roupa separadamente. A resina curada na roupa não sai — considere a peça perdida.
-- **No tanque (fora do filme):** limpe com papel e álcool, com luvas. Se a resina escorreu para dentro da impressora (embaixo do tanque), desligue, limpe com cuidado e não ligue até secar.
-- **No olho ou na boca:** siga a seção 8.4 — água corrente e atendimento médico. Não espere para ver se melhora.
-
 ---
 
 # Capítulo 9 — Fatiar, revisar e exportar: a prévia de camadas
 
 ## 9.1 O botão Slice e a tela de prévia
 
-Depois de orientar, suportar, escavar e conferir os parâmetros, chega a hora de fatiar: clique no botão azul **Slice**, no painel direito. O programa calcula as imagens de cada camada — o processo leva de segundos (para um cubo) a minutos (para uma cena cheia) — e abre a **tela de prévia**.
+Depois de orientar, escavar, suportar e conferir os parâmetros, chega a hora de fatiar: clique no botão azul **Slice**, no painel direito. O programa calcula as imagens de cada camada — o processo leva de segundos (para um cubo) a minutos (para uma cena cheia) — e abre a **tela de prévia**.
 
 A prévia tem duas vistas lado a lado: à esquerda, a vista 3D da peça com o plano de corte na camada atual; à direita, a imagem 2D daquela camada, como a impressora vai projetá-la. Em cima ficam os botões Save, Detect Islands e Delete All Islands; embaixo, os dados da impressão e o controle de camadas.
 
@@ -1388,8 +1384,8 @@ Na prévia, o botão **Save** abre o diálogo de salvamento. O programa sugere u
 
 ![](imagens/cap-09-03.png)
 
-- **`.ctb`**: o formato padrão do CHITUBOX, aceito pela maioria das impressoras MSLA — incluindo a Mars 5 Ultra. É o formato que este guia usa.
-- **`.goo`**: o formato alternativo, usado por algumas impressoras (principalmente as da Elegoo mais recentes e as da Uniformation). Se a sua impressora pede `.goo`, escolha-o no diálogo.
+- **`.ctb`**: o formato padrão do CHITUBOX, aceito por muitas impressoras MSLA — incluindo a Mars 5 Ultra. É o formato que este guia usa.
+- **`.goo`**: o formato alternativo, usado por algumas impressoras. Se a sua impressora pede `.goo`, escolha-o no diálogo.
 
 O nome sugerido é informativo: ele diz o modelo, se foi escavado ("hollowed out"), a altura de camada (0,05), a exposição (2,5) e a data e hora do fatiamento. Mantenha esse padrão — daqui a um mês, você vai agradecer por saber qual arquivo é qual sem precisar abrir.
 
@@ -1410,7 +1406,7 @@ Nenhum dos dois é perda de trabalho: o projeto continua intacto, com modelos, s
 
 ## 9.6 Checklist de exportação: antes de clicar em Save
 
-Passe esta lista antes de salvar o `.ctb` — ela leva 2 minutos e evita a maioria das impressões perdidas:
+Passe esta lista antes de salvar o `.ctb` — ela leva 2 minutos e ajuda a evitar impressões perdidas:
 
 - [ ] A impressora certa está selecionada na barra inferior?
 - [ ] A altura de camada é a que você quer (0,05 mm)?
@@ -1431,10 +1427,10 @@ A imagem 2D do lado direito da prévia é a camada como a impressora a "vê" —
 - **A primeira camada** deve mostrar a raft completa e os pés dos suportes. Se a raft estiver incompleta, a peça não tem base.
 - **As camadas do meio** devem mostrar a seção da peça: um anel para uma peça oca, um disco cheio para uma peça maciça, vários pontos separados para os suportes.
 - **As camadas do topo** devem mostrar a peça se fechando — a última camada é o topo da peça, e deve aparecer completa.
-- **Pontos soltos** no meio da imagem são ilhas ou suportes — se um ponto solto não tiver suporte embaixo, é uma ilha (Capítulo 9.4).
+- **Pontos soltos** no meio da imagem são ilhas ou suportes — se um ponto solto não tiver suporte embaixo, é uma ilha (seção 9.3).
 - **A escala da imagem** é a da plataforma: a imagem mostra a plataforma inteira, vista de cima. A peça aparece no mesmo lugar onde está na viewport.
 
-> **Dica:** passe o slider devagar pelas primeiras 50 camadas. É ali que as ilhas aparecem — e é ali que a maioria das falhas começa. Se as primeiras 50 camadas estiverem certas, o resto da impressão tem muito mais chance de dar certo.
+> **Dica:** passe o slider devagar pelas primeiras 50 camadas. É ali que as ilhas aparecem — e é ali que muitas falhas começam. Se as primeiras 50 camadas estiverem certas, o resto da impressão tem muito mais chance de dar certo.
 
 ## 9.8 Salvar o projeto: quando e por quê
 
@@ -1456,14 +1452,14 @@ O fatiamento é a operação mais pesada do CHITUBOX — ele gera uma imagem por
 4. **Divida a cena.** Se há muitos modelos na plataforma, fatie em dois projetos separados. O fatiamento de um modelo por vez é mais rápido que o de dez juntos.
 5. **Se travar de verdade**, feche o programa, reabra e tente de novo — o autosave recupera o projeto (seção 2.8).
 
-> **Atenção:** se o fatiamento travar sempre no mesmo ponto, o problema pode ser o modelo — uma malha corrompida trava o fatiador. Repare o modelo (Capítulo 3.9) e tente de novo.
+> **Atenção:** se o fatiamento travar sempre no mesmo ponto, o problema pode ser o modelo — uma malha corrompida trava o fatiador. Repare o modelo (Capítulo 3, seção 3.9) e tente de novo.
 
 ## 9.10 Os arquivos de saída: .ctb e .goo
 
 O CHITUBOX 2.3.1 exporta em dois formatos — e o diálogo de salvar oferece os dois:
 
-- **`.ctb`:** o formato do CHITUBOX, usado pela maioria das impressoras MSLA — incluindo a Mars 5 Ultra. É o padrão: se a sua impressora aceita `.ctb`, use-o.
-- **`.goo`:** o formato alternativo, usado por algumas impressoras (principalmente da Elegoo em firmwares mais antigos e de outras marcas). Se a sua impressora não lê o `.ctb`, tente o `.goo`.
+- **`.ctb`:** o formato do CHITUBOX, usado por muitas impressoras MSLA — incluindo a Mars 5 Ultra. É o padrão: se a sua impressora aceita `.ctb`, use-o.
+- **`.goo`:** o formato alternativo, usado por algumas impressoras. Se a sua impressora não lê o `.ctb`, tente o `.goo`.
 
 **O que o arquivo contém:**
 
@@ -1496,9 +1492,9 @@ A prévia tem dois painéis — o 3D à esquerda e o 2D à direita (seção 9.7)
 
 O trabalho do CHITUBOX termina no arquivo `.ctb`. Daqui para frente, é a impressora:
 
-1. **Copie o `.ctb` para o pendrive** (formatado em FAT32, que é o que a maioria das impressoras lê).
+1. **Copie o `.ctb` para o pendrive** (formatado em FAT32, que é o que muitas impressoras leem).
 2. **Prepare o tanque:** resina homogeneizada (mexa com a espátula de plástico, sem raspar o filme), nível entre o mínimo e o máximo, sem bolhas grandes na superfície.
-3. **Prepare a plataforma:** limpa, nivelada e sem resina curada grudada. Uma plataforma mal nivelada é a causa mais comum de descolamento.
+3. **Prepare a plataforma:** limpa, nivelada e sem resina curada grudada. Uma plataforma mal nivelada é uma causa comum de descolamento.
 4. **Coloque o pendrive, escolha o arquivo e imprima.** A primeira camada demora — é normal: a base tem 32 s de exposição por camada.
 
 > **Atenção:** nunca use espátula de metal no tanque — ela risca o filme FEP, e um filme riscado vaza luz e estraga as impressões. Use sempre a espátula de plástico que acompanha a impressora.
@@ -1545,7 +1541,7 @@ Depois de curada, a peça pode ser lixada (lixa d'água 400 a 1000, sempre com m
 | Cura UV | 2 a 5 min |
 | Remoção de suportes e lixa | 5 a 15 min |
 
-O tempo de impressão é o menor da conta: o pós-processamento leva quase tanto quanto a impressão. Leve isso em conta ao planejar — uma "impressão de 40 minutos" é, na prática, uma peça pronta em 1h30.
+O pós-processamento pode levar tanto tempo quanto a impressão. Leve isso em conta ao planejar — uma "impressão de 40 minutos" é, na prática, uma peça pronta em 1h30.
 
 ## 10.6 Manutenção do tanque e do FEP
 
@@ -1561,7 +1557,6 @@ O tanque e o filme FEP são consumíveis — e o estado deles decide a qualidade
 
 - **Quando trocar:** quando estiver opaco, riscado, com marcas de sucção permanentes ou com a tensão frouxa (o filme deve estar esticado como um tambor — se afundar no meio, está frouxo).
 - **Como trocar:** siga o manual da impressora — o FEP é preso por um anel com parafusos. Aperte em cruz, aos poucos, para a tensão ficar uniforme. Um FEP mal tensionado descola de um lado e gruda do outro.
-- **Quanto dura:** de 20 a 50 impressões, dependendo da resina e do cuidado. Resinas com pigmento pesado desgastam o filme mais rápido.
 
 > **Dica:** tenha um FEP reserva em casa. O filme rasga quando você menos espera — geralmente no meio de uma impressão importante, num domingo à noite. O reserva custa pouco e salva a semana.
 
@@ -1585,7 +1580,7 @@ A resina curada aceita tinta — mas precisa de preparo:
 1. **Lave bem.** Qualquer resina residual na superfície impede a tinta de aderir.
 2. **Lixe as marcas dos suportes** (lixa d'água 400 e depois 1000) e limpe o pó.
 3. **Aplique primer.** Uma demão de primer acrílico (em spray) uniformiza a superfície e mostra os defeitos que faltam lixar. Lixe o primer com lixa 1000 se ficar áspero.
-4. **Pinte com tinta acrílica** (a de modelismo é a melhor — Vallejo, Citadel, Acrilex). A tinta acrílica adere bem à resina e seca rápido.
+4. **Pinte com tinta acrílica** (como as de modelismo — Vallejo, Citadel, Acrilex). A tinta acrílica adere bem à resina e seca rápido.
 5. **Sele com verniz.** Um verniz fosco protege a pintura e tira o brilho do plástico; um verniz brilhante realça as cores.
 
 > **Dica:** pinte sempre depois de lixar e antes de manusear muito — a gordura dos dedos impede a tinta de aderir. E deixe a peça secar completamente entre as demãos: a pressa borra a pintura.
@@ -1648,7 +1643,7 @@ A lavagem tira a resina líquida da superfície da peça — e há três maneira
 
 ---
 
-# Capítulo 11 — 20 problemas comuns, com causa e solução
+# Capítulo 11 — Problemas comuns, com causa e solução
 
 ## 11.1 A peça descolou da plataforma no meio da impressão
 
@@ -1806,9 +1801,9 @@ A lavagem tira a resina líquida da superfície da peça — e há três maneira
 
 **Você vê:** o programa estima 1 hora e a impressão leva 1h30, ou vice-versa.
 
-**Causa provável:** a estimativa do programa não conta os movimentos da plataforma (subida, descida e pausas) com precisão — só as exposições.
+**Causa provável:** a estimativa do programa pode não contar com precisão os movimentos da plataforma (subida, descida e pausas).
 
-**Faça:** some 20% a 30% ao tempo estimado para planejar. A diferença é maior em impressões com muitas camadas (a pausa de cada camada acumula) e menor em impressões com poucas camadas.
+**Faça:** compare o tempo real com o estimado nas primeiras impressões e use essa diferença para planejar. A diferença é maior em impressões com muitas camadas (a pausa de cada camada acumula) e menor em impressões com poucas camadas.
 
 ---
 
@@ -1890,15 +1885,17 @@ Quando uma impressão falhar, não chute — responda estas cinco perguntas, em 
 
 **Solução:** suba o preset (Light → Middle → Heavy) ou engrosse o suporte à mão (tecla E, no modo de edição). Se o suporte quebrou na base, o problema é o boss ou a raft — confira se a raft está completa na prévia. Se o suporte quebrou no meio, o problema é o diâmetro do meio — suba o preset ou coloque um segundo suporte ao lado.
 
+# Capítulo 12 — Economia de resina
+
 ## 12.1 Onde a resina vai parar
 
-Numa impressão típica, a resina vai para quatro lugares: a peça, os suportes, a raft e o desperdício (a resina que fica na peça e no tanque depois da impressão). Os suportes e a raft costumam representar 20% a 40% do total — é ali que a economia mora.
+Numa impressão típica, a resina vai para quatro lugares: a peça, os suportes, a raft e o desperdício (a resina que fica na peça e no tanque depois da impressão). Os suportes e a raft são uma parte relevante do total — é ali que há espaço para economizar.
 
 > **Exemplo — o cubo com suportes:** o cubo maciço tem 8,00 ml; com suportes, 10,13 ml — 2,13 ml (21%) são suportes. Escavado, o cubo tem 4,69 ml de peça e 2,13 ml de suportes — os suportes passam a ser 31% do total. Escavar sem otimizar os suportes é encher um balde furado.
 
 ## 12.2 As cinco economias que funcionam
 
-1. **Escave peças grandes** (Capítulo 5). É a maior economia isolada — 40% a 60% numa peça grande. Com furos de drenagem, sempre.
+1. **Escave peças grandes** (Capítulo 5). No cubo do Capítulo 5, o volume cai de 8,00 ml para 4,69 ml. Com furos de drenagem, sempre.
 2. **Use suportes leves onde bastam.** O preset Light usa menos resina que o Middle, e o Middle menos que o Heavy. Não use Heavy por precaução — use quando a peça pedir.
 3. **Oriente para minimizar suportes.** Uma peça bem orientada precisa de menos suportes — e menos suportes é menos resina e menos marcas. Gire a peça até as ilhas serem poucas e pequenas.
 4. **Aproveite a plataforma.** Imprimir quatro peças de uma vez gasta menos resina por peça que imprimir uma de cada vez — a raft e os tempos de base se diluem. Mas não lote peças diferentes sem pensar: se uma falhar, todas falham.
@@ -1915,7 +1912,7 @@ Numa impressão típica, a resina vai para quatro lugares: a peça, os suportes,
 
 ## 12.4 O custo real de uma impressão falhada
 
-Uma impressão que falha não custa só a resina da peça — custa a resina dos suportes e da raft, o álcool da lavagem, o tempo da impressão e o tempo do pós-processamento que não aconteceu. A conta, para uma peça de 50 ml:
+Uma impressão que falha não custa só a resina da peça — custa a resina dos suportes e da raft, o álcool da lavagem, o tempo da impressão e o tempo do pós-processamento que não aconteceu. A conta, com valores de exemplo, para uma peça de 50 ml:
 
 | Item | Custo |
 |---|---|
@@ -1925,7 +1922,7 @@ Uma impressão que falha não custa só a resina da peça — custa a resina dos
 | Tempo de impressão (3 h) | 3 h perdidas |
 | Tempo de preparo e limpeza | ~30 min |
 
-Uma falha custa cerca de US$ 2,15 em material — e 3h30 de tempo. Dez falhas num mês são US$ 21,50 e 35 horas. É por isso que 2 minutos na prévia (Capítulo 9) e 10 minutos de calibração (Capítulo 7) são os investimentos mais rentáveis da impressão em resina: cada falha evitada paga dezenas de revisões.
+Uma falha custa cerca de US$ 2,15 em material — e 3h30 de tempo. Dez falhas num mês são US$ 21,50 e 35 horas. É por isso que 2 minutos na prévia (Capítulo 9) e 10 minutos de calibração (Capítulo 7) são investimentos que compensam: cada falha evitada paga dezenas de revisões.
 
 ## 12.5 Filtrar e reaproveitar a resina do tanque
 
@@ -1954,9 +1951,9 @@ Algumas economias custam mais do que economizam:
 
 ## 12.7 A conta do litro: quanto custa imprimir
 
-Para planejar, use esta conta: uma garrafa de 1 litro de resina padrão custa cerca de US$ 30 — ou seja, US$ 0,03 por mililitro. Uma miniatura de 10 ml custa US$ 0,30 de resina; uma peça de 50 ml, US$ 1,50; uma peça de 200 ml, US$ 6,00.
+Para planejar, use esta conta: tome como exemplo uma garrafa de 1 litro de resina a US$ 30 — ou seja, US$ 0,03 por mililitro. Uma miniatura de 10 ml custa US$ 0,30 de resina; uma peça de 50 ml, US$ 1,50; uma peça de 200 ml, US$ 6,00.
 
-Some a resina dos suportes (10% a 30% do volume da peça) e a raft (cerca de 5 ml por impressão) — e você tem o custo real de material. O resto do custo é tempo e energia: a impressora consome pouco (menos que uma lâmpada), e o tempo é o seu.
+Some a resina dos suportes e da raft — e você tem o custo real de material. O resto do custo é tempo e energia: além da energia, o tempo é o seu.
 
 > **Dica:** anote o custo de material de cada peça que você imprime. Depois de um mês, você sabe quanto custa o seu hobby — e, se vender peças, quanto cobrar.
 
@@ -1992,7 +1989,7 @@ O tanque precisa ter resina suficiente para a impressão inteira — e a conta �
 
 ## 13.1 Como usar este capítulo
 
-Cada projeto é um exercício completo: importar, orientar, suportar, escavar (quando fizer sentido), fatiar e imprimir. Faça na ordem — cada um ensina uma habilidade que o seguinte usa. Os modelos citados são os de exemplo que acompanham o programa e modelos comuns de calibração, disponíveis em repositórios de modelos 3D gratuitos.
+Cada projeto é um exercício completo: importar, orientar, escavar (quando fizer sentido), suportar, fatiar e imprimir. Faça na ordem — cada um ensina uma habilidade que o seguinte usa. Os modelos citados são os de exemplo que acompanham o programa e modelos comuns de calibração, disponíveis em repositórios de modelos 3D gratuitos.
 
 ## 13.2 Projeto 1 — O cubo de calibração (20 mm)
 
@@ -2015,7 +2012,7 @@ O mesmo cubo, girado 35° no eixo X. Coloque suportes com o Auto Support (Middle
 **Passo a passo:**
 
 1. Importe o cubo e selecione-o.
-2. `Ctrl+R`, digite 35 no campo X e confirme — o cubo fica em pé sobre um canto, como um diamante.
+2. `Ctrl+R`, digite 35 no campo X e confirme — o cubo fica apoiado sobre uma aresta.
 3. Confira: 557 camadas, 0h57m06s.
 4. Abra a aba de suportes, escolha o preset Middle e clique em Auto Support (+All).
 5. Confira: 10,13 ml, 1h0m09s. Gire a câmera e veja os suportes sob o cubo e a raft Skate.
@@ -2075,7 +2072,7 @@ Uma peça com um furo horizontal (um suporte de cabo, por exemplo). O desafio é
 3. Se o furo estiver menor que o modelo, desça a exposição em 0,2 s e imprima de novo.
 4. Repita até o furo medir o diâmetro certo — essa é a sua exposição calibrada para esta resina.
 
-**O que aprender:** o furo é o melhor medidor de exposição que existe — melhor que qualquer peça de calibração comprada. Um furo que mede certo significa que a exposição está certa.
+**O que aprender:** o furo é um ótimo medidor de exposição. Um furo que mede certo significa que a exposição está certa.
 
 ## 13.8 Projeto 7 — Quatro peças de uma vez
 
@@ -2115,7 +2112,7 @@ Uma plaquinha com texto em relevo de 1 mm de altura. O desafio é a legibilidade
 3. Se o texto estiver borrado, desça a exposição em 0,2 s; se estiver falhado, suba em 0,2 s.
 4. Repita até o texto ficar legível a olho nu.
 
-**O que aprender:** o texto é o detalhe mais sensível à exposição — ele é o primeiro a sumir e o primeiro a borrar. Uma plaquinha com texto é um teste de calibração melhor que muitos modelos de teste vendidos por aí.
+**O que aprender:** o texto é o detalhe mais sensível à exposição — ele é o primeiro a sumir e o primeiro a borrar. Uma plaquinha com texto é um bom teste de calibração.
 
 ## 13.11 Projeto 10 — A peça funcional (engrenagem)
 
@@ -2424,7 +2421,7 @@ Os valores abaixo são os do perfil da Elegoo Mars 5 Ultra com resina "normal" n
 
 **Cavity Detector:** o detector de cavidades — avisa quando um modelo oco tem uma cavidade fechada.
 
-**CTB:** o formato de arquivo fatiado do CHITUBOX, aceito pela maioria das impressoras MSLA. Guarda as imagens de cada camada e os tempos de exposição.
+**CTB:** o formato de arquivo fatiado do CHITUBOX, aceito por muitas impressoras MSLA. Guarda as imagens de cada camada e os tempos de exposição.
 
 **CTP:** o formato de projeto do CHITUBOX. Guarda modelos, orientação, suportes, escavação e parâmetros — mas não serve para imprimir.
 
@@ -2460,7 +2457,7 @@ Os valores abaixo são os do perfil da Elegoo Mars 5 Ultra com resina "normal" n
 
 **Plataforma (Build plate):** veja "Build plate".
 
-**Pré-via (Preview):** a tela de revisão do fatiamento, com a vista 3D, a imagem 2D da camada e a detecção de ilhas.
+**Prévia (Preview):** a tela de revisão do fatiamento, com a vista 3D, a imagem 2D da camada e a detecção de ilhas.
 
 **PWM:** a potência da luz UV, de 0 a 255. 255 é o máximo.
 
@@ -2496,7 +2493,7 @@ A reação química que transforma a resina líquida em sólida, ativada pela lu
 
 ### Encolhimento (shrinkage)
 
-A resina encolhe ao curar — tipicamente entre 1% e 3%, dependendo da resina. É por isso que peças funcionais saem menores que o modelo: o encolhimento é real e se compensa no Shrinkage Compensation (Capítulo 6).
+A resina encolhe ao curar — em proporção que depende da resina. É por isso que peças funcionais saem menores que o modelo: o encolhimento é real e se compensa no Shrinkage Compensation (Capítulo 6).
 
 ### Tolerância
 
@@ -2508,11 +2505,11 @@ A deformação da peça durante a impressão ou a cura, geralmente por encolhime
 
 ### Elegoo Mars 5 Ultra
 
-A impressora de referência deste guia: MSLA de 9K (8520×4320 px), área de 153,360×77,760×165,000 mm. É uma impressora de entrada com resolução alta — e os parâmetros deste guia são os dela.
+A impressora de referência deste guia: MSLA de 9K (8520×4320 px), área de 153,360×77,760×165,000 mm. Os parâmetros deste guia são os dela.
 
 ### LCD (tela)
 
-A tela de cristal líquido que projeta a imagem da camada na resina. A tela é um consumível: dura de 500 a 2000 horas de impressão, dependendo do uso. Uma tela com pixels mortos deixa buracos nas camadas.
+A tela de cristal líquido que projeta a imagem da camada na resina. A tela é um consumível. Uma tela com pixels mortos deixa buracos nas camadas.
 
 ### .ctb
 
@@ -2544,7 +2541,7 @@ A base larga que os suportes formam na plataforma — a fundação da impressão
 
 ### Skate
 
-A forma de raft do preset Middle: uma base em forma de "patim", mais larga que o conjunto de suportes. A Skate adere melhor à plataforma que a raft comum — e é a escolha certa para peças pesadas.
+A forma de raft do preset Middle: uma base em forma de "patim", mais larga que o conjunto de suportes.
 
 ### Touch Tip
 
@@ -2576,7 +2573,7 @@ As camadas entre a base e o corpo da peça, em que a exposição cai gradualment
 
 ### Shrinkage Compensation
 
-A compensação do encolhimento da resina ao curar. Ligada, a peça é impressa um pouco maior (101% por padrão) para encolher até o tamanho certo. É o ajuste para peças funcionais que precisam medir certo.
+A compensação do encolhimento da resina ao curar. Ligada, a peça é impressa um pouco maior (por exemplo, 101%) para encolher até o tamanho certo. É o ajuste para peças funcionais que precisam medir certo.
 
 ### Mask
 
@@ -2668,11 +2665,11 @@ A máscara da imagem da camada — a parte da imagem que a luz não acende. A m�
 
 | Formato | O que é | Quando usar |
 |---|---|---|
-| `.stl` | Modelo 3D (malha) | Importar modelos — o formato mais comum |
+| `.stl` | Modelo 3D (malha) | Importar modelos — um formato comum |
 | `.obj` | Modelo 3D (malha com material) | Importar modelos com cor ou textura |
 | `.3mf` | Modelo 3D (com metadados) | Importar modelos de outros fatiadores |
 | `.ctp` | Projeto do CHITUBOX | Salvar e continuar o trabalho depois |
-| `.ctb` | Arquivo fatiado | Imprimir na Mars 5 Ultra e na maioria das MSLA |
+| `.ctb` | Arquivo fatiado | Imprimir na Mars 5 Ultra e em outras MSLA |
 | `.goo` | Arquivo fatiado alternativo | Impressoras que pedem `.goo` |
 
 ## C.6 Os painéis flutuantes

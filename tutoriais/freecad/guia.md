@@ -23,16 +23,16 @@ Encontrou alguém vendendo? Denuncie abrindo uma issue no repositório: github.c
 
 **Versão coberta: FreeCAD 26.3.0** — publicada em 3 de dezembro de 2026. Tudo o que está aqui foi visto, clicado e fotografado no FreeCAD 26.3.0 rodando em Linux, a partir do AppImage oficial. A versão é o ponto de partida deste guia, então vale repetir: **as telas, os menus e os valores deste guia são os da 26.3.0**. Se você está numa versão mais nova, os conceitos continuam valendo — esboço, restrições, Pad, Pocket, padrões, fillet, exportação — mas os nomes de menu, a posição dos botões e alguns valores padrão podem diferir.
 
-O FreeCAD mudou de esquema de versão: a série 1.1 (a última é a 1.1.4) deu lugar ao CalVer — **26** é o ano de 2026 e **.3** é a terceira versão do ano. A próxima, 27.1, está prevista para o fim de janeiro de 2027. Na prática, isso significa que a versão 26.3.0 é a versão atual no momento em que este guia foi escrito, e que o ritmo de lançamentos do FreeCAD agora é de algumas versões por ano, não de uma a cada dois ou três anos. Os projetos deste guia foram construídos e verificados na 26.3.0, peça por peça, com os volumes e as medidas conferidos no próprio programa.
+O FreeCAD mudou de esquema de versão: a série 1.1 (a última é a 1.1.4) deu lugar ao CalVer — **26** é o ano de 2026 e **.3** é a terceira versão do ano. Na prática, isso significa que a versão 26.3.0 é a versão atual no momento em que este guia foi escrito, e que o ritmo de lançamentos do FreeCAD agora é de algumas versões por ano. Os projetos deste guia foram construídos e verificados na 26.3.0, peça por peça, com os volumes e as medidas conferidos no próprio programa.
 
 **Projetos de referência: quatro peças reais e imprimíveis, construídas ao longo dos capítulos.** Não há peça de exemplo decorativa neste guia: cada capítulo constrói uma parte de um projeto que você pode imprimir no fim. O fio condutor é o seguinte:
 
-- **O cubo de calibração de 20 mm** (Capítulos 3, 4 e 5) — a primeira peça de qualquer pessoa que modela para impressão 3D. Um retângulo de 20 × 20 mm, totalmente restrito, extrudado por 20 mm. Volume de 8.000 mm³. Serve para calibrar a impressora e para aprender o ciclo completo: esboço, restrição, Pad, salvar, exportar.
-- **O gancho / suporte em L** (Capítulos 5, 6 e 7) — a peça funcional do guia. Base de 60 × 40 × 5 mm, parede de 40 × 30 × 5 mm, dois furos de Ø 5 mm a 40 mm de distância um do outro, arredondamento de 2 mm no topo da parede e chanfro de 1 mm no perímetro da base. Volume final de 17.656,3 mm³. É aqui que aparecem os padrões, o fillet, o chanfro — e as duas armadilhas mais caras do FreeCAD 26, que este guia documenta com o que aconteceu de verdade.
+- **O cubo de calibração de 20 mm** (Capítulos 3, 4 e 5) — uma boa primeira peça para quem modela para impressão 3D. Um retângulo de 20 × 20 mm, totalmente restrito, extrudado por 20 mm. Volume de 8.000 mm³. Serve para calibrar a impressora e para aprender o ciclo completo: esboço, restrição, Pad, salvar, exportar.
+- **O gancho / suporte em L** (Capítulos 5, 6 e 7) — a peça funcional do guia. Base de 60 × 40 × 5 mm, parede de 40 × 30 × 5 mm, dois furos de Ø 5 mm a 40 mm de distância um do outro, arredondamento de 2 mm no topo da parede e chanfro de 1 mm no perímetro da base. Volume final de 17.656,3 mm³. É aqui que aparecem os padrões, o fillet, o chanfro — e duas armadilhas do FreeCAD 26, que este guia documenta com o que aconteceu de verdade.
 - **A caixa com tampa** (Capítulo 10) — dois corpos no mesmo arquivo, com folga de 0,2 mm por lado entre o ressalto da tampa e a cavidade da caixa. Caixa de 80 × 60 × 40 mm com parede de 2 mm; tampa de 80 × 60 × 3 mm com ressalto de 75,6 × 55,6 × 2 mm. Volumes de 30.133,3 mm³ e 22.806,7 mm³. É o projeto que ensina a pensar em montagem e tolerância, não só em forma.
 - **O copo** (Capítulo 8) — um perfil girado 360° em torno de um eixo: 30 mm de diâmetro, 25 mm de altura, parede de 2 mm e fundo de 2 mm. Volume de 5.460,1 mm³. É a demonstração da Revolução, a ferramenta que transforma um desenho 2D em peça redonda sem um único Pad.
 
-Todos os valores — medidas, volumes, contagens de facetas dos arquivos exportados — foram conferidos no programa e estão registrados nos capítulos. Nenhum número deste guia foi inventado: quando um valor aparece, ele foi lido na tela do FreeCAD 26.3.0 ou no arquivo que o programa gerou.
+Os valores dos modelos — medidas, volumes, contagens de facetas dos arquivos exportados — foram conferidos no programa e estão registrados nos capítulos. Nenhum desses números foi inventado: eles foram lidos na tela do FreeCAD 26.3.0 ou no arquivo que o programa gerou.
 
 **Como usar o guia:** cada capítulo pode ser lido sozinho, mas a ordem foi pensada para quem nunca modelou. Os Capítulos 1 e 2 situam você no programa e na interface em português. Os Capítulos 3 a 5 constroem o cubo e o gancho e ensinam o ciclo de trabalho do PartDesign. Os Capítulos 6 a 9 tratam das ferramentas que transformam um bloco em peça acabada: padrões, fillet, chanfro, revolução e booleanas. O Capítulo 10 junta tudo numa peça de dois corpos. O Capítulo 11 exporta para o fatiador. O Capítulo 12 é a ponte entre o modelo e a impressão: orientação, espessura de parede, tolerância. O Capítulo 13 reúne os quatro projetos com variações para você praticar. O Apêndice A explica os parâmetros um a um, para consulta rápida.
 
@@ -56,7 +56,7 @@ O FreeCAD também não é um programa de desenho técnico 2D, embora tenha uma b
 
 ## 1.2 O que você precisa
 
-O FreeCAD roda em Linux, Windows e macOS. Os requisitos são modestos para o uso deste guia: qualquer computador dos últimos dez anos roda os quatro projetos de referência sem engasgar. O programa é pesado no disco — o AppImage de Linux da versão 26.3.0 tem 767.343.096 bytes, cerca de 732 MB — mas leve na memória para peças deste tamanho. Uma placa de vídeo dedicada não é necessária; a renderização por software dá conta, embora uma GPU acelere a navegação em modelos grandes.
+O FreeCAD roda em Linux, Windows e macOS. Os requisitos são modestos para o uso deste guia: os quatro projetos de referência são peças pequenas e não pedem um computador potente. O programa é pesado no disco — o AppImage de Linux da versão 26.3.0 tem 767.343.096 bytes, cerca de 732 MB — mas leve na memória para peças deste tamanho. Uma placa de vídeo dedicada não é necessária; a renderização por software dá conta, embora uma GPU acelere a navegação em modelos grandes.
 
 Você não precisa de conta em nada. O FreeCAD não pede login, não pede e-mail e não sincroniza nada com a nuvem. O que você precisa é:
 
@@ -160,7 +160,7 @@ Uma confusão comum é esperar que o FreeCAD faça o trabalho do fatiador — ge
 
 Este guia não foi escrito a partir da documentação — foi escrito a partir do programa. Cada tela foi aberta, cada botão foi clicado, cada modelo foi construído e cada número foi conferido no FreeCAD 26.3.0 rodando em Linux. As capturas são do programa rodando de verdade, em português, com os projetos de referência abertos. Os volumes, as caixas envolventes e as contagens de facetas foram lidos no programa ou nos arquivos que ele gerou — e estão registrados nos capítulos, para você conferir os seus números com os do guia.
 
-Isso tem uma consequência prática: quando este guia diz que um valor é X, é porque o programa disse X — não porque a documentação diz X, nem porque "deveria ser" X. E quando o programa se comportou de um jeito inesperado — o padrão linear que ignorou o Comprimento, o fillet que reapontou o BaseFeature, o campo de idioma das Preferências que mostra "English" com a interface em português — o guia registrou o comportamento como ele é, não como deveria ser. As armadilhas documentadas aqui aconteceram de verdade, na construção dos projetos deste guia, e as correções foram testadas antes de serem escritas.
+Isso tem uma consequência prática: quando este guia diz que um valor de um modelo é X, é porque o programa disse X — não porque a documentação diz X, nem porque "deveria ser" X. E quando o programa se comportou de um jeito inesperado — o padrão linear que ignorou o Comprimento, o fillet que reapontou o BaseFeature, o campo de idioma das Preferências que mostra "English" com a interface em português — o guia registrou o comportamento como ele é, não como deveria ser. As armadilhas documentadas aqui aconteceram de verdade, na construção dos projetos deste guia, e as correções foram testadas antes de serem escritas.
 
 Se você encontrar um comportamento diferente na sua instalação — uma versão mais nova, outro sistema operacional, outro idioma — confira o número no programa antes de concluir que o guia está errado. E se o guia estiver errado, abra uma issue no repositório (github.com/ils15/tutoriais-impressao-3d/issues): a correção entra na próxima versão.
 
@@ -194,7 +194,7 @@ A barra de status merece atenção desde já: ela mostra, o tempo todo, o tamanh
 
 O FreeCAD é organizado em **bancadas de trabalho** (workbenches): conjuntos de ferramentas para um tipo de tarefa. A bancada ativa define quais menus e barras de ferramentas aparecem. O seletor de bancada fica na barra de ferramentas, logo abaixo do menu — é um campo com o nome da bancada atual e uma seta para abrir a lista.
 
-As bancadas instaladas por padrão na versão 26.3.0 são: **Assembly, BIM, CAM, Draft, FEM, Material, Mesh, Part Design, Part, Points, Reverse Engineering, Sketcher, Spreadsheet, Surface e TechDraw**. Deste guia, você vai usar cinco:
+As bancadas instaladas por padrão na versão 26.3.0 são: **Assembly, BIM, CAM, Draft, FEM, Material, Mesh, Part Design, Part, Points, Reverse Engineering, Sketcher, Spreadsheet, Surface e TechDraw**. Deste guia, você vai usar quatro (a Draft, no fim da lista, fica só como referência):
 
 - **Part Design** — a bancada principal. É nela que os quatro projetos são construídos: Corpo, esboço, Pad, Pocket, Fillet, Chamfer, padrões, Revolução.
 - **Sketcher** — a bancada do esboço. Ela abre automaticamente quando você edita um esboço, e fecha quando você sai dele. Você raramente precisa ativá-la à mão.
@@ -204,7 +204,7 @@ As bancadas instaladas por padrão na versão 26.3.0 são: **Assembly, BIM, CAM,
 
 ![A lista de bancadas de trabalho, aberta pelo seletor no topo da tela](imagens/cap-02-01.png)
 
-Para trocar de bancada, clique no seletor e escolha o nome, ou use o menu **Vista → Bancada**. A troca é instantânea e não fecha o documento. Um hábito que vale a pena: antes de procurar um botão que "sumiu", confira a bancada ativa. Nove em cada dez vezes, o botão está em outra bancada.
+Para trocar de bancada, clique no seletor e escolha o nome, ou use o menu **Vista → Bancada**. A troca é instantânea e não fecha o documento. Um hábito que vale a pena: antes de procurar um botão que "sumiu", confira a bancada ativa. É provável que o botão esteja em outra bancada.
 
 > **Na prática:** o fluxo deste guia é quase sempre o mesmo — bancada Part Design para modelar, bancada Part para as booleanas do Capítulo 9, bancada Mesh para a exportação do Capítulo 11. Se você gravar só isso, não vai se perder.
 
@@ -220,7 +220,7 @@ Os menus do FreeCAD 26.3.0 em português são estes (com os atalhos mais usados)
 
 **Ferramentas** — é aqui que ficam o Gerenciador de Extensões (para instalar bancadas e macros de terceiros), as ferramentas de medição e as preferências do programa.
 
-**Macro** — gravar e executar macros em Python. Este guia não usa macros, mas o Capítulo 4 menciona o console Python, que é o caminho mais curto para automatizar tarefas repetitivas.
+**Macro** — gravar e executar macros em Python. Este guia não usa macros, mas o Capítulo 2.9 mostra o console Python, que é o caminho mais curto para automatizar tarefas repetitivas.
 
 **Desenho** — o menu da bancada Draft (desenho 2D). **Part Design** — o menu da bancada Part Design, com as operações de modelagem. **Janelas** — alternar entre documentos abertos. **Ajuda** — documentação e informações sobre o programa.
 
@@ -246,7 +246,7 @@ Três painéis que ficam escondidos por padrão e que você vai usar o guia inte
 
 **Tasks** — o painel de tarefas. Quando você cria um Pad, um Pocket ou um Fillet, o painel de tarefas mostra o diálogo da operação — os campos, as opções, os botões OK e Cancelar. Ele aparece à direita quando uma operação está sendo editada e some quando você confirma. O painel também mostra, quando nenhum esboço está aberto, as ferramentas de ajuda do Corpo: **Helper Tools / Novo esboço** e **Boolean Tools / Operação Booleana**.
 
-> **Dica:** deixe o Report View sempre visível enquanto aprende. Ele ocupa pouco espaço e é a diferença entre "não sei o que aconteceu" e "o solucionador disse que as duas retas são iguais". Os erros do FreeCAD são técnicos, mas são precisos — e o Capítulo 11.6 ensina a ler os mais comuns.
+> **Dica:** deixe o Report View sempre visível enquanto aprende. Ele ocupa pouco espaço e é a diferença entre "não sei o que aconteceu" e "o solucionador disse que as duas retas são iguais". Os erros do FreeCAD são técnicos, mas são precisos — e o Capítulo 2.15 ensina a ler os mais comuns.
 
 ## 2.6 Preferências: o que vale mudar (e o que deixar quieto)
 
@@ -292,7 +292,7 @@ O FreeCAD salva o documento no formato **`.FCStd`** — um arquivo compactado qu
 - **Abrir**: **Arquivo → Abrir** ou o cartão **Abrir arquivo** da página inicial. O FreeCAD também abre arquivos STEP (`.stp`), STL e OBJ — mas abrir um STL não traz o histórico paramétrico: ele vira uma malha, não um modelo editável. O Capítulo 11.5 explica a diferença.
 - **Backup automático**: quando o FreeCAD salva um documento, ele guarda uma cópia de segurança com extensão `.FCBak` na mesma pasta. Se o programa fechar de repente, na próxima abertura aparece o diálogo de **Recuperação de Documento**, listando os documentos que estavam abertos ("Ainda não recuperado"). Você pode recuperar ou descartar — o botão é **Limpeza** (descarta os backups) ou **Cancelar**. Não se assuste com esse diálogo: ele só aparece quando há backup pendente, e descartá-lo não apaga o arquivo `.FCStd` salvo.
 
-> **Na prática:** salve com frequência, e salve com nomes que digam o que é o arquivo: `cubo-20mm.FCStd`, `gancho.FCStd`, `caixa.FCStd`. O FreeCAD não salva sozinho, e perder meia hora de modelagem por falta de um Ctrl+S é um erro que todo mundo comete uma vez — e só uma vez.
+> **Na prática:** salve com frequência, e salve com nomes que digam o que é o arquivo: `cubo-20mm.FCStd`, `gancho.FCStd`, `caixa.FCStd`. O FreeCAD não salva sozinho, e a falta de um Ctrl+S pode custar meia hora de modelagem.
 
 ## 2.9 O console Python na prática: medir sem régua
 
@@ -393,7 +393,7 @@ Três cuidados ao trabalhar com vários documentos:
 
 ## 2.15 O Report View como ferramenta de diagnóstico
 
-O Report View (Vista → Painéis → Report View) é o registro de tudo que o programa faz — e a ferramenta de diagnóstico mais subestimada do FreeCAD. Cada linha tem um horário, um nível (informação, aviso, erro) e uma mensagem. As mensagens que você vai ver com mais frequência:
+O Report View (Vista → Painéis → Report View) é o registro de tudo que o programa faz — e uma ferramenta de diagnóstico do FreeCAD que vale conhecer. Cada linha tem um horário, um nível (informação, aviso, erro) e uma mensagem. As mensagens que você vai ver com mais frequência:
 
 - **"Migrating Start Workbench to Start command... done."** — uma linha de inicialização, sem importância. Aparece toda vez que o programa abre.
 - **"Sketch is fully constrained"** — a confirmação de que um esboço ficou totalmente restrito. É a mensagem que você quer ver depois de cada esboço.
@@ -418,7 +418,7 @@ Todo modelo do PartDesign segue o mesmo ciclo, e este capítulo ensina o ciclo i
 4. **Extrudar com o Pad** — transformar o perfil 2D em sólido 3D.
 5. **Salvar** e, no fim do guia, **exportar**.
 
-Esse ciclo se repete para cada recurso da peça: o gancho do Capítulo 5 tem cinco recursos (dois Pads, um Pocket, um Fillet e um Chamfer) e cada um deles é um esboço mais uma operação. Aprender o ciclo no cubo é aprender o FreeCAD inteiro em miniatura.
+Esse ciclo se repete para cada recurso da peça: o gancho do Capítulo 5 tem seis recursos (dois Pads, um Pocket, um padrão, um Fillet e um Chamfer); os Pads e o Pocket são, cada um, um esboço mais uma operação. Aprender o ciclo no cubo é aprender o FreeCAD inteiro em miniatura.
 
 ## 3.2 Criar o documento e o Corpo
 
@@ -464,7 +464,7 @@ Antes de restringir, entenda o que você está vendo. A vista mostra a grade do 
 
 Um esboço sem restrições é como um desenho a lápis: as linhas estão onde você as colocou, mas nada garante que fiquem ali. Se você arrastar um canto, o retângulo deforma. As **restrições** (constraints) são as regras que fixam a geometria: "esta linha é horizontal", "estes dois pontos coincidem", "esta distância é 20 mm". Quando todas as linhas têm posição e tamanho definidos por restrições, o esboço fica **totalmente restrito** — e o painel de tarefas mostra isso em verde: **Totalmente restrito**. É o estado que você quer em todo esboço deste guia.
 
-O cubo precisa de dez restrições para ficar totalmente restrito:
+O cubo precisa de doze restrições para ficar totalmente restrito:
 
 1. **Quatro restrições de Coincidente** — uma em cada canto, dizendo que o fim de uma linha é o começo da próxima. Sem elas, o retângulo são quatro linhas soltas, não um contorno fechado. (O retângulo desenhado pela ferramenta já vem com as coincidentes aplicadas — é por isso que a lista de restrições do cubo começa com 1-Coincidente, 2-Coincidente, 3-Coincidente, 4-Coincidente.)
 2. **Duas restrições de Horizontal** — nas linhas de cima e de baixo.
@@ -526,7 +526,7 @@ A ficha do cubo, para consulta rápida:
 | Caixa envolvente | X -10 a +10, Y -10 a +10, Z 0 a 20 |
 | Arquivo | `cubo-20mm.FCStd` (15.783 bytes) |
 
-## 3.9 Quando o Pad falha: os três erros mais comuns
+## 3.9 Quando o Pad falha: três erros comuns
 
 O Pad é a operação mais simples do FreeCAD — e mesmo assim falha, por três razões:
 
@@ -566,7 +566,7 @@ Outras coisas que o cubo revela:
 - **Os cantos estão afiados ou arredondados?** Cantos arredondados indicam que o bico está depositando filamento demais nos cantos (o "corner bulge") — o fatiador tem uma configuração para isso (a compensação de canto), e o modelo não precisa mudar.
 - **A base está plana ou empenada?** Uma base empenada (os cantos levantados) indica mesa fria demais, resfriamento forte demais ou filamento que contrai muito. O "pé de elefante" (a base mais larga que o resto) indica o bico muito perto da mesa na primeira camada.
 
-Imprima o cubo sempre que mudar de filamento, de bico ou de impressora — e sempre que uma peça sair com as medidas erradas. É o teste mais barato que existe: 20 minutos e 8 gramas de filamento.
+Imprima o cubo sempre que mudar de filamento, de bico ou de impressora — e sempre que uma peça sair com as medidas erradas. É um teste rápido e barato.
 
 ## 3.12 O cubo em outros tamanhos: a parametrização na prática
 
@@ -601,7 +601,7 @@ Para abrir o Sketcher, dê um duplo clique num esboço na árvore, ou selecione 
 
 A barra de ferramentas do Sketcher traz, da esquerda para a direita:
 
-- **Linha, polilinha, arco, círculo, elipse, spline** — as formas básicas. A linha é a mais usada neste guia; o círculo aparece no furo do gancho (Capítulo 5); o arco aparece no perfil do copo (Capítulo 8).
+- **Linha, polilinha, arco, círculo, elipse, spline** — as formas básicas. A linha é a mais usada neste guia; o círculo aparece no furo do gancho (Capítulo 5); o perfil do copo (Capítulo 8) usa só linhas.
 - **Retângulo, polígono** — formas fechadas prontas. O retângulo do cubo foi desenhado com a ferramenta de retângulo, que cria quatro linhas com as coincidentes já aplicadas.
 - **Ponto, construção** — pontos de referência e geometria de construção (linhas que guiam o desenho mas não viram sólido).
 - **Chanfro e filete de esboço** — arredondamentos no próprio desenho 2D. Não confundir com o Fillet e o Chamfer do PartDesign (Capítulo 7), que atuam no sólido 3D.
@@ -658,11 +658,11 @@ O solucionador do Sketcher (o motor que resolve as restrições) fala por mensag
 - **"Redundant constraints"** — há restrições demais: uma cota que já está definida por outra. O programa marca a redundante e continua, mas vale remover a duplicada para o esboço ficar limpo.
 - **"Conflicting constraints"** — duas restrições que não podem ser verdadeiras ao mesmo tempo. O programa marca as conflitantes em vermelho; remova uma delas.
 
-Quando o solucionador reclamar, não apague o esboço e não comece do zero: leia a mensagem, olhe a lista de restrições e remova ou corrija a última restrição aplicada. Nove em cada dez vezes, o problema está na última coisa que você fez.
+Quando o solucionador reclamar, não apague o esboço e não comece do zero: leia a mensagem, olhe a lista de restrições e remova ou corrija a última restrição aplicada. Comece pela última coisa que você fez.
 
-## 4.7 O esboço do copo: um perfil com arco
+## 4.7 O esboço do copo: um contorno fechado
 
-O perfil do copo (Capítulo 8) mostra um esboço um pouco mais rico: seis linhas que formam o contorno de um copo visto de lado — (0,0) → (15,0) → (15,25) → (13,25) → (13,2) → (0,2) → fecha. O esboço fica no plano XZ (não no XY), porque a revolução gira o perfil em torno do eixo vertical do esboço. As cotas são: raio externo 15 mm, altura 25 mm, parede de 2 mm (de 15 para 13) e fundo de 2 mm (de 0 para 2). O perfil é totalmente restrito, como o do cubo — as mesmas regras se aplicam, com mais linhas.
+O perfil do copo (Capítulo 8) é um esboço um pouco mais rico: seis linhas que formam o contorno de um copo visto de lado — (0,0) → (15,0) → (15,25) → (13,25) → (13,2) → (0,2) → fecha. O esboço fica no plano XZ (não no XY), porque a revolução gira o perfil em torno do eixo vertical do esboço. As cotas são: raio externo 15 mm, altura 25 mm, parede de 2 mm (de 15 para 13) e fundo de 2 mm (de 0 para 2). O perfil é totalmente restrito, como o do cubo — as mesmas regras se aplicam, com mais linhas.
 
 A lição do copo é: **o esboço é sempre um contorno fechado**. Um perfil aberto não vira sólido — o Pad e a Revolução precisam de uma área fechada para extrudar ou girar. Se o Pad falhar com "o esboço não é um contorno fechado", procure o ponto sem coincidente: é quase sempre um canto onde duas linhas se encontram visualmente mas não estão ligadas por restrição.
 
@@ -676,7 +676,7 @@ Os usos mais comuns:
 - **Linha de referência para cotas** — uma linha de construção a 20 mm da origem, e as cotas medidas a partir dela.
 - **Centro de arco** — o centro de um arco é um ponto de construção por natureza: ele define o arco, mas não faz parte do contorno.
 
-A regra é simples: se a linha faz parte do contorno da peça, é geometria normal; se ela só ajuda a posicionar o contorno, é geometria de construção. Misturar as duas é o erro mais comum de quem começa — uma linha de construção no meio do contorno quebra o Pad, porque o contorno deixa de ser uma sequência fechada de geometria normal.
+A regra é simples: se a linha faz parte do contorno da peça, é geometria normal; se ela só ajuda a posicionar o contorno, é geometria de construção. Cuidado para não misturar as duas: uma linha de construção no meio do contorno quebra o Pad, porque o contorno deixa de ser uma sequência fechada de geometria normal.
 
 ## 4.9 O esboço do furo, passo a passo
 
@@ -688,7 +688,7 @@ O esboço do furo do gancho (Capítulo 5.4) é um bom exercício de Sketcher, po
 4. Selecione o centro do círculo e a origem, e aplique **Distância X**: 20 mm. Depois **Distância Y**: 0 mm.
 5. Confira o painel: **Totalmente restrito**. Um círculo precisa de três restrições para ficar totalmente restrito — diâmetro e duas de posição — e é isso que você acabou de aplicar.
 
-O círculo é o elemento mais simples do Sketcher para restringir, e é por isso que ele é um bom segundo exercício depois do retângulo: três restrições e o elemento está fixo. Compare com o retângulo do cubo, que precisou de dez. A complexidade do esboço não está no número de elementos, e sim no número de graus de liberdade — e cada elemento novo traz os seus.
+O círculo é o elemento mais simples do Sketcher para restringir, e é por isso que ele é um bom segundo exercício depois do retângulo: três restrições e o elemento está fixo. Compare com o retângulo do cubo, que precisou de doze. A complexidade do esboço não está no número de elementos, e sim no número de graus de liberdade — e cada elemento novo traz os seus.
 
 ## 4.10 Tabela de restrições: referência rápida
 
@@ -734,7 +734,7 @@ Quando você anexa um esboço a uma face, o esboço ganha um sistema de coordena
 
 É por isso que o retângulo da parede tem os cantos em (-20, 5) e (+20, 35) no esboço: -20 e +20 são as coordenadas X (a largura de 40 mm, centrada), e 5 e 35 são as coordenadas Y do esboço — que são as alturas Z de 5 mm (o topo da base) a 35 mm (o topo da parede). As cotas de posição do esboço são Distância X -20 mm e Distância Y 5 mm, da origem do esboço até o canto inferior esquerdo.
 
-A confusão mais comum aqui é misturar as coordenadas: desenhar o retângulo com os cantos em (-20, -20) e (+20, -15) — as coordenadas globais Y da parede — em vez de (-20, 5) e (+20, 35). O esboço não conhece o Y global: ele só conhece as suas coordenadas locais. Quando desenhar num esboço anexado a uma face, pergunte sempre: "quais são os eixos deste esboço?" — e olhe os eixos na vista: o eixo horizontal do esboço aparece em vermelho, o vertical em verde, como no plano XY.
+Uma confusão comum aqui é misturar as coordenadas: desenhar o retângulo com os cantos em (-20, -20) e (+20, -15) — as coordenadas globais Y da parede — em vez de (-20, 5) e (+20, 35). O esboço não conhece o Y global: ele só conhece as suas coordenadas locais. Quando desenhar num esboço anexado a uma face, pergunte sempre: "quais são os eixos deste esboço?" — e olhe os eixos na vista: o eixo horizontal do esboço aparece em vermelho, o vertical em verde, como no plano XY.
 
 ## 4.13 O esboço do copo: seis linhas, um perfil
 
@@ -746,9 +746,9 @@ O perfil do copo (Capítulo 8.2) é o esboço mais longo deste guia — seis lin
 4. Desenhe a **quarta linha** na vertical, de (13,25) a (13,2): é a parede interna do copo. Restrinja: **Vertical**, **Coincidente** com a terceira linha.
 5. Desenhe a **quinta linha** na horizontal, de (13,2) a (0,2): é a face interna do fundo. Restrinja: **Horizontal**, **Coincidente** com a quarta linha.
 6. Desenhe a **sexta linha** na vertical, de (0,2) a (0,0): é o segmento sobre o eixo de revolução, que fecha o contorno. Restrinja: **Vertical**, **Coincidente** com a quinta linha e **Coincidente** com a primeira linha.
-7. Cote: **Distância** 15 mm na primeira linha (o raio externo), **Distância** 25 mm na segunda linha (a altura), **Distância** 2 mm na terceira linha (a espessura da parede, de 15 para 13) e **Distância** 2 mm na quinta linha (a espessura do fundo, de 0 para 2, medida na sexta linha). Posicione: a primeira linha começa na origem (0,0) — restrinja o ponto inicial com **Coincidente** na origem, ou com Distância X 0 e Distância Y 0.
+7. Cote: **Distância** 15 mm na primeira linha (o raio externo), **Distância** 25 mm na segunda linha (a altura), **Distância** 2 mm na terceira linha (a espessura da parede, de 15 para 13) e **Distância** 2 mm na sexta linha (a espessura do fundo, de 0 para 2). Posicione: a primeira linha começa na origem (0,0) — restrinja o ponto inicial com **Coincidente** na origem, ou com Distância X 0 e Distância Y 0.
 
-O painel deve mostrar **Totalmente restrito**. Se mostrar parcialmente restrito, conte as restrições: são 6 coincidentes, 3 horizontais, 3 verticais e 4 cotas — 16 restrições no total. Se faltar alguma, o painel diz quantos graus de liberdade restam — e cada grau de liberdade é uma cota que falta.
+O painel deve mostrar **Totalmente restrito**. Se mostrar parcialmente restrito, conte as restrições: são 6 coincidentes, 3 horizontais, 3 verticais e 4 cotas — 16 restrições, além da que posiciona o perfil na origem. Se faltar alguma, o painel diz quantos graus de liberdade restam — e cada grau de liberdade é uma cota que falta.
 
 ## 4.14 Restrições de referência: quando cotar a partir de outra cota
 
@@ -774,7 +774,7 @@ O gancho — um suporte em L para pendurar alguma coisa na parede — é a prime
 | Fillet | 2 mm nas duas arestas longas do topo da parede |
 | Chanfro | 1 mm no perímetro superior da base |
 
-O gancho é construído em cinco recursos, nesta ordem: **Pad_Base** (a base), **Pad_Parede** (a parede), **Pocket_Furo** (um furo), **Padrao_Furos** (o segundo furo, por padrão linear), **Fillet_Topo** (o arredondamento) e **Chamfer_Base** (o chanfro). Este capítulo constrói os três primeiros; o Capítulo 6 trata do padrão e o Capítulo 7 do fillet e do chanfro. O volume final, conferido no programa, é de **17.656,3 mm³**.
+O gancho é construído em seis recursos, nesta ordem: **Pad_Base** (a base), **Pad_Parede** (a parede), **Pocket_Furo** (um furo), **Padrao_Furos** (o segundo furo, por padrão linear), **Fillet_Topo** (o arredondamento) e **Chamfer_Base** (o chanfro). Este capítulo constrói os três primeiros; o Capítulo 6 trata do padrão e o Capítulo 7 do fillet e do chanfro. O volume final, conferido no programa, é de **17.656,3 mm³**.
 
 ## 5.2 Pad_Base: a base de 60 × 40 × 5 mm
 
@@ -804,7 +804,7 @@ Depois do Pad_Parede, o volume é **18.000 mm³** (12.000 da base + 6.000 da par
 
 > **Na prática:** quando um Pad novo toca um sólido existente, o FreeCAD funde os dois num só — não há "dois sólidos" dentro de um Corpo. Um Corpo é sempre um único sólido (ou, em casos especiais, vários sólidos que não se tocam). Se o Pad novo não tocar o sólido existente, o programa avisa que o resultado seriam dois sólidos separados — e, no PartDesign, isso é um erro na maioria dos casos. A parede do gancho toca a base numa face de 40 × 5 mm, então a fusão é garantida.
 
-## 5.4 Pocket_Furo: o furo que atravessa a parede
+## 5.4 Pocket_Furo: o furo que atravessa a base
 
 Um furo no FreeCAD não é um cilindro subtraído à mão: é um **Pocket** — um esboço com um círculo, extrudado para dentro do sólido, removendo material. Os dois furos do gancho atravessam a **base** na vertical, para os parafusos que fixam o gancho na parede ou na mesa. Ficam em x = -20 e x = +20, y = 0, com Ø 5 mm. (Um furo na parede, para pendurar alguma coisa, usaria o mesmo procedimento com o esboço no plano XZ e o Pocket na direção Y — o Capítulo 13 propõe essa variação como exercício.)
 
@@ -839,11 +839,11 @@ Para quem prefere uma receita sem desvios, aqui está o gancho inteiro, recurso 
 
 **Recurso 4 — Padrao_Furos.** Padrão linear do Pocket_Furo. Direção: Eixo X de base. Modo: Extensão. Comprimento: 40,00 mm. Ocorrências: 2. Revertido: marcado (a cópia vai para x = -20). Volume: 17.804 mm³.
 
-**Recurso 5 — Fillet_Topo.** Fillet de Raio 2,00 mm nas duas arestas longas do topo da parede (as arestas paralelas ao eixo X, em z = 35, y entre -20,5 e -14,5). Volume: 17.735 mm³.
+**Recurso 5 — Fillet_Topo.** Fillet de Raio 2,00 mm nas duas arestas longas do topo da parede (as arestas paralelas ao eixo X, em z = 35, em y = -20 e y = -15). Volume: 17.735 mm³.
 
 **Recurso 6 — Chamfer_Base.** Chanfro de Size 1,00 mm (Equal distance, 45°) nas cinco arestas do perímetro superior da base (a aresta traseira conta como duas, porque a parede a divide). Volume final: 17.656,3 mm³.
 
-Se em algum passo o volume não bater com o da lista, pare e confira as cotas do esboço daquele passo — o erro está no passo atual, não nos anteriores. E salve o arquivo ao fim de cada recurso, com Ctrl+S: o gancho tem seis recursos, e refazer do zero por falta de um salvamento é o erro mais bobo e mais comum.
+Se em algum passo o volume não bater com o da lista, pare e confira as cotas do esboço daquele passo — o erro está no passo atual, não nos anteriores. E salve o arquivo ao fim de cada recurso, com Ctrl+S: o gancho tem seis recursos, e refazer do zero por falta de um salvamento é um erro fácil de evitar.
 
 ## 5.6 Conferir o progresso
 
@@ -909,7 +909,7 @@ Para o gancho: Direção **Eixo X de base**, Modo **Extensão**, Comprimento **4
 
 ## 6.3 A armadilha: Extensão não é Espaçamento
 
-Esta é a armadilha mais cara do FreeCAD 26, e este guia a documenta porque ela aconteceu de verdade na construção do gancho.
+Este guia documenta esta armadilha porque ela aconteceu de verdade na construção do gancho.
 
 O padrão linear tem dois modos, e eles usam campos diferentes:
 
@@ -944,7 +944,7 @@ A regra prática é: se você vai mudar o número de cópias ou a distância ent
 
 ## 6.6 Padrão polar trabalhado: a flange de seis furos
 
-O padrão polar merece um exemplo completo, porque é a ferramenta que mais aparece em peças funcionais — flanges, tampas redondas, suportes de motor, acoplamentos. O exercício é uma flange: um disco de Ø 60 mm e 5 mm de espessura, com seis furos de Ø 5 mm num círculo de Ø 40 mm (raio 20 mm do centro).
+O padrão polar merece um exemplo completo, porque é uma ferramenta usada em peças funcionais — flanges, tampas redondas, suportes de motor, acoplamentos. O exercício é uma flange: um disco de Ø 60 mm e 5 mm de espessura, com seis furos de Ø 5 mm num círculo de Ø 40 mm (raio 20 mm do centro).
 
 1. Crie um Corpo e um esboço no plano XY: um círculo de Ø 60 mm centrado na origem. Pad de 5 mm.
 2. Crie um segundo esboço no plano XY com deslocamento de 5 mm em Z: um círculo de Ø 5 mm centrado em (20, 0) — a 20 mm do centro, sobre o eixo X. Pocket **Atravessando tudo**.
@@ -953,7 +953,7 @@ O padrão polar merece um exemplo completo, porque é a ferramenta que mais apar
 
 Se o ângulo for 180° em vez de 360°, com 6 ocorrências, os furos ficam num semicírculo, a 36° um do outro — útil para uma flange que só precisa de furos de um lado. E se o eixo for outro (o eixo X, por exemplo), os furos giram em torno desse eixo — o que só faz sentido se o furo estiver fora do eixo, como neste exemplo.
 
-O padrão polar tem a mesma armadilha de modo que o linear não tem: o ângulo é sempre o ângulo total, da primeira à última ocorrência. Com 360° e 6 ocorrências, o sexto furo fica a 300° do primeiro — não a 360°, porque a 360° estaria sobre o primeiro. É o comportamento certo (não há dois furos no mesmo lugar), mas confunde quem espera que 360° ÷ 6 = 60° signifique "o último furo a 360°".
+O padrão polar não tem a armadilha de modo do linear: o ângulo é sempre o ângulo total, da primeira à última ocorrência. Com 360° e 6 ocorrências, o sexto furo fica a 300° do primeiro — não a 360°, porque a 360° estaria sobre o primeiro. É o comportamento certo (não há dois furos no mesmo lugar), mas confunde quem espera que 360° ÷ 6 = 60° signifique "o último furo a 360°".
 
 ## 6.7 O padrão e a simetria: quando espelhar em vez de repetir
 
@@ -977,7 +977,7 @@ O procedimento:
 3. Adicione a primeira transformação: **Padrão linear** em X, com Extensão e Ocorrências 4. Adicione a segunda transformação: **Padrão linear** em Y, com Extensão e Ocorrências 3.
 4. Confirme. O resultado é a grade de 12 furos.
 
-O padrão múltiplo também combina um padrão linear com um espelho: os furos de um lado da peça, espelhados para o outro lado. E combina um padrão linear com um padrão polar: furos em linha, repetidos em círculo. É a ferramenta mais poderosa dos padrões — e a mais fácil de confundir, porque a ordem das transformações importa: a segunda transformação aplica-se ao resultado da primeira, não ao original. Se a grade sair errada, confira a ordem das transformações na lista — e lembre-se de que cada transformação multiplica as ocorrências da anterior.
+O padrão múltiplo também combina um padrão linear com um espelho: os furos de um lado da peça, espelhados para o outro lado. E combina um padrão linear com um padrão polar: furos em linha, repetidos em círculo. É uma ferramenta poderosa — e fácil de confundir, porque a ordem das transformações importa: a segunda transformação aplica-se ao resultado da primeira, não ao original. Se a grade sair errada, confira a ordem das transformações na lista — e lembre-se de que cada transformação multiplica as ocorrências da anterior.
 
 ---
 
@@ -1005,7 +1005,7 @@ Os campos do Fillet:
 
 Selecionar as arestas certas é o passo que mais exige atenção. Na vista 3D, clique na aresta — a linha que marca o topo da parede. O programa destaca a aresta selecionada em verde. Se você clicar na face em vez da aresta, o programa seleciona a face — e o fillet falha, porque fillet se aplica a arestas, não a faces. Para selecionar duas arestas, clique na primeira, segure Ctrl e clique na segunda.
 
-Depois de confirmar, o volume vai de 17.804 para **17.735 mm³** — o fillet remove 68,7 mm³, que é exatamente o volume de dois cantos de 2 × 2 mm menos um quarto de cilindro de raio 2 mm, vezes 40 mm de comprimento: 2 × (2×2 − π×2²/4) × 40 ≈ 68,7 mm³. Se o seu volume for diferente, confira se as duas arestas foram selecionadas — um fillet numa aresta só remove metade.
+Depois de confirmar, o volume vai de 17.804 para **17.735 mm³** — o fillet remove 68,7 mm³, que é exatamente o volume de dois cantos (um quadrado de 2 × 2 mm menos um quarto de círculo de raio 2 mm), vezes 40 mm de comprimento: 2 × (2×2 − π×2²/4) × 40 ≈ 68,7 mm³. Se o seu volume for diferente, confira se as duas arestas foram selecionadas — um fillet numa aresta só remove metade.
 
 > **Dica:** o fillet pode falhar se o raio for maior que a face vizinha suporta. Um fillet de 5 mm numa parede de 5 mm de espessura não tem onde se apoiar — o programa reclama e o recurso fica com erro. A regra é: **o raio do fillet tem que ser menor que a menor face adjacente**. Na parede do gancho, de 5 mm de espessura, o fillet de 2 mm cabe com folga; um fillet de 3 mm já seria arriscado.
 
@@ -1049,7 +1049,7 @@ A correção é explícita: **definir o `BaseFeature` de cada recurso da cadeia,
 
 Depois dessa correção, o gancho recomputa limpo, com o volume final de 17.656,3 mm³. Na interface, o equivalente é: se um recurso ficar inválido depois de criar um fillet ou chanfro, abra as propriedades do recurso inválido, confira o campo **Base** (o recurso anterior da cadeia) e corrija-o para o recurso certo. O painel de propriedades do Chamfer_Base, por exemplo, mostra **Base: Fillet_Topo** — é assim que a cadeia deve parecer.
 
-> **Atenção:** o sintoma do ciclo é um recurso com o ícone de erro (um ponto de exclamação vermelho) na árvore, e a mensagem "Cannot transform invalid support shape" no Report View. Não apague o recurso: abra as propriedades dele e confira o **Base**. Nove em cada dez vezes, o Base está apontando para o recurso errado, e corrigir o Base resolve.
+> **Atenção:** o sintoma do ciclo é um recurso com o ícone de erro (um ponto de exclamação vermelho) na árvore, e a mensagem "Cannot transform invalid support shape" no Report View. Não apague o recurso: abra as propriedades dele e confira o **Base**. Se o Base estiver apontando para o recurso errado, corrigi-lo resolve.
 
 ## 7.6 Fillet e chamfer na impressão: o que muda na prática
 
@@ -1079,7 +1079,7 @@ Além do Fillet e do Chamfer, o PartDesign tem duas operações de acabamento qu
 
 ## 7.9 Quando o fillet falha: os quatro motivos
 
-O fillet é a operação que mais falha no PartDesign — e os motivos são sempre os mesmos quatro:
+Quando o fillet falha, confira estes quatro motivos:
 
 **1. O raio é maior que a face vizinha suporta.** Um fillet de 5 mm numa parede de 5 mm de espessura não tem onde se apoiar: o arredondamento consumiria a face inteira. O programa reclama e o recurso fica com erro. A correção é diminuir o raio — ou aumentar a face. A regra é: o raio tem que ser menor que a menor face adjacente à aresta.
 
@@ -1147,7 +1147,7 @@ Confirme com **OK**. O copo aparece: um cilindro oco, com a parede de 2 mm e o f
 
 Os números conferidos no programa:
 
-- **Volume: 5.460,1 mm³** — o volume de um cilindro oco. (O cálculo de Pappus confirma: o perfil tem área de 869 mm² e o centroide está a uma distância que dá 2π × 869 ≈ 5.460 mm³. Se você calculou 5.456,5 mm³ de cabeça, como aconteceu na construção deste guia, confie no programa: a conta de cabeça estava errada, o FreeCAD estava certo.)
+- **Volume: 5.460,1 mm³** — o volume de um cilindro oco. (O cálculo de Pappus confirma: o perfil tem área de 76 mm² e momento de 869 mm³ em relação ao eixo, o que dá 2π × 869 ≈ 5.460 mm³. Se você calculou 5.456,5 mm³ de cabeça, como aconteceu na construção deste guia, confie no programa: a conta de cabeça estava errada, o FreeCAD estava certo.)
 - **Caixa envolvente: X de -15 a +15, Y de -15 a +15, Z de 0 a 25** — o copo tem 30 mm de diâmetro e 25 mm de altura.
 - **Sólido fechado e válido**: sim.
 
@@ -1181,7 +1181,7 @@ A diferença entre a varredura e a revolução é o movimento: a revolução gir
 O copo do Capítulo 8.3 é um exercício de revolução. A variação com alça combina a revolução com um Pad — e mostra como as operações se somam num mesmo Corpo:
 
 1. Abra o `copo.FCStd` e salve uma cópia como `copo-com-alca.FCStd`.
-2. Crie um esboço no plano **XZ**, ao lado do copo: o perfil da alça é um retângulo curvado — na prática, um retângulo de 5 mm de espessura (em X) por 15 mm de altura (em Z), posicionado a 15 mm do eixo (encostado na parede externa do copo), de z = 5 a z = 20. O retângulo precisa tocar o copo em dois pontos: em cima (z = 20, na parede do copo) e embaixo (z = 5, na parede do copo). Se o retângulo não tocar o copo, o Pad cria um sólido separado — e o PartDesign reclama.
+2. Crie um esboço no plano **XZ**, ao lado do copo: o perfil da alça é um retângulo de 5 mm de espessura (em X) por 15 mm de altura (em Z), posicionado a 15 mm do eixo (encostado na parede externa do copo), de z = 5 a z = 20. O retângulo precisa tocar o copo em dois pontos: em cima (z = 20, na parede do copo) e embaixo (z = 5, na parede do copo). Se o retângulo não tocar o copo, o Pad cria um sólido separado — e o PartDesign reclama.
 3. Faça um **Pad** de 5 mm de espessura (na direção Y — o Pad extruda perpendicular ao plano do esboço, que é o XZ, então a espessura vai em Y). O Pad funde com o copo nos dois pontos de contato, e a alça vira parte do copo.
 4. Confira o volume: o copo tinha 5.460,1 mm³; a alça soma 5 × 15 × 5 = 375 mm³, menos as interseções com a parede do copo. O volume final fica próximo de 5.800 mm³ — confira o número exato no programa.
 5. Exporte e imprima. A alça imprime sem suporte se for vertical (ela é) e se tocar o copo nos dois pontos (ela toca). É um bom teste de que você entendeu a regra de ouro do PartDesign: **um Pad novo precisa tocar o sólido existente**.
@@ -1212,7 +1212,7 @@ Selecione o bloco e o cilindro (clique no primeiro, Ctrl+clique no segundo) e cl
 
 ## 9.4 Cut: subtrair um sólido do outro
 
-Agora subtraia um segundo cilindro — raio 4 mm, altura 12 mm, centrado na origem, atravessando a peça de cima para baixo. Selecione a Fusão e o cilindro novo, e clique em **Subtração** (Cut, ou **Part → Subtração**). O programa cria um objeto **Subtração** com o volume da fusão menos o volume do cilindro: 7.005,3 − π × 4² × 12 ≈ 7.005,3 − 603,2 = **6.402,4 mm³**. O valor conferido no programa é **6.452,4 mm³** — a diferença de 50 mm³ vem da interseção do cilindro de corte com a parte do primeiro cilindro que está acima do bloco: o cilindro de corte tem 12 mm de altura e atravessa os 15 mm da peça, mas só remove material onde há material — e a conta exata depende da geometria da interseção. Confie no programa, não na conta de cabeça: o volume conferido é 6.452,4 mm³, o sólido está fechado e válido, e a caixa envolvente é X de -15 a +15, Y de -10 a +10, Z de 0 a 15.
+Agora subtraia um segundo cilindro — raio 4 mm, altura 12 mm, centrado na origem, atravessando a peça de cima para baixo. Selecione a Fusão e o cilindro novo, e clique em **Subtração** (Cut, ou **Part → Subtração**). O programa cria um objeto **Subtração** com o volume da fusão menos o volume do cilindro: 7.005,3 − π × 4² × 12 ≈ 7.005,3 − 603,2 = **6.402,1 mm³**. O valor conferido no programa é **6.452,4 mm³** — a diferença de cerca de 50 mm³ indica que o corte não removeu os 12 mm inteiros do cilindro: ele só remove material onde há material, e a conta exata depende da posição do cilindro de corte. Confie no programa, não na conta de cabeça: o volume conferido é 6.452,4 mm³, o sólido está fechado e válido, e a caixa envolvente é X de -15 a +15, Y de -10 a +10, Z de 0 a 15.
 
 ![O resultado das booleanas: bloco com cilindro unido e furo de Ø 8 mm atravessando](imagens/cap-09-02.png)
 
@@ -1236,7 +1236,7 @@ Na prática, os dois mundos se misturam: um Corpo do PartDesign pode ser usado c
 
 ## 9.7 Booleanas com arquivos importados: o caso de uso real
 
-O caso de uso mais comum das booleanas não é modelar do zero — é **modificar um arquivo importado**. Você baixa um modelo em STEP de um site de peças (ou recebe de um colega), abre no FreeCAD com **Arquivo → Importar**, e precisa fazer um furo onde não havia, ou cortar uma parte que não cabe na sua impressora.
+Um caso de uso importante das booleanas não é modelar do zero — é **modificar um arquivo importado**. Você baixa um modelo em STEP de um site de peças (ou recebe de um colega), abre no FreeCAD com **Arquivo → Importar**, e precisa fazer um furo onde não havia, ou cortar uma parte que não cabe na sua impressora.
 
 O procedimento:
 
@@ -1267,11 +1267,11 @@ A bancada Part tem nove primitivas — cada uma com as suas propriedades no pain
 
 As primitivas são criadas na origem, com valores padrão — e o painel de propriedades é onde você define o tamanho e a posição. A posição é a propriedade **Placement**: um vetor de translação (X, Y, Z) e uma rotação. Para posicionar um cilindro de corte sobre o furo certo, mude o Placement — não arraste com o mouse, que é impreciso.
 
-Uma primitiva sozinha é um sólido válido e exportável: um cilindro de Ø 20 mm e 10 mm de altura, exportado em STL, imprime como um disco. É a maneira mais rápida de testar a impressora com uma peça que você modelou — mais rápida até que o cubo, porque não precisa de esboço.
+Uma primitiva sozinha é um sólido válido e exportável: um cilindro de Ø 20 mm e 10 mm de altura, exportado em STL, imprime como um disco. É uma maneira rápida de testar a impressora com uma peça que você modelou, porque não precisa de esboço.
 
 ## 9.9 A booleana que falha: sólidos que não se tocam
 
-A booleana mais comum de falhar é a que parece mais simples: unir dois sólidos que não se tocam. A união (Fuse) de dois sólidos separados não falha — ela cria um objeto com dois sólidos separados, que é válido na bancada Part, mas que não é um sólido único. O problema aparece quando esse resultado vai para o PartDesign (um Corpo precisa ser um sólido único) ou para o fatiador (dois sólidos separados num só STL imprimem como duas peças — o que pode ser o que você quer, ou não).
+Uma booleana que dá problema é a que parece mais simples: unir dois sólidos que não se tocam. A união (Fuse) de dois sólidos separados não falha — ela cria um objeto com dois sólidos separados, que é válido na bancada Part, mas que não é um sólido único. O problema aparece quando esse resultado vai para o PartDesign (um Corpo precisa ser um sólido único) ou para o fatiador (dois sólidos separados num só STL imprimem como duas peças — o que pode ser o que você quer, ou não).
 
 A subtração (Cut) falha de outro jeito: se a ferramenta de corte não toca o sólido alvo, o resultado é o sólido alvo inalterado — e o programa nem sempre avisa. Você clica em Cut, o programa cria o objeto Subtração, e a peça parece igual — porque o corte não removeu nada. A correção é conferir a posição da ferramenta de corte: o Placement dela está certo? A ferramenta está onde você acha que está? Gire a vista e olhe de outro ângulo — um cilindro de corte que parece estar dentro da peça pode estar 10 mm ao lado dela, fora da vista.
 
@@ -1316,7 +1316,7 @@ O volume da tampa é 80 × 60 × 3 + 75,6 × 55,6 × 2 = 14.400 + 8.406,7 = **22
 
 A cavidade da caixa tem 76 × 56 mm. O ressalto da tampa tem 75,6 × 55,6 mm. A diferença é de 0,4 mm no total — **0,2 mm de folga de cada lado**. É essa folga que faz a tampa entrar na caixa sem forçar e sem ficar solta.
 
-A folga de 0,2 mm por lado é um valor de partida para impressão FDM com bico de 0,4 mm e camada de 0,2 mm — é o que a experiência da comunidade recomenda para encaixes que precisam montar e desmontar à mão. Se a folga for menor (0,1 mm por lado), a tampa pode não entrar — a impressão FDM sempre sai um pouco maior que o modelo, por causa da expansão do filamento. Se a folga for maior (0,5 mm por lado), a tampa entra fácil demais e fica balançando.
+A folga de 0,2 mm por lado é um valor de partida para impressão FDM com bico de 0,4 mm e camada de 0,2 mm para encaixes que precisam montar e desmontar à mão. Se a folga for menor (0,1 mm por lado), a tampa pode não entrar — a impressão FDM sempre sai um pouco maior que o modelo, por causa da expansão do filamento. Se a folga for maior (0,5 mm por lado), a tampa entra fácil demais e fica balançando.
 
 A folga é uma cota no esboço do ressalto — não um número solto. Se a sua impressora tiver uma folga diferente, mude a cota do ressalto de 75,6 para 75,8 (folga de 0,1 mm) ou para 75,0 (folga de 0,5 mm) e o modelo se recalcula. É a vantagem do paramétrico: a tolerância é um número no desenho, não um acidente da impressão.
 
@@ -1350,9 +1350,9 @@ A caixa com tampa tem dois corpos, e cada um vira um arquivo — o procedimento 
 4. Agora clique no Corpo **Tampa** e repita: **Arquivo → Exportar**, formato STL, nome `caixa-Tampa.stl`. Sai o arquivo da tampa.
 5. Confira os dois arquivos: a caixa tem 1.884 bytes e 36 facetas; a tampa tem 1.484 bytes e 28 facetas. Se um arquivo tiver 0 bytes ou 0 facetas, a exportação falhou — confira se o corpo certo estava selecionado.
 
-O erro mais comum aqui é exportar sem selecionar nada: o programa exporta o documento inteiro, e sai um STL com os dois corpos juntos — a caixa e a tampa sobrepostas, num só arquivo. O fatiador abre o arquivo e mostra as duas peças juntas, e a impressão sai errada (as duas peças fundidas). Se isso acontecer, exporte de novo, com o corpo selecionado.
+Um erro comum aqui é exportar sem selecionar nada: o programa exporta o documento inteiro, e sai um STL com os dois corpos juntos — a caixa e a tampa sobrepostas, num só arquivo. O fatiador abre o arquivo e mostra as duas peças juntas, e a impressão sai errada (as duas peças fundidas). Se isso acontecer, exporte de novo, com o corpo selecionado.
 
-O segundo erro mais comum é exportar o recurso em vez do corpo: selecionar o `Chamfer_Borda` (o Tip) em vez do Corpo `Caixa`. Na prática, dá no mesmo — o Tip é o sólido final do corpo, e exportar o Tip exporta o sólido. Mas selecionar o corpo é mais claro, e evita exportar um recurso intermediário por engano (um Pad sem o Pocket, por exemplo).
+Outro erro é exportar o recurso em vez do corpo: selecionar o `Chamfer_Borda` (o Tip) em vez do Corpo `Caixa`. Na prática, dá no mesmo — o Tip é o sólido final do corpo, e exportar o Tip exporta o sólido. Mas selecionar o corpo é mais claro, e evita exportar um recurso intermediário por engano (um Pad sem o Pocket, por exemplo).
 
 ## 10.8 A caixa sem tampa: quando um corpo basta
 
@@ -1370,11 +1370,11 @@ E quando uma peça física precisa ser impressa em duas partes (porque não cabe
 
 O fatiador não entende o modelo paramétrico do FreeCAD — ele entende **malha**: uma superfície descrita por triângulos. O trabalho deste capítulo é converter o sólido em malha e gravar o arquivo que o fatiador vai abrir. Os três formatos são:
 
-- **STL** — o formato clássico. Um arquivo STL é uma lista de triângulos, sem cor, sem unidades, sem nada além da geometria. Todo fatiador abre STL. É o formato deste guia.
+- **STL** — o formato clássico. Um arquivo STL é uma lista de triângulos, sem cor, sem unidades, sem nada além da geometria. É o formato deste guia.
 - **3MF** — o formato moderno. Além da geometria, o 3MF guarda unidades (milímetros), cores, materiais e várias peças num só arquivo. É o formato que o diálogo de exportar do FreeCAD sugere por padrão.
 - **OBJ** — o formato de intercâmbio 3D geral. Guarda geometria e coordenadas de textura; menos usado para impressão.
 
-Para impressão 3D, **STL ou 3MF** — tanto faz para o fatiador, e os dois saem do FreeCAD. O STL é mais universal; o 3MF é mais completo. Este guia usa o STL como padrão e o 3MF como alternativa, e registra os números dos dois.
+Para impressão 3D, **STL ou 3MF** — tanto faz para o fatiador, e os dois saem do FreeCAD. O STL é mais simples; o 3MF é mais completo. Este guia usa o STL como padrão e o 3MF como alternativa, e registra os números dos dois.
 
 ## 11.2 A bancada Mesh: ver a malha antes de exportar
 
@@ -1498,13 +1498,13 @@ A regra é: **verifique a malha no FreeCAD antes de abrir no fatiador**. Cinco m
 
 O FreeCAD termina no arquivo exportado; o resto é o fatiador. Para fechar o ciclo, aqui está o fluxo completo para cada projeto, com os parâmetros de fatiamento de partida (bico de 0,4 mm, PLA, camada de 0,2 mm):
 
-**Cubo de calibração** — abra o `cubo-Pad.stl` no fatiador. Altura de camada 0,2 mm, 2 paredes, preenchimento 15% em grade, sem suportes, sem mesa de aderência (brim) — o cubo tem base suficiente. Tempo estimado: cerca de 20 minutos. Depois de impresso, meça os três lados com um paquímetro: os três devem ter 20,0 mm (tolerância de ±0,1 mm). Se um lado estiver fora, calibre os passos por milímetro da impressora — o cubo é a ferramenta de calibração, não só a primeira peça.
+**Cubo de calibração** — abra o `cubo-Pad.stl` no fatiador. Altura de camada 0,2 mm, 2 paredes, preenchimento 15% em grade, sem suportes, sem mesa de aderência (brim) — o cubo tem base suficiente. Depois de impresso, meça os três lados com um paquímetro: os três devem ter 20,0 mm (tolerância de ±0,1 mm). Se um lado estiver fora, calibre os passos por milímetro da impressora — o cubo é a ferramenta de calibração, não só a primeira peça.
 
-**Gancho** — abra o `gancho-Chamfer_Base.stl`. Altura de camada 0,2 mm, 3 paredes (a parede do gancho tem 5 mm e precisa de resistência), preenchimento 30% em grade ou giroide, sem suportes. O gancho imprime com a base na mesa e a parede em pé. Tempo estimado: cerca de 1 hora. Depois de impresso, teste os furos com um parafuso de 5 mm: ele deve passar justo, sem forçar. Se não passar, o furo saiu menor que o modelo (o esperado, Capítulo 12.4) — alargue com uma broca de 5 mm ou modele o próximo furo com 5,2 mm.
+**Gancho** — abra o `gancho-Chamfer_Base.stl`. Altura de camada 0,2 mm, 3 paredes (a parede do gancho tem 5 mm e precisa de resistência), preenchimento 30% em grade ou giroide, sem suportes. O gancho imprime com a base na mesa e a parede em pé. Depois de impresso, teste os furos com um parafuso de 5 mm: ele deve passar justo, sem forçar. Se não passar, o furo saiu menor que o modelo (o esperado, Capítulo 12.4) — alargue com uma broca de 5 mm ou modele o próximo furo com 5,2 mm.
 
 **Caixa e tampa** — abra os dois STLs no fatiador (cada um é um arquivo). Altura de camada 0,2 mm, 3 paredes (a parede da caixa tem 2 mm — são 5 linhas de 0,4 mm), preenchimento 15%, sem suportes. Imprima a caixa com a boca para cima e a tampa com o ressalto para cima. Depois de impressas, teste o encaixe: a tampa deve entrar com uma leve pressão e ficar firme, sem balançar. Se não entrar, aumente a folga no modelo (Capítulo 10.4) e imprima a tampa de novo — não precisa reimprimir a caixa.
 
-**Copo** — abra o STL do copo (exporte-o como o Capítulo 11.3 ensina: selecione a Revolução e exporte). Altura de camada 0,2 mm, 3 paredes, preenchimento 15%, sem suportes. O copo imprime com a boca para cima. Depois de impresso, encha-o de água: se não vazar, a parede de 2 mm está íntegra e o fundo está selado. Se vazar, aumente o número de paredes para 4 ou a altura de camada para 0,12 mm na próxima impressão — paredes mais finas e camadas mais baixas selam melhor.
+**Copo** — abra o STL do copo (exporte-o como o Capítulo 11.3 ensina: selecione a Revolução e exporte). Altura de camada 0,2 mm, 3 paredes, preenchimento 15%, sem suportes. O copo imprime com a boca para cima. Depois de impresso, encha-o de água: se não vazar, a parede de 2 mm está íntegra e o fundo está selado. Se vazar, aumente o número de paredes para 4 ou a altura de camada para 0,12 mm na próxima impressão — mais paredes e camadas mais baixas selam melhor.
 
 Os guias de fatiadores da série (Bambu, OrcaSlicer, PrusaSlicer, Cura, Creality Print) explicam cada um desses parâmetros em detalhe. O que este capítulo garante é que o arquivo que chega ao fatiador está certo — e o Capítulo 12 garante que o modelo está certo para imprimir.
 
@@ -1512,7 +1512,7 @@ Os guias de fatiadores da série (Bambu, OrcaSlicer, PrusaSlicer, Cura, Creality
 
 Os três formatos de exportação do FreeCAD servem para impressão 3D, mas cada um tem o seu lugar:
 
-**STL** — use quando o fatiador for antigo, quando o fluxo for simples (uma peça, um material, sem cor) ou quando o arquivo vai ser compartilhado com quem usa outro programa. O STL é o formato mais universal: todo fatiador, todo programa de reparo de malha e todo serviço de impressão online abre STL. A desvantagem é que ele não guarda unidades nem informações além da geometria — e um STL de uma peça grande pode ficar pesado (o gancho tem 65.884 bytes em STL contra 12.177 bytes em 3MF, porque o 3MF comprime melhor).
+**STL** — use quando o fatiador for antigo, quando o fluxo for simples (uma peça, um material, sem cor) ou quando o arquivo vai ser compartilhado com quem usa outro programa. O STL é amplamente aceito por fatiadores, programas de reparo de malha e serviços de impressão. A desvantagem é que ele não guarda unidades nem informações além da geometria — e um STL de uma peça grande pode ficar pesado (o gancho tem 65.884 bytes em STL contra 12.177 bytes em 3MF, porque o 3MF comprime melhor).
 
 **3MF** — use quando o fatiador for moderno (PrusaSlicer, Bambu Studio, OrcaSlicer, Cura — todos abrem 3MF) e quando o projeto tiver várias peças, cores ou materiais. O 3MF guarda as unidades (milímetros), então não há o problema da peça que aparece 25,4 vezes maior ou menor. E o 3MF é o formato padrão do diálogo de exportar do FreeCAD — se você não trocar o formato, sai 3MF. Para os projetos deste guia, o 3MF é uma boa escolha — e os números dos dois formatos estão na tabela do Capítulo 11.4.
 
@@ -1555,10 +1555,10 @@ Cada fatiador abre os formatos de exportação do FreeCAD — mas cada um tem a 
 | OrcaSlicer | 3MF | O 3MF guarda as unidades e as peças separadas; o OrcaSlicer abre 3MF nativamente e importa as peças como objetos separados |
 | PrusaSlicer | 3MF | O mesmo que o OrcaSlicer — o 3MF é o formato nativo do PrusaSlicer para projetos com várias peças |
 | Bambu Studio | 3MF | O Bambu Studio é baseado no PrusaSlicer e trata o 3MF como formato nativo |
-| Creality Print | STL ou 3MF | Os dois funcionam; o STL é o mais testado no Creality Print |
-| Cura | STL ou 3MF | Os dois funcionam; o Cura abre 3MF desde a versão 4.0 |
-| Lychee (resina) | STL | O Lychee trabalha com STL para resina; o 3MF também abre, mas o STL é o fluxo mais comum |
-| CHITUBOX (resina) | STL | O mesmo que o Lychee — STL é o fluxo padrão de resina |
+| Creality Print | STL ou 3MF | Os dois funcionam |
+| Cura | STL ou 3MF | Os dois funcionam; o Cura abre 3MF |
+| Lychee (resina) | STL | O Lychee trabalha com STL para resina; o 3MF também abre |
+| CHITUBOX (resina) | STL | O mesmo que o Lychee |
 
 A regra é simples: **se o fatiador for moderno e o projeto tiver várias peças, use 3MF; se for resina ou fluxo simples, use STL**. E lembre-se de que o diálogo de exportar do FreeCAD sugere 3MF por padrão (Capítulo 11.3) — se o seu fatiador for de resina, troque para STL antes de gravar.
 
@@ -1601,7 +1601,7 @@ As tolerâncias que importam:
 - **Furos para parafusos**: um furo de Ø 5 mm no modelo sai com cerca de Ø 4,8 mm na impressão — os furos sempre saem menores que o modelo, porque o filamento "puxa" para dentro nas curvas. Se o parafuso precisa passar justo, modele o furo com 0,2 mm a mais: Ø 5,2 mm no modelo para um parafuso de 5 mm.
 - **Pinos que entram em furos**: o pino sai maior e o furo sai menor — os dois erros se somam. Um pino de Ø 10 mm num furo de Ø 10 mm não entra. Modele o pino com 0,2 mm a menos e o furo com 0,2 mm a mais, e teste.
 
-O teste de folga — uma peça pequena com vários encaixes de folgas diferentes (0,1 / 0,2 / 0,3 / 0,4 / 0,5 mm) — é a maneira mais barata de descobrir a folga da sua impressora. O Capítulo 13 propõe esse teste como projeto.
+O teste de folga — uma peça pequena com vários encaixes de folgas diferentes (0,1 / 0,2 / 0,3 / 0,4 / 0,5 mm) — é uma maneira barata de descobrir a folga da sua impressora. O Capítulo 13 propõe esse teste como projeto.
 
 ## 12.5 Sólido fechado e válido: a verificação final
 
@@ -1633,13 +1633,13 @@ A orientação certa depende da peça — e cada projeto deste guia tem a sua:
 - **Tampa** — placa de 80 × 60 mm na mesa, ressalto para cima. O ressalto é pequeno (75,6 × 55,6 × 2 mm) e imprime sem suporte nessa orientação. Se imprimir com o ressalto para baixo, o ressalto fica suspenso e precisa de suporte — e a placa, em cima, vira uma ponte.
 - **Copo** — base circular de Ø 30 mm na mesa, boca para cima. O copo imprime sem suporte: as paredes são verticais e o fundo é plano. É a orientação natural de um copo — e a que o modelo já tem.
 
-A regra geral é: **a maior face plana vai para a mesa, e as saliências ficam para cima**. Se a peça não tem uma face plana grande, considere dividi-la em duas peças (como a caixa e a tampa) ou usar suportes. E se a peça precisa de resistência numa direção específica, oriente-a de modo que as camadas fiquem perpendiculares à força — as camadas são o ponto fraco da impressão FDM, e uma peça que sofre tração ao longo das camadas quebra entre elas.
+A regra geral é: **a maior face plana vai para a mesa, e as saliências ficam para cima**. Se a peça não tem uma face plana grande, considere dividi-la em duas peças (como a caixa e a tampa) ou usar suportes. E se a peça precisa de resistência numa direção específica, oriente-a de modo que as camadas fiquem paralelas à força — a união entre camadas é o ponto fraco da impressão FDM, e uma peça que sofre tração perpendicular às camadas quebra entre elas.
 
 ## 12.8 Materiais: PLA, PETG e ABS pedem modelos diferentes
 
 O material muda o que o modelo precisa ter — não a forma, mas as tolerâncias e as espessuras:
 
-- **PLA** — o material padrão deste guia. Contrai pouco (quase nada), não empena, e a folga de 0,2 mm por lado funciona como está. É o material para aprender: perdoa erros de modelo e de fatiamento. A desvantagem é a resistência ao calor (amolece a partir de 50 °C) — não use PLA para peças que ficam no carro ou perto de fontes de calor.
+- **PLA** — o material padrão deste guia. Contrai pouco (quase nada), empena pouco, e a folga de 0,2 mm por lado funciona como está. É o material para aprender: perdoa erros de modelo e de fatiamento. A desvantagem é a resistência ao calor (amolece a partir de 50 °C) — não use PLA para peças que ficam no carro ou perto de fontes de calor.
 - **PETG** — contrai um pouco mais que o PLA e é mais flexível. A folga de 0,2 mm por lado continua valendo, mas os encaixes ficam um pouco mais justos — se a tampa da caixa ficar presa em PETG, aumente a folga para 0,3 mm por lado. O PETG é o material certo para o gancho, se ele for segurar peso: ele flexiona antes de quebrar, enquanto o PLA quebra de repente.
 - **ABS** — contrai bastante (até 1%) e empena se a impressora não for fechada. A folga de 0,2 mm por lado pode não bastar — modele com 0,3 mm por lado e imprima com a mesa quente e a impressora fechada. As paredes finas (2 mm) empenam mais em ABS; se a caixa for em ABS, considere paredes de 2,4 mm. O ABS é o material certo para peças que precisam de resistência ao calor — mas é o mais exigente dos três.
 
@@ -1694,7 +1694,7 @@ Uma confusão comum de quem começa é achar que o modelo decide tudo — ou que
 
 Quando uma peça sai errada, a primeira pergunta é: "o erro é de geometria ou de processo?" Se a peça tem a forma errada (um furo no lugar errado, uma parede fina demais), o erro é do modelo — volte ao FreeCAD. Se a peça tem a forma certa mas a impressão falhou (descolou da mesa, empenou, quebrou entre camadas), o erro é do processo — volte ao fatiador. E se a peça tem a forma certa e a impressão saiu bem, mas a peça não encaixa — o erro é de tolerância, que é do modelo (a folga) e do processo (a expansão do filamento) ao mesmo tempo. O teste de folga do Capítulo 13.8 calibra os dois de uma vez.
 
-## 12.14 A peça que não cabe na mesa: dividir para imprimir
+## 12.13 A peça que não cabe na mesa: dividir para imprimir
 
 Nem toda peça cabe na mesa da impressora — e a solução não é imprimir menor, é dividir o modelo. O procedimento no FreeCAD:
 
@@ -1748,16 +1748,16 @@ A caixa de 80 × 60 × 40 mm é um porta-trecos. A variação é uma caixa organ
 O copo é um cilindro oco. A variação é um copo com alça:
 
 1. Abra o `copo.FCStd`.
-2. Adicione um **Pad** para a alça: um esboço no plano XZ com o perfil da alça (um retângulo curvado ao lado do copo), extrudado por 5 mm de espessura. A alça precisa tocar o copo em dois pontos (em cima e embaixo) para fundir com ele.
-3. Ou, mais simples: adicione uma **tampa** para o copo — um segundo Corpo, como na caixa, com uma placa redonda de Ø 30 mm e um ressalto de Ø 29,6 mm (folga de 0,2 mm por lado, a mesma regra do Capítulo 10). A tampa do copo é um exercício de revolução: o perfil da tampa, girado 360°, vira a tampa.
+2. Adicione um **Pad** para a alça: um esboço no plano XZ com o perfil da alça (um retângulo ao lado do copo), extrudado por 5 mm de espessura. A alça precisa tocar o copo em dois pontos (em cima e embaixo) para fundir com ele.
+3. Ou, mais simples: adicione uma **tampa** para o copo — um segundo Corpo, como na caixa, com uma placa redonda de Ø 30 mm e um ressalto de Ø 25,6 mm (o diâmetro interno do copo é 26 mm; folga de 0,2 mm por lado, a mesma regra do Capítulo 10). A tampa do copo é um exercício de revolução: o perfil da tampa, girado 360°, vira a tampa.
 
 ## 13.5 Variação 4: o teste de folga
 
-O teste de folga é a peça mais útil que você pode imprimir depois deste guia — e a mais barata:
+O teste de folga é uma peça útil e barata para imprimir depois deste guia:
 
 1. Crie um novo documento.
 2. Modele uma **base** com cinco furos quadrados de 10 × 10 mm.
-3. Modele cinco **pinos** quadrados de 10 × 10 mm, com folgas de 0,1 / 0,2 / 0,3 / 0,4 / 0,5 mm por lado — ou seja, pinos de 9,8 / 9,6 / 9,4 / 9,2 / 9,0 mm de lado.
+3. Modele cinco **pinos** quadrados para esses furos, com folgas de 0,1 / 0,2 / 0,3 / 0,4 / 0,5 mm por lado — ou seja, pinos de 9,8 / 9,6 / 9,4 / 9,2 / 9,0 mm de lado.
 4. Imprima a base e os pinos, e teste qual pino entra em qual furo. O pino que entra justo, sem forçar e sem balançar, diz a folga da sua impressora. Use essa folga em todos os encaixes que você modelar daqui em diante.
 
 ## 13.6 Como continuar aprendendo
@@ -1774,7 +1774,7 @@ A documentação oficial está em wiki.freecad.org — é a referência para cad
 
 ## 13.7 Projeto 5: o suporte de bobina (revolução + padrão)
 
-O suporte de bobina é um projeto que usa a revolução e o padrão polar juntos — e é uma peça que toda impressora 3D precisa:
+O suporte de bobina é um projeto que usa a revolução e o padrão polar juntos — e é uma peça útil para quem imprime em 3D:
 
 1. Modele o **eixo**: um cilindro de Ø 20 mm e 60 mm de altura, por revolução (um retângulo de 10 × 60 mm girado 360°) ou por Pad de um círculo.
 2. Modele a **base**: um disco de Ø 80 mm e 5 mm de espessura, por revolução ou por Pad.
@@ -1790,7 +1790,7 @@ O teste de folga do Capítulo 12.4 merece o passo a passo completo, porque é a 
 
 1. Crie um novo documento e um Corpo chamado **Base_Teste**.
 2. Desenhe um retângulo de 60 × 20 mm no plano XY e faça um Pad de 5 mm.
-3. Desenhe cinco quadrados de 10 × 10 mm no mesmo esboço (ou em esboços separados), espaçados 2 mm um do outro, e faça um Pocket **Atravessando tudo** em cada um — ou um Pocket só, com os cinco quadrados no mesmo esboço. O resultado é uma base com cinco furos quadrados de 10 × 10 mm.
+3. Num novo esboço, desenhe cinco quadrados de 10 × 10 mm (ou em esboços separados), espaçados 2 mm um do outro, e faça um Pocket **Atravessando tudo** em cada um — ou um Pocket só, com os cinco quadrados no mesmo esboço. O resultado é uma base com cinco furos quadrados de 10 × 10 mm.
 4. Crie um segundo Corpo chamado **Pinos_Teste**.
 5. Desenhe cinco quadrados no plano XY, com lados de 9,8 / 9,6 / 9,4 / 9,2 / 9,0 mm — as folgas de 0,1 / 0,2 / 0,3 / 0,4 / 0,5 mm por lado — e faça um Pad de 10 mm em cada um. Marque cada pino com a folga (um pequeno texto em relevo, ou pinos de alturas diferentes: 10 / 12 / 14 / 16 / 18 mm, para identificar qual é qual).
 6. Exporte os dois corpos separadamente, imprima, e teste: encaixe cada pino em cada furo. Anote qual pino entra justo em qual furo. A folga que entra justa, sem forçar e sem balançar, é a folga da sua impressora — use-a em todos os encaixes que você modelar daqui em diante.
@@ -1803,11 +1803,11 @@ O porta-canetas é a caixa do Capítulo 10 com uma variação: em vez de uma cav
 
 1. Abra o `caixa.FCStd` e salve uma cópia como `porta-canetas.FCStd`.
 2. Mude a caixa para 90 × 60 × 50 mm: o esboço da base vira 90 × 60, o Pad vira 50 mm de altura, e a cavidade vira 86 × 56 × 48 mm (parede e fundo de 2 mm).
-3. Adicione **duas divisórias**: cada uma é um Pad de 2 mm de espessura, 56 mm de comprimento e 48 mm de altura, posicionadas a 30 mm e 60 mm da borda — dividindo a cavidade em três compartimentos de 28 mm cada. O esboço de cada divisória é um retângulo de 56 × 2 mm no plano XY com deslocamento de 2 mm em Z, extrudado por 48 mm.
+3. Adicione **duas divisórias**: cada uma é um Pad de 2 mm de espessura, 56 mm de comprimento e 48 mm de altura, posicionadas a 30 mm e 60 mm da borda — dividindo a cavidade em três compartimentos de 27 a 28 mm. O esboço de cada divisória é um retângulo de 56 × 2 mm no plano XY com deslocamento de 2 mm em Z, extrudado por 48 mm.
 4. Ajuste a tampa: ela vira 90 × 60 × 3 mm, com o ressalto de 85,6 × 55,6 × 2 mm (a mesma folga de 0,2 mm por lado).
 5. Exporte e imprima. O porta-canetas é uma peça útil de verdade — e a prova de que você sabe variar um projeto sem redesenhá-lo do zero.
 
-## 13.10 Projeto 8: o adaptador de mangueira (revolução + rosca)
+## 13.10 Projeto 8: o adaptador de mangueira (revolução + chanfro)
 
 O adaptador de mangueira é um exercício de revolução com um objetivo prático: ligar uma mangueira de Ø 12 mm a um tubo de Ø 20 mm.
 
@@ -1840,18 +1840,18 @@ Se você chegou até aqui sem imprimir nada, imprima nesta ordem — cada peça 
 4. **O copo.** Valida a revolução e as paredes finas: encha de água e veja se vaza.
 5. **A caixa com tampa.** Valida a montagem: o encaixe com a folga do teste. É a peça mais exigente do guia — deixe-a por último, quando a impressora estiver calibrada e a folga conhecida.
 
-O tempo total de impressão das cinco peças, em PLA com camada de 0,2 mm, é de cerca de 4 horas — e o filamento total é de menos de 100 gramas. É um investimento pequeno para validar a impressora, a folga e os quatro projetos.
+As cinco peças são um investimento pequeno para validar a impressora, a folga e os quatro projetos.
 
 ## 13.13 Onde encontrar modelos e como adaptá-los
 
-Nem toda peça precisa ser modelada do zero. Há repositórios de modelos gratuitos — Printables, Thingiverse, MakerWorld — com milhares de peças prontas em STL. O fluxo para adaptar um modelo pronto é:
+Nem toda peça precisa ser modelada do zero. Há repositórios de modelos gratuitos — Printables, Thingiverse, MakerWorld — com peças prontas em STL. O fluxo para adaptar um modelo pronto é:
 
 1. Baixe o STL e abra-o no FreeCAD (**Arquivo → Importar**). O modelo aparece como uma malha, não como um sólido paramétrico.
 2. Converta a malha em sólido: selecione a malha e use **Part → Criar forma a partir da malha** (o comando é `Part_ShapeFromMesh`, da lista de comandos da bancada Part). O resultado é um sólido — "morto", sem histórico, mas editável por booleanas.
 3. Modifique com booleanas (Capítulo 9.7): corte o que não serve, adicione o que falta, fure onde precisa.
 4. Exporte o resultado e imprima.
 
-As limitações são as mesmas do Capítulo 9.7: o sólido convertido não tem esboço nem Pad, e mudar uma medida significa refazer a booleana. Por isso, o modelo pronto é um ponto de partida, não um projeto: use-o quando a peça for complexa demais para modelar do zero (uma escultura, um personagem, um objeto orgânico) e modele do zero quando a peça for funcional e precisar de medidas exatas (um suporte, uma caixa, um adaptador). E quando adaptar um modelo pronto, confira a licença: a maioria dos modelos gratuitos é CC BY ou CC BY-NC — dê os créditos e não venda.
+As limitações são as mesmas do Capítulo 9.7: o sólido convertido não tem esboço nem Pad, e mudar uma medida significa refazer a booleana. Por isso, o modelo pronto é um ponto de partida, não um projeto: use-o quando a peça for complexa demais para modelar do zero (uma escultura, um personagem, um objeto orgânico) e modele do zero quando a peça for funcional e precisar de medidas exatas (um suporte, uma caixa, um adaptador). E quando adaptar um modelo pronto, confira a licença de cada um: em CC BY, dê os créditos; em CC BY-NC, dê os créditos e não venda.
 
 ## 13.14 O próximo nível: planilha e montagem
 
@@ -2037,7 +2037,7 @@ O campo **Começar** define de onde o Pad parte: do plano do perfil (o padrão) 
 
 **Desvio de superfície** — a distância máxima entre a malha e a superfície real do sólido. Menor desvio, mais triângulos, arquivo maior.
 
-**DressUp** — a família de operações de acabamento do PartDesign: Fillet e Chamfer. O nome vem do código-fonte do FreeCAD.
+**DressUp** — a família de operações de acabamento do PartDesign: Fillet, Chamfer, Draft e Espessura. O nome vem do código-fonte do FreeCAD.
 
 **Esboço (Sketch)** — um desenho 2D com geometria e restrições, anexado a um plano. É o ponto de partida de quase todo sólido.
 
@@ -2066,8 +2066,6 @@ O campo **Começar** define de onde o Pad parte: do plano do perfil (o padrão) 
 **STL** — o formato clássico de malha para impressão 3D: uma lista de triângulos, sem cor e sem unidades.
 
 **Tip** — o último recurso da cadeia de um Corpo — o recurso que define o sólido final. No gancho, o Tip é o Chamfer_Base.
-
-**3MF** — o formato moderno de malha: guarda unidades, cores, materiais e várias peças num só arquivo.
 
 **3MF** — o formato moderno de malha: guarda unidades, cores, materiais e várias peças num só arquivo.
 
@@ -2176,8 +2174,8 @@ Para sair do modo de edição do esboço, pressione **Esc** ou clique em **OK** 
 | Loft | Interpola entre dois ou mais perfis e soma | 2.11 |
 | Pocket | Extruda um esboço para dentro e subtrai | 5.4 |
 | Furo | Furo roscado ou escareado | Apêndice A |
-| Revolução subtrativa | Gira um perfil e subtrai | 8.4 |
-| Varredura subtrativa | Arrasta um perfil e subtrai | 8.5 |
+| Revolução subtrativa | Gira um perfil e subtrai | 2.11 |
+| Varredura subtrativa | Arrasta um perfil e subtrai | 2.11 |
 | Loft subtrativo | Interpola entre perfis e subtrai | 2.11 |
 | Fillet | Arredonda arestas com raio R | 7.2 |
 | Chamfer | Chanfra arestas a 45° (ou outro ângulo) | 7.3 |

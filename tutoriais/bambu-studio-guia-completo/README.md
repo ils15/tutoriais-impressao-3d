@@ -5,7 +5,7 @@
 **Licença:** CC BY-NC-SA 4.0 (grátis, proibido o uso comercial)
 
 Guia original e gratuito do Bambu Studio, do primeiro contato com o fatiador
-ao domínio das configurações. Inspirado nas dúvidas mais frequentes do grupo
+ao domínio das configurações. Inspirado em dúvidas do grupo
 Impressão 3D Brasil — não é cópia de nenhum material pago. Escrito a partir
 do programa rodando (cada tela, cada valor padrão e cada exemplo foi verificado
 na versão 02.09.02.65), com linguagem direta e exemplos práticos.

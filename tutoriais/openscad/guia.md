@@ -23,28 +23,28 @@ Encontrou alguém vendendo? Denuncie abrindo uma issue no repositório: github.c
 
 **Versão coberta: OpenSCAD 2026.12-RC2** — publicada em 1º de janeiro de 2027. Tudo o que está aqui foi visto, clicado e fotografado no OpenSCAD 2026.12-RC2 rodando em Linux, a partir do AppImage oficial. A versão é o ponto de partida deste guia, então vale repetir: **as telas, os menus e os valores deste guia são os da 2026.12-RC2**. Se você está numa versão mais nova, os conceitos continuam valendo — primitivas, CSG, módulos, parâmetros, exportação — mas os nomes de menu, a posição dos botões e alguns valores padrão podem diferir.
 
-Por que a 2026.12-RC2 e não a versão estável? Quando este guia foi escrito, a última versão estável numerada ainda era a **2021.01**, publicada em 31 de janeiro de 2021. Seis anos sem uma estável nova. Nesse meio tempo o projeto não parou: os snapshots de desenvolvimento saíram quase todos os dias, e foi neles que nasceu o motor **Manifold** — muito mais rápido que o antigo CGAL —, a exportação de **3MF** colorido e dezenas de recursos que a 2021.01 não tem. A série 2026.11-RC0 (novembro de 2026), 2026.11-RC1 (dezembro de 2026) e 2026.12-RC2 (1º de janeiro de 2027) é a formalização desse trabalho: são *release candidates*, versões de teste da próxima estável, e é o que o site oficial distribui hoje. Para um guia que precisa durar, a RC2 é a escolha certa: ela é o OpenSCAD que o leitor vai baixar, e a estável final 2026.12, quando sair, terá a mesma interface. As diferenças entre a RC2 e a 2021.01 que importam para impressão 3D estão marcadas no texto quando aparecem.
+Por que a 2026.12-RC2 e não a versão estável? Quando este guia foi escrito, a última versão estável numerada ainda era a **2021.01**, publicada em 31 de janeiro de 2021. Seis anos sem uma estável nova. Nesse meio tempo o projeto não parou: os snapshots de desenvolvimento saíram quase todos os dias, e foi neles que nasceu o motor **Manifold** — muito mais rápido que o antigo CGAL —, a exportação de **3MF** colorido e dezenas de recursos que a 2021.01 não tem. A série 2026.11-RC0 (novembro de 2026), 2026.11-RC1 (dezembro de 2026) e 2026.12-RC2 (1º de janeiro de 2027) é a formalização desse trabalho: são *release candidates*, versões de teste da próxima estável, e é o que o site oficial distribui hoje. Para um guia que precisa durar, a RC2 é a escolha certa: ela é o OpenSCAD que o leitor vai baixar. As diferenças entre a RC2 e a 2021.01 que importam para impressão 3D estão marcadas no texto quando aparecem.
 
 O OpenSCAD é gratuito e de código aberto, sob a licença GPLv2, sem conta, sem assinatura e sem recurso pago. Tudo o que este guia usa — a modelagem por código, o Customizador, a exportação de STL e 3MF, a biblioteca BOSL2 — é gratuito e funciona sem login.
 
-**Como saber qual versão você tem:** abra o menu **Ajuda → Sobre** — a janela mostra o nome e a versão exata, por exemplo `OpenSCAD version 2026.12-RC2`. A barra de status, embaixo da tela, mostra a mesma informação em resumo (`OpenSCAD 2026.12-RC2 (git 6d93c0a8)`), com o hash do commit do código-fonte. Se a sua versão for a 2021.01, tudo o que este guia ensina continua funcionando — as primitivas, a CSG, os módulos e a exportação de STL são iguais — mas três coisas vão diferir: o motor padrão é o CGAL (o Manifold não existe na 2021.01), a exportação de 3MF não existe, e a interface é em inglês (a tradução para o português chegou nos snapshots da série 2026). Se puder, baixe a RC2: é o que o site oficial distribui hoje, e é o que este guia fotografou.
+**Como saber qual versão você tem:** abra o menu **Ajuda → Sobre** — a janela mostra o nome e a versão exata, por exemplo `OpenSCAD version 2026.12-RC2`. A barra de status, embaixo da tela, mostra a mesma informação em resumo (`OpenSCAD 2026.12-RC2 (git 6d93c0a8)`), com o hash do commit do código-fonte. Se a sua versão for a 2021.01, tudo o que este guia ensina continua funcionando — as primitivas, a CSG, os módulos e a exportação de STL são iguais — mas três coisas vão diferir: o motor padrão é o CGAL (o Manifold não existe na 2021.01), a exportação de 3MF não tem cor, e a interface é em inglês (a tradução para o português chegou nos snapshots da série 2026). Se puder, baixe a RC2: é o que o site oficial distribui hoje, e é o que este guia fotografou.
 
 **Projetos de referência: quatro peças reais e imprimíveis, construídas ao longo dos capítulos.** Não há peça de exemplo decorativa neste guia: cada capítulo constrói uma parte de um projeto que você pode imprimir no fim. O fio condutor é o seguinte:
 
-- **O cubo de calibração de 20 mm** (Capítulos 3 e 12) — a primeira peça de qualquer pessoa que modela para impressão 3D. Um cubo de 20 × 20 × 20 mm. Volume de 8.000,0 mm³. Serve para calibrar a impressora e para aprender o ciclo completo: unidades em milímetros, escrever o código, pré-visualizar, renderizar, exportar. É também a peça que mostra a diferença entre pré-visualização e renderização — e este guia mostra as duas, com os arquivos lidos de volta.
+- **O cubo de calibração de 20 mm** (Capítulos 3 e 12) — uma primeira peça típica de quem modela para impressão 3D. Um cubo de 20 × 20 × 20 mm. Volume de 8.000,0 mm³. Serve para calibrar a impressora e para aprender o ciclo completo: unidades em milímetros, escrever o código, pré-visualizar, renderizar, exportar. É também a peça que mostra a diferença entre pré-visualização e renderização — e este guia mostra as duas, com os arquivos lidos de volta.
 - **O suporte em L** (Capítulos 5, 6, 7 e 12) — a peça funcional do guia. Base de 60 × 40 × 5 mm, parede de 40 × 5 × 30 mm, dois furos de Ø 5 mm. Volume final de 17.823,2 mm³, 100 triângulos, zero arestas não interligadas. É aqui que aparecem a CSG, as transformações, os módulos e o Customizador — e os números reais da verificação, incluindo a surpresa do facetamento padrão, que deixa os furos menores do que o desenho pede.
 - **O vaso** (Capítulo 8) — um perfil girado 360° em torno de um eixo: 30 mm de diâmetro, 25 mm de altura, parede de 2 mm e fundo de 2 mm. Volume de 5.456,2 mm³. É a demonstração do `rotate_extrude`, a ferramenta que transforma um desenho 2D em peça redonda sem um único cubo — e a prova de que modelar por código é, muitas vezes, desenhar um perfil e girar.
 - **A caixa com tampa** (Capítulo 10) — dois corpos no mesmo arquivo, com folga de 0,2 mm por lado entre o ressalto da tampa e a boca da caixa. Caixa de 80 × 60 × 40 mm com parede de 2 mm; tampa de 80 × 60 × 3 mm com ressalto de 75,6 × 55,6 × 2 mm. Volumes de 30.272,0 mm³ e 22.806,7 mm³. É o projeto que ensina a pensar em montagem e tolerância, não só em forma.
 
 Todos os valores — medidas, volumes, contagens de triângulos, resultados das verificações — foram conferidos no programa e estão registrados nos capítulos. Nenhum número deste guia foi inventado: quando um valor aparece, ele foi lido na tela do OpenSCAD 2026.12-RC2 ou no arquivo que o programa gerou.
 
-**Como usar o guia:** cada capítulo pode ser lido sozinho, mas a ordem foi pensada para quem nunca modelou por código. Os Capítulos 1 e 2 situam você no programa e na interface em português. O Capítulo 3 constrói o cubo e ensina o ciclo de trabalho do OpenSCAD: escrever, pré-visualizar (F5), renderizar (F6), exportar. Os Capítulos 4 a 6 ensinam as primitivas, a CSG e as transformações — o vocabulário inteiro da modelagem por código. O Capítulo 7 abre as variáveis, os módulos e o Customizador: é aqui que o modelo vira paramétrico. Os Capítulos 8 e 9 tratam do 2D que vira 3D, do texto e da importação. O Capítulo 10 constrói a caixa com tampa. O Capítulo 11 instala a biblioteca BOSL2 e mostra o que ela acrescenta. O Capítulo 12 reúne os doze problemas mais comuns, com a causa e a correção. O Capítulo 13 reúne os quatro projetos com variações para você praticar. O Apêndice A explica os parâmetros um a um, para consulta rápida. O Apêndice B é a referência rápida da linguagem. O Apêndice C é a ponte entre o modelo e a impressão.
+**Como usar o guia:** cada capítulo pode ser lido sozinho, mas a ordem foi pensada para quem nunca modelou por código. Os Capítulos 1 e 2 situam você no programa e na interface em português. O Capítulo 3 constrói o cubo e ensina o ciclo de trabalho do OpenSCAD: escrever, pré-visualizar (F5), renderizar (F6), exportar. Os Capítulos 4 a 6 ensinam as primitivas, a CSG e as transformações — o vocabulário inteiro da modelagem por código. O Capítulo 7 abre as variáveis, os módulos e o Customizador: é aqui que o modelo vira paramétrico. Os Capítulos 8 e 9 tratam do 2D que vira 3D, do texto e da importação. O Capítulo 10 constrói a caixa com tampa. O Capítulo 11 instala a biblioteca BOSL2 e mostra o que ela acrescenta. O Capítulo 12 reúne doze problemas, com a causa e a correção. O Capítulo 13 reúne os quatro projetos com variações para você praticar. O Apêndice A explica os parâmetros um a um, para consulta rápida. O Apêndice B é a referência rápida da linguagem. O Apêndice C é a ponte entre o modelo e a impressão.
 
 **A ficha de consulta:** ao longo do guia, cada ajuste importante aparece no mesmo formato — *o que é*, *quando mexer*, *valor inicial* e *exemplo concreto*. A ideia é que você consiga responder, em segundos, "mexo nisso ou deixo quieto?".
 
 **Como consultar depois de ler:** o guia foi escrito para ser lido uma vez e consultado muitas. O Capítulo 12 é a consulta de problemas (procure o sintoma). O Apêndice A é a consulta de parâmetros (procure o ajuste). O Apêndice B é a consulta de linguagem (procure o comando). O Apêndice C é a consulta de impressão (procure a decisão do fatiador). E o Glossário, no fim, é a consulta de termos (procure a palavra). Se você lembrar onde procurar, não precisa lembrar o conteúdo — e é para isso que os apêndices existem: para que o guia continue útil depois que a leitura termina.
 
-> **Dica:** o OpenSCAD é gratuito e de código aberto, sob a licença GPLv2. Não há conta, não há assinatura, não há recurso pago: tudo o que este guia usa — modelagem por código, Customizador, exportação de STL e 3MF, a biblioteca BOSL2 — vem instalado ou se instala de graça, e funciona sem login. O programa é mantido pelos OpenSCAD Developers e por uma comunidade mundial, e o código-fonte está aberto. Isso tem uma consequência prática para você: se um dia quiser automatizar uma tarefa repetitiva, o OpenSCAD tem uma interface de linha de comando completa — o mesmo modelo pode ser renderizado e exportado por script, sem abrir a janela. Este guia mostra o caminho pela interface; quando um passo for mais fácil por linha de comando, ele diz isso.
+> **Dica:** o OpenSCAD é gratuito e de código aberto, sob a licença GPLv2. Não há conta, não há assinatura, não há recurso pago: tudo o que este guia usa — modelagem por código, Customizador, exportação de STL e 3MF, a biblioteca BOSL2 — vem instalado ou se instala de graça, e funciona sem login. O programa é mantido pelos OpenSCAD Developers e por uma comunidade, e o código-fonte está aberto. Isso tem uma consequência prática para você: se um dia quiser automatizar uma tarefa repetitiva, o OpenSCAD tem uma interface de linha de comando completa — o mesmo modelo pode ser renderizado e exportado por script, sem abrir a janela. Este guia mostra o caminho pela interface; quando um passo for mais fácil por linha de comando, ele diz isso.
 
 ---
 
@@ -60,7 +60,7 @@ cube([20, 20, 20]);
 
 Um suporte com dois furos é um parágrafo: dois cubos unidos, menos dois cilindros. Uma caixa com tampa é uma página. E quando você muda um número no texto — a largura de 60 para 80, o diâmetro do furo de 5 para 6 — o modelo inteiro se reconstrói, na hora, com a mudança aplicada em todos os lugares que dependem daquele número. Isso é **modelagem paramétrica**, e é o motivo pelo qual o OpenSCAD existe.
 
-O programa nasceu em 2010, no hackerspace Metalab de Viena, pelas mãos de Clifford Wolf e Marius Kintel, dentro do movimento RepRap — as primeiras impressoras 3D caseiras. A ideia era simples e radical: se a peça é um programa, ela pode ser versionada, compartilhada, gerada em série e ajustada por quem não sabe desenhar, bastando trocar os parâmetros. Quinze anos depois, o OpenSCAD continua sendo a ferramenta de referência para esse jeito de modelar. Ele não tenta ser um CAD de clicar: ele é um **compilador de sólidos**.
+O programa nasceu em 2010, no hackerspace Metalab de Viena, pelas mãos de Clifford Wolf e Marius Kintel, dentro do movimento RepRap — as primeiras impressoras 3D caseiras. A ideia era simples e radical: se a peça é um programa, ela pode ser versionada, compartilhada, gerada em série e ajustada por quem não sabe desenhar, bastando trocar os parâmetros. Ele não tenta ser um CAD de clicar: ele é um **compilador de sólidos**.
 
 Por dentro, o OpenSCAD trabalha com **CSG** — *Constructive Solid Geometry*, geometria sólida construtiva. Tudo o que você modela é uma combinação de sólidos primitivos (cubo, esfera, cilindro) com três operações: **união** (juntar), **diferença** (subtrair) e **intersecção** (manter só o que é comum). Não há malha editável, não há vértice para arrastar, não há esboço para cotar. Há texto, operações e sólidos. O Capítulo 5 explica a CSG em detalhe; por enquanto, basta guardar a imagem: você constrói como quem monta com blocos e corta com furadeiras, só que os blocos e as furadeiras são linhas de código.
 
@@ -68,7 +68,7 @@ Por dentro, o OpenSCAD trabalha com **CSG** — *Constructive Solid Geometry*, g
 
 ## 1.2 O que você precisa
 
-Quase nada. O OpenSCAD roda em Windows, macOS e Linux, e roda bem em computador modesto: o requisito real é uma placa de vídeo com suporte a OpenGL — qualquer placa dos últimos quinze anos serve — e memória suficiente para o modelo. Os modelos deste guia renderizam em menos de um segundo num computador comum; os tempos exatos, medidos nesta máquina, estão nos capítulos.
+Quase nada. O OpenSCAD roda em Windows, macOS e Linux, e roda bem em computador modesto: o requisito real é uma placa de vídeo com suporte a OpenGL — e memória suficiente para o modelo. Os modelos deste guia renderizam em menos de um segundo num computador comum; os tempos exatos, medidos nesta máquina, estão nos capítulos.
 
 Você precisa também de um fatiador — PrusaSlicer, OrcaSlicer, Cura ou Bambu Studio — para transformar o STL exportado em G-code. Este guia termina onde o fatiador começa: o Apêndice C faz a ponte. E precisa de uma impressora, ou de acesso a uma, para imprimir as peças de referência. Nada aqui exige filamento especial: PLA comum, bico de 0,4 mm e camada de 0,2 mm bastam para tudo.
 
@@ -121,13 +121,13 @@ LC_ALL=pt_BR.UTF-8 ./OpenSCAD-2026.12-RC2-x86_64.AppImage
 
 O OpenSCAD não esculpe, não desenha à mão livre e não edita malhas. Não há ferramenta de empurrar vértice, não há pincel, não há extrusão por arraste. Se você precisa de um personagem, de uma escultura orgânica ou de um modelo vindo de um escaneamento 3D, o OpenSCAD não é a ferramenta — use o Blender (há um guia completo dele nesta mesma coleção) e importe o resultado, se precisar.
 
-O que o OpenSCAD faz — e faz melhor que qualquer CAD de clicar — é **peça funcional paramétrica**: suportes, caixas, tampas, adaptadores, gabaritos, peças de reposição, organizadores, engrenagens, roscas. Peças definidas por medidas, com furos alinhados, paredes com espessura certa e encaixes com folga calculada. Peças que precisam existir em dez tamanhos diferentes. Peças que outra pessoa precisa ajustar sem redesenhar. É por isso que o OpenSCAD é a ferramenta padrão de quem publica modelos no Printables e no Thingiverse com o botão "Customize" — o arquivo `.scad` *é* o modelo, e os parâmetros *são* a customização.
+O que o OpenSCAD faz — é **peça funcional paramétrica**: suportes, caixas, tampas, adaptadores, gabaritos, peças de reposição, organizadores, engrenagens, roscas. Peças definidas por medidas, com furos alinhados, paredes com espessura certa e encaixes com folga calculada. Peças que precisam existir em dez tamanhos diferentes. Peças que outra pessoa precisa ajustar sem redesenhar. Em modelos publicados com o botão "Customize", o arquivo `.scad` *é* o modelo, e os parâmetros *são* a customização.
 
 O OpenSCAD também não fatia. Ele entrega um STL (ou 3MF) e o fatiador faz o resto. Ele não simula resistência, não calcula peso e não estima tempo de impressão — o fatiador mostra tudo isso quando importa o arquivo. A divisão de trabalho é limpa: o OpenSCAD define a forma, o fatiador define como imprimir a forma.
 
 ## 1.6 A comunidade e a ajuda
 
-O OpenSCAD tem uma comunidade grande e antiga, e quase tudo o que você vai precisar já foi perguntado e respondido. Os três lugares que importam:
+O OpenSCAD tem uma comunidade antiga, e muitas dúvidas já foram perguntadas e respondidas. Os três lugares que importam:
 
 - **O manual oficial** (`en.wikibooks.org/wiki/OpenSCAD_User_Manual`) — a referência completa da linguagem, com exemplos para cada comando. É a fonte primária deste guia: quando um comando aparece aqui, o comportamento descrito é o do manual.
 - **A cheatsheet** (`openscad.org/cheatsheet/`) — uma única página com a linguagem inteira, para consulta rápida. O Apêndice B é uma versão comentada dela, em português, focada em impressão 3D.
@@ -135,7 +135,7 @@ O OpenSCAD tem uma comunidade grande e antiga, e quase tudo o que você vai prec
 
 E dois lugares que valem para quem modela para impressão 3D, especificamente:
 
-- **O Printables e o Thingiverse** — os repositórios de modelos onde o OpenSCAD é a ferramenta padrão de publicação paramétrica. Procure por "OpenSCAD" ou "Customizer" e abra os arquivos `.scad` dos modelos: são aulas de código real, com parâmetros anotados, módulos bem nomeados e o `assert()` nas regras. Baixe um, mude um parâmetro no Customizador, exporte — é o exercício mais rápido deste guia.
+- **O Printables e o Thingiverse** — repositórios de modelos onde há arquivos paramétricos em OpenSCAD. Procure por "OpenSCAD" ou "Customizer" e abra os arquivos `.scad` dos modelos: são aulas de código real, com parâmetros anotados, módulos bem nomeados e o `assert()` nas regras. Baixe um, mude um parâmetro no Customizador, exporte — é o exercício mais rápido deste guia.
 - **O repositório do OpenSCAD no GitHub** (`github.com/openscad/openscad`) — o código-fonte, os *releases* (de onde sai o AppImage) e a lista de problemas conhecidos. Quando o console mostrar um erro que o manual não explica, a busca nos *issues* do repositório resolve: o erro já aconteceu com alguém, e a resposta está lá — ou no fórum, com o mesmo texto.
 
 O programa também tem ajuda embutida: o menu **Ajuda** abre a cheatsheet, o manual e a janela **Sobre**, que mostra a versão exata que você está rodando — confira lá se a sua é a 2026.12-RC2 antes de começar o Capítulo 3.
@@ -153,9 +153,9 @@ As quatro pastas têm um propósito cada uma — e a ordem de leitura é a ordem
 - **`Functions`** — a linguagem funcional do Apêndice B: recursão, list comprehensions, `search()`, `lookup()`. É o lugar de quem quer escrever código mais curto e mais poderoso — e o lugar de voltar quando o modelo ficar repetitivo.
 - **`Parametric`** — modelos com parâmetros e Customizador, como o suporte do Capítulo 7. É o lugar de ver como um modelo profissional se organiza — e o modelo a copiar quando você for escrever o seu.
 
-E um hábito que vale cultivar: **leia um exemplo por dia**. Abra o arquivo, leia o código do começo ao fim, pressione F5, mude um número, pressione F5 de novo. Em um mês, você leu trinta modelos que funcionam — e sabe mais OpenSCAD do que qualquer tutorial ensina. É o conselho do Capítulo 13.7, e ele começa aqui, no primeiro dia.
+E um hábito que vale cultivar: **leia um exemplo por dia**. Abra o arquivo, leia o código do começo ao fim, pressione F5, mude um número, pressione F5 de novo. Em um mês, você leu trinta modelos que funcionam. É o conselho do Capítulo C.7, e ele começa aqui, no primeiro dia.
 
-O que **não** vem instalado são as bibliotecas de terceiros — nem a MCAD (a biblioteca clássica, que foi desembarcada da distribuição na série 2026.11), nem a BOSL2 (a biblioteca moderna, que é o assunto do Capítulo 11). Elas se instalam à parte, numa pasta da sua conta, e este guia mostra como, passo a passo, com verificação. Por enquanto, basta saber que elas existem e que o Capítulo 11 depende delas.
+O que **não** vem instalado são as bibliotecas de terceiros — nem a MCAD (a biblioteca clássica, que foi removida da distribuição na série 2026.11), nem a BOSL2 (a biblioteca moderna, que é o assunto do Capítulo 11). Elas se instalam à parte, numa pasta da sua conta, e este guia mostra como, passo a passo, com verificação. Por enquanto, basta saber que elas existem e que o Capítulo 11 depende delas.
 
 ## 1.8 A anatomia de um arquivo .scad
 
@@ -181,7 +181,7 @@ module base() {
 
 module furos() {
     for (i = [0:1])
-        translate([largura_base / 2 + (i - 0.5) * 20, profundidade - 2.5, 0])
+        translate([largura_base / 2 + (i - 0.5) * 20, profundidade - 2.5, -1])
             cylinder(h = 10, d = diametro_furo, $fn = 64);
 }
 
@@ -202,10 +202,10 @@ Saber o que uma ferramenta não faz é tão importante quanto saber o que ela fa
 
 - **Um CAD de clicar.** Não há arrastar vértices, não há *sketch* com cotas, não há *fillet* clicando numa aresta. Se você precisa de uma forma que só existe desenhando à mão livre — um rosto, um personagem, uma peça orgânica — o OpenSCAD é a ferramenta errada, e o Blender (o outro guia de modelagem desta coleção) é a certa. O OpenSCAD é para formas que se descrevem com números.
 - **Um modelador de malhas.** O OpenSCAD não edita malhas: não há "empurrar um vértice", não há "alisar uma superfície". A malha é o resultado, nunca o material de trabalho. Se você precisa consertar um STL baixado — fechar um buraco, remover uma parte — o programa certo é um editor de malhas (o MeshLab, o Blender), não o OpenSCAD. O OpenSCAD importa o STL e corta, une e escala — mas não edita a malha por dentro.
-- **Um fatiador.** O OpenSCAD não gera G-code, não decide a camada, não calcula suportes. O trabalho dele termina no STL ou no 3MF — e o do fatiador começa (Apêndice C). Confundir os dois é o erro do Capítulo 12.7: ajustar a folga no fatiador em vez de ajustar no modelo.
+- **Um fatiador.** O OpenSCAD não gera G-code, não decide a camada, não calcula suportes. O trabalho dele termina no STL ou no 3MF — e o do fatiador começa (Apêndice C). Confundir os dois é o erro do Capítulo 12.6: ajustar a folga no fatiador em vez de ajustar no modelo.
 - **Um programa de desenho 2D.** O 2D do OpenSCAD existe para virar 3D — para extrusão, rotação e corte. Não é um Illustrator nem um Inkscape: não há curvas de Bézier desenhadas à mão, não há gradientes, não há texto formatado. O 2D do OpenSCAD é um meio, não um fim.
 
-E o que ele é, então? Uma **linguagem de descrição de sólidos** — e, por isso, a ferramenta mais precisa que existe para peças funcionais. Cada medida é um número, cada número é uma variável, cada variável pode ser ajustada sem tocar no resto. É por isso que os modelos do Printables e do Thingiverse com o botão "Customize" são arquivos `.scad`: o arquivo é o modelo, e os parâmetros são a customização. Nenhum CAD de clicar faz isso — porque nenhum CAD de clicar guarda o modelo como texto.
+E o que ele é, então? Uma **linguagem de descrição de sólidos** — e, por isso, uma ferramenta precisa para peças funcionais. Cada medida é um número, cada número é uma variável, cada variável pode ser ajustada sem tocar no resto. O arquivo `.scad` é o modelo, e os parâmetros são a customização.
 
 ---
 
@@ -217,7 +217,7 @@ A janela do OpenSCAD tem três painéis, e cada um tem um trabalho. À esquerda 
 
 ![A interface do OpenSCAD 2026.12-RC2: editor, viewport, console, barra de ferramentas e barra de status](imagens/cap-02-01.png)
 
-Os painéis são redimensionáveis — arraste a borda entre eles — e podem ser ligados e desligados no menu **Janela**: **Editor**, **Console**, **Customizador**, **Log de Erros**, **Animar**, **Lista de Fontes**. Se um dia a sua tela parecer "diferente do guia", a primeira coisa a conferir é o menu **Janela**: nove em cada dez vezes, é só um painel desligado.
+Os painéis são redimensionáveis — arraste a borda entre eles — e podem ser ligados e desligados no menu **Janela**: **Editor**, **Console**, **Customizador**, **Log de Erros**, **Animar**, **Lista de Fontes**. Se um dia a sua tela parecer "diferente do guia", a primeira coisa a conferir é o menu **Janela**: muitas vezes, é só um painel desligado.
 
 O editor é um editor de texto com colorização de sintaxe: números em uma cor, palavras-chave em outra, comentários em outra. Ele tem numeração de linhas, recuo automático, busca e substituição, marcadores (*bookmarks*) e dobra de código. Não é um IDE completo — não há autocompletar nem depurador — mas é o suficiente para arquivos de centenas de linhas, que é o tamanho de um modelo complexo. Para arquivos maiores, nada impede você de editar num editor externo e deixar o OpenSCAD recarregar o arquivo sozinho (menu **Design → Recarga e Pré-visualização Automáticas**): salve no editor externo e o modelo se atualiza na tela.
 
@@ -225,7 +225,7 @@ O editor é um editor de texto com colorização de sintaxe: números em uma cor
 
 ## 2.2 O editor: onde o modelo nasce
 
-O editor é onde você passa 90% do tempo. Cada arquivo é uma aba — dá para abrir vários modelos ao mesmo tempo e trocar entre eles com **Ctrl+Tab** — e cada aba mostra o nome do arquivo e a numeração de linhas. O código é texto puro, salvo com a extensão `.scad`, que nada mais é que um arquivo de texto comum: dá para abrir no Bloco de Notas, versionar no Git e mandar por e-mail.
+O editor é onde você passa boa parte do tempo. Cada arquivo é uma aba — dá para abrir vários modelos ao mesmo tempo e trocar entre eles com **Ctrl+Tab** — e cada aba mostra o nome do arquivo e a numeração de linhas. O código é texto puro, salvo com a extensão `.scad`, que nada mais é que um arquivo de texto comum: dá para abrir no Bloco de Notas, versionar no Git e mandar por e-mail.
 
 Os atalhos do editor são os de qualquer editor de texto, e valem a pena decorar desde o primeiro dia:
 
@@ -259,21 +259,21 @@ A navegação usa o mouse, e só o mouse:
 - **Botão direito arrastado:** move a vista (pan).
 - **Roda do mouse:** zoom.
 - **Ctrl+Shift+V:** enquadra o modelo inteiro na tela (*View All* — use sempre que o modelo "sumir").
-- **Ctrl+0 a Ctrl+9:** vistas prontas — Acima, Abaixo, Esquerda, Direita, Frente, Atrás, Diagonal, Centro.
+- **Ctrl+4 a Ctrl+9 e Ctrl+0:** vistas prontas — Acima, Abaixo, Esquerda, Direita, Frente, Atrás, Diagonal, Centro.
 
 A barra de status, embaixo, mostra a posição exata da câmera: `translate`, `rotate`, `distance` e `fov`. Esses quatro números definem a vista, e o OpenSCAD permite copiá-los (menu **Editar → Copy Viewport Translation/Rotation/Distance/FOV**) para reproduzir a mesma vista depois — inclusive na linha de comando, com `--camera`, como mostra o Capítulo 3.
 
-> **Atenção:** o modelo que você vê no viewport depois de pressionar F5 é uma **pré-visualização** (OpenCSG), não a geometria final. Ela é rápida e ignora alguns detalhes — furos muito pequenos, por exemplo, podem parecer fechados na pré-visualização e aparecer no render. A geometria de verdade só aparece com F6, e só ela vai para o STL. O Capítulo 3.5 mostra a diferença lado a lado, e o Capítulo 12.3 mostra o erro de confiar só na pré-visualização.
+> **Atenção:** o modelo que você vê no viewport depois de pressionar F5 é uma **pré-visualização** (OpenCSG), não a geometria final. Ela é rápida e ignora alguns detalhes — furos muito pequenos, por exemplo, podem parecer fechados na pré-visualização e aparecer no render. A geometria de verdade só aparece com F6, e só ela vai para o STL. O Capítulo 3.3 mostra a diferença, e o Capítulo 12.3 mostra o erro de confiar só na pré-visualização.
 
-Abaixo do viewport fica a **barra de ferramentas 3D**, com os botões de vista (perspectiva/ortogonal, eixos, arestas, réguas) e de projeção. Os mais usados: **View All** (enquadrar), **Reset View** (voltar à vista inicial) e a troca entre **Perspectiva** e **Ortogonal** — a perspectiva é a vista padrão, mais natural; a ortogonal é a vista de desenho técnico, sem distorção de profundidade, melhor para conferir medidas.
+Abaixo do viewport fica a **barra de ferramentas 3D**, com os botões de vista (perspectiva/ortogonal, eixos, arestas, réguas) e de projeção. Entre os principais: **View All** (enquadrar), **Reset View** (voltar à vista inicial) e a troca entre **Perspectiva** e **Ortogonal** — a perspectiva é a vista padrão, mais natural; a ortogonal é a vista de desenho técnico, sem distorção de profundidade, melhor para conferir medidas.
 
 ## 2.4 O console: o programa fala com você
 
-O console, embaixo, é onde o OpenSCAD conta o que fez. Cada vez que você pressiona F5 ou F6, ele registra as etapas: `Parsing design (AST generation)...`, `Compiling design (CSG Tree generation)...`, `Compiling design (CSG Products generation)...`, `Geometries in cache: 1`, e no fim `Compile and preview finished. Total rendering time: 0:00:00.208`. Esse tempo — dois décimos de segundo para o cubo — é o tempo de compilação, e é a primeira medida de saúde do seu modelo: se um modelo simples leva minutos, alguma coisa está errada (quase sempre um `$fn` alto demais — Capítulo 12.10).
+O console, embaixo, é onde o OpenSCAD conta o que fez. Cada vez que você pressiona F5 ou F6, ele registra as etapas: `Parsing design (AST generation)...`, `Compiling design (CSG Tree generation)...`, `Compiling design (CSG Products generation)...`, `Geometries in cache: 1`, e no fim `Compile and preview finished. Total rendering time: 0:00:00.208`. Esse tempo — dois décimos de segundo para o cubo — é o tempo de compilação, e é a primeira medida de saúde do seu modelo: se um modelo simples leva minutos, alguma coisa está errada (quase sempre um `$fn` alto demais — Capítulo 12.7).
 
-O console também é onde aparecem os **avisos** (*warnings*, em amarelo) e os **erros** (*errors*, em vermelho). Um aviso não impede a compilação — o modelo aparece, mas alguma coisa merece atenção. Um erro impede — o modelo some da tela e o console diz por quê, com o arquivo e a linha. E é onde aparece a saída do comando `echo()`: quando você escreve `echo("largura =", largura);` no código, o valor aparece no console. É a ferramenta de depuração mais usada do OpenSCAD — um `echo()` no lugar certo vale mais que meia hora olhando para o código.
+O console também é onde aparecem os **avisos** (*warnings*, em amarelo) e os **erros** (*errors*, em vermelho). Um aviso não impede a compilação — o modelo aparece, mas alguma coisa merece atenção. Um erro impede — o modelo some da tela e o console diz por quê, com o arquivo e a linha. E é onde aparece a saída do comando `echo()`: quando você escreve `echo("largura =", largura);` no código, o valor aparece no console. É uma ferramenta de depuração muito usada no OpenSCAD — um `echo()` no lugar certo vale mais que meia hora olhando para o código.
 
-> **Na prática:** quando o modelo não aparece, leia o console antes de mexer no código. Nove em cada dez vezes, a resposta está lá: `WARNING: Ignoring unknown module 'metric_bolt'` diz que você escreveu o nome de um módulo que não existe (ou esqueceu o `include`); `ERROR: Assertion ... failed` diz que um valor violou uma regra da biblioteca. Copie a mensagem exata e procure por ela — a mensagem é a metade da solução.
+> **Na prática:** quando o modelo não aparece, leia o console antes de mexer no código. Muitas vezes, a resposta está lá: `WARNING: Ignoring unknown module 'metric_bolt'` diz que você escreveu o nome de um módulo que não existe (ou esqueceu o `include`); `ERROR: Assertion ... failed` diz que um valor violou uma regra da biblioteca. Copie a mensagem exata e procure por ela — a mensagem é a metade da solução.
 
 ## 2.5 Os menus, um por um
 
@@ -317,7 +317,7 @@ O menu **Janela** tem painéis que o guia usa pouco — e que valem conhecer, po
 
 O painel **Animar** controla a animação do modelo: ele varia a variável especial `$t` de 0 a 1 ao longo de um número de quadros, e cada quadro é uma pré-visualização com um `$t` diferente. Um `rotate([0, 0, 360 * $t])` gira a peça uma volta completa ao longo da animação; um `translate([0, 0, 20 * $t])` a levanta 20 mm. O painel tem os controles de reprodução e de exportação dos quadros — e a linha de comando faz o mesmo com `--animate=N` (Capítulo 13.3). Para impressão 3D a animação serve para uma coisa: **visualizar mecanismos** — uma tampa que abre, uma dobradiça que gira, uma engrenagem que engrena — antes de imprimir. Se a animação mostra a tampa batendo na parede, a peça impressa vai bater também.
 
-A **Lista de Fontes** é a lista de todas as fontes que o OpenSCAD enxerga no seu sistema, com o nome exato de cada uma — é de lá que sai o `font = "..."` do Capítulo 9.2. E o **Viewport Control** é o painel que mostra a posição da câmera em números — os mesmos quatro números da barra de status (Capítulo 2.1) — e permite digitá-los. Se você precisar reproduzir a vista de uma captura deste guia, é no Viewport Control que os números vão.
+A **Lista de Fontes** é a lista de todas as fontes que o OpenSCAD enxerga no seu sistema, com o nome exato de cada uma — é de lá que sai o `font = "..."` do Capítulo 9.1. E o **Viewport Control** é o painel que mostra a posição da câmera em números — os mesmos quatro números da barra de status (Capítulo 2.1) — e permite digitá-los. Se você precisar reproduzir a vista de uma captura deste guia, é no Viewport Control que os números vão.
 
 ## 2.8 Atalhos de teclado: a referência rápida
 
@@ -328,7 +328,7 @@ O OpenSCAD se usa pelo teclado — o mouse é para girar o modelo e clicar nos m
 | F4 | Recarregar e pré-visualizar |
 | F5 | Pré-visualizar (OpenCSG) |
 | F6 | Renderizar (CGAL/Manifold) |
-| F8 | 3D Print (exportar o STL da pré-visualização) |
+| F8 | 3D Print (enviar o modelo para impressão) |
 | F9 | Preview (alternar a pré-visualização) |
 | F12 | Thrown Together (mostrar as operações booleanas juntas) |
 | Ctrl+N / Ctrl+O / Ctrl+S | Novo arquivo / Abrir / Salvar |
@@ -349,19 +349,19 @@ A barra de ferramentas, entre o menu e os painéis, tem os comandos que você us
 
 - **Novo, Abrir, Salvar** — os três primeiros, como em qualquer programa.
 - **Recarregar e Pré-visualizar (F4)** — relê o arquivo do disco e pré-visualiza.
-- **Pré-visualizar (F5)** e **Renderizar (F6)** — os dois botões centrais da barra, e os dois mais usados do programa. O F5 é o botão azul (a pré-visualização rápida); o F6 é o botão que demora — e que gera a geometria final.
+- **Pré-visualizar (F5)** e **Renderizar (F6)** — os dois botões centrais da barra para compilar. O F5 é o botão azul (a pré-visualização rápida); o F6 é o botão que demora — e que gera a geometria final.
 - **Exportar STL, 3MF, DXF, SVG, PNG** — os botões de exportação, um por formato, na ordem dos formatos que o guia usa.
 - **Desfazer / Refazer** — o histórico de edição do código.
 - **Medir** — a régua (D) e o transferidor (A), para medir no modelo.
 - **Vista** — os botões de vista (Acima, Diagonal, View All) e de projeção (Perspectiva/Ortogonal).
 
-A barra é personalizável: **Editar → Preferences → Toolbar** permite ligar e desligar os grupos de botões. O padrão do guia é a barra completa — e os botões que você não usa ficam ali, sem atrapalhar, até o dia em que você precisa deles.
+O padrão do guia é a barra completa — e os botões que você não usa ficam ali, sem atrapalhar, até o dia em que você precisa deles.
 
 ## 2.10 O esquema de cores: Cornfield, Nord Dark e os outros
 
 O viewport tem quinze esquemas de cor — e o padrão, **Cornfield**, é o das capturas deste guia: o modelo amarelo sobre o fundo creme, com os eixos coloridos. A lista completa, na aba **3D View** das Preferências: Cornfield (o padrão), Metallic, Sunset, Stardust, BeforeDawn, Nature, Daylight Gem, Nocturnal Gem, DeepOcean, Solarized, Tomorrow, Tomorrow Night, ClearSky, Nord Dark e Nord Light.
 
-O esquema não muda o modelo — muda só a tela. E a escolha é de conforto, não de certo e errado: o **Tomorrow Night** e o **Nord Dark** são os favoritos de quem trabalha à noite (fundo escuro, modelo claro); o **Daylight Gem** e o **ClearSky** são os de quem trabalha com luz forte na tela. Troque quando quiser — a mudança é imediata, sem reiniciar o programa, e não afeta o STL. As capturas deste guia usam o Cornfield justamente por ser o padrão: é o que você vê quando abre o programa pela primeira vez.
+O esquema não muda o modelo — muda só a tela. E a escolha é de conforto, não de certo e errado: o **Tomorrow Night** e o **Nord Dark** têm fundo escuro, bom para trabalhar à noite; o **Daylight Gem** e o **ClearSky** são claros. Troque quando quiser — a mudança é imediata, sem reiniciar o programa, e não afeta o STL. As capturas deste guia usam o Cornfield justamente por ser o padrão: é o que você vê quando abre o programa pela primeira vez.
 
 ## 2.11 O editor: realce, recuo e atalhos de edição
 
@@ -369,7 +369,7 @@ O editor do OpenSCAD é um editor de código com realce de sintaxe: os comandos 
 
 O recuo é livre — o OpenSCAD não exige recuo — mas o recuo certo é o que mostra a estrutura: um nível de recuo por nível de aninhamento. Uma `difference()` com os filhos recuados mostra, de relance, o que é a peça e o que são as ferramentas de corte. O editor não recua sozinho: recue você, com Tab, e o código fica legível — e legível é o que faz um modelo durar (Capítulo 1.8).
 
-Os atalhos de edição são os de qualquer editor: **Ctrl+Z** desfaz, **Ctrl+Shift+Z** refaz, **Ctrl+F** procura, **Ctrl+G** vai para a linha. E dois que valem conhecer: **Ctrl+D** duplica a linha (para repetir um `translate()` com uma mudança) e **Ctrl+/** comenta e descomenta a linha — o atalho da depuração do Capítulo 7.7, quando você quer desligar um sólido sem apagá-lo. A fonte do editor aumenta com **Ctrl++** e diminui com **Ctrl+-**, na hora, sem abrir as preferências — e o tamanho da fonte é o ajuste mais feito do editor, porque o código pequeno cansa a vista e o código grande não cabe na tela.
+Os atalhos de edição são os de qualquer editor: **Ctrl+Z** desfaz, **Ctrl+Shift+Z** refaz, **Ctrl+F** procura, **Ctrl+G** vai para a linha. E dois que valem conhecer: **Ctrl+D** comenta a linha e **Ctrl+Shift+D** descomenta — útil na depuração do Capítulo 7.7, quando você quer desligar um sólido sem apagá-lo. A fonte do editor aumenta com **Ctrl++** e diminui com **Ctrl+-**, na hora, sem abrir as preferências — e o tamanho da fonte é o ajuste mais feito do editor, porque o código pequeno cansa a vista e o código grande não cabe na tela.
 
 ---
 
@@ -409,7 +409,7 @@ Compile and preview finished.
 Total rendering time: 0:00:00.208
 ```
 
-Duzentos e oito milissegundos. Guarde esse número: é o tempo de referência de um modelo trivial. Quando um modelo seu levar mais de alguns segundos para pré-visualizar, volte aqui e compare — alguma coisa cresceu demais (quase sempre o `$fn`, Capítulo 12.10).
+Duzentos e oito milissegundos. Guarde esse número: é o tempo de referência de um modelo trivial. Quando um modelo seu levar mais de alguns segundos para pré-visualizar, volte aqui e compare — alguma coisa cresceu demais (quase sempre o `$fn`, Capítulo 12.7).
 
 Gire a vista com o botão esquerdo do mouse, dê zoom com a roda e confira: o cubo tem 20 mm em cada direção — a régua do viewport marca 20 no fim de cada aresta. Salve o arquivo como `cubo20.scad` (**Arquivo → Salvar**, Ctrl+S). O arquivo `.scad` é o seu modelo: texto puro, com uma linha.
 
@@ -419,7 +419,7 @@ Gire a vista com o botão esquerdo do mouse, dê zoom com a roda e confira: o cu
 
 ## 3.3 F5 e F6: pré-visualização e renderização
 
-O F5 e o F6 fazem coisas diferentes, e confundir os dois é o erro mais comum de quem começa. O **F5 (Pré-visualizar)** usa o motor OpenCSG: ele mostra o modelo depressa, mas com aproximações. Ele serve para *ver* — para conferir a forma enquanto você escreve. O **F6 (Renderizar)** usa o motor Manifold (ou CGAL): ele calcula a geometria exata, sólido por sólido, e produz o modelo de verdade. Ele serve para *exportar* — e demora mais, porque calcula tudo.
+O F5 e o F6 fazem coisas diferentes, e confundir os dois é um erro comum de quem começa. O **F5 (Pré-visualizar)** usa o motor OpenCSG: ele mostra o modelo depressa, mas com aproximações. Ele serve para *ver* — para conferir a forma enquanto você escreve. O **F6 (Renderizar)** usa o motor Manifold (ou CGAL): ele calcula a geometria exata, sólido por sólido, e produz o modelo de verdade. Ele serve para *exportar* — e demora mais, porque calcula tudo.
 
 A diferença aparece em três lugares. Primeiro, na **velocidade**: o F5 do cubo levou 0,208 s; o F6 do mesmo cubo leva cerca de meio segundo. Num modelo complexo, o F5 continua rápido e o F6 pode levar minutos. Segundo, na **aparência**: a pré-visualização mostra o modelo com as faces translúcidas nas operações de diferença (o furo aparece "vazado" antes de ser cortado, e o corte aparece como uma sombra); o render mostra o sólido final, opaco, sem truques. Terceiro, no **resultado**: o F5 não produz nada exportável — o botão de exportar STL fica desabilitado até o F6 rodar, e o STL exportado é sempre o do último F6.
 
@@ -427,9 +427,9 @@ Pressione **F6** agora (ou **Design → Renderizar**). O console muda de tom: `R
 
 ![O cubo renderizado com F6: a geometria final, pronta para exportar](imagens/cap-03-02.png)
 
-A regra de bolso é simples: **F5 enquanto escreve, F6 quando for exportar**. E nunca exporte sem um F6 imediatamente antes — se você mudou o código depois do último F6, o STL exportado é o do modelo antigo, e o fatiador vai imprimir a versão errada. O OpenSCAD avisa: se o código mudou desde o último render, o item de exportação pede o F6 primeiro.
+A regra de bolso é simples: **F5 enquanto escreve, F6 quando for exportar**. E nunca exporte sem um F6 imediatamente antes — se você mudou o código depois do último F6, o STL exportado é o do modelo antigo, e o fatiador vai imprimir a versão errada.
 
-> **Atenção:** a pré-visualização (F5) pode mentir em dois casos: furos muito pequenos podem parecer fechados, e interseções de sólidos que só se tocam numa aresta podem parecer unidas. Nos dois casos, o F6 mostra a verdade. Se um detalhe parecer estranho no F5, pressione F6 antes de decidir que está errado — e se parecer certo no F5, pressione F6 antes de decidir que está certo. O Capítulo 12.3 documenta os dois casos com o suporte em L.
+> **Atenção:** a pré-visualização (F5) pode mentir em dois casos: furos muito pequenos podem parecer fechados, e interseções de sólidos que só se tocam numa aresta podem parecer unidas. Nos dois casos, o F6 mostra a verdade. Se um detalhe parecer estranho no F5, pressione F6 antes de decidir que está errado — e se parecer certo no F5, pressione F6 antes de decidir que está certo. O Capítulo 12.3 documenta o problema.
 
 ## 3.4 Salvar: o arquivo .scad
 
@@ -447,7 +447,7 @@ Com o F6 feito, exporte o cubo: **Arquivo → Exportar → Export as STL...** (o
 
 O STL é o formato que o fatiador lê, e é o formato padrão da impressão 3D: uma lista de triângulos, sem cor, sem unidade, sem parâmetros. O OpenSCAD exporta STL em ASCII por padrão; para binário (menor e mais rápido de ler), passe `--export-format binstl` na linha de comando, ou aceite o ASCII — o fatiador lê os dois.
 
-> **Atenção:** a exportação precisa do **F6** — não do F5. Se você tentar exportar depois de só pré-visualizar (F5), o console diz `ERROR: Nothing to export! Try rendering first (press F6)` e o diálogo nem abre. A pré-visualização não gera geometria exportável: só o render (F6) produz o sólido que vai para o STL. É o erro mais comum de quem começa — e o mais fácil de corrigir: pressione F6, espere o console dizer `Rendering finished.`, e exporte. Além do STL, o menu **Exportar** oferece:
+> **Atenção:** a exportação precisa do **F6** — não do F5. Se você tentar exportar depois de só pré-visualizar (F5), o console diz `ERROR: Nothing to export! Try rendering first (press F6)` e o diálogo nem abre. A pré-visualização não gera geometria exportável: só o render (F6) produz o sólido que vai para o STL. É um erro comum de quem começa — e fácil de corrigir: pressione F6, espere o console dizer `Rendering finished.`, e exporte. Além do STL, o menu **Exportar** oferece:
 
 | Formato | Para que serve |
 |---|---|
@@ -459,7 +459,7 @@ O STL é o formato que o fatiador lê, e é o formato padrão da impressão 3D: 
 | SVG (.svg) | Desenho 2D vetorial |
 | PNG (.png) | Imagem da vista atual |
 | CSG (.csg) | A árvore CSG do modelo, em texto |
-| OBJ (.obj) | Malha com cor, para outros programas 3D |
+| OBJ (.obj) | Malha, para outros programas 3D |
 | PDF (.pdf) | Desenho 2D em PDF |
 
 O 3MF merece atenção: ele guarda a **unidade** (milímetros) dentro do arquivo, então o fatiador não precisa adivinhar — e guarda **cor** e **vários objetos** num arquivo só. Na 2026.12-RC2, a exportação de 3MF (inclusive colorido, via Manifold) funciona direto do menu. Se o seu fatiador aceita 3MF — PrusaSlicer, OrcaSlicer, Bambu Studio e Cura aceitam — prefira o 3MF ao STL: ele elimina a armadilha da escala de uma vez.
@@ -523,7 +523,7 @@ As mensagens têm três níveis, e vale saber distinguir:
 - **WARNING:** — é um aviso: o programa continuou, mas algo não saiu como esperado. `WARNING: Ignoring unknown module 'metric_bolt'` significa que um módulo não existe — e a peça que ele faria não foi construída. `WARNING: The file 'x.png' couldn't be opened` significa que o arquivo não foi encontrado. Um WARNING nunca é "só um aviso": é um modelo incompleto ou errado, com o programa avisando.
 - **ERROR:** — é um erro: a compilação parou. `ERROR: Assertion ... failed` é um `assert()` que falhou. `ERROR: Current top level object is empty` é um modelo que não gerou geometria nenhuma — o arquivo só tem variáveis, ou o `surface()` não achou a imagem. Com um ERROR, não há modelo: o viewport fica vazio e o STL não sai.
 
-> **Na prática:** leia o console a cada F5 — não só quando algo dá errado. O tempo de renderização diz se o modelo está ficando pesado (`Total rendering time: 0:00:00.024` no cubo, segundos num modelo com `minkowski()`); o tamanho da árvore diz se o modelo está ficando complexo (`Normalized tree has 1 elements!` no cubo, centenas num modelo com `for` de vinte furos). E quando o modelo sair errado, o console é o primeiro lugar a olhar — nove em cada dez vezes, a resposta está lá, com o nome do problema escrito.
+> **Na prática:** leia o console a cada F5 — não só quando algo dá errado. O tempo de renderização diz se o modelo está ficando pesado (`Total rendering time: 0:00:00.024` no cubo, segundos num modelo com `minkowski()`); o tamanho da árvore diz se o modelo está ficando complexo (`Normalized tree has 1 elements!` no cubo, centenas num modelo com `for` de vinte furos). E quando o modelo sair errado, o console é o primeiro lugar a olhar — muitas vezes, a resposta está lá, com o nome do problema escrito.
 
 ---
 
@@ -531,7 +531,7 @@ As mensagens têm três níveis, e vale saber distinguir:
 
 ## 4.1 O vocabulário: poucos comandos, infinitas peças
 
-Toda peça do OpenSCAD é feita com um vocabulário pequeno: **oito primitivas** (quatro 2D e quatro 3D), **três operações booleanas** (Capítulo 5) e **seis transformações** (Capítulo 6). Este capítulo apresenta as oito primitivas — o que cada uma faz, que parâmetros aceita e quando usar. Não decore: consulte. O Apêndice B tem a mesma lista em formato de referência rápida.
+Toda peça do OpenSCAD é feita com um vocabulário pequeno: **oito primitivas** (quatro 2D e quatro 3D), **três operações booleanas** (Capítulo 5) e as **transformações** (Capítulo 6). Este capítulo apresenta as oito primitivas — o que cada uma faz, que parâmetros aceita e quando usar. Não decore: consulte. O Apêndice B tem a mesma lista em formato de referência rápida.
 
 A primeira regra das primitivas: **toda medida é um número em milímetros, e todo parâmetro tem um nome**. Você pode escrever `cube(20)` — um cubo de 20 mm de lado — ou `cube([20, 20, 20])` — o mesmo cubo, com as três medidas explícitas. Pode escrever `cylinder(h = 10, r = 5)` — com os parâmetros nomeados — ou `cylinder(10, 5)` — na ordem. Os dois funcionam; o nomeado é mais legível, e este guia usa o nomeado sempre que a ordem não é óbvia. Um código que você entende daqui a seis meses vale mais que um código curto.
 
@@ -548,7 +548,7 @@ translate([85, -2]) text("3D", size = 12);
 
 ![As quatro primitivas 2D: círculo, quadrado, polígono e texto](imagens/cap-04-01.png)
 
-**`circle(raio | d = diâmetro)`** — o círculo. Use `r` para o raio ou `d` para o diâmetro — nunca os dois. `circle(r = 10)` é um círculo de 20 mm de diâmetro, centrado na origem. É a primitiva mais usada do 2D: furos, discos, perfis redondos, tudo começa nela. O número de lados do círculo depende do facetamento (`$fn`, `$fa`, `$fs` — Capítulo 4.5): com o padrão, um círculo de 20 mm tem cerca de 32 lados, e parece redondo na tela e na impressão.
+**`circle(raio | d = diâmetro)`** — o círculo. Use `r` para o raio ou `d` para o diâmetro — nunca os dois. `circle(r = 10)` é um círculo de 20 mm de diâmetro, centrado na origem. É uma primitiva muito usada no 2D: furos, discos, perfis redondos, tudo começa nela. O número de lados do círculo depende do facetamento (`$fn`, `$fa`, `$fs` — Capítulo 4.5): com o padrão, um círculo de 20 mm tem 30 lados, e parece redondo na tela e na impressão.
 
 **`square(tamanho, center)`** — o quadrado e o retângulo. `square(20)` é um quadrado de 20 × 20 mm; `square([20, 15])` é um retângulo de 20 × 15 mm. Com `center = true`, ele fica centrado na origem; sem, nasce com um canto na origem — igual ao cubo. É o perfil de bases, tampas e paredes.
 
@@ -573,15 +573,15 @@ translate([95, 0, 0]) polyhedron(
 
 **`sphere(raio | d = diâmetro)`** — a esfera. `sphere(r = 10)` é uma esfera de 20 mm de diâmetro, centrada na origem. É a primitiva mais cara em triângulos: com o facetamento padrão, uma esfera de 20 mm tem centenas de faces. Use-a para cantos arredondados (via `minkowski`, Capítulo 6), botões e formas orgânicas — nunca como "cilindro achatado", que é o trabalho do cilindro.
 
-**`cube(tamanho, center)`** — o cubo e o paralelepípedo. `cube(20)` é um cubo de 20 mm; `cube([60, 40, 5])` é uma placa de 60 × 40 × 5 mm. É a primitiva mais usada do guia inteiro: bases, paredes, tampas, caixas. Com `center = true`, centra na origem; sem, nasce com um canto na origem. Dois cubos e uma diferença fazem um suporte; três cubos e duas diferenças fazem uma caixa.
+**`cube(tamanho, center)`** — o cubo e o paralelepípedo. `cube(20)` é um cubo de 20 mm; `cube([60, 40, 5])` é uma placa de 60 × 40 × 5 mm. É uma primitiva muito usada neste guia: bases, paredes, tampas, caixas. Com `center = true`, centra na origem; sem, nasce com um canto na origem. Dois cubos e uma diferença fazem um suporte; três cubos e duas diferenças fazem uma caixa.
 
 **`cylinder(h, r | d, center)`** — o cilindro e o cone. `cylinder(h = 18, r = 10)` é um cilindro de 20 mm de diâmetro e 18 mm de altura. Com `r1` e `r2` (ou `d1` e `d2`), vira um tronco de cone: `cylinder(h = 18, r1 = 10, r2 = 6)` tem 20 mm embaixo e 12 mm em cima. Com `center = true`, centra na altura. O cilindro é o furo (Capítulo 5), o eixo, o pino e a coluna — e o seu facetamento é o assunto do Capítulo 4.5.
 
-**`polyhedron(pontos, faces, convexity)`** — o poliedro livre. Você dá os pontos (vértices) e as faces (listas de índices dos pontos, em ordem anti-horária vista de fora), e ele constrói o sólido. É a primitiva do sólido sob medida — uma pirâmide, uma cunha, um sólido que não é cubo, esfera nem cilindro. É também a mais fácil de errar: se uma face estiver com os índices na ordem errada (horária em vez de anti-horária), o sólido fica com a face invertida e o render falha. Use-a quando precisar; quando não precisar, prefira as outras três.
+**`polyhedron(pontos, faces, convexity)`** — o poliedro livre. Você dá os pontos (vértices) e as faces (listas de índices dos pontos, em ordem horária vista de fora), e ele constrói o sólido. É a primitiva do sólido sob medida — uma pirâmide, uma cunha, um sólido que não é cubo, esfera nem cilindro. É também a mais fácil de errar: se uma face estiver com os índices na ordem errada (anti-horária em vez de horária), o sólido fica com a face invertida e o render falha. Use-a quando precisar; quando não precisar, prefira as outras três.
 
 ## 4.4 `center = true`: onde a peça nasce
 
-Toda primitiva nasce num lugar padrão, e esse lugar muda o resto do código. O cubo e o quadrado nascem com um canto na origem; a esfera, o círculo e o cilindro nascem centrados na origem. Essa diferença é a fonte de metade dos erros de posicionamento de quem começa: você translada um cubo achando que ele está centrado, e ele está deslocado de metade do tamanho.
+Toda primitiva nasce num lugar padrão, e esse lugar muda o resto do código. O cubo e o quadrado nascem com um canto na origem; a esfera, o círculo e o cilindro nascem centrados na origem. Essa diferença é uma fonte comum de erros de posicionamento: você translada um cubo achando que ele está centrado, e ele está deslocado de metade do tamanho.
 
 O parâmetro `center = true` resolve: `cube([20, 20, 20], center = true)` centra o cubo na origem, e `cylinder(h = 10, d = 5, center = true)` centra o cilindro na altura. A regra deste guia é simples: **centre tudo o que for simétrico** (cilindros de furo, esferas, peças que giram) e **deixe no canto o que for empilhado** (bases, paredes, caixas — que nascem no chão, em Z = 0, e crescem para cima). O suporte em L do Capítulo 5 usa as duas convenções: a base nasce no canto (Z = 0, no chão) e os cilindros dos furos nascem centrados (para atravessar a parede dos dois lados).
 
@@ -592,10 +592,10 @@ O parâmetro `center = true` resolve: `cube([20, 20, 20], center = true)` centra
 Um círculo perfeito não existe no OpenSCAD: todo círculo é um polígono com muitos lados, e toda esfera é um poliedro com muitas faces. Três variáveis especiais controlam quantos lados:
 
 - **`$fn`** — o número de lados, exato. `$fn = 64` num cilindro dá 64 lados. Se `$fn` for zero (o padrão), o programa calcula sozinho a partir de `$fa` e `$fs`.
-- **`$fa`** — o ângulo mínimo por lado, em graus. O padrão é **12°**: um círculo tem no mínimo 360/12 = 30 lados. Diminuir o `$fa` arredonda mais; aumentar, facetiza mais.
+- **`$fa`** — o ângulo mínimo por lado, em graus. O padrão é **12°**: um círculo tem no máximo 360/12 = 30 lados. Diminuir o `$fa` arredonda mais; aumentar, facetiza mais.
 - **`$fs`** — o tamanho mínimo do lado, em milímetros. O padrão é **2 mm**: nenhum lado de curva tem menos de 2 mm. Num círculo pequeno, é o `$fs` que manda — um cilindro de Ø 5 mm tem circunferência de 15,7 mm, e 15,7/2 dá 8 lados. É por isso que os furos do suporte em L saem octogonais no padrão — e é por isso que o volume medido (17.823,2 mm³) é maior que o ideal (17.803,7 mm³): o furo poligonal remove menos material que o furo circular.
 
-A regra prática: **deixe o padrão enquanto modela, e ajuste só no fim, só onde importa**. Para um furo de parafuso que precisa ter o diâmetro certo, escreva `cylinder(h = 10, d = 5, $fn = 64);` — 64 lados, erro de diâmetro desprezível. Para uma esfera decorativa, o padrão basta. E nunca coloque `$fn = 200` em tudo: o tempo de renderização cresce com o número de faces, e um `$fn` alto num modelo grande é o motivo mais comum de renderização lenta (Capítulo 12.10). O Apêndice A documenta as três variáveis com os valores usados neste guia.
+A regra prática: **deixe o padrão enquanto modela, e ajuste só no fim, só onde importa**. Para um furo de parafuso que precisa ter o diâmetro certo, escreva `cylinder(h = 10, d = 5, $fn = 64);` — 64 lados, erro de diâmetro desprezível. Para uma esfera decorativa, o padrão basta. E nunca coloque `$fn = 200` em tudo: o tempo de renderização cresce com o número de faces, e um `$fn` alto num modelo grande é um motivo comum de renderização lenta (Capítulo 12.7). O Apêndice A documenta as três variáveis com os valores usados neste guia.
 
 ![O mesmo cilindro com $fn = 6, 12 e 64: hexágono, dodecágono e círculo aparente](imagens/cap-04-03.png)
 
@@ -609,13 +609,13 @@ Há formas que nenhuma primitiva descreve — uma pirâmide de base quadrada, um
 // pirâmide de base 20 x 20 mm e altura 20 mm
 polyhedron(
     points = [[0, 0, 0], [20, 0, 0], [20, 20, 0], [0, 20, 0], [10, 10, 20]],
-    faces = [[0, 1, 2, 3], [0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]]
+    faces = [[0, 1, 2, 3], [1, 0, 4], [2, 1, 4], [3, 2, 4], [0, 3, 4]]
 );
 ```
 
 Os cinco pontos: os quatro cantos da base (Z = 0) e o ápice (10, 10, 20). As cinco faces: a base `[0, 1, 2, 3]` e os quatro triângulos laterais, cada um com dois cantos da base e o ápice. O volume é 2.666,7 mm³ — um terço da base (400 mm²) vezes a altura (20 mm), exatamente o volume de uma pirâmide — e a malha tem 6 triângulos, zero arestas não-manifold. É o `polyhedron()` verificado neste guia.
 
-A regra que não pode ser quebrada: **as faces têm que estar em ordem consistente** — todos os triângulos com os vértices no mesmo sentido (horário ou anti-horário, vistos de fora), de modo que as normais apontem para fora. Se uma face estiver invertida, o sólido fica com a face "para dentro" e o render falha — ou o sólido sai com um buraco. A maneira de conferir é o F6: se o sólido renderizar e exportar sem erro, as faces estão certas. Se o console reclamar de "non-manifold" ou o STL sair vazio, inverta a ordem dos vértices da face suspeita.
+A regra que não pode ser quebrada: **as faces têm que estar em ordem consistente** — todas as faces com os vértices em sentido horário, vistas de fora, de modo que as normais apontem para fora. Se uma face estiver invertida, o sólido fica com a face "para dentro" e o render falha — ou o sólido sai com um buraco. A maneira de conferir é o F6: se o sólido renderizar e exportar sem erro, as faces estão certas. Se o console reclamar de "non-manifold" ou o STL sair vazio, inverta a ordem dos vértices da face suspeita.
 
 > **Na prática:** o `polyhedron()` é a última primitiva que você vai usar — e a mais poderosa. Use-o para as formas que não existem nas primitivas: cunhas, pirâmides, chanfros irregulares, adaptadores com faces inclinadas. E lembre: um `polyhedron()` com poucos vértices é mais fácil de verificar que um com muitos — se a forma tiver mais de vinte vértices, vale desenhar o perfil 2D e usar `linear_extrude()` (Capítulo 8) em vez de listar vértices à mão.
 
@@ -652,7 +652,7 @@ intersection() {
 
 ![CSG: union (dois cubos viram um sólido), difference (o cilindro vira furo) e intersection (só o que é comum)](imagens/cap-05-02.png)
 
-O resultado da `union()` acima é um sólido só, em forma de "L" deitado: os dois cubos se sobrepõem num quadrado de 8 × 8 mm, e a união funde tudo. O resultado da `difference()` é um cubo com um furo redondo de Ø 12 mm atravessando de cima a baixo. O resultado da `intersection()` é o pedaço do cubo que está dentro da esfera — um cubo de cantos arredondados, com as faces abauladas. Três operações, três peças diferentes, a partir dos mesmos blocos.
+O resultado da `union()` acima é um sólido só: os dois cubos se sobrepõem num quadrado de 8 × 8 mm, e a união funde tudo. O resultado da `difference()` é um cubo com um furo redondo de Ø 12 mm atravessando de cima a baixo. O resultado da `intersection()` é o pedaço do cubo que está dentro da esfera — um cubo de cantos arredondados. Três operações, três peças diferentes, a partir dos mesmos blocos.
 
 > **Dica:** pense em CSG como marcenaria. A `union()` é colar duas tábuas. A `difference()` é furar com a furadeira — e a broca (o cilindro) some no processo, só fica o furo. A `intersection()` é cortar com a serra seguindo o molde — só fica o que estava dentro do molde. Se você já furou uma tábua, já sabe `difference()`; o resto é sintaxe.
 
@@ -689,7 +689,7 @@ O cilindro nasce na vertical (ao longo de Z). Para deitá-lo ao longo de Y, gira
 translate([20, 37.5, 20]) rotate([90, 0, 0]) cylinder(h = 10, d = 5, center = true);
 ```
 
-Lê-se de dentro para fora: o cilindro nasce, gira 90° em torno de X (fica deitado ao longo de Y), e então é movido para (20, 37,5, 20). A ordem das transformações importa — e é a fonte do erro mais comum deste capítulo, documentado no 12.5: `translate() rotate()` não é a mesma coisa que `rotate() translate()`. A regra é: **a transformação mais próxima do sólido acontece primeiro**. Aqui, o `rotate` está mais perto do cilindro, então o cilindro gira primeiro e depois é movido. Se a ordem fosse invertida, o cilindro seria movido primeiro e depois girado em torno da origem — e pararia num lugar completamente diferente.
+Lê-se de dentro para fora: o cilindro nasce, gira 90° em torno de X (fica deitado ao longo de Y), e então é movido para (20, 37,5, 20). A ordem das transformações importa — e é a fonte de um erro comum, documentado no 12.5: `translate() rotate()` não é a mesma coisa que `rotate() translate()`. A regra é: **a transformação mais próxima do sólido acontece primeiro**. Aqui, o `rotate` está mais perto do cilindro, então o cilindro gira primeiro e depois é movido. Se a ordem fosse invertida, o cilindro seria movido primeiro e depois girado em torno da origem — e pararia num lugar completamente diferente.
 
 O arquivo completo do suporte:
 
@@ -725,7 +725,7 @@ A caixa envolvente é 60 × 40 × 35 mm — a base (60 × 40 × 5) mais a parede
 
 Porque o furo não é um círculo: com o facetamento padrão (`$fa = 12°`, `$fs = 2 mm`), um cilindro de Ø 5 mm tem **8 lados** — a circunferência de 15,7 mm dividida pelo lado mínimo de 2 mm dá 8. O furo é um octógono, e um octógono tem menos área que o círculo: 17,68 mm² contra 19,63 mm². Cada furo remove 88,4 mm³ em vez de 98,2 mm³, e os dois juntos removem 176,8 mm³ em vez de 196,3 mm³. A diferença de 19,5 mm³ é exatamente essa. Não é erro de modelo: é o facetamento padrão. E é por isso que o Capítulo 4.5 existe: para um furo de parafuso que precisa ter o diâmetro certo, escreva `$fn = 64` no cilindro do furo — aí o furo fica redondo de verdade, e o volume fica 17.803,9 mm³, a 0,2 mm³ do ideal.
 
-> **Na prática:** 19,5 mm³ num suporte de 17.823 mm³ é 0,1% — irrelevante para a impressão. Um parafuso M5 passa num furo octogonal de 5 mm sem notar a diferença. Mas o princípio importa: **o OpenSCAD mostra o que o facetamento faz, e o volume medido é a prova**. Quando um dia um furo sair apertado demais na impressão, a primeira hipótese é o facetamento — e a correção é um `$fn` no cilindro, não uma lima na peça.
+> **Na prática:** 19,5 mm³ num suporte de 17.823 mm³ é 0,1% — irrelevante para a impressão. Um parafuso M5 pode entrar justo num furo octogonal de 5 mm: a distância entre faces opostas é de cerca de 4,6 mm. Mas o princípio importa: **o OpenSCAD mostra o que o facetamento faz, e o volume medido é a prova**. Quando um dia um furo sair apertado demais na impressão, a primeira hipótese é o facetamento — e a correção é um `$fn` no cilindro, não uma lima na peça.
 
 ## 5.6 Unir, subtrair, intersectar: quando usar cada um
 
@@ -733,7 +733,7 @@ Porque o furo não é um círculo: com o facetamento padrão (`$fa = 12°`, `$fs
 - **`difference()`** — sempre que falta material: furos, rasgos, rebaixos, interiores ocos. O primeiro filho é a peça; os demais são as ferramentas de corte. Uma diferença pode ter dezenas de ferramentas — o suporte tem duas, a caixa do Capítulo 10 tem uma, um painel de conectores pode ter vinte.
 - **`intersection()`** — raramente, mas insubstituível quando aparece: chanfros por corte, peças que são "o que sobra" de dois sólidos, lentes e formas abauladas. Se você nunca usou, não se preocupe: a maioria das peças funcionais usa só `union()` e `difference()`.
 
-E as três podem se aninhar: uma `difference()` dentro de uma `union()`, uma `union()` dentro de uma `difference()`. A caixa com tampa do Capítulo 10 é uma `difference()` (a caixa menos o interior) dentro de nada — e a tampa é uma `union()` (a placa mais o ressalto). O suporte paramétrico do Capítulo 7 é uma `difference()` de uma `union()` com um `for` dentro. A árvore CSG cresce com o modelo, e o console mostra o tamanho dela a cada compilação (`Normalized tree has N elements!`).
+E as três podem se aninhar: uma `difference()` dentro de uma `union()`, uma `union()` dentro de uma `difference()`. A caixa com tampa do Capítulo 10 é uma `difference()` (a caixa menos o interior) — e a tampa é uma `union()` (a placa mais o ressalto). O suporte paramétrico do Capítulo 7 é uma `difference()` de uma `union()` com um `for` dentro. A árvore CSG cresce com o modelo, e o console mostra o tamanho dela a cada compilação (`Normalized tree has N elements!`).
 
 ## 5.7 render() e convexity: quando a pré-visualização engasga
 
@@ -745,13 +745,13 @@ A correção é o comando `render()`, que força o cálculo da geometria naquele
 render(convexity = 10)
 difference() {
     cube([60, 40, 5]);
-    for (i = [0:19]) translate([3 + i * 3, 20, 0]) cylinder(h = 10, d = 2);
+    for (i = [0:19]) translate([3 + i * 3, 20, -1]) cylinder(h = 10, d = 2);
 }
 ```
 
 O `render()` resolve os artefatos, e custa tempo: o trecho renderizado demora o tempo de um F6. Use-o só onde a pré-visualização engasga — e tire-o quando o modelo estiver pronto, ou o F5 fica tão lento quanto o F6. O `convexity` é o número de vezes que um raio atravessa o sólido: 1 para um cubo, 2 para um tubo oco, 10 para um modelo com muitos furos. O valor exato não precisa ser calculado: 10 resolve quase tudo, e o console avisa quando precisa de mais.
 
-> **Na prática:** se a pré-visualização mostra o modelo "piscando" ao girar, não é bug do programa e não é erro do modelo — é `convexity`. Envolva o trecho suspeito em `render(convexity = 10)` e o artefato some. Se o F6 já renderiza certo, o modelo está certo: a pré-visualização é só a pré-visualização, e o Capítulo 3.5 mostra a diferença entre as duas.
+> **Na prática:** se a pré-visualização mostra o modelo "piscando" ao girar, não é bug do programa e não é erro do modelo — é `convexity`. Envolva o trecho suspeito em `render(convexity = 10)` e o artefato some. Se o F6 já renderiza certo, o modelo está certo: a pré-visualização é só a pré-visualização, e o Capítulo 3.3 mostra a diferença entre as duas.
 
 ## 5.8 A ordem das operações importa
 
@@ -769,7 +769,7 @@ As operações booleanas não são comutativas — a ordem em que você as escre
 
 ## 6.1 Mover, girar, espelhar, escalar
 
-As primitivas nascem num lugar fixo — o cubo no canto da origem, a esfera no centro — e as **transformações** as colocam onde você quer, do jeito que você quer. São seis, e este capítulo usa cinco delas:
+As primitivas nascem num lugar fixo — o cubo no canto da origem, a esfera no centro — e as **transformações** as colocam onde você quer, do jeito que você quer. As principais estão na tabela:
 
 | Transformação | O que faz | Exemplo |
 |---|---|---|
@@ -792,11 +792,11 @@ translate([120, 0, 0]) mirror([1, 0, 0]) rotate([0, 0, 45]) cube([15, 15, 15]);
 
 ![Transformações: o mesmo cubo original, movido, girado 45°, escalado e espelhado](imagens/cap-06-01.png)
 
-## 6.2 `translate`: a mais usada
+## 6.2 `translate`: muito usada
 
 O `translate()` move o sólido de um lugar para outro, sem girar e sem deformar. É a transformação que você mais vai escrever — quase todo sólido tem um `translate()` na frente. A conta é sempre: **para onde vai o ponto de referência do sólido**. Para um cubo que nasce no canto, o ponto de referência é o canto (0, 0, 0); para um cilindro centrado, é o centro.
 
-Um erro comum é transladar "de cabeça": escrever `translate([10, 35, 5])` quando a parede deveria ir para (10, 35, 5) *a partir do lugar onde ela já está*. Não: o `translate()` é absoluto, não relativo. Ele move o sólido da origem para o ponto dado — sempre. Se a parede já foi movida uma vez, um segundo `translate()` move a partir da origem de novo, não a partir da posição atual. Para mover em passos, some os vetores num único `translate()`, ou aninhe: `translate([10, 0, 0]) translate([0, 35, 0]) ...` — que é a mesma coisa que `translate([10, 35, 0])`, porque translações se somam.
+Um erro comum é transladar "de cabeça": escrever `translate([10, 35, 5])` quando a parede deveria ir para (10, 35, 5) *a partir do lugar onde ela já está*. Na verdade, o `translate()` desloca o sólido pelo vetor dado, a partir de onde ele foi construído, e translações aninhadas se somam. Para mover em passos, some os vetores num único `translate()`, ou aninhe: `translate([10, 0, 0]) translate([0, 35, 0]) ...` — que é a mesma coisa que `translate([10, 35, 0])`, porque translações se somam.
 
 ## 6.3 `rotate`: girar sem sair do lugar — ou saindo
 
@@ -818,7 +818,7 @@ Os ângulos são sempre em **graus**, nunca em radianos. `rotate([90, 0, 0])` é
 
 O `scale([x, y, z])` multiplica as medidas do sólido em cada eixo: `scale([1, 0.6, 1.8]) cube([15, 15, 15]);` faz um paralelepípedo de 15 × 9 × 27 mm. É útil para adaptar uma peça pronta — um suporte desenhado para um tubo de 20 mm virar suporte para um tubo de 25 mm é um `scale()` — mas use com moderação: escalar também escala as paredes, os furos e as folgas, e uma peça escalada em 1,5× tem paredes 1,5× mais grossas. Para mudar uma medida sem mudar as outras, mude a variável (Capítulo 7), não a escala.
 
-O `mirror([x, y, z])` espelha o sólido num plano: `mirror([1, 0, 0])` espelha no plano YZ (inverte o X). É a ferramenta das peças simétricas: modele um lado, espelhe, una. E é a ferramenta das peças "mão esquerda / mão direita": um suporte espelhado é outro suporte, sem redesenhar nada. Atenção: espelhar inverte a orientação das faces — o OpenSCAD corrige isso sozinho no render, mas na pré-visualização o modelo espelhado pode aparecer com as normais invertidas (o Capítulo 12.8 explica).
+O `mirror([x, y, z])` espelha o sólido num plano: `mirror([1, 0, 0])` espelha no plano YZ (inverte o X). É a ferramenta das peças simétricas: modele um lado, espelhe, una. E é a ferramenta das peças "mão esquerda / mão direita": um suporte espelhado é outro suporte, sem redesenhar nada. Atenção: espelhar inverte a orientação das faces — o OpenSCAD corrige isso sozinho no render, mas na pré-visualização o modelo espelhado pode aparecer com as normais invertidas.
 
 ## 6.5 `color`: ver melhor, não imprimir colorido
 
@@ -846,7 +846,7 @@ translate([45, 0, 0]) minkowski() {
 
 ![hull (a casca que envolve as duas esferas) e minkowski (o cubo inchado pela esfera, com cantos arredondados)](imagens/cap-06-02.png)
 
-> **Atenção:** o `minkowski()` é a operação mais lenta do OpenSCAD. Um `minkowski()` de um cubo com uma esfera de raio 3 e `$fn` padrão leva segundos; com `$fn = 64`, leva minutos. A alternativa para cantos arredondados é a biblioteca BOSL2 — `cuboid([40, 30, 20], rounding = 3)` faz o mesmo em milissegundos (Capítulo 11). Guarde o `minkowski()` para quando a BOSL2 não resolver — e nunca o coloque dentro de um laço.
+> **Atenção:** o `minkowski()` é uma operação muito lenta no OpenSCAD. Um `minkowski()` de um cubo com uma esfera de raio 3 e `$fn` padrão leva segundos; com `$fn = 64`, leva minutos. A alternativa para cantos arredondados é a biblioteca BOSL2 — `cuboid([40, 30, 20], rounding = 3)` faz o mesmo em milissegundos (Capítulo 11). Guarde o `minkowski()` para quando a BOSL2 não resolver — e nunca o coloque dentro de um laço.
 
 ## 6.7 resize: o tamanho exato, custe o que custar
 
@@ -859,9 +859,9 @@ resize([30, 0, 0]) sphere(r = 10);
 
 A esfera de 20 mm de diâmetro vira um elipsoide de 30 × 19,9 × 19,9 mm — o X esticado para 30 mm, o Y e o Z intactos (19,9 mm, não 20, por causa do facetamento da esfera — Capítulo 4.5). O `resize()` foi verificado neste guia: o STL exportado tem 6.169,3 mm³ e zero arestas não-manifold.
 
-O uso real do `resize()` é o **modelo baixado com o tamanho errado**: você importa um STL de 45 mm que precisa ter 60 mm, e não quer calcular o fator (60/45 = 1,333...). `resize([60, 0, 0])` resolve — e `resize([60, 60, 60])` escala os três eixos para 60 mm. Mas atenção: o `resize()` com valores nos três eixos **distorce** o modelo se as proporções originais forem diferentes — um modelo de 45 × 30 × 20 mm redimensionado para 60 × 60 × 60 mm vira um cubo achatado, não um modelo maior. Para escalar sem distorcer, use `resize()` com o valor num eixo só, ou calcule o fator com `scale()`.
+O uso real do `resize()` é o **modelo baixado com o tamanho errado**: você importa um STL de 45 mm que precisa ter 60 mm, e não quer calcular o fator (60/45 = 1,333...). `resize([60, 0, 0], auto = true)` resolve — e `resize([60, 60, 60])` escala os três eixos para 60 mm. Mas atenção: o `resize()` com valores nos três eixos **distorce** o modelo se as proporções originais forem diferentes — um modelo de 45 × 30 × 20 mm redimensionado para 60 × 60 × 60 mm vira um cubo distorcido, não um modelo maior. Para escalar sem distorcer, use `resize()` com o valor num eixo só e `auto = true`, ou calcule o fator com `scale()`.
 
-> **Na prática:** o `resize()` é o atalho da adaptação — importar, medir, redimensionar para o tamanho que precisa. E é a ferramenta da correção de escala: o STL que chegou em polegadas (Capítulo 12.2) pode ser corrigido com `resize()` em vez de `scale()` — `resize([25.4 * 20, 0, 0])` estica o eixo X para o tamanho certo, sem você calcular o fator.
+> **Na prática:** o `resize()` é o atalho da adaptação — importar, medir, redimensionar para o tamanho que precisa. E é a ferramenta da correção de escala: o STL que chegou em polegadas (Capítulo 12.2) pode ser corrigido com `resize()` em vez de `scale()` — `resize([25.4 * 20, 0, 0], auto = true)` leva uma peça de 20 polegadas no eixo X ao tamanho certo, sem você calcular o fator.
 
 ## 6.8 multmatrix: a transformação de uma vez só
 
@@ -951,7 +951,7 @@ function folga_total(paredes) = paredes * 0.2;
 function volume_caixa(c, l, a) = c * l * a;
 ```
 
-`PI` é uma constante do OpenSCAD (3,14159...). Funções podem chamar funções, usar `let()` para variáveis locais e condicionais com `? :`. O uso mais comum é a **conta que se repete**: a folga de 0,2 mm por lado aparece em todo encaixe deste guia, e `folga_total(2)` diz 0,4 mm sem você precisar lembrar. O segundo uso é a **tabela**: uma função que recebe um nome e devolve as medidas — `medidas("M5")` devolve `[5, 4.2, 8]`, e o modelo inteiro usa a tabela, não os números soltos.
+`PI` é uma constante do OpenSCAD (3,14159...). Funções podem chamar funções, usar `let()` para variáveis locais e condicionais com `? :`. Um uso comum é a **conta que se repete**: a folga de 0,2 mm por lado aparece em todo encaixe deste guia, e `folga_total(2)` diz 0,4 mm sem você precisar lembrar. O segundo uso é a **tabela**: uma função que recebe um nome e devolve as medidas — `medidas("M5")` devolve `[5, 4.2, 8]`, e o modelo inteiro usa a tabela, não os números soltos.
 
 O terceiro uso é o mais poderoso — e o menos óbvio: a função que **decide**. Uma função com condicional devolve um valor diferente conforme o parâmetro, e o modelo se adapta sozinho:
 
@@ -966,7 +966,7 @@ E uma regra de higiene: **funções calculam, módulos constroem**. Se um bloco 
 
 ## 7.4 `for` e `if`: repetição e condição
 
-O **`for`** repete um sólido — ou um módulo — com um parâmetro que muda. Os seis furos em fila do Capítulo 5.4, escritos com `for`, são três linhas em vez de seis cilindros copiados:
+O **`for`** repete um sólido — ou um módulo — com um parâmetro que muda. Seis furos em fila, escritos com `for`, são três linhas em vez de seis cilindros copiados:
 
 ```
 difference() {
@@ -989,7 +989,7 @@ if (mostrar_base)
 
 E o **`let()`** define variáveis locais dentro de uma expressão: `let (raio = d / 2) circle(r = raio);`. Use-o quando uma conta aparece no meio de uma expressão e merece um nome.
 
-> **Atenção:** o `for` do OpenSCAD não é um laço de programação comum: ele não "executa" seis vezes em sequência — ele **gera** seis sólidos de uma vez, como uma lista. Não há variável que muda de valor durante o laço, não há `i++`, não há `break`. Se você vem de Python ou C, esqueça o laço imperativo: o `for` do OpenSCAD é uma compreensão de lista, e o `i` é um valor, não um contador. O Capítulo 12.6 mostra o erro clássico de quem tenta usar o `for` como contador.
+> **Atenção:** o `for` do OpenSCAD não é um laço de programação comum: ele não "executa" seis vezes em sequência — ele **gera** seis sólidos de uma vez, como uma lista. Não há variável que muda de valor durante o laço, não há `i++`, não há `break`. Se você vem de Python ou C, esqueça o laço imperativo: o `for` do OpenSCAD é uma compreensão de lista, e o `i` é um valor, não um contador.
 
 ## 7.5 O Customizador: o modelo vira um painel
 
@@ -1028,7 +1028,7 @@ Mova o slider de `largura_base` para 80 e o modelo se reconstrói na hora — a 
 
 O Customizador tem três controles no topo: **Pré-visualização Automática** (reconstrói o modelo a cada mudança — deixe ligado), **Mostrar Detalhes** (mostra os valores exatos) e o seletor de **conjunto de parâmetros** — dá para salvar um conjunto de valores com nome ("M5", "M6", "parede alta") e trocar entre eles com um clique. Os conjuntos podem ser exportados como arquivo `.json` (`-p` na linha de comando) e aplicados sem abrir a janela — o Capítulo 13.3 usa isso para gerar dez variantes de uma peça com um script.
 
-> **Na prática:** o Customizador é o motivo pelo qual o OpenSCAD domina os repositórios de modelos paramétricos. Quando você publicar um modelo, publique o `.scad` com os parâmetros anotados: quem baixar vai ajustar a peça no painel, sem tocar no código — e vai imprimir a variante certa na primeira tentativa. Um modelo sem anotações é um modelo que só você sabe ajustar; um modelo anotado é um modelo que qualquer pessoa ajusta.
+> **Na prática:** o Customizador é um ponto forte do OpenSCAD para modelos paramétricos. Quando você publicar um modelo, publique o `.scad` com os parâmetros anotados: quem baixar vai ajustar a peça no painel, sem tocar no código — e vai imprimir a variante certa na primeira tentativa. Um modelo sem anotações é um modelo que só você sabe ajustar; um modelo anotado é um modelo que qualquer pessoa ajusta.
 
 ## 7.6 O suporte paramétrico, completo
 
@@ -1053,7 +1053,7 @@ difference() {
 
 Com os valores padrão (base 60 × 40 × 5, parede 30 mm, 2 furos de Ø 5 mm), o STL exportado tem exatamente os mesmos números do suporte do Capítulo 5: 100 triângulos, volume 17.823,2 mm³, caixa 60 × 40 × 35 mm, zero arestas não-manifold. É a prova de que o modelo paramétrico e o modelo fixo são a mesma peça — só muda a forma de ajustar.
 
-Repare num detalhe: a posição dos furos é calculada — `largura_base / 2 + (i - (quantidade_furos - 1) / 2) * 20` — e não escrita. Com 2 furos, eles ficam em `largura_base/2 − 10` e `largura_base/2 + 10`, ou seja, centrados na base, 20 mm um do outro. Com 4 furos, ficam em −30, −10, +10 e +30 em torno do centro. Com 0 furos, o `for` não gera nada e a parede fica lisa. **A conta substitui a lista**: em vez de escrever quatro posições, escreva a regra que gera as posições. É o hábito que faz um modelo paramétrico de verdade.
+Repare num detalhe: a posição dos furos é calculada — `largura_base / 2 + (i - (quantidade_furos - 1) / 2) * 20` — e não escrita. Com 2 furos, eles ficam em `largura_base/2 − 10` e `largura_base/2 + 10`, ou seja, centrados na base, 20 mm um do outro. Com 4 furos, ficam em −30, −10, +10 e +30 em torno do centro (os das pontas caem fora da parede de 40 mm e não cortam nada). Com 0 furos, o `for` não gera nada e a parede fica lisa. **A conta substitui a lista**: em vez de escrever quatro posições, escreva a regra que gera as posições. É o hábito que faz um modelo paramétrico de verdade.
 
 ## 7.7 Depuração: echo, assert e os modificadores
 
@@ -1068,7 +1068,7 @@ echo("posição da parede =", (largura_base - 40) / 2);
 echo("volume da base =", largura_base * 40 * 5);
 ```
 
-O console mostra `ECHO: "largura_base =", 60` e os demais valores — e você confere a conta sem imprimir nada. O `echo()` aceita vários valores de uma vez, e aceita texto: `echo("atenção: a parede está em", x);`. É a ferramenta de depuração mais usada do OpenSCAD, e a mais subestimada: um `echo()` no lugar certo vale mais que meia hora olhando para o código.
+O console mostra `ECHO: "largura_base =", 60` e os demais valores — e você confere a conta sem imprimir nada. O `echo()` aceita vários valores de uma vez, e aceita texto: `echo("atenção: a parede está em", x);`. É uma ferramenta de depuração muito usada no OpenSCAD: um `echo()` no lugar certo vale mais que meia hora olhando para o código.
 
 **`assert()`** é o `echo()` que para tudo: se a condição falhar, a compilação para com a sua mensagem — antes de exportar, antes de imprimir:
 
@@ -1080,7 +1080,7 @@ assert(altura_parede > espessura_base, "a parede tem que ser mais alta que a bas
 
 Coloque um `assert()` em cada regra que você já errou uma vez: ele transforma um erro silencioso (uma peça impressa errada) num erro barulhento (um console vermelho antes de imprimir). Os modelos deste guia usam `assert()` nas regras de tolerância — e o Capítulo 12 mostra os erros que ele teria evitado.
 
-**Os modificadores** (`*`, `!`, `#`, `%`) mostram e escondem sólidos na tela, sem mudar o código. Um `*` na frente de um sólido o desabilita — ele some da pré-visualização e do render, como se não existisse. Um `!` mostra *só* aquele sólido — todo o resto some, e você vê a peça isolada. Um `#` destaca o sólido em vermelho translúcido — para ver onde ele está dentro do modelo. Um `%` o deixa transparente — para ver o que está dentro dele. O uso clássico: o furo não aparece? Coloque um `#` no cilindro do furo e veja onde ele está — nove em cada dez vezes, ele está no lugar errado, e o `#` mostra onde.
+**Os modificadores** (`*`, `!`, `#`, `%`) mostram e escondem sólidos na tela, sem mudar o código. Um `*` na frente de um sólido o desabilita — ele some da pré-visualização e do render, como se não existisse. Um `!` mostra *só* aquele sólido — todo o resto some, e você vê a peça isolada. Um `#` destaca o sólido em vermelho translúcido — para ver onde ele está dentro do modelo. Um `%` o deixa transparente — para ver o que está dentro dele. O uso clássico: o furo não aparece? Coloque um `#` no cilindro do furo e veja onde ele está — muitas vezes, ele está no lugar errado, e o `#` mostra onde.
 
 ```
 * cube(20);          // este cubo não existe mais (desabilitado)
@@ -1151,9 +1151,9 @@ O primeiro sólido é um quadrado de 18 × 18 mm extrudado a 12 mm de altura —
 
 Os parâmetros do `linear_extrude()`: `height` (a altura, obrigatória), `center` (centra na altura), `convexity` (para a pré-visualização de formas com furos), `twist` (a torção em graus ao longo da altura), `slices` (quantas fatias a torção tem — mais fatias, torção mais suave), `scale` (a escala no topo — um número ou um vetor `[x, y]`). E o `twist` tem uma regra: ele só funciona bem com `slices` alto o suficiente — `twist = 90, slices = 20` dá uma torção suave; sem `slices`, a torção fica facetada.
 
-O `scale` merece atenção, porque ele aceita dois formatos: um número (`scale = 0.5` encolhe o topo pela metade nos dois eixos) ou um vetor (`scale = [0.5, 1]` encolhe só em X). O segundo formato é o da **cunhagem**: um perfil retangular com `scale = [0.5, 1]` vira uma cunha — largo embaixo, estreito em cima, só num eixo. E o `scale` pode ser maior que 1: `scale = 2` dobra o topo — um funil invertido, ou uma trombeta. Combinado com o `twist`, o `scale` faz a rosca cônica (Capítulo 8.5): um perfil que gira e encolhe ao mesmo tempo é uma rosca que aperta.
+O `scale` merece atenção, porque ele aceita dois formatos: um número (`scale = 0.5` encolhe o topo pela metade nos dois eixos) ou um vetor (`scale = [0.5, 1]` encolhe só em X). O segundo formato é o da **cunha**: um perfil retangular com `scale = [0.5, 1]` vira uma cunha — largo embaixo, estreito em cima, só num eixo. E o `scale` pode ser maior que 1: `scale = 2` dobra o topo — um funil invertido, ou uma trombeta. Combinado com o `twist`, o `scale` faz a rosca cônica (Capítulo 8.6): um perfil que gira e encolhe ao mesmo tempo é uma rosca que aperta.
 
-E o `center`: `linear_extrude(height = 12, center = true)` centra a extrusão na altura — metade para cima, metade para baixo. É o parâmetro da simetria: uma placa que precisa ficar centrada na origem usa `center = true` em vez de `translate([0, 0, -6])`. A regra é a mesma do Capítulo 4.4 — centre o que é simétrico, deixe no chão o que é empilhado — e a extrusão centrada é a que gira bem: um `rotate_extrude()` de um perfil centrado não precisa de `translate()` para voltar à origem.
+E o `center`: `linear_extrude(height = 12, center = true)` centra a extrusão na altura — metade para cima, metade para baixo. É o parâmetro da simetria: uma placa que precisa ficar centrada na origem usa `center = true` em vez de `translate([0, 0, -6])`. A regra é a mesma do Capítulo 4.4 — centre o que é simétrico, deixe no chão o que é empilhado.
 
 > **Dica:** o `linear_extrude()` é a ferramenta do texto 3D (Capítulo 9) e do corte a laser: desenhe o perfil em 2D, extruda com a espessura do material, exporte. E é a ferramenta das peças planas com contorno complexo — um suporte em forma de gota é um `polygon()` extrudado, não dez cubos unidos. Quando a forma é plana e o contorno é o que importa, desenhe o contorno e extruda.
 
@@ -1180,7 +1180,7 @@ vaso.stl: 768 triângulos, volume 5.456,2 mm³,
 caixa 30,00 x 30,00 x 25,00 mm, arestas não-manifold: 0
 ```
 
-A caixa é 30 × 30 × 25 mm — exato. O volume é 5.456,2 mm³: o cilindro externo (π × 15² × 25 = 17.671,5 mm³) menos o vazio interno (π × 13² × 23 = 12.214,5 mm³) dá 5.457,0 mm³ no ideal — e o medido é 0,8 mm³ menor, pelo facetamento do `$fn = 96` (o polígono de 96 lados tem área ligeiramente menor que o círculo). É o mesmo efeito do Capítulo 5.5, em escala menor: quanto maior o `$fn`, menor a diferença.
+A caixa é 30 × 30 × 25 mm — exato. O volume é 5.456,2 mm³: o cilindro externo (π × 15² × 25 = 17.671,5 mm³) menos o vazio interno (π × 13² × 23 = 12.211,4 mm³) dá 5.460,1 mm³ no ideal — e o medido é 3,9 mm³ menor, pelo facetamento do `$fn = 96` (o polígono de 96 lados tem área ligeiramente menor que o círculo). É o mesmo efeito do Capítulo 5.5, em escala menor: quanto maior o `$fn`, menor a diferença.
 
 ## 8.4 Variar o perfil: copo, pote e bucha
 
@@ -1192,9 +1192,9 @@ O mesmo `rotate_extrude()`, com outro perfil, faz outra peça — sem mudar nada
 
 A lição do capítulo é essa: **no `rotate_extrude()`, a peça é o perfil**. Desenhe o perfil certo e o sólido nasce certo. E o perfil é 2D — dá para desenhar no papel, medir com régua e transcrever ponto a ponto. É a forma mais rápida de modelar qualquer peça redonda.
 
-> **Na prática:** o vaso imprime bem em modo espiral (*vase mode*) no fatiador: uma única parede, sem preenchimento, em espiral contínua. Mas o vaso deste guia tem 2 mm de parede — duas paredes de 0,4 mm — e imprime bem no modo normal também. Se quiser o modo espiral, modele o vaso com parede de 0,4 mm (uma única extrusão) e ative o *vase mode* no fatiador: a peça sai em minutos, com uma superfície lisa e sem costura.
+> **Na prática:** o vaso imprime bem em modo espiral (*vase mode*) no fatiador: uma única parede, sem preenchimento, em espiral contínua. Mas o vaso deste guia tem 2 mm de parede — cinco linhas de 0,4 mm — e imprime bem no modo normal também. Se quiser o modo espiral, modele o vaso com parede de 0,4 mm (uma única extrusão) e ative o *vase mode* no fatiador: a peça sai mais rápido, com uma superfície lisa e sem costura.
 
-## 8.4 offset: aumentar e diminuir um perfil
+## 8.5 offset: aumentar e diminuir um perfil
 
 O `offset()` é o `scale()` do 2D — mas em vez de multiplicar as medidas por um fator, ele **desloca as bordas** por uma distância fixa. `offset(r = 2)` empurra cada borda 2 mm para fora; `offset(r = -2)` puxa 2 mm para dentro. A diferença parece pequena e muda tudo: um quadrado de 30 × 20 mm com `offset(r = 2)` vira um retângulo de 34 × 24 mm com os cantos arredondados — não um retângulo de 34 × 24 mm com cantos vivos, que seria o resultado do `scale()`.
 
@@ -1209,7 +1209,7 @@ O uso real do `offset()` é a **folga de encaixe em 2D**: um perfil que precisa 
 
 > **Atenção:** o `offset()` com valor negativo maior que a menor dimensão do perfil some com o perfil: um quadrado de 4 × 4 mm com `offset(r = -3)` desaparece — não há perfil para deslocar. E o `offset()` só funciona em 2D: aplicado a um sólido 3D, o console reclama. Para "inchar" um sólido 3D, a ferramenta é o `minkowski()` (Capítulo 6.6) — ou a BOSL2 (Capítulo 11).
 
-## 8.5 linear_extrude com twist: a rosca sem biblioteca
+## 8.6 linear_extrude com twist: a rosca sem biblioteca
 
 O `linear_extrude()` tem um parâmetro que o Capítulo 8.2 só mencionou: o **`twist`** — o ângulo que o perfil gira enquanto sobe. Com `twist = 360`, o perfil dá uma volta completa ao longo da altura — e um triângulo pequeno, girado 360° em 20 mm de altura, vira um filete helicoidal: a rosca, sem biblioteca.
 
@@ -1301,7 +1301,7 @@ Há uma última importação — e ela não é de um arquivo de desenho, e sim d
 surface(file = "foto.png", center = true);
 ```
 
-O arquivo precisa estar na mesma pasta do `.scad` (o caminho é relativo ao arquivo, não ao programa — a mesma regra do DXF, Capítulo 9.4) e precisa ser uma imagem em tons de cinza (PNG, por exemplo). A altura do relevo é proporcional ao brilho: o branco vira o ponto mais alto, o preto vira o chão. O comando foi verificado neste guia com um gradiente de teste: 40 × 40 pixels viraram um relevo de 39 × 39 mm, com 6.550 triângulos e zero arestas não-manifold — e exportado para STL normalmente.
+O arquivo precisa estar na mesma pasta do `.scad` (o caminho é relativo ao arquivo, não ao programa — a mesma regra do DXF, Capítulo 9.2) e precisa ser uma imagem em tons de cinza (PNG, por exemplo). A altura do relevo é proporcional ao brilho: o branco vira o ponto mais alto, o preto vira o chão. O comando foi verificado neste guia com um gradiente de teste: 40 × 40 pixels viraram um relevo de 39 × 39 mm (um a menos que o número de pixels em cada lado), com 6.550 triângulos e zero arestas não-manifold — e exportado para STL normalmente.
 
 Para um litophane de verdade, o relevo precisa de uma base: sem ela, o relevo é uma casca fina que não imprime. O truque é colocar o `surface()` em cima de um cubo fino — o relevo vira a parte de cima da placa:
 
@@ -1313,7 +1313,7 @@ union() {
 }
 ```
 
-E o tamanho da placa é o tamanho da imagem em pixels, em milímetros — uma foto de 100 × 100 pixels vira uma placa de 100 × 100 mm. Para uma placa menor, escale a imagem antes (num editor de imagens) ou use `scale()` no relevo: `scale([0.5, 0.5, 1])` corta a placa ao meio, sem tocar na altura. O litophane é o uso mais fotográfico do OpenSCAD — e o único comando deste guia que começa com uma foto em vez de um número.
+E o tamanho da placa é o tamanho da imagem em pixels, em milímetros — uma foto de 100 × 100 pixels vira um relevo de 99 × 99 mm. Para uma placa menor, escale a imagem antes (num editor de imagens) ou use `scale()` no relevo: `scale([0.5, 0.5, 1])` reduz à metade a largura e o comprimento, sem tocar na altura. O litophane é o uso mais fotográfico do OpenSCAD — e o único comando deste guia que começa com uma foto em vez de um número.
 
 > **Atenção:** o `surface()` aceita imagens coloridas, mas usa só o brilho — as cores somem. Converta a foto para tons de cinza antes, num editor de imagens, e confira o contraste: uma foto com pouco contraste vira um relevo com pouca altura, e o litophane fica apagado. E o relevo tem o tamanho da imagem em pixels — uma foto de 1.000 × 1.000 pixels vira uma placa de 1.000 × 1.000 mm, que não cabe na mesa. Reduza a imagem para o tamanho da placa que você quer (100 × 100 pixels para uma placa de 100 mm) antes de importar.
 
@@ -1323,9 +1323,9 @@ O texto 3D do Capítulo 9.1 grava um nome na peça — e o mesmo comando serve p
 
 A **etiqueta** é o texto extrudado na tampa da caixa: `text("M3", size = 8)` extrudado a 1 mm na tampa identifica o conteúdo sem tinta e sem adesivo — e dura o que a peça durar. A regra da etiqueta é a profundidade: 1 mm de extrusão é legível e não enfraquece a peça; 0,5 mm some na primeira camada; 2 mm vira um relevo que acumula sujeira. E a regra da posição é o `halign = "center"` com o `valign = "center"`: o texto centralizado no ponto que você deu, sem você calcular a largura do texto.
 
-O **gabarito** é o texto usado como ferramenta de corte — não como sólido, e sim como furo. O dado do Capítulo 13.2 é o exemplo: cada número é um `text()` extrudado 1,1 mm e subtraído do cubo com `difference()`. O texto cortado fica gravado na peça — e, ao contrário do texto em relevo, não pode ser arrancado nem desgastado. A profundidade do corte é 1 mm: o suficiente para ser legível, sem enfraquecer a parede.
+O **gabarito** é o texto usado como ferramenta de corte — não como sólido, e sim como furo. O dado do Capítulo 13.2 é o exemplo: cada número é um `text()` extrudado 1,1 mm e subtraído do cubo com `difference()`. O texto cortado fica gravado na peça — e, ao contrário do texto em relevo, não fica saliente para ser arrancado. A profundidade do corte é 1 mm: o suficiente para ser legível, sem enfraquecer a parede.
 
-> **Na prática:** o texto é o único comando do OpenSCAD que depende do sistema operacional — da fonte instalada (Capítulo 12.14). Se você mandar o `.scad` para outra pessoa e ela não tiver a fonte "Liberation Sans:style=Bold", o texto sai com outra fonte — ou não sai. Para modelos que vão circular, prefira as fontes que existem em todo sistema (Liberation, DejaVu, Noto) e evite as fontes que só existem no seu computador.
+> **Na prática:** o `text()` depende do sistema: da fonte instalada (Capítulo 12.14). Se você mandar o `.scad` para outra pessoa e ela não tiver a fonte "Liberation Sans:style=Bold", o texto sai com outra fonte — ou não sai. Para modelos que vão circular, prefira fontes comuns (Liberation, DejaVu, Noto) e evite as fontes que só existem no seu computador.
 
 ---
 
@@ -1397,7 +1397,7 @@ translate([100, 0, 0]) import("tampa.stl");
 
 ![A caixa e a tampa lado a lado, prontas para conferir o encaixe](imagens/cap-10-02.png)
 
-Gire a vista, dê zoom na boca da caixa e confira: o ressalto é visivelmente menor que a boca — 0,4 mm no total, que na tela é quase nada, mas na impressão é a diferença entre entrar e travar. Se quiser ver o encaixe montado, mova a tampa para cima da caixa no código — `translate([2.2, 2.2, 38])` coloca o ressalto dentro da boca, com a placa apoiada no topo — e pré-visualize: a tampa tem que aparecer assentada, sem sobrepor a parede e sem flutuar.
+Gire a vista, dê zoom na boca da caixa e confira: o ressalto é visivelmente menor que a boca — 0,4 mm no total, que na tela é quase nada, mas na impressão é a diferença entre entrar e travar. Se quiser ver o encaixe montado, vire a tampa sobre a caixa no código — `translate([0, 60, 43]) rotate([180, 0, 0]) import("tampa.stl");` coloca o ressalto dentro da boca, com a placa apoiada no topo — e pré-visualize: a tampa tem que aparecer assentada, sem sobrepor a parede e sem flutuar.
 
 > **Dica:** imprima a tampa primeiro, sozinha, e teste o encaixe na caixa já impressa — ou imprima as duas juntas e teste na hora. Se a tampa entrar com folga demais, diminua a folga para 0,15 mm por lado (ressalto 75,7 × 55,7 mm). Se não entrar, aumente para 0,3 mm (ressalto 75,4 × 55,4 mm). Não mude a caixa: mude só a tampa, que é a peça barata. E anote a folga que funcionou na sua impressora — ela vale para todos os encaixes que você fizer depois.
 
@@ -1405,11 +1405,11 @@ Gire a vista, dê zoom na boca da caixa e confira: o ressalto é visivelmente me
 
 A caixa imprime de pé, com a boca para cima — a orientação em que nasceu no código. Não precisa de suportes: as paredes são verticais e o fundo é plano. O preenchimento pode ser baixo (10% a 15%): a caixa é oca, e o que importa é a parede, não o interior. A tampa imprime com o ressalto para cima — a placa embaixo, o ressalto em cima — também sem suportes.
 
-Uma caixa de 80 × 60 × 40 mm com parede de 2 mm leva cerca de 2 horas em PLA, camada 0,2 mm. Se quiser acelerar, use camada 0,28 mm: a parede de 2 mm vira 7 camadas de 0,28 mm em vez de 10 de 0,2 mm, e a caixa sai mais rápido sem perder resistência. E se a caixa for guardar alguma coisa pesada, suba o preenchimento do fundo para 30%: o fundo de 2 mm é o que sustenta o peso.
+Se quiser acelerar a impressão, use camada 0,28 mm: o fundo de 2 mm vira cerca de 7 camadas em vez de 10 de 0,2 mm. E se a caixa for guardar alguma coisa pesada, suba o preenchimento do fundo para 30%: o fundo de 2 mm é o que sustenta o peso.
 
 ## 10.6 A tampa com rosca: o próximo passo
 
-A tampa deste capítulo encaixa por folga. A próxima versão encaixa por rosca — e é o exercício do Capítulo 13: uma tampa com rosca externa e uma caixa com rosca interna, usando a biblioteca BOSL2 (`threaded_rod()` e `threaded_nut()`, Capítulo 11) ou um `linear_extrude()` com `twist` (Capítulo 8.2). A rosca impressa em FDM funciona para tampas de pote e frascos — com passo de 2 mm ou mais, para o bico de 0,4 mm conseguir desenhar o filete. É o projeto que junta tudo o que o guia ensinou: CSG, extrusão, biblioteca e tolerância.
+A tampa deste capítulo encaixa por folga. A próxima versão encaixa por rosca — e é o exercício do Capítulo 13: uma tampa com rosca externa e uma caixa com rosca interna, usando a biblioteca BOSL2 (`threaded_rod()` e `threaded_nut()`, Capítulo 11) ou um `linear_extrude()` com `twist` (Capítulo 8.6). A rosca impressa em FDM funciona para tampas de pote e frascos — com passo de 2 mm ou mais, para o bico de 0,4 mm conseguir desenhar o filete. É o projeto que junta tudo o que o guia ensinou: CSG, extrusão, biblioteca e tolerância.
 
 ## 10.7 A caixa como organizador: o uso real
 
@@ -1441,7 +1441,7 @@ Com os valores padrão, o resultado é idêntico ao da caixa do Capítulo 10.2: 
 openscad -D largura=120 -D profundidade=80 -D altura=60 -o caixa-120.stl caixa-parametrica.scad
 ```
 
-A caixa de 120 × 80 × 60 mm: 64.672,0 mm³, 28 triângulos, zero arestas não-manifold — verificada neste guia. O `−D` muda as variáveis sem tocar no arquivo (Capítulo 13.3), e cada tamanho é um comando. É assim que se produz um organizador de gaveta completo: meça a gaveta, gere as caixas que cabem nela — três de 120 mm, duas de 80 mm, uma de 60 mm — e imprima a família inteira numa tarde. E a tampa acompanha: o ressalto é `interior − 2 × folga` (Capítulo 10.3), e o interior é `largura − 2 × espessura` — a conta se adapta sozinha a cada tamanho, porque a folga é uma regra, não um número.
+A caixa de 120 × 80 × 60 mm: 64.672,0 mm³, 28 triângulos, zero arestas não-manifold — verificada neste guia. O `-D` muda as variáveis sem tocar no arquivo (Capítulo 13.3), e cada tamanho é um comando. É assim que se produz um organizador de gaveta completo: meça a gaveta, gere as caixas que cabem nela — três de 120 mm, duas de 80 mm, uma de 60 mm — e imprima a família inteira numa tarde. E a tampa acompanha: o ressalto é `interior − 2 × folga` (Capítulo 10.3), e o interior é `largura − 2 × espessura` — a conta se adapta sozinha a cada tamanho, porque a folga é uma regra, não um número.
 
 ---
 
@@ -1449,9 +1449,9 @@ A caixa de 120 × 80 × 60 mm: 64.672,0 mm³, 28 triângulos, zero arestas não-
 
 ## 11.1 Por que uma biblioteca
 
-O OpenSCAD sozinho resolve quase tudo — mas algumas coisas ele não tem: cantos arredondados com um parâmetro só, parafusos métricos com rosca, porcas, engrenagens, encaixes padronizados. Dá para escrever tudo isso na mão — e os Capítulos 4 a 10 fizeram isso — mas dá trabalho, e o resultado raramente fica tão bom quanto o de uma biblioteca testada por milhares de pessoas. É para isso que existem as bibliotecas: **código pronto, testado e documentado, que você inclui no seu arquivo com uma linha**.
+O OpenSCAD sozinho resolve quase tudo — mas algumas coisas ele não tem: cantos arredondados com um parâmetro só, parafusos métricos com rosca, porcas, engrenagens, encaixes padronizados. Dá para escrever tudo isso na mão — e os Capítulos 4 a 10 fizeram isso — mas dá trabalho, e o resultado raramente fica tão bom quanto o de uma biblioteca já testada. É para isso que existem as bibliotecas: **código pronto, testado e documentado, que você inclui no seu arquivo com uma linha**.
 
-A biblioteca moderna é a **BOSL2** (*Belfry OpenSCAD Library, version 2*), mantida pela comunidade no GitHub (`github.com/BelfrySCAD/BOSL2`). A biblioteca clássica é a **MCAD** (*OpenSCAD MCAD library*), mais antiga e menor, que foi desembarcada da distribuição do OpenSCAD na série 2026.11 — ela continua existindo e funcionando, mas não vem mais junto com o programa. Este capítulo instala a BOSL2, usa três módulos dela e mostra onde ela mora no seu computador. A MCAD aparece no fim, para quem encontrar um modelo antigo que depende dela.
+A biblioteca moderna é a **BOSL2** (*Belfry OpenSCAD Library, version 2*), mantida pela comunidade no GitHub (`github.com/BelfrySCAD/BOSL2`). A biblioteca clássica é a **MCAD** (*OpenSCAD MCAD library*), mais antiga e menor, que foi removida da distribuição do OpenSCAD na série 2026.11 — ela continua existindo e funcionando, mas não vem mais junto com o programa. Este capítulo instala a BOSL2, usa três módulos dela e mostra onde ela mora no seu computador. A MCAD aparece no fim, para quem encontrar um modelo antigo que depende dela.
 
 > **Dica:** uma biblioteca não muda o que o OpenSCAD faz — ela muda o quanto você precisa escrever. `cuboid([40, 30, 20], rounding = 3)` faz em uma linha o que levaria um `minkowski()` de minutos (Capítulo 6.6) ou uma dúzia de `union()` e `difference()`. A economia não é de digitação: é de erro. Cada linha que você não escreve é uma linha que não pode estar errada.
 
@@ -1510,7 +1510,7 @@ A primeira traz a base da biblioteca (formas, constantes, utilitários). A segun
 
 ## 11.4 Cantos arredondados com `cuboid()`
 
-O módulo mais usado da BOSL2 é o `cuboid()`: um cubo com cantos arredondados, chanfrados ou com bordas selecionadas — tudo por parâmetro. O teste de instalação deste guia é ele:
+Um módulo central da BOSL2 é o `cuboid()`: um cubo com cantos arredondados, chanfrados ou com bordas selecionadas — tudo por parâmetro. O teste de instalação deste guia é ele:
 
 ```
 include <BOSL2/std.scad>
@@ -1528,17 +1528,17 @@ bosl2-teste.stl: 72 triângulos, volume 23.820,0 mm³,
 caixa 40,00 x 30,00 x 20,00 mm, arestas não-manifold: 0
 ```
 
-O volume é 23.820,0 mm³: a caixa cheia (40 × 30 × 20 = 24.000 mm³) menos os quatro cantos arredondados (180 mm³ no total). O `cuboid()` renderiza em milissegundos — contra os minutos de um `minkowski()` equivalente — e o resultado é uma malha limpa, sem faces coincidentes. É o motivo pelo qual quase todo modelo com BOSL2 começa com `cuboid()` em vez de `cube()`: a peça fica com acabamento profissional sem nenhum trabalho extra.
+O volume é 23.820,0 mm³: a caixa cheia (40 × 30 × 20 = 24.000 mm³) menos os quatro cantos arredondados (180 mm³ no total). O `cuboid()` renderiza em milissegundos — contra os minutos de um `minkowski()` equivalente — e o resultado é uma malha limpa, sem faces coincidentes. Por isso vale usar `cuboid()` em vez de `cube()`: a peça fica com acabamento profissional sem nenhum trabalho extra.
 
 Os outros módulos de forma da BOSL2 seguem o mesmo padrão: `cyl()` (um cilindro com chanfro e arredondamento), `prism()` (um prisma com o perfil que você der), `rect_tube()` (um tubo retangular), `hexagon()` (um hexágono pronto). Todos aceitam `rounding` e `chamfer`, e todos se combinam com `union()` e `difference()` como qualquer primitiva.
 
-O parâmetro `edges` merece um parágrafo próprio, porque é ele que faz o `cuboid()` valer a pena. O valor é uma string com as arestas que você quer arredondar: `"Z"` arredonda as quatro arestas verticais; `"X"` e `"Y"`, as horizontais; `"ALL"`, todas; `"TOP"` e `"BOT"`, as de cima e as de baixo. E dá para combinar: `edges = ["Z", "TOP"]` arredonda as verticais e as de cima. A regra prática: **arredonde as arestas que a mão toca** — as verticais de uma caixa, as de cima de uma tampa — e deixe vivas as que precisam de precisão — a base, que assenta na mesa, e as faces de encaixe, que precisam de medida exata. Um canto arredondado de 3 mm numa caixa de 40 mm não muda a medida da caixa (a caixa continua com 40 × 30 × 20 mm), mas muda a sensação: a peça deixa de ter quinas vivas e passa a ter acabamento. E na impressão, o canto arredondado tem uma vantagem mecânica: ele não concentra tensão como a quina viva, e a peça quebra menos na queda.
+O parâmetro `edges` merece um parágrafo próprio, porque é ele que faz o `cuboid()` valer a pena. O valor indica as arestas que você quer arredondar: `"Z"` arredonda as quatro arestas verticais; `"X"` e `"Y"`, as horizontais; `"ALL"`, todas; `TOP` e `BOT` (constantes, sem aspas), as de cima e as de baixo. E dá para combinar: `edges = ["Z", TOP]` arredonda as verticais e as de cima. A regra prática: **arredonde as arestas que a mão toca** — as verticais de uma caixa, as de cima de uma tampa — e deixe vivas as que precisam de precisão — a base, que assenta na mesa, e as faces de encaixe, que precisam de medida exata. Um canto arredondado de 3 mm numa caixa de 40 mm não muda a medida da caixa (a caixa continua com 40 × 30 × 20 mm), mas muda a sensação: a peça deixa de ter quinas vivas e passa a ter acabamento. E na impressão, o canto arredondado tem uma vantagem mecânica: ele não concentra tensão como a quina viva, e a peça quebra menos na queda.
 
-> **Na prática:** o `cuboid()` com `rounding = 3` é o ponto de partida de quase todo modelo com BOSL2 — e o `rounding` de 2 a 3 mm é o valor que funciona para a maioria das peças de bancada. Menos que 1 mm, o arredondamento some na camada de 0,2 mm; mais que 5 mm, o canto vira uma curva que muda a forma da peça. Comece com 3 mm, imprima, segure a peça na mão — e ajuste.
+> **Na prática:** o `cuboid()` com `rounding = 3` é um bom ponto de partida em modelos com BOSL2, com `rounding` de 2 a 3 mm. Menos que 1 mm, o arredondamento some na camada de 0,2 mm; mais que 5 mm, o canto vira uma curva que muda a forma da peça. Comece com 3 mm, imprima, segure a peça na mão — e ajuste.
 
 ## 11.5 Parafuso e porca: `screw()` e `nut()`
 
-O segundo uso da BOSL2 é o que mais economiza tempo: **parafusos e porcas métricos com rosca de verdade**. O módulo é `screw()`, no arquivo `screws.scad`, e a porca é `nut()`:
+O segundo uso da BOSL2 também poupa muito tempo: **parafusos e porcas métricos com rosca de verdade**. O módulo é `screw()`, no arquivo `screws.scad`, e a porca é `nut()`:
 
 ```
 include <BOSL2/std.scad>
@@ -1571,9 +1571,9 @@ A documentação da BOSL2 é o site `github.com/BelfrySCAD/BOSL2/wiki` — cada 
 
 ## 11.7 A MCAD: para modelos antigos
 
-A **MCAD** foi a primeira biblioteca do OpenSCAD, e muitos modelos antigos — do Thingiverse, do Printables, de tutoriais de 2015 a 2023 — dependem dela: `include <MCAD/boxes.scad>`, `include <MCAD/nuts.scad>`, `include <MCAD/bearing.scad>`. Na série 2026.11, a MCAD foi removida da distribuição do OpenSCAD — se você abrir um modelo antigo que usa `MCAD/`, o console diz `WARNING: Can't open include file 'MCAD/...'`.
+A **MCAD** é a biblioteca clássica do OpenSCAD, e há modelos antigos que dependem dela: `include <MCAD/boxes.scad>`, `include <MCAD/nuts.scad>`, `include <MCAD/bearing.scad>`. Na série 2026.11, a MCAD foi removida da distribuição do OpenSCAD — se você abrir um modelo antigo que usa `MCAD/`, o console diz `WARNING: Can't open include file 'MCAD/...'`.
 
-A solução é instalar a MCAD como qualquer biblioteca: baixe o repositório `github.com/openscad/MCAD`, descompacte e copie a pasta `MCAD` para `~/.local/share/OpenSCAD/libraries/`, ao lado da BOSL2. O modelo antigo volta a funcionar sem nenhuma mudança. Para modelos novos, prefira a BOSL2: ela é mantida, documentada e maior — e a MCAD está em modo de manutenção, sem recursos novos.
+A solução é instalar a MCAD como qualquer biblioteca: baixe o repositório `github.com/openscad/MCAD`, descompacte e copie a pasta `MCAD` para `~/.local/share/OpenSCAD/libraries/`, ao lado da BOSL2. O modelo antigo volta a funcionar sem nenhuma mudança. Para modelos novos, prefira a BOSL2: ela é mantida e documentada — e a MCAD está em modo de manutenção, sem recursos novos.
 
 > **Na prática:** se você baixar um modelo e ele pedir uma biblioteca que você não tem, o console diz o nome do arquivo que falta — `MCAD/boxes.scad`, `BOSL2/std.scad`, `NopSCADlib/...`. Instale a biblioteca pedida, na pasta de bibliotecas, e o modelo abre. Nunca copie o conteúdo da biblioteca para dentro do arquivo do modelo: o arquivo fica gigante, a licença se complica e a atualização da biblioteca não chega no seu modelo.
 
@@ -1691,7 +1691,7 @@ Este capítulo está organizado por **sintoma** — o que você vê — e não p
 
 **Causa provável:** excesso de triângulos, quase sempre por `$fn` alto demais num modelo com muitas curvas — uma esfera com `$fn = 128`, vinte cilindros com `$fn = 96`, um `rotate_extrude()` com `$fn = 200`. Cada face vira triângulos no STL, e o arquivo cresce junto.
 
-**Faça:** exporte com o `$fn` do modelo — não aumente o `$fn` global para "deixar redondo". Um cilindro de Ø 5 mm com `$fn = 64` tem 128 triângulos; com `$fn = 16`, tem 32 — e na impressão de 5 mm ninguém vê a diferença. A regra: `$fn` alto só onde o olho vê (a parede externa do vaso, a rosca do parafuso) e padrão no resto. E confira o tamanho do STL antes de mandar para o fatiador: um modelo deste guia tem dezenas de kilobytes; se o seu tem dezenas de megabytes, há um `$fn` alto escondido.
+**Faça:** exporte com o `$fn` do modelo — não aumente o `$fn` global para "deixar redondo". Um cilindro de Ø 5 mm com `$fn = 64` tem 128 triângulos só na lateral; com `$fn = 16`, tem 32 — e na impressão de 5 mm ninguém vê a diferença. A regra: `$fn` alto só onde o olho vê (a parede externa do vaso, a rosca do parafuso) e padrão no resto. E confira o tamanho do STL antes de mandar para o fatiador: os modelos deste guia são pequenos; se o seu tem dezenas de megabytes, há um `$fn` alto escondido.
 
 ## 12.14 O texto 3D não extruda (ou sai com a fonte errada)
 
@@ -1705,7 +1705,7 @@ Este capítulo está organizado por **sintoma** — o que você vê — e não p
 
 **Você vê:** o `screw()` da BOSL2 dá erro de `Thread specification is too coarse for the diameter` — ou a porca impressa não gira no parafuso.
 
-**Causa provável:** a sintaxe da especificação de rosca. Na BOSL2, `"M6x20"` significa diâmetro 6 e **passo** 20 — um passo impossível para um parafuso de 6 mm, e o erro é do programa dizendo isso. A forma certa é `screw("M6,20")` — diâmetro 6, **comprimento** 20 — ou `screw("M6x1", l = 20)`, com o passo explícito. A vírgula separa diâmetro e comprimento; o `x` separa diâmetro e passo. É a armadilha mais comum da BOSL2, e este guia a encontrou durante a verificação: o parafuso de teste só funcionou com `"M6,20"`.
+**Causa provável:** a sintaxe da especificação de rosca. Na BOSL2, `"M6x20"` significa diâmetro 6 e **passo** 20 — um passo impossível para um parafuso de 6 mm, e o erro é do programa dizendo isso. A forma certa é `screw("M6,20")` — diâmetro 6, **comprimento** 20 — ou `screw("M6x1", l = 20)`, com o passo explícito. A vírgula separa diâmetro e comprimento; o `x` separa diâmetro e passo. É uma armadilha da BOSL2, e este guia a encontrou durante a verificação: o parafuso de teste só funcionou com `"M6,20"`.
 
 **Faça:** use a vírgula para comprimento (`"M6,20"`) e o `x` só quando souber o passo (`"M6x1"`). E se a porca impressa não girar no parafuso: aumente a folga da rosca (o parâmetro de tolerância da `threaded_nut()` ou do `screw()`), ou imprima a porca com camada de 0,12 mm (Capítulo C.5). A rosca impressa é o teste mais exigente de tolerância deste guia — e o mais gratificante quando gira.
 
@@ -1724,17 +1724,17 @@ Quando o modelo estiver pronto, rode esta rotina — sempre, em todo modelo, ant
 
 ## 12.12 O fatiador que você usa: PrusaSlicer, OrcaSlicer, Cura e Bambu Studio
 
-O STL (ou o 3MF) do OpenSCAD entra em qualquer fatiador, sem conversão. PrusaSlicer, OrcaSlicer, Cura e Bambu Studio leem STL e 3MF — e o 3MF é preferível nos quatro, porque guarda a unidade e a cor. Não há configuração especial no fatiador para modelos do OpenSCAD: o modelo chega em milímetros, com a origem no canto inferior, e o fatiador o coloca na mesa como qualquer outro modelo.
+O STL (ou o 3MF) do OpenSCAD entra em qualquer fatiador, sem conversão. PrusaSlicer, OrcaSlicer, Cura e Bambu Studio leem STL e 3MF — e o 3MF é preferível nos quatro, porque guarda a unidade e a cor. Não há configuração especial no fatiador para modelos do OpenSCAD: o modelo chega em milímetros, com a origem onde você a modelou, e o fatiador o coloca na mesa como qualquer outro modelo.
 
 Dois detalhes. Primeiro: o OpenSCAD exporta o modelo **na posição em que ele foi modelado** — se você modelou a caixa de pé, ela chega de pé; se modelou deitada, chega deitada. Gire no fatiador se precisar, mas prefira modelar já na orientação de impressão: a peça nasce no código na mesma posição em que vai nascer na mesa. Segundo: o 3MF do OpenSCAD guarda **um objeto por arquivo** (ou vários, se o modelo tiver vários sólidos coloridos) — e o fatiador importa cada objeto como uma peça separada, que dá para mover e configurar individualmente.
 
 ## 12.13 O pós-processamento: lixar, colar e pintar
 
-Peças do OpenSCAD são peças funcionais, e o pós-processamento é o mesmo de qualquer impressão FDM: lixar as marcas de suporte (se houver), colar partes com cola de cianoacrilato ou epóxi, pintar com tinta acrílica se a peça for ficar visível. Duas observações para peças paramétricas: primeiro, a folga de 0,2 mm do Capítulo 10 é para peças sem pós-processamento — se você for lixar a tampa, some a espessura da lixa na folga. Segundo, a rosca impressa da BOSL2 funciona melhor com uma passada de lima no primeiro filete — o filete inicial costuma ter uma rebarba que trava a porca.
+Peças do OpenSCAD são peças funcionais, e o pós-processamento é o mesmo de qualquer impressão FDM: lixar as marcas de suporte (se houver), colar partes com cola de cianoacrilato ou epóxi, pintar com tinta acrílica se a peça for ficar visível. Duas observações para peças paramétricas: primeiro, a folga de 0,2 mm do Capítulo 10 é para peças sem pós-processamento. Segundo, a rosca impressa da BOSL2 funciona melhor com uma passada de lima no primeiro filete — o filete inicial costuma ter uma rebarba que trava a porca.
 
-A lixa merece um parágrafo, porque ela muda as medidas — e as medidas são o assunto deste guia. Uma lixa 220 tira cerca de 0,05 mm por passada numa face de PLA; uma lixa 400, menos ainda. Se você lixar a tampa por fora para tirar as marcas da primeira camada, a tampa fica 0,1 mm menor em cada lado — e a folga de 0,2 mm vira 0,3 mm. É pouco, e a tampa continua entrando — mas se você lixar o ressalto (a parte que encaixa), a folga cresce na medida da lixa, e a tampa balança. A regra: **lixe o que se vê, não o que encaixa**. As faces de encaixe — o ressalto da tampa, o interior da caixa, os furos — não se lixam; se estão ásperas, o problema é a impressão, não a peça, e a correção é na calibração (Capítulo 3.7), não na lixa.
+A lixa merece um parágrafo, porque ela muda as medidas — e as medidas são o assunto deste guia. Toda lixa remove um pouco de material, e uma lixa 400 remove menos que uma 220. Se você lixar o ressalto (a parte que encaixa), a folga cresce na medida da lixa, e a tampa balança. A regra: **lixe o que se vê, não o que encaixa**. As faces de encaixe — o ressalto da tampa, o interior da caixa, os furos — não se lixam; se estão ásperas, o problema é a impressão, não a peça, e a correção é na calibração (Capítulo 3.7), não na lixa.
 
-E a colagem: peças grandes demais para a mesa se imprimem em partes e se colam — e o OpenSCAD é a ferramenta certa para dividir: modele a peça inteira, corte-a com uma `difference()` num plano, imprima as duas metades, cole com epóxi. O corte é uma linha no código — `translate([0, 0, -1]) cube([200, 200, 1])` corta a peça no plano Z = 0, por exemplo — e as duas metades saem com as faces planas que a cola precisa. É o uso do `difference()` fora da modelagem: o corte para impressão.
+E a colagem: peças grandes demais para a mesa se imprimem em partes e se colam — e o OpenSCAD é a ferramenta certa para dividir: modele a peça inteira, corte-a com uma `difference()` num plano, imprima as duas metades, cole com epóxi. O corte é uma linha no código — subtrair `translate([0, 0, 20]) cube([200, 200, 200]);` deixa só a parte abaixo de Z = 20, por exemplo — e as duas metades saem com as faces planas que a cola precisa. É o uso do `difference()` fora da modelagem: o corte para impressão.
 
 ---
 
@@ -1766,7 +1766,7 @@ Os números finais, todos verificados lendo os STLs de volta:
 | Caixa | 80 × 60 × 40 | 30.272,0 | 28 | 0,08 s |
 | Tampa | 80 × 60 × 5 | 22.806,7 | 28 | 0,04 s |
 
-Todos com zero arestas não-manifold — malhas fechadas, imprimíveis. O cubo leva meio segundo porque é o primeiro render da sessão (o programa carrega as bibliotecas); os demais levam menos de um décimo. Esses tempos são de uma máquina comum, com o motor Manifold — no CGAL, os mesmos modelos levariam segundos, e num modelo com `minkowski()`, minutos.
+Todos com zero arestas não-manifold — malhas fechadas, imprimíveis. O cubo leva meio segundo porque é o primeiro render da sessão (o programa carrega as bibliotecas); os demais levam menos de um décimo. Esses tempos são de uma máquina comum, com o motor Manifold — no CGAL, os tempos seriam maiores.
 
 ## 13.2 Variações: o que fazer depois
 
@@ -1776,11 +1776,11 @@ Cada projeto tem variações que ensinam uma técnica nova — e que valem como 
 
 **O suporte vira um suporte duplo.** Dois suportes em L, espelhados, unidos por uma travessa — `mirror([1, 0, 0])` para o segundo, `union()` para a travessa. O exercício ensina o espelho e a união de peças simétricas. E vira um suporte de prateleira de verdade: dois L e uma travessa sustentam uma tábua.
 
-**O suporte vira um gancho.** A parede do suporte, com um `hull()` de duas esferas no topo, vira um gancho para pendurar — e o `hull()` do Capítulo 6.6 aparece num uso real. O exercício ensina a combinar CSG com `hull()` e a pensar em saliência: o gancho precisa de suporte na impressão, e o Capítulo 12.4 explica por quê.
+**O suporte vira um gancho.** A parede do suporte, com um `hull()` de duas esferas no topo, vira um gancho para pendurar — e o `hull()` do Capítulo 6.6 aparece num uso real. O exercício ensina a combinar CSG com `hull()` e a pensar em saliência: o gancho precisa de suporte na impressão, e o Capítulo C.4 explica por quê.
 
 **O vaso vira um copo.** O perfil do Capítulo 8.3, com a parede de 3 mm e a altura de 80 mm, vira um copo — e com uma alça (um `rotate_extrude()` parcial, com `angle = 180`, ou um tubo curvado por `hull()` de esferas), vira uma caneca. O exercício ensina o `angle` do `rotate_extrude()` (girar menos que 360°) e o `hull()` como tubo.
 
-**A caixa vira um organizador com divisórias.** A caixa do Capítulo 10, com duas divisórias internas — `cube([2, 56, 30])` em X = 26 e X = 52, dentro da `difference()` do interior — vira três compartimentos. O exercício ensina a modelar "por dentro" da caixa e a calcular posições a partir das medidas (a divisória nasce em X = 2 + 76/3, não num número solto).
+**A caixa vira um organizador com divisórias.** A caixa do Capítulo 10, com duas divisórias internas — `cube([2, 56, 30])` em X = 26 e X = 52, unidas (`union()`) à caixa já escavada — vira três compartimentos. O exercício ensina a modelar "por dentro" da caixa e a calcular posições a partir das medidas (a primeira divisória nasce em X = 2 + (76 − 2 × 2) / 3 = 26, não num número solto).
 
 **A tampa vira uma tampa com rosca.** Com a BOSL2 (`threaded_rod()` e `threaded_nut()`, Capítulo 11), a tampa ganha rosca externa e a caixa ganha rosca interna — e o encaixe por folga vira encaixe por rosca. O exercício ensina a biblioteca de roscas e a tolerância de rosca impressa (passo de 2 mm ou mais, folga de 0,2 mm no diâmetro).
 
@@ -1800,17 +1800,17 @@ difference() {
     // face 6 (base, Z-)
     translate([10, 10, -0.1]) linear_extrude(height = 1.1)
         text("6", size = 10, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
-    // face 2 (frente, Y+)
-    translate([10, 20, 10]) rotate([90, 0, 0]) linear_extrude(height = 1.1)
+    // face 2 (atrás, Y+)
+    translate([10, 20.1, 10]) rotate([90, 0, 0]) linear_extrude(height = 1.1)
         text("2", size = 10, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
-    // face 5 (atrás, Y-)
-    translate([10, 0, 10]) rotate([-90, 0, 0]) linear_extrude(height = 1.1)
+    // face 5 (frente, Y-)
+    translate([10, -0.1, 10]) rotate([-90, 0, 0]) linear_extrude(height = 1.1)
         text("5", size = 10, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
     // face 3 (direita, X+)
-    translate([20, 10, 10]) rotate([0, 90, 0]) linear_extrude(height = 1.1)
+    translate([19, 10, 10]) rotate([0, 90, 0]) linear_extrude(height = 1.1)
         text("3", size = 10, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
     // face 4 (esquerda, X-)
-    translate([0, 10, 10]) rotate([0, -90, 0]) linear_extrude(height = 1.1)
+    translate([1, 10, 10]) rotate([0, -90, 0]) linear_extrude(height = 1.1)
         text("4", size = 10, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
 }
 ```
@@ -1849,7 +1849,7 @@ As opções que importam para impressão 3D:
 | `--animate=N` | Exporta N quadros de animação (`$t` de 0 a 1) | `--animate=36` |
 | `--summary` | Mostra o resumo da renderização (tempo, cache) | `--summary` |
 
-O uso mais poderoso é o **`-D`**: ele muda uma variável sem tocar no arquivo. O suporte paramétrico do Capítulo 7, com `-D`, gera dez variantes sem abrir o editor:
+O uso mais poderoso é o **`-D`**: ele muda uma variável sem tocar no arquivo. O suporte paramétrico do Capítulo 7, com `-D`, gera várias variantes sem abrir o editor:
 
 ```
 for L in 60 80 100 120; do
@@ -1866,20 +1866,20 @@ Quatro arquivos, quatro larguras, um comando. E com `-p` e `-P`, o mesmo vale pa
 Este guia cobre o OpenSCAD para impressão 3D — modelagem por código, do cubo à caixa com tampa. Há um OpenSCAD além dele, e vale saber o que ficou de fora:
 
 - **Animação** (`--animate`, `$t`) — o OpenSCAD anima modelos: `$t` vai de 0 a 1 ao longo dos quadros, e um `rotate([0, 0, 360 * $t])` gira a peça. Serve para visualizar mecanismos e para gerar vídeos de montagem. O menu **Janela → Animar** abre o painel de animação.
-- **O 2D completo** — o OpenSCAD 2D vai além deste guia: importação de SVG com caminhos complexos, `text()` com fontes externas, `projection()` com corte em modelos curvos. Para corte a laser e CNC, o 2D do OpenSCAD é uma ferramenta completa — e os Capítulos 8.4 (`offset()`), 9.3 (`projection()`) e 9.5 (`surface()`) são a porta de entrada.
+- **O 2D completo** — o OpenSCAD 2D vai além deste guia: importação de SVG com caminhos complexos, `text()` com fontes externas, `projection()` com corte em modelos curvos. Para corte a laser e CNC, o 2D do OpenSCAD é uma ferramenta completa — e os Capítulos 8.5 (`offset()`), 9.3 (`projection()`) e 9.5 (`surface()`) são a porta de entrada.
 - **List comprehensions e recursão** — a linguagem funcional completa: `[for (i = [0:10]) i * i]`, funções recursivas, `search()`, `lookup()`, `concat()`. O Apêndice B lista as funções; o manual tem os exemplos.
 - **O motor CGAL em detalhe** — quando o Manifold falha e o CGAL resolve (Capítulo 12.8), e o que o CGAL faz diferente (aritmética exata, Nef polyhedra). Para modelos que o Manifold recusa, o CGAL é a segunda chance.
 - **Integração com outros programas** — o OpenSCAD como etapa de um pipeline: um script Python que gera `.scad`, o OpenSCAD que renderiza STL, o fatiador que gera G-code — tudo automático, sem janela. É o uso industrial do programa, e a linha de comando do Capítulo 13.3 é a porta de entrada.
 
 Para continuar, os três recursos do Capítulo 1.6 continuam valendo: o manual oficial, a cheatsheet e o fórum. E os exemplos embutidos (**Arquivo → Exemplos**) são o próximo passo natural: abra um por dia, leia o código, mude um número, pressione F5. É assim que se aprende uma linguagem — lendo código que funciona.
 
-## 13.5 Montar o arquivo final: os cinco projetos numa cena
+## 13.5 Montar o arquivo final: as cinco peças numa cena
 
 O arquivo final do guia é a cena do Capítulo 13.1: os cinco STLs importados, cada um no seu lugar. Ele é também um teste de regressão: se um dia você mudar um projeto e a cena mudar junto, a mudança apareceu. Guarde a cena com os STLs, e guarde os `.scad` de cada projeto — a cena importa os STLs, mas os `.scad` são os originais. Se um STL for apagado, a cena quebra — e o console diz qual arquivo falta.
 
-A cena tem uma segunda função, menos óbvia: ela é a **documentação visual do guia**. Uma captura da cena, com os cinco projetos lado a lado, mostra de relance o que o guia ensina — o cubo de 20 mm como referência de escala, o suporte em L como peça funcional, o vaso como peça redonda, a caixa e a tampa como montagem. Quando você mostrar o guia para alguém, mostre a cena: ela diz em uma imagem o que o sumário diz em treze capítulos.
+A cena tem uma segunda função, menos óbvia: ela é a **documentação visual do guia**. Uma captura da cena, com as cinco peças lado a lado, mostra de relance o que o guia ensina — o cubo de 20 mm como referência de escala, o suporte em L como peça funcional, o vaso como peça redonda, a caixa e a tampa como montagem. Quando você mostrar o guia para alguém, mostre a cena: ela diz em uma imagem o que o sumário diz em treze capítulos.
 
-E a cena tem uma terceira função: ela é o **teste de integração**. Cada projeto foi verificado sozinho — mas a cena verifica que todos usam a mesma escala, a mesma unidade e a mesma orientação. Se um projeto tivesse sido modelado em centímetros por engano, ele apareceria na cena dez vezes maior que os outros — e o erro saltaria aos olhos antes de chegar ao fatiador. É por isso que a cena existe: não para imprimir (os cinco projetos juntos são uma coleção, não uma peça), e sim para conferir. Guarde-a na pasta do projeto (Capítulo 13.8), com os STLs e os `.scad` — e regenere-a sempre que um projeto mudar.
+E a cena tem uma terceira função: ela é o **teste de integração**. Cada projeto foi verificado sozinho — mas a cena verifica que todos usam a mesma escala, a mesma unidade e a mesma orientação. Se um projeto tivesse sido modelado em centímetros por engano, ele apareceria na cena dez vezes menor que os outros — e o erro saltaria aos olhos antes de chegar ao fatiador. É por isso que a cena existe: não para imprimir (as cinco peças juntas são uma coleção, não uma peça), e sim para conferir. Guarde-a na pasta do projeto (Capítulo 13.8), com os STLs e os `.scad` — e regenere-a sempre que um projeto mudar.
 
 ## 13.6 O que imprimir primeiro
 
@@ -1903,7 +1903,7 @@ O próximo modelo é o que você precisa — e agora você sabe como começar: p
 - **Uma engrenagem** — a BOSL2 (`involute_gear()`), com o módulo e o número de dentes que você precisa. Ensina a biblioteca de engrenagens.
 - **Uma peça de reposição** — aquela peça quebrada da impressora, do aspirador, do brinquedo. Meça com o paquímetro, modele, imprima, teste, ajuste. É o uso real de tudo o que este guia ensinou — e é o motivo pelo qual o OpenSCAD existe.
 
-O guia termina aqui — e o aprendizado continua na bancada. Cada modelo que você fizer depois deste vai ser mais rápido que o anterior: o primeiro levou um fim de semana, o décimo leva uma hora, o centésimo leva dez minutos. E cada um vai ensinar uma coisa que o guia não ensinou — porque o guia ensina o programa, e só a prática ensina a peça. Guarde este guia na pasta de projetos (Capítulo 13.8), com os `.scad` e os STLs — e volte a ele quando travar: o Capítulo 12, os apêndices e o glossário estão lá para isso.
+O guia termina aqui — e o aprendizado continua na bancada. Com a prática, cada modelo tende a sair mais rápido. E cada um vai ensinar uma coisa que o guia não ensinou — porque o guia ensina o programa, e só a prática ensina a peça. Guarde este guia na pasta de projetos (Capítulo 13.8), com os `.scad` e os STLs — e volte a ele quando travar: o Capítulo 12, os apêndices e o glossário estão lá para isso.
 
 ## 13.8 Organizar os arquivos: a pasta de um projeto
 
@@ -1922,7 +1922,7 @@ suporte-l/
 
 As regras são três. **Primeira:** o `.scad` é o original — o STL é gerado a partir dele, e pode ser gerado de novo. Se você perder o STL, exporta outro; se perder o `.scad`, refaz o modelo. Guarde o `.scad` como se guarda um original: com backup. **Segunda:** o nome do arquivo diz o que a peça é — `suporte-l.scad`, não `teste3.scad`, não `final-v2-agora-vai.scad`. Um nome claro hoje é um arquivo encontrável daqui a um ano. **Terceira:** o README tem as medidas e as decisões — a folga de 0,2 mm, o material (PLA), a camada (0,2 mm), a data da impressão. Quando você voltar ao projeto daqui a seis meses, o README diz o que o `.scad` não diz: *por que* a folga é 0,2 mm e não 0,3 mm.
 
-E uma última: **versione os arquivos**. O `.scad` é texto — e texto versiona bem com Git: cada mudança é um commit, cada commit tem uma mensagem, e qualquer versão pode ser recuperada. O repositório deste guia (`github.com/ils15/tutoriais-impressao-3d`) é a prova: os quatro projetos, com os `.scad` e os STLs, versionados, com o histórico completo. Se você publicar os seus modelos no Printables ou no Thingiverse, publique o `.scad` junto com o STL — quem baixar vai ajustar os parâmetros no Customizador, e o seu modelo vai viver mais que a sua impressora.
+E uma última: **versione os arquivos**. O `.scad` é texto — e texto versiona bem com Git: cada mudança é um commit, cada commit tem uma mensagem, e qualquer versão pode ser recuperada. Se você publicar os seus modelos no Printables ou no Thingiverse, publique o `.scad` junto com o STL — quem baixar vai ajustar os parâmetros no Customizador, e o seu modelo vai viver mais que a sua impressora.
 
 ---
 
@@ -1964,13 +1964,13 @@ E uma última: **versione os arquivos**. O `.scad` é texto — e texto versiona
 
 ### $fa: ângulo mínimo por lado
 
-**O que é:** o ângulo mínimo de cada lado de uma curva, em graus. Um círculo tem no mínimo 360/`$fa` lados.
+**O que é:** o ângulo mínimo de cada lado de uma curva, em graus. Um círculo tem no máximo 360/`$fa` lados.
 
 **Quando mexer:** quase nunca — o padrão serve para quase tudo. Diminua para arredondar mais (peças visíveis), aumente para facetizar de propósito (porcas hexagonais são `$fa` alto na prática).
 
 **Valor inicial:** 12°.
 
-**Exemplo:** `$fa = 6;` no começo do arquivo dá 60 lados mínimos a todos os círculos — e deixa o render mais lento.
+**Exemplo:** `$fa = 6;` no começo do arquivo permite até 60 lados em todos os círculos — e deixa o render mais lento.
 
 ### $fs: tamanho mínimo do lado
 
@@ -1980,7 +1980,7 @@ E uma última: **versione os arquivos**. O `.scad` é texto — e texto versiona
 
 **Valor inicial:** 2 mm.
 
-**Exemplo:** `$fs = 0.5;` dá 31 lados ao cilindro de Ø 5 mm — e deixa o render mais lento em todo o arquivo.
+**Exemplo:** `$fs = 0.5;` dá 30 lados ao cilindro de Ø 5 mm (o limite do `$fa`) — e deixa o render mais lento em todo o arquivo.
 
 ## A.3 Renderização
 
@@ -2040,7 +2040,7 @@ E uma última: **versione os arquivos**. O `.scad` é texto — e texto versiona
 
 **O que é:** o esquema de cores do viewport — a cor do modelo, do fundo, dos eixos. O padrão Cornfield é o modelo amarelo sobre o fundo creme das capturas deste guia.
 
-**Quando mexer:** quando quiser — não muda o modelo, só a tela. Tomorrow Night e Nord Dark são os favoritos para trabalhar à noite.
+**Quando mexer:** quando quiser — não muda o modelo, só a tela. Tomorrow Night e Nord Dark, de fundo escuro, servem para trabalhar à noite.
 
 **Valor inicial:** Cornfield.
 
@@ -2104,7 +2104,7 @@ E uma última: **versione os arquivos**. O `.scad` é texto — e texto versiona
 
 **O que é:** o formato do STL exportado. ASCII é texto legível (maior); binário é compacto (menor e mais rápido de ler). O conteúdo é o mesmo.
 
-**Quando mexer:** para arquivos grandes — o binário pode ter um décimo do tamanho. Na interface, o STL sai em ASCII; na linha de comando, `--export-format binstl` exporta binário.
+**Quando mexer:** para arquivos grandes — o binário é bem menor. Na interface, o STL sai em ASCII; na linha de comando, `--export-format binstl` exporta binário.
 
 **Valor inicial:** ASCII.
 
@@ -2146,7 +2146,7 @@ E uma última: **versione os arquivos**. O `.scad` é texto — e texto versiona
 
 **O que é:** o comentário que transforma uma variável num slider: `largura = 60; // [40:5:120]` dá um slider de 40 a 120, em passos de 5.
 
-**Quando mexer:** em toda variável que o usuário final pode ajustar — é a anotação mais usada do Customizador.
+**Quando mexer:** em toda variável que o usuário final pode ajustar — é uma anotação muito usada no Customizador.
 
 **Valor inicial:** o valor escrito na variável.
 
@@ -2198,7 +2198,7 @@ E uma última: **versione os arquivos**. O `.scad` é texto — e texto versiona
 
 | Formato | O que guarda | Quando usar |
 |---|---|---|
-| STL (ASCII) | Só os triângulos | O padrão universal — todo fatiador lê |
+| STL (ASCII) | Só os triângulos | Compatibilidade ampla com fatiadores |
 | STL (binário) | Só os triângulos, compacto | Arquivos grandes (`--export-format binstl`) |
 | 3MF | Triângulos + unidade + cor + vários objetos | Sempre que o fatiador aceitar — é o melhor formato |
 | OFF | Triângulos | Troca com outros programas de malha |
@@ -2408,9 +2408,9 @@ assert(altura_parede > espessura_base, "a parede tem que ser mais alta que a bas
 
 Coloque um `assert()` em cada regra que você já errou uma vez: ele transforma um erro silencioso (uma peça impressa errada) num erro barulhento (um console vermelho antes de imprimir).
 
-## B.13 Exemplos comentados: cinco linhas que ensinam tudo
+## B.13 Cinco exemplos comentados
 
-**Uma grade de furos** — o `for` com duas variáveis (Capítulo 7.3):
+**Uma grade de furos** — o `for` com duas variáveis (Capítulo 7.4):
 
 ```
 for (x = [0:10:40], y = [0:10:20])
@@ -2444,7 +2444,7 @@ module placa(com_furo = true) {
     difference() {
         cube([40, 30, 5]);
         if (com_furo)
-            translate([20, 15, 0]) cylinder(h = 10, d = 6, $fn = 64);
+            translate([20, 15, -1]) cylinder(h = 10, d = 6, $fn = 64);
     }
 }
 placa();            // com furo
@@ -2479,28 +2479,28 @@ Modele a peça já na orientação em que ela vai imprimir: a base no chão (Z =
 A regra de orientação para peças funcionais:
 
 - **A maior face plana fica embaixo** — é a primeira camada, e a primeira camada sustenta tudo.
-- **Os furos ficam na vertical, quando possível** — um furo vertical imprime redondo; um furo horizontal imprime ovalado (as camadas não fecham o círculo por cima) e precisa de suporte.
-- **As saliências ficam para cima** — uma saliência para cima precisa de suporte; uma saliência para baixo (uma ponte) pode imprimir sem suporte se for curta (até ~10 mm).
+- **Os furos ficam na vertical, quando possível** — um furo vertical imprime redondo; um furo horizontal pode imprimir ovalado (as camadas não fecham bem o círculo por cima) e, se for grande, precisa de suporte.
+- **Evite saliências** — uma saliência precisa de suporte; uma ponte curta (até ~10 mm) pode imprimir sem suporte.
 - **A peça simétrica fica deitada no eixo de simetria** — um suporte em L imprime deitado na base, não em pé na parede.
 
 ## C.3 Espessura de parede e preenchimento
 
 A parede do modelo e a parede da impressão são coisas diferentes — e as duas precisam combinar. A parede do **modelo** é a espessura que você desenhou (2 mm na caixa); a parede da **impressão** é quantas linhas de extrusão o fatiador desenha (a "espessura de parede" ou "perímetros" do fatiador). Para a parede do modelo virar parede impressa sem vazios, a espessura do modelo tem que ser um múltiplo da largura da linha: com bico de 0,4 mm e linha de 0,45 mm, uma parede de 2 mm são 4 linhas de 0,45 mm (1,8 mm) mais uma folga — ou 5 linhas (2,25 mm) com sobreposição. O fatiador resolve isso sozinho, mas uma parede de 1,9 mm com linha de 0,45 mm deixa um vazio no meio — e o fatiador avisa com "paredes finas" ou preenche com uma linha solitária.
 
-O preenchimento (*infill*) é a estrutura interna das partes maciças: 10% a 15% basta para peças decorativas; 30% a 50% para peças estruturais; 100% só quando a peça é pequena e precisa de peso — ou quando o modelo é oco e o preenchimento é a parede. Os projetos deste guia usam 15% (cubo e suporte) e 10% (caixa, que é oca por dentro).
+O preenchimento (*infill*) é a estrutura interna das partes maciças: 10% a 15% basta para peças decorativas; 30% a 50% para peças estruturais; 100% só quando a peça é pequena e precisa de peso. Os projetos deste guia usam 15% (cubo e suporte) e 10% (caixa, que é oca por dentro).
 
 ## C.4 Suportes: quando precisa e quando não precisa
 
 Uma peça impressa em FDM precisa de suporte onde há saliência — uma parte que fica "no ar", sem nada embaixo. A regra prática é o ângulo de 45°: uma parede inclinada até 45° em relação à vertical se sustenta sozinha; acima de 45°, precisa de suporte. O suporte em L não precisa de suporte (as paredes são verticais, a base é plana). O vaso não precisa (as paredes são verticais). A caixa não precisa (a boca é para cima). A tampa não precisa (o ressalto é para cima).
 
-Quando precisar de suporte, prefira o suporte **em árvore** (*tree supports*, no PrusaSlicer e no OrcaSlicer) ou o suporte **orgânico** (no Bambu Studio): eles tocam a peça em poucos pontos e saem com facilidade. O suporte normal (em grade) é mais resistente, mas marca mais a peça. E modele pensando no suporte: um furo horizontal de Ø 5 mm imprime sem suporte (a ponte de 5 mm se sustenta); um furo horizontal de Ø 20 mm precisa — ou o furo vira um losango, girando o modelo 45° no fatiador.
+Quando precisar de suporte, prefira o suporte **em árvore** (*organic*, no PrusaSlicer; *tree*, no OrcaSlicer e no Bambu Studio): eles tocam a peça em poucos pontos e saem com facilidade. O suporte normal (em grade) é mais resistente, mas marca mais a peça. E modele pensando no suporte: um furo horizontal de Ø 5 mm imprime sem suporte (a ponte de 5 mm se sustenta); um furo horizontal de Ø 20 mm precisa.
 
 ## C.5 Configurações por projeto
 
 | Projeto | Camada | Preenchimento | Suportes | Observação |
 |---|---|---|---|---|
 | Cubo de 20 mm | 0,2 mm | 15% | Não | Meça com o paquímetro depois |
-| Suporte em L | 0,2 mm | 15% | Não | Furos na vertical, sem suporte |
+| Suporte em L | 0,2 mm | 15% | Não | Furos horizontais de Ø 5 mm, sem suporte |
 | Vaso | 0,2 mm (ou modo espiral) | 10% | Não | Parede de 2 mm; modo espiral com parede de 0,4 mm |
 | Caixa | 0,2 mm | 10% | Não | Boca para cima |
 | Tampa | 0,2 mm | 15% | Não | Ressalto para cima |
@@ -2511,7 +2511,7 @@ A camada de 0,12 mm no parafuso e na porca é o detalhe que faz a rosca funciona
 
 ## C.6 Materiais: PLA, PETG e ABS
 
-Os projetos deste guia foram pensados para **PLA** — o material mais fácil de imprimir, com a menor retração e a melhor precisão dimensional. A folga de 0,2 mm por lado do Capítulo 10 é para PLA. Para **PETG**, some 0,05 mm na folga (o PETG retrai um pouco mais e é mais "grudento" — a tampa entra mais justa). Para **ABS**, some 0,1 mm (a retração do ABS é maior) e imprima com a mesa aquecida e, de preferência, com a impressora fechada — o ABS empena sem câmara aquecida.
+Os projetos deste guia foram pensados para **PLA** — um material fácil de imprimir, com pouca retração e boa precisão dimensional. A folga de 0,2 mm por lado do Capítulo 10 é para PLA. Para **PETG**, some 0,05 mm na folga (o PETG retrai um pouco mais e é mais "grudento" — a tampa entra mais justa). Para **ABS**, some 0,1 mm (a retração do ABS é maior) e imprima com a mesa aquecida e, de preferência, com a impressora fechada — o ABS empena sem câmara aquecida.
 
 A temperatura é do fatiador, não do OpenSCAD — mas a folga é do modelo, e a folga depende do material. Se você trocar de material e a tampa parar de entrar, não é o modelo que mudou: é a retração. Ajuste a folga no parâmetro (Capítulo 7.5) e gere a variante para o material novo — é para isso que o modelo é paramétrico.
 
@@ -2519,11 +2519,11 @@ A temperatura é do fatiador, não do OpenSCAD — mas a folga é do modelo, e a
 
 O guia termina, o aprendizado não. Três hábitos para depois da última página:
 
-1. **Um exemplo por dia.** Abra um arquivo de **Arquivo → Exemplos**, leia o código, mude um número, pressione F5. Em um mês, você leu trinta modelos que funcionam — e sabe mais OpenSCAD do que qualquer tutorial ensina.
-2. **Um modelo por semana.** Pegue uma necessidade real — um suporte, uma caixa, uma peça quebrada — e modele. O primeiro leva um fim de semana; o décimo leva uma hora.
+1. **Um exemplo por dia.** Abra um arquivo de **Arquivo → Exemplos**, leia o código, mude um número, pressione F5. Em um mês, você leu trinta modelos que funcionam.
+2. **Um modelo por semana.** Pegue uma necessidade real — um suporte, uma caixa, uma peça quebrada — e modele. Com a prática, fica mais rápido.
 3. **Publique um modelo.** Suba um `.scad` com os parâmetros anotados (Capítulo 7.5) para o Printables ou o Thingiverse. Quem baixar vai ajustar no Customizador — e os comentários que chegarem vão ensinar o que o guia não ensinou.
 
-E quando travar, volte ao Capítulo 12: o problema que você encontrou já aconteceu com alguém, e a causa provável está lá — com a correção. O OpenSCAD é uma linguagem pequena: em três meses de uso semanal, você conhece todos os comandos. O resto é prática — e peça impressa.
+E quando travar, volte ao Capítulo 12: o problema que você encontrou já aconteceu com alguém, e a causa provável está lá — com a correção. O OpenSCAD é uma linguagem pequena. O resto é prática — e peça impressa.
 
 ## C.8 O checklist final: antes de apertar "Imprimir"
 
@@ -2556,7 +2556,7 @@ Se os quatorze passarem, a peça está certa — e o processo que a produziu tam
 
 ## C.9 O que fazer quando a peça sai errada
 
-A peça impressa saiu errada. Antes de mexer no modelo, descubra **onde** está o erro — no modelo, no fatiador ou na impressora. A ordem é essa, e pular um passo é o erro mais comum:
+A peça impressa saiu errada. Antes de mexer no modelo, descubra **onde** está o erro — no modelo, no fatiador ou na impressora. A ordem é essa, e pular um passo é um erro comum:
 
 **Primeiro, o modelo.** Importe o STL no fatiador e confira as medidas (Capítulo C.1). Se as medidas estão erradas, o erro é do modelo — volte ao OpenSCAD, confira o volume (Capítulo 3.6) e procure o sintoma no Capítulo 12. Se as medidas estão certas, o modelo está certo — e o problema está depois dele.
 
@@ -2598,11 +2598,11 @@ E um último conselho: **mude uma coisa de cada vez**. Se a tampa não entra e v
 
 **Litophane** — uma placa fina com um relevo que mostra uma foto contra a luz, feita com `surface()` (Capítulo 9.5).
 
-**Manifold** — o motor de renderização novo do OpenSCAD (rápido, padrão na 2026.12-RC2). Também: uma malha é *manifold* quando é fechada — sem buracos, sem arestas soltas (Capítulo 12.9).
+**Manifold** — o motor de renderização novo do OpenSCAD (rápido, padrão na 2026.12-RC2). Também: uma malha é *manifold* quando é fechada — sem buracos, sem arestas soltas (Capítulo 3.6).
 
 **MCAD** — a biblioteca clássica do OpenSCAD, removida da distribuição na série 2026.11, ainda usada por modelos antigos (Capítulo 11.7).
 
-**Minkowski** — a operação que "incha" um sólido com outro: usada para cantos arredondados, e a mais lenta do OpenSCAD (Capítulo 6.6).
+**Minkowski** — a operação que "incha" um sólido com outro: usada para cantos arredondados, e muito lenta (Capítulo 6.6).
 
 **Módulo (module)** — um bloco de código que constrói geometria e pode ser chamado com parâmetros (Capítulo 7.2).
 
@@ -2618,9 +2618,9 @@ E um último conselho: **mude uma coisa de cada vez**. Se a tampa não entra e v
 
 **Renderização** — o cálculo da geometria final (F6). É o que vai para o STL (Capítulo 3.3).
 
-**STL** — o formato de malha mais comum da impressão 3D: uma lista de triângulos, sem unidade e sem cor (Capítulo 3.5).
+**STL** — formato de malha muito usado na impressão 3D: uma lista de triângulos, sem unidade e sem cor (Capítulo 3.5).
 
-**Vase mode (modo espiral)** — o modo do fatiador que imprime uma peça oca com uma única parede contínua, em espiral (Capítulo 8.3).
+**Vase mode (modo espiral)** — o modo do fatiador que imprime uma peça oca com uma única parede contínua, em espiral (Capítulo 8.4).
 
 **Viewport** — a área da janela que mostra o modelo em 3D (Capítulo 2.1).
 
@@ -2628,7 +2628,7 @@ E um último conselho: **mude uma coisa de cada vez**. Se a tampa não entra e v
 
 **Convexity** — o número de vezes que um raio de visão atravessa o modelo, usado pela pré-visualização; o `render(convexity = 10)` resolve os artefatos de pré-visualização (Capítulo 5.7).
 
-**Escala** — a multiplicação das medidas de um modelo por um fator (`scale()`) ou para um tamanho exato (`resize()`). O STL não guarda unidade, então a escala errada é o erro mais comum de importação (Capítulos 6.7 e 12.2).
+**Escala** — a multiplicação das medidas de um modelo por um fator (`scale()`) ou para um tamanho exato (`resize()`). O STL não guarda unidade, então a escala errada é um erro comum de importação (Capítulos 6.7 e 12.2).
 
 **Extrusão** — esticar um perfil 2D numa direção (`linear_extrude`) ou girá-lo em torno de um eixo (`rotate_extrude`) para virar um sólido 3D (Capítulo 8).
 

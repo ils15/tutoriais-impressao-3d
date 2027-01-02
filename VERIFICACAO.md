@@ -1,6 +1,6 @@
 # Verificação — as apostilas são gratuitas?
 
-Sim. Os guias de fatiadores do Impressão 3D Brasil são **gratuitos**, sob a
+Sim. Os guias de fatiadores e de modelagem do Impressão 3D Brasil são **gratuitos**, sob a
 licença **CC BY-NC-SA 4.0**: você pode baixar, ler, imprimir e compartilhar
 de graça — desde que dê os créditos e não use o material para fins comerciais.
 

@@ -23,11 +23,11 @@ Encontrou alguém vendendo? Denuncie abrindo uma issue no repositório: github.c
 
 **Versão coberta: Lychee Slicer 8.0.8** (lançada em 23 de dezembro de 2026). É a versão estável mais recente na data deste guia: o changelog oficial registra a 8.0.8 como a versão que traz o "Final Check", a revisão final da cena antes da exportação, além de correções de suportes, de importação e de fatiamento. Se a sua versão for outra, quase tudo aqui continua valendo, mas os nomes de menu e os valores padrão podem diferir em detalhes. A linha 8 é uma reconstrução completa do programa (novo motor, nova interface) — quem vem da linha 7 vai notar a diferença logo na primeira tela, mas os conceitos são os mesmos.
 
-O Lychee Slicer é o fatiador de resina (MSLA) mais recomendado hoje para hobby e miniaturas. Ele transforma um modelo 3D (`.stl`, `.obj`, `.3mf`, `.lys` e outros) no arquivo que a impressora de resina lê — as imagens de cada camada, os tempos de exposição e os movimentos da mesa e da plataforma. Ele traz perfis de mais de 750 impressoras de resina, é o único dos grandes fatiadores de resina com build atual para Linux e roda também em Windows e macOS.
+O Lychee Slicer é um fatiador de resina (MSLA) para hobby e miniaturas. Ele transforma um modelo 3D (`.stl`, `.obj`, `.3mf`, `.lys` e outros) no arquivo que a impressora de resina lê — as imagens de cada camada, os tempos de exposição e os movimentos da mesa e da plataforma. Ele traz perfis de centenas de impressoras de resina e roda em Windows, macOS e Linux.
 
-Este guia cobre **só a edição gratuita, o Lychee Lite**. O Lite é grátis para sempre, mas exige uma conta gratuita da Lychee (para baixar e para usar) e mostra anúncios na exportação. A edição paga, o Lychee Plus, custa € 9,99 por mês e destrava recursos como o Magic Button avançado, a biblioteca e a exportação sem anúncios — nada disso é necessário para acompanhar este guia: tudo o que está aqui funciona no Lite gratuito. Quando um recurso for exclusivo do Plus, o guia avisa.
+Este guia cobre **só a edição gratuita, o Lychee Lite**. O Lite é grátis para sempre, mas exige uma conta gratuita da Lychee (para baixar e para usar) e mostra anúncios na exportação. A edição paga, o Lychee Plus, é por assinatura e destrava recursos como o Magic Button avançado, a biblioteca e a exportação sem anúncios — nada disso é necessário para acompanhar este guia: tudo o que está aqui funciona no Lite gratuito. Quando um recurso for exclusivo do Plus, o guia avisa.
 
-**Impressora de referência: Elegoo Mars 5 Ultra.** É uma impressora MSLA 9K muito popular, com perfil oficial no Lychee, e é a impressora usada em todas as capturas e em todos os valores deste guia. A resina de referência é a **Elegoo Standard Resin, cinza**, uma resina padrão barata e muito comum — o ponto de partida de quase todo mundo que começa em resina. **Atenção aos valores:** o perfil oficial do Lychee para essa combinação ("Default (official) 50 um", lido na tela) traz exposição normal de 2 s, base de 25 s, 4 camadas de base e 6 de transição — valores diferentes da tabela oficial da Elegoo (2,5 a 3 s / 25 a 35 s / 2 camadas de base). Os valores de referência deste guia (2,5 s, 32 s, 2 camadas de base, 6 de transição) são os da tabela da Elegoo, aplicados num perfil próprio criado no programa ("Elegoo Rapid / Standard Grey (Standard cinza) 50 um") — o Capítulo 3, seção 3.7, explica os dois perfis e como criar o seu. Se a sua impressora for outra, os valores de exposição mudam (cada resina e cada impressora têm os seus), mas o caminho para encontrá-los é o mesmo — o Capítulo 7 ensina a calibrar.
+**Impressora de referência: Elegoo Mars 5 Ultra.** É uma impressora MSLA 9K com perfil oficial no Lychee, e é a impressora usada em todas as capturas e em todos os valores deste guia. A resina de referência é a **Elegoo Standard Resin, cinza**, uma resina padrão, boa para começar. **Atenção aos valores:** o perfil oficial do Lychee para essa combinação ("Default (official) 50 um", lido na tela) traz exposição normal de 2 s, base de 25 s, 4 camadas de base e 6 de transição — valores diferentes da tabela oficial da Elegoo (2,5 a 3 s / 25 a 35 s / 2 camadas de base). Os valores de referência deste guia (2,5 s, 32 s, 2 camadas de base, 6 de transição) são os da tabela da Elegoo, aplicados num perfil próprio criado no programa ("Elegoo Rapid / Standard Grey (Standard cinza) 50 um") — o Capítulo 3, seção 3.7, explica os dois perfis e como criar o seu. Se a sua impressora for outra, os valores de exposição mudam (cada resina e cada impressora têm os seus), mas o caminho para encontrá-los é o mesmo — o Capítulo 7 ensina a calibrar.
 
 **Como usar o guia:** cada capítulo pode ser lido sozinho, mas a ordem foi pensada para quem está começando em resina. Se você já imprime em FDM e está migrando, os Capítulos 1 e 2 situam você no programa, e o Capítulo 8 (segurança) é leitura obrigatória antes da primeira impressão — resina líquida não é filamento, e os cuidados são outros. O Apêndice A explica os parâmetros do programa um a um, para consulta rápida.
 
@@ -48,11 +48,11 @@ Se você vem do FDM (Bambu Studio, OrcaSlicer, PrusaSlicer, Cura), a lógica é 
 O que o Lychee tem de diferente:
 
 - **É feito para resina, e só para resina (na prática).** Os perfis, os suportes, a detecção de ilhas e as ferramentas de escavação nasceram para o fluxo MSLA — não são uma adaptação de um fatiador de filamento.
-- **750+ impressoras com perfil pronto.** Elegoo, Anycubic, Phrozen, Creality, Uniformation, Prusa (SL1/SL1S) e muitas outras: você escolhe o modelo e o Lychee já sabe o tamanho da mesa, a resolução da tela e os tempos de exposição de partida.
-- **Ferramentas que os outros não têm (ou cobram).** Detecção automática de ilhas (as partes que ficariam flutuando sem suporte), suportes automáticos com vários presets, escavação com furos de drenagem, o Magic Button (orientar + suportes + escavar em um clique, no Plus) e o Final Check (revisão da cena antes de exportar, novidade da 8.0.8 — exclusivo do Plus).
-- **Roda em Windows, macOS e Linux.** É o único dos grandes fatiadores de resina com build atual para Linux — AppImage e pacote `.deb`. O CHITUBOX, o principal concorrente, não tem build Linux atual.
+- **Centenas de impressoras com perfil pronto.** Elegoo, Anycubic, Phrozen, Creality, Uniformation, Prusa (SL1/SL1S) e muitas outras: você escolhe o modelo e o Lychee já sabe o tamanho da mesa, a resolução da tela e os tempos de exposição de partida.
+- **Ferramentas próprias para resina.** Detecção automática de ilhas (as partes que ficariam flutuando sem suporte), suportes automáticos com vários presets, escavação com furos de drenagem, o Magic Button (orientar + suportes + escavar em um clique, no Plus) e o Final Check (revisão da cena antes de exportar, novidade da 8.0.8 — exclusivo do Plus).
+- **Roda em Windows, macOS e Linux.** No Linux, há AppImage e pacote `.deb`.
 
-> **Dica:** se você já usou o CHITUBOX ou o Photon Workshop, vai reconhecer o fluxo — importar, orientar, suportar, escavar, fatiar, exportar. Os nomes mudam e os painéis ficam em lugares diferentes, mas a ordem do trabalho é a mesma. Este guia usa os nomes do Lychee 8.0.8.
+> **Dica:** se você já usou o CHITUBOX ou o Photon Workshop, vai reconhecer o fluxo — importar, orientar, escavar, suportar, fatiar, exportar. Os nomes mudam e os painéis ficam em lugares diferentes, mas a ordem do trabalho é a mesma. Este guia usa os nomes do Lychee 8.0.8.
 
 ## 1.2 Resina (MSLA) em poucas palavras
 
@@ -141,10 +141,10 @@ O trabalho em resina tem uma ordem fixa. Decore-a — ela é o esqueleto de todo
 
 1. **Importar** o modelo (Capítulo 2).
 2. **Orientar** — inclinar a peça para reduzir a sucção e esconder as marcas dos suportes (Capítulo 3).
-3. **Adicionar suportes** — automáticos primeiro, manuais para corrigir (Capítulo 4).
-4. **Escavar e furar** — tirar resina do interior e abrir drenos (Capítulo 5).
+3. **Escavar e furar** — tirar resina do interior e abrir drenos (Capítulo 5).
+4. **Adicionar suportes** — automáticos primeiro, manuais para corrigir (Capítulo 4).
 5. **Escolher a resina e os tempos de exposição** — o perfil certo, calibrado (Capítulos 6 e 7).
-6. **Fatiar e revisar** — camada por camada, com o Final Check (Capítulo 9).
+6. **Fatiar e revisar** — camada por camada; o Final Check é exclusivo do Plus (Capítulo 9).
 7. **Exportar** o arquivo da impressora (Capítulo 9).
 8. **Imprimir, lavar e curar** — fora do programa, mas com checklist (Capítulo 10).
 9. **Se falhar, diagnosticar** — Capítulo 11, com 20 fichas de problemas.
@@ -154,7 +154,7 @@ Pular um passo quase sempre custa uma impressão: peça sem suporte cai no tanqu
 ## 1.9 O que o Lychee não faz (e o que usar no lugar)
 
 - **Não modela.** O Lychee prepara modelos prontos para imprimir; ele não cria modelos 3D. Para modelar, use Blender (grátis), Tinkercad (grátis, no navegador) ou ZBrush (pago, o padrão para miniaturas).
-- **Não repara modelos quebrados.** Se o `.stl` vier com buracos ou normais invertidas, o Lychee pode reclamar na importação. Repare antes no próprio Lychee (ele tem uma verificação básica), no Windows 3D Builder, no Meshmixer ou no site do fabricante do modelo.
+- **Não é um programa de reparo de modelos.** Se o `.stl` vier com buracos ou normais invertidas, o Lychee pode reclamar na importação. Tente primeiro o reparo básico do próprio Lychee (Apêndice A, "Reparar modelo"); se não resolver, use o Windows 3D Builder, no Meshmixer ou no site do fabricante do modelo.
 - **Não controla a impressora durante a impressão.** Depois de exportar, o arquivo vai para o pendrive (ou por Wi-Fi, nas impressoras que suportam) e a impressão é acompanhada no visor da impressora. O Lychee não monitora a impressão em tempo real.
 - **Não lava nem cura.** A lavagem e a cura são processos físicos, fora do programa — com estação de lavagem e cura, ou com álcool isopropílico, água e uma lâmpada UV. O Capítulo 10 explica o fluxo.
 
@@ -164,7 +164,7 @@ Pular um passo quase sempre custa uma impressão: peça sem suporte cai no tanqu
 
 **"Pede login e não consigo baixar".** O download e o uso exigem a conta gratuita Lychee. Crie a conta no site (lychee.co) e entre com o mesmo e-mail e senha no programa. Se a senha não entrar, redefina no site — o programa usa a mesma conta.
 
-**"Minha impressora não aparece na lista".** O Lychee cobre mais de 750 modelos, mas nem todos. Se a sua não estiver lá, escolha um modelo parecido da mesma marca (mesma resolução de tela e mesmo volume) e ajuste o volume de impressão depois, ou crie um perfil personalizado (Capítulo 3, seção 3.9). Nunca use o perfil de outra marca sem conferir o formato de arquivo que a sua impressora lê.
+**"Minha impressora não aparece na lista".** O Lychee cobre centenas de modelos, mas nem todos. Se a sua não estiver lá, escolha um modelo parecido da mesma marca (mesma resolução de tela e mesmo volume) e ajuste o volume de impressão depois, ou crie um perfil personalizado (Capítulo 3, seção 3.9). Nunca use o perfil de outra marca sem conferir o formato de arquivo que a sua impressora lê.
 
 **"O modelo importado aparece minúsculo ou gigante".** O `.stl` não guarda unidade: um modelo feito em polegadas ou em metros chega no tamanho errado. Use a ferramenta de escala (Capítulo 2) e confira as dimensões no painel — um cubo de calibração deve medir 20 mm, não 20 cm nem 0,02 mm.
 
@@ -177,15 +177,15 @@ O Lychee 8 atualiza sozinho: quando há uma versão nova, ele avisa e baixa a at
 ## 1.12 A primeira semana com o Lychee: o que esperar
 
 - **Dia 1:** instale, crie a conta, escolha a impressora e a resina, fatie o cubo de calibração e imprima. Meça o cubo com o paquímetro: ele tem que ter 20 mm. Se não tiver, o Capítulo 7 explica como ajustar.
-- **Dia 2–3:** imprima a matriz de calibração de exposição (o Capítulo 7 ensina) e descubra o tempo certo da sua resina na sua impressora. É o ajuste que mais muda a qualidade.
-- **Dia 4–5:** brinque com os suportes: gere os automáticos, apague alguns, adicione manuais, veja o que acontece quando uma ilha fica sem suporte. O Capítulo 4 é o mais importante do guia.
+- **Dia 2–3:** imprima a matriz de calibração de exposição (o Capítulo 7 ensina) e descubra o tempo certo da sua resina na sua impressora. É um dos ajustes que mais mudam a qualidade.
+- **Dia 4–5:** brinque com os suportes: gere os automáticos, apague alguns, adicione manuais, veja o que acontece quando uma ilha fica sem suporte. O Capítulo 4 merece atenção especial.
 - **Dia 6–7:** escave uma peça oca, fure os drenos, imprima e compare o consumo de resina com a peça maciça. O Capítulo 5 mostra a economia real.
 
 No fim da primeira semana, você imprime miniaturas com suportes que saem limpos, exposição calibrada e peças que não racham na cura. O resto do guia é aprofundamento — e consulta, quando algo der errado.
 
 ## 1.13 O Lychee e os outros fatiadores: quando usar cada um
 
-O Lychee é o fatiador de resina deste guia — mas não é o único. Os outros guias desta série cobrem os fatiadores de filamento (Bambu Studio, OrcaSlicer, Anycubic Next Slicer, PrusaSlicer, Cura) e os próximos guias de resina cobrem o CHITUBOX, o Photon Workshop, o VoxelDance Tango e o PreForm. A regra de escolha é simples: **o fatiador certo é o que tem o perfil da sua impressora e o fluxo que você entende**. Para resina, o Lychee é o ponto de partida recomendado — e depois de aprender nele, os outros fatiadores de resina são variações do mesmo fluxo (importar, orientar, suportes, escavar, fatiar, exportar).
+O Lychee é o fatiador de resina deste guia — mas não é o único. Os outros guias desta série cobrem os fatiadores de filamento (Bambu Studio, OrcaSlicer, Anycubic Next Slicer, PrusaSlicer, Cura) e os próximos guias de resina cobrem o CHITUBOX, o Photon Workshop, o VoxelDance Tango e o PreForm. A regra de escolha é simples: **o fatiador certo é o que tem o perfil da sua impressora e o fluxo que você entende**. Para resina, o Lychee é o ponto de partida recomendado — e depois de aprender nele, os outros fatiadores de resina são variações do mesmo fluxo (importar, orientar, escavar, suportes, fatiar, exportar).
 
 ## 1.14 O que você precisa antes de começar (a lista de compras)
 
@@ -193,15 +193,15 @@ Antes da primeira impressão, tenha: a impressora (Mars 5 Ultra ou a sua), resin
 
 ## 1.15 Quanto custa começar em resina
 
-Os custos de entrada (valores de referência, variam por loja e por época): a impressora (a Mars 5 Ultra custa na faixa de R$ 2.000 a R$ 2.500 no Brasil), a resina (R$ 130 a R$ 180 o litro), a estação de lavagem e cura (R$ 600 a R$ 1.000), os consumíveis (luvas, álcool, FEP de reserva, R$ 200). O custo por peça, depois disso, é de R$ 1 a R$ 5 de resina por miniatura — e é por isso que a resina vale a pena para quem imprime muito: o investimento inicial se paga em dezenas de peças, não em centenas.
+Os custos de entrada são: a impressora, a resina, a estação de lavagem e cura (opcional no começo) e os consumíveis (luvas, álcool, FEP de reserva). Os preços variam por loja e por época, então pesquise antes de comprar. Depois do investimento inicial, o custo de resina por peça é o volume usado (em ml) multiplicado pelo preço por ml da sua resina (Capítulo 12).
 
 ## 1.16 O Lychee no seu computador: roda no meu PC?
 
-O Lychee 8.0.8 roda em Windows 8 64-bit ou superior, macOS 10.14.6 ou superior e Linux (AppImage ou .deb), com 16 GB de RAM e placa de vídeo com WebGL2 e Vulkan 1.1. Na prática: qualquer computador de 2020 para cá roda o Lychee para estudar e fatiar — e para impressoras até 8K, a GPU dedicada é recomendada, mas não obrigatória (o driver de software Mesa funciona, mais devagar). Se o seu computador roda o navegador com várias abas, roda o Lychee. Se ele engasga no navegador, vai engasgar no fatiamento de peças grandes — e aí vale simplificar os modelos (Apêndice A, "Simplificar modelo").
+O Lychee 8.0.8 roda em Windows 8 64-bit ou superior, macOS 10.14.6 ou superior e Linux (AppImage ou .deb), com 16 GB de RAM e placa de vídeo com WebGL2 e Vulkan 1.1. Na prática: sem GPU dedicada, o driver de software Mesa funciona, mais devagar; para impressoras acima de 8K (como a Mars 5 Ultra, 9K), a Lychee recomenda GPU dedicada (seção 1.3). Se o fatiamento de peças grandes engasgar, vale simplificar os modelos (Apêndice A, "Simplificar modelo").
 
 ## 1.17 A comunidade: aprender com quem imprime
 
-A impressão em resina tem uma comunidade grande e generosa: o grupo oficial do Lychee Slicer no Facebook, os fóruns de impressão 3D, os canais de miniaturas e os repositórios de modelos gratuitos (Printables, Thingiverse, MyMiniFactory). Use-os para: ver o que os outros imprimem com a sua impressora e a sua resina, pedir ajuda com fotos e valores (Capítulo 11, seção 11.21) e baixar modelos para os projetos do Capítulo 13. E contribua de volta: poste as suas peças, os seus valores calibrados e as suas falhas — a comunidade aprende com quem compartilha.
+A impressão em resina tem uma comunidade ativa: o grupo oficial do Lychee Slicer no Facebook, os fóruns de impressão 3D, os canais de miniaturas e os repositórios de modelos gratuitos (Printables, Thingiverse, MyMiniFactory). Use-os para: ver o que os outros imprimem com a sua impressora e a sua resina, pedir ajuda com fotos e valores (Capítulo 11, seção 11.21) e baixar modelos para os projetos do Capítulo 13. E contribua de volta: poste as suas peças, os seus valores calibrados e as suas falhas — a comunidade aprende com quem compartilha.
 
 ## 1.18 O guia e as atualizações: como acompanhar
 
@@ -219,7 +219,7 @@ Antes de passar para o Capítulo 2, faça um compromisso consigo: leia o Capítu
 
 A janela do Lychee 8.0.8 tem três regiões: a **barra superior**, com o menu principal e as ferramentas de cena; a **área 3D central**, onde a mesa e os modelos aparecem; e o **painel direito**, onde ficam os controles da ferramenta ativa. Embaixo, a barra de status mostra o que está selecionado, as dimensões do modelo e a estimativa da impressão.
 
-O fluxo do Lychee é por **estágios**, escolhidos pelos ícones no topo da janela — **Biblioteca** (a loja de modelos), **Layout** (importar, mover, girar, escalar e orientar), **Prepare** (suportes, raft e escavação) e **Exportar** (fatiar, pré-visualizar e exportar). Cada estágio tem a sua própria faixa de ferramentas à esquerda e o seu próprio painel à direita. Não há cinco abas no painel direito, como descreviam as versões antigas do programa: na 8.0.8, os cinco estágios são os ícones do topo e as faixas de ferramentas de cada estágio. Não dá para fatiar antes de orientar, nem exportar antes de fatiar: o programa guia o fluxo.
+O fluxo do Lychee é por **estágios**, escolhidos pelos ícones no topo da janela — **Biblioteca** (a loja de modelos), **Layout** (importar, mover, girar, escalar e orientar), **Prepare** (suportes, raft e escavação) e **Exportar** (fatiar, pré-visualizar e exportar). Cada estágio tem a sua própria faixa de ferramentas à esquerda e o seu próprio painel à direita. Não há cinco abas no painel direito, como descreviam as versões antigas do programa: na 8.0.8, os estágios são os quatro ícones do topo e as faixas de ferramentas de cada estágio. Não dá para fatiar antes de orientar, nem exportar antes de fatiar: o programa guia o fluxo.
 
 ![A tela inicial do Lychee 8.0.8, com a mesa vazia da Elegoo Mars 5 Ultra e o convite para arrastar arquivos](imagens/cap-01-02.png)
 
@@ -256,7 +256,7 @@ Os controles de vista:
 
 > **Atenção:** a vista padrão é em perspectiva, que distorce as medidas nas bordas. Para conferir se um suporte está encostando onde devia, troque para a vista ortográfica e olhe de lado — a perspectiva esconde erros de alinhamento que a ortográfica mostra na hora.
 
-## 2.4 O painel direito: os cinco estágios
+## 2.4 O painel direito: os estágios
 
 O painel direito é o coração do Lychee. Ele mostra os controles da ferramenta ativa — e a ferramenta ativa depende do estágio escolhido no topo da janela:
 
@@ -264,7 +264,7 @@ O painel direito é o coração do Lychee. Ele mostra os controles da ferramenta
 2. **Prepare (Preparar)** — suportes automáticos e manuais, ilhas, tipos de suporte, a base (raft) e a escavação. A faixa à esquerda tem Suporte, Curso (raft), Escavação (Hollow), Mostrar e Exterior.
 3. **Exportar** — fatiar, pré-visualizar camada por camada e exportar. A faixa à esquerda tem Dividir, Orientar, Fatiar, Imagem, Exportável e Escala IA; o painel direito traz a estimativa de tempo, a impressora, a resina, o formato e o botão de exportação.
 
-Cada estágio só mostra os controles do seu estágio — e o programa não deixa você pular: o botão de fatiar só habilita depois que a cena tem pelo menos um modelo, e a exportação só habilita depois do fatiamento. Essa rigidez é proposital: ela impede os erros mais comuns de quem está começando.
+Cada estágio só mostra os controles do seu estágio — e o programa não deixa você pular: o botão de fatiar só habilita depois que a cena tem pelo menos um modelo, e a exportação só habilita depois do fatiamento. Essa rigidez é proposital: ela impede erros comuns de quem está começando.
 
 ![O estágio Prepare, com o painel de suportes à direita](imagens/cap-04-01.png)
 
@@ -275,7 +275,7 @@ Cada estágio só mostra os controles do seu estágio — e o programa não deix
 Com um modelo selecionado, o estágio **Layout** mostra três grupos de controles na faixa à esquerda: **Mover**, **Girar** e **Escala**. Cada um tem os três eixos (X, Y e Z) e aceita valores digitados — para precisão, digite o número em vez de arrastar na tela.
 
 - **Mover:** desloca o modelo na mesa. O Z é a altura: subir o modelo no Z é o mesmo que afastá-lo da plataforma — e em resina, modelo flutuando sem suporte é modelo no fundo do tanque.
-- **Girar:** gira o modelo. A rotação é o ajuste mais importante do Lychee: inclinar a peça em 30 a 45 graus reduz a área de cada camada (menos sucção no FEP) e esconde as marcas dos suportes. O Capítulo 3 explica a rotação em detalhe.
+- **Girar:** gira o modelo. A rotação é um dos ajustes mais importantes do Lychee: inclinar a peça em 30 a 45 graus reduz a área de cada camada (menos sucção no FEP) e esconde as marcas dos suportes. O Capítulo 3 explica a rotação em detalhe.
 - **Escala:** muda o tamanho. O Lychee mostra as dimensões em milímetros em tempo real — confira sempre: um modelo em polegadas chega 25,4 vezes maior que o esperado.
 
 Os gizmos na área 3D fazem o mesmo que os campos digitados: o gizmo de setas move, o de arcos gira, o de cubos escala. Para trabalho preciso, use os campos; para ajuste rápido, use o gizmo.
@@ -302,7 +302,7 @@ O **botão direito** sobre um modelo abre o menu de contexto: centralizar, dupli
 
 A barra inferior mostra, da esquerda para a direita: o que está selecionado e suas dimensões, a posição do cursor na mesa, o número de camadas estimado (depois do fatiamento), o tempo estimado de impressão e o volume de resina estimado. Depois de fatiar, ela mostra também o tamanho do arquivo gerado.
 
-Os três números que importam antes de imprimir: **tempo estimado**, **volume de resina** e **número de camadas**. O tempo é o que define a sua agenda; o volume é o que define o custo (multiplique pelos ml e pelo preço do litro da sua resina); o número de camadas é o que define o risco (mais camadas, mais chances de uma camada falhar).
+Os três números que importam antes de imprimir: **tempo estimado**, **volume de resina** e **número de camadas**. O tempo é o que define a sua agenda; o volume é o que define o custo (multiplique o volume em ml pelo preço do litro da sua resina, dividido por 1.000); o número de camadas é o que define o risco (mais camadas, mais chances de uma camada falhar).
 
 ## 2.8 Preferências (Settings): o que ajustar no primeiro dia
 
@@ -335,7 +335,7 @@ A lista completa, com todos os menus e atalhos, está no Apêndice C.
 
 ## 2.10 A pré-visualização de camadas: ver antes de imprimir
 
-Depois de fatiar (no estágio Exportar), a área 3D muda para a **pré-visualização de camadas**: um controle deslizante (slider) permite percorrer as camadas uma a uma, do zero até a última, e ver a imagem que a tela LCD vai projetar em cada camada. É a ferramenta de revisão mais importante do Lychee — e a mais ignorada por quem está começando.
+Depois de fatiar (no estágio Exportar), a área 3D muda para a **pré-visualização de camadas**: um controle deslizante (slider) permite percorrer as camadas uma a uma, do zero até a última, e ver a imagem que a tela LCD vai projetar em cada camada. É uma ferramenta de revisão essencial do Lychee.
 
 O que procurar na pré-visualização:
 
@@ -402,7 +402,7 @@ O Lychee tem uma ferramenta de medição (régua) que mostra a distância entre 
 
 A medição é o jeito de descobrir, antes de imprimir, que o furo do encaixe tem 2,8 mm em vez de 3 mm, ou que a parede da peça tem 1 mm onde você achava que tinha 2 mm. Cinco minutos de medição economizam uma impressão inteira — e a medição é gratuita, a impressão não.
 
-> **Dica:** meça sempre os encaixes e os furos antes de fatiar. A resina contrai um pouco ao curar (menos de 1%), e um furo de 3 mm pode sair com 2,9 mm. Se o encaixe precisa ser exato, meça o modelo, imprima o cubo de calibração e ajuste a escala ou a exposição antes da peça final.
+> **Dica:** meça sempre os encaixes e os furos antes de fatiar. A resina contrai um pouco ao curar (menos de 1%) e, com superexposição, um furo de 3 mm pode sair com 2,9 mm. Se o encaixe precisa ser exato, meça o modelo, imprima o cubo de calibração e ajuste a escala ou a exposição antes da peça final.
 
 ## 2.17 O histórico de ações: voltar atrás sem medo
 
@@ -445,7 +445,7 @@ O menu de contexto (botão direito sobre um modelo) resume o Lychee: centralizar
 
 ## 2.25 O idioma dos nomes: português e inglês lado a lado
 
-Os nomes dos parâmetros neste guia aparecem em português, com o nome original em inglês entre parênteses — porque a interface do Lychee 8.0.8 tem os dois, e porque a maioria dos tutoriais, dos fóruns e das tabelas de resina está em inglês. Quando você ler "Exposure Time 2,5 s" num fórum, é a "Exposição normal" deste guia. Quando ler "Bottom Exposure 32 s", é a "Exposição da base". O Apêndice A traz os dois nomes em cada ficha — use-o como dicionário quando o tutorial em inglês não bater com a sua tela em português.
+Os nomes dos parâmetros neste guia aparecem em português, com o nome original em inglês entre parênteses — porque a interface do Lychee 8.0.8 tem os dois, e porque muitos tutoriais, fóruns e tabelas de resina estão em inglês. Quando você ler "Exposure Time 2,5 s" num fórum, é a "Exposição normal" deste guia. Quando ler "Bottom Exposure 32 s", é a "Exposição da base". O Apêndice A traz os dois nomes em cada ficha — use-o como dicionário quando o tutorial em inglês não bater com a sua tela em português.
 
 ## 2.26 O Lychee e a nuvem: o que fica online
 
@@ -457,11 +457,11 @@ O Lychee cria pastas no seu computador: os projetos (`.lys`, onde você mandar s
 
 ## 2.28 O atalho que você vai usar todos os dias
 
-Se você decorar um só atalho deste guia, decore o Ctrl+Z (desfazer). Em resina, o erro mais comum é o movimento acidental: um arrastar que move a peça, um clique que deleta um suporte, uma rotação que inclina o modelo errado. O Ctrl+Z desfaz tudo — e desfaz várias vezes seguidas. O segundo atalho mais útil é o Ctrl+S (salvar o projeto): salve sempre que mudar alguma coisa importante, antes de fatiar. Dois atalhos, dois hábitos — e o programa deixa de ser um lugar onde se perde trabalho.
+Se você decorar um só atalho deste guia, decore o Ctrl+Z (desfazer). Em resina, um erro comum é o movimento acidental: um arrastar que move a peça, um clique que deleta um suporte, uma rotação que inclina o modelo errado. O Ctrl+Z desfaz tudo — e desfaz várias vezes seguidas. Outro atalho útil é o Ctrl+S (salvar o projeto): salve sempre que mudar alguma coisa importante, antes de fatiar. Dois atalhos, dois hábitos — e o programa deixa de ser um lugar onde se perde trabalho.
 
 ## 2.29 O Lychee e o outro fatiador: trocar sem medo
 
-Se você já usa outro fatiador de resina (o CHITUBOX, por exemplo), pode trocar para o Lychee sem perder nada: os modelos (`.stl`), os perfis de resina (os valores, que você anota e recria) e os projetos (refaça a cena no Lychee, que é rápido). O que não migra é o arquivo de projeto (`.lys` não abre no CHITUBOX, e vice-versa) — guarde os `.lys` antigos por um tempo, para o caso de precisar reimprimir uma peça antiga sem refazer a cena. A troca de fatiador é um dia de trabalho — e o guia do CHITUBOX (o próximo da série) mostra o caminho inverso.
+Se você já usa outro fatiador de resina (o CHITUBOX, por exemplo), pode trocar para o Lychee sem perder o essencial: os modelos (`.stl`), os perfis de resina (os valores, que você anota e recria) e os projetos (refaça a cena no Lychee, que é rápido). O que não migra é o arquivo de projeto (`.lys` não abre no CHITUBOX, e vice-versa) — guarde os `.lys` antigos por um tempo, para o caso de precisar reimprimir uma peça antiga sem refazer a cena. A troca de fatiador é um dia de trabalho — e o guia do CHITUBOX (o próximo da série) mostra o caminho inverso.
 
 ---
 
@@ -475,7 +475,7 @@ O Lychee organiza o trabalho em três perfis, que se combinam em cada impressão
 - **Perfil de resina:** a resina que está no tanque — marca, tipo e cor. Cada resina tem uma sensibilidade diferente à luz, e é isso que define os tempos de exposição.
 - **Perfil de exposição (parâmetros de fatiamento):** os números que o Lychee usa para fatiar — altura de camada, exposição normal e da base, tempos de descanso e a configuração dos suportes. É aqui que você mexe sempre.
 
-Os três juntos formam o "modo de impressão" de uma peça. Trocar de resina sem trocar o perfil de exposição é o erro mais comum de quem começa: a peça sai com a exposição da resina anterior — subexposta (fraca, com suportes que não seguram) ou superexposta (detalhes derretidos, peça grudada no FEP).
+Os três juntos formam o "modo de impressão" de uma peça. Trocar de resina sem trocar o perfil de exposição é um erro comum de quem começa: a peça sai com a exposição da resina anterior — subexposta (fraca, com suportes que não seguram) ou superexposta (detalhes derretidos, peça grudada no FEP).
 
 > **Dica:** crie um perfil de exposição com o seu nome para cada combinação impressora + resina que você usa ("Mars 5 Ultra — Standard cinza 0,05 mm"). Quando trocar de resina, troque o perfil junto — leva cinco segundos e evita uma impressão inteira no lixo.
 
@@ -485,7 +485,7 @@ Os três juntos formam o "modo de impressão" de uma peça. Trocar de resina sem
 
 ## 3.2 A impressora de referência: Elegoo Mars 5 Ultra
 
-A **Elegoo Mars 5 Ultra** é a impressora de referência deste guia. É uma MSLA compacta, muito popular no Brasil e no mundo, com perfil oficial no Lychee:
+A **Elegoo Mars 5 Ultra** é a impressora de referência deste guia. É uma MSLA compacta, com perfil oficial no Lychee:
 
 | Característica | Mars 5 Ultra |
 |---|---|
@@ -508,13 +508,13 @@ O detalhe que mais importa para o fatiamento é o **tilt release**: em vez de le
 
 ## 3.3 Outras impressoras: o Lychee não é só para Elegoo
 
-O Lychee traz perfis de mais de 750 impressoras: Anycubic (Photon Mono, M5s, M7), Phrozen (Sonic Mini, Sonic Mighty), Creality (Halot), Uniformation, Prusa (SL1/SL1S) e muitas outras. O fluxo deste guia vale para todas — o que muda é o volume, a resolução e os tempos de exposição de partida, que o perfil já traz.
+O Lychee traz perfis de centenas de impressoras: Anycubic (Photon Mono, M5s, M7), Phrozen (Sonic Mini, Sonic Mighty), Creality (Halot), Uniformation, Prusa (SL1/SL1S) e muitas outras. O fluxo deste guia vale para todas — o que muda é o volume, a resolução e os tempos de exposição de partida, que o perfil já traz.
 
 Se a sua impressora não estiver na lista, o Lychee permite criar um perfil personalizado (seção 3.9): você informa o volume, a resolução da tela, o formato de arquivo e o tipo de descolamento. Comece copiando o perfil de um modelo parecido da mesma marca — errar o formato de arquivo é o único erro que impede a impressão de começar; errar o volume só corta a peça.
 
 ## 3.4 A orientação: o ajuste que decide se a peça imprime
 
-Orientar é inclinar a peça na plataforma. É o ajuste mais importante do Lychee — mais importante que a exposição — porque ele decide três coisas de uma vez:
+Orientar é inclinar a peça na plataforma. É um dos ajustes mais importantes do Lychee, porque decide três coisas de uma vez:
 
 1. **A sucção no FEP.** Uma camada grande e plana (como a base de uma miniatura virada para baixo) gruda no filme com uma força enorme a cada camada. Inclinar a peça faz cada camada ser uma fatia fina, que descola fácil. É por isso que quase nada em resina imprime "reto" — tudo vai inclinado entre 30 e 45 graus.
 2. **Onde ficam as marcas dos suportes.** Os suportes deixam marquinhas onde tocam a peça. Inclinar permite colocar os suportes no lado menos visível (as costas da miniatura, a sola do pé, a parte de dentro).
@@ -553,7 +553,7 @@ Use a orientação automática, olhe o resultado, e ajuste à mão. Depois de al
 
 O perfil de resina guarda: o fabricante e o nome da resina, o tipo (padrão, ABS-like, lavável em água, flexível, calcinável e outros), a cor, a densidade (para o cálculo de custo) e os tempos de exposição de partida. Quando você escolhe a resina no Lychee, os tempos de exposição do perfil de fatiamento são preenchidos com os valores daquela resina — é o perfil de resina que "ensina" o Lychee quanto tempo expor.
 
-A resina de referência deste guia é a **Elegoo Standard Resin, cinza** — a resina padrão mais comum do mercado. Os valores de partida dela na Mars 5 Ultra, a 0,05 mm, segundo a tabela oficial da Elegoo, são:
+A resina de referência deste guia é a **Elegoo Standard Resin, cinza** — uma resina de uso geral. Os valores de partida dela na Mars 5 Ultra, a 0,05 mm, segundo a tabela oficial da Elegoo, são:
 
 | Parâmetro | Valor de partida |
 |---|---|
@@ -574,7 +574,7 @@ Esses são valores de partida do fabricante — o Capítulo 7 ensina a calibrar 
 
 ## 3.8 Trocar de resina sem trocar de perfil: o erro clássico
 
-Cada resina tem a sua sensibilidade à luz. Uma resina preta precisa de muito mais exposição que uma cinza (o pigmento bloqueia a luz); uma resina translúcida precisa de menos. Trocar a garrafa no tanque e manter o perfil antigo é o jeito mais comum de estragar uma impressão que "sempre deu certo":
+Cada resina tem a sua sensibilidade à luz. Uma resina preta precisa de muito mais exposição que uma cinza (o pigmento bloqueia a luz); uma resina translúcida precisa de menos. Trocar a garrafa no tanque e manter o perfil antigo é um jeito comum de estragar uma impressão que "sempre deu certo":
 
 - **Resina mais escura com exposição da clara:** subexposta — suportes fracos, detalhes que não formam, peça que descola da plataforma.
 - **Resina clara com exposição da escura:** superexposta — detalhes derretidos, peça grudada no FEP, suportes grossos demais para tirar.
@@ -622,7 +622,7 @@ O Lychee Library e os fóruns têm perfis de resina prontos para quase qualquer 
 - **Ele promete uma exposição muito diferente da tabela do fabricante** (2 s onde a Elegoo diz 2,5 a 3 s, por exemplo) sem explicar o porquê.
 - **Ele é para outra impressora** (a exposição da Saturn não é a exposição da Mars).
 
-Um perfil da comunidade que funciona é um atalho; um perfil da comunidade que falha é uma impressão no lixo. Calibre sempre com a sua garrafa, na sua temperatura — o Capítulo 7 ensina em 15 minutos.
+Um perfil da comunidade que funciona é um atalho; um perfil da comunidade que falha é uma impressão no lixo. Calibre sempre com a sua garrafa, na sua temperatura — o Capítulo 7 ensina com impressões curtas.
 
 ## 3.15 A primeira calibração: o que anotar
 
@@ -630,7 +630,7 @@ Na primeira vez que calibrar uma resina, anote: a resina (marca, tipo, cor, lote
 
 ## 3.16 A impressora de resina e a de filamento: conviver com as duas
 
-Muita gente tem as duas — FDM para peças grandes e funcionais, resina para miniaturas e detalhe. As duas convivem bem, com uma regra: **não misture os fluxos**. A resina não vai para a bancada do FDM (contamina o filamento e a mesa), e o pó do FDM (da lixa, do filamento) não vai para o tanque de resina. Tenha uma bancada para cada uma — ou, pelo menos, uma bandeja separada para a resina, que se limpa com álcool e não com o pano do FDM.
+Você pode ter as duas: FDM para peças grandes e funcionais, resina para miniaturas e detalhe. As duas convivem bem, com uma regra: **não misture os fluxos**. A resina não vai para a bancada do FDM (contamina o filamento e a mesa), e o pó do FDM (da lixa, do filamento) não vai para o tanque de resina. Tenha uma bancada para cada uma — ou, pelo menos, uma bandeja separada para a resina, que se limpa com álcool e não com o pano do FDM.
 
 ## 3.17 A impressora emprestada: usar o perfil de outra pessoa
 
@@ -638,7 +638,7 @@ Quando você usa a impressora de outra pessoa (ou imprime num espaço maker), n�
 
 ## 3.18 O que muda quando a impressora muda
 
-Trocar de impressora (da Mars 5 Ultra para uma Saturn, por exemplo) muda: o volume (a peça que cabia pode não caber, ou caber com folga), a resolução (o pixel muda, e o detalhe muda junto), a exposição (a luz é diferente) e o movimento (tilt ou lift). O que não muda: o fluxo (importar, orientar, suportes, escavar, fatiar, exportar), os conceitos (ilha, dreno, sucção) e o Capítulo 11 (as falhas são as mesmas). Quem aprende o Lychee numa impressora aprende o Lychee em todas — e é por isso que este guia usa uma impressora de referência, mas ensina o programa.
+Trocar de impressora (da Mars 5 Ultra para uma Saturn, por exemplo) muda: o volume (a peça que cabia pode não caber, ou caber com folga), a resolução (o pixel muda, e o detalhe muda junto), a exposição (a luz é diferente) e o movimento (tilt ou lift). O que não muda: o fluxo (importar, orientar, escavar, suportes, fatiar, exportar), os conceitos (ilha, dreno, sucção) e o Capítulo 11 (as falhas são as mesmas). Quem aprende o Lychee numa impressora aprende o Lychee em todas — e é por isso que este guia usa uma impressora de referência, mas ensina o programa.
 
 ## 3.19 O perfil da impressora e a garantia
 
@@ -658,7 +658,7 @@ O formato de saída (`.ctb`, `.goo`) é parte do perfil da impressora — e é o
 
 ## 3.23 A impressora e a tela: o LCD que envelhece
 
-A tela LCD da Mars 5 Ultra (o mono LCD de 9K) envelhece: com o tempo, pixels começam a falhar (ficam sempre acesos ou sempre apagados) e a exposição passa a ser irregular. O sintoma é a falha que aparece sempre no mesmo lugar da mesa, em todas as peças. A solução é trocar a tela (é um item de reposição, vendido pelo fabricante) — e a tela nova traz a exposição de volta. A tela dura 500 a 1.000 horas de impressão, em uso normal. Anote as horas de impressão (o contador está no menu da impressora) e planeje a troca.
+A tela LCD da Mars 5 Ultra (o mono LCD de 9K) envelhece: com o tempo, pixels começam a falhar (ficam sempre acesos ou sempre apagados) e a exposição passa a ser irregular. O sintoma é a falha que aparece sempre no mesmo lugar da mesa, em todas as peças. A solução é trocar a tela (é um item de reposição, vendido pelo fabricante) — e a tela nova traz a exposição de volta. A vida útil varia; consulte o manual do fabricante. Anote as horas de impressão (o contador está no menu da impressora) e planeje a troca.
 
 ---
 
@@ -670,7 +670,7 @@ Em resina, a peça imprime pendurada na plataforma, de cabeça para baixo, sendo
 
 Por isso os suportes em resina são estruturais, não opcionais: eles são o único caminho entre a peça e a plataforma. Uma miniatura típica tem dezenas de suportes; uma peça grande, centenas. E ao contrário do FDM, onde o suporte é um "andaime" que se tira no fim, em resina o suporte é parte do processo — ele define se a peça imprime ou cai no tanque.
 
-> **Na prática:** se você vem do FDM e acha que "suporte é só para balanço", esqueça. Em resina, suporte é o que segura a peça inteira. O Capítulo 4 inteiro existe porque 8 em cada 10 falhas de impressão em resina são falhas de suporte.
+> **Na prática:** se você vem do FDM e acha que "suporte é só para balanço", esqueça. Em resina, suporte é o que segura a peça inteira. Por isso há um capítulo inteiro sobre suportes: falhas de suporte derrubam impressões.
 
 ![O cubo inclinado a 35° com os suportes automáticos e a base (raft) na plataforma](imagens/cap-04-02.png)
 
@@ -688,11 +688,11 @@ O Lychee permite ajustar cada parte separadamente — e o equilíbrio entre elas
 
 ## 4.3 Suportes automáticos: gerar, conferir, corrigir
 
-O fluxo certo com os suportes automáticos tem três passos — gerar, conferir, corrigir — e pular o segundo é o erro mais comum:
+O fluxo certo com os suportes automáticos tem três passos — gerar, conferir, corrigir — e pular o segundo é um erro comum:
 
 1. **Gerar.** No estágio Prepare, escolha um preset (seção 4.4) e clique em **Gerar suportes automáticos**. O Lychee analisa o modelo e coloca os suportes.
 2. **Conferir.** Rode o detector de ilhas (Capítulo 2, seção 2.12) e olhe a peça de todos os lados. Procure: ilhas sem suporte, suportes atravessando a peça, suportes no meio de um detalhe fino, suportes que não chegam à plataforma.
-3. **Corrigir.** Apague os suportes ruins e adicione manuais onde falta (seção 4.7). Nunca imprima o resultado do automático sem conferir — ele acerta 90%, e os 10% que ele erra são os que derrubam a peça.
+3. **Corrigir.** Apague os suportes ruins e adicione manuais onde falta (seção 4.7). Nunca imprima o resultado do automático sem conferir — ele pode errar, e um único erro pode derrubar a peça.
 
 > **Dica:** gere os suportes automáticos com a peça já na orientação final. Mudar a orientação depois dos suportes invalida o trabalho — os suportes não acompanham a rotação. Orientação primeiro, suportes depois, sempre.
 
@@ -710,7 +710,7 @@ A regra: **comece no médio; se a peça cair, vá para o pesado; se as marcas in
 
 A base dos suportes pode ser:
 
-- **Base única (raft):** uma placa fina ligando todos os suportes, grudada na plataforma. Distribui a força, impede que suportes isolados descolem e facilita a remoção da peça inteira da plataforma de uma vez. É o padrão para miniaturas e a recomendação deste guia para começar.
+- **Base única (raft):** uma placa fina ligando todos os suportes, grudada na plataforma. Distribui a força, impede que suportes isolados descolem e facilita a remoção da peça inteira da plataforma de uma vez. É a recomendação deste guia para começar.
 - **Bases individuais:** cada suporte tem a sua própria basezinha na plataforma. Economiza resina e facilita a remoção de suportes isolados, mas um suporte sozinho descola mais fácil — e um suporte descolado é um suporte que não segura nada.
 
 Para peças grandes, a base única é quase obrigatória: a força de sucção de uma camada grande se distribui por toda a placa, em vez de concentrar em um suporte só.
@@ -720,7 +720,7 @@ Para peças grandes, a base única é quase obrigatória: a força de sucção d
 - **Suportes retos (pilares):** vão direto da base até a peça, em linha reta. São fortes e simples, mas ocupam espaço e deixam marcas onde tocam. São o padrão do Lychee.
 - **Suportes em árvore (ramificados):** um tronco grosso sai da base e se ramifica em vários galhos finos perto da peça. Eles seguram vários pontos com uma única base, economizam resina e deixam menos marcas — mas são mais frágeis no tronco, e se o tronco romper, todos os galhos caem juntos.
 
-Para miniaturas, os suportes em árvore são os favoritos: vários pontos de apoio com poucas bases na plataforma. Para peças pesadas, os retos são mais seguros: cada ponto tem o seu próprio pilar.
+Para miniaturas, os suportes em árvore são uma boa opção: vários pontos de apoio com poucas bases na plataforma. Para peças pesadas, os retos são mais seguros: cada ponto tem o seu próprio pilar.
 
 ## 4.7 Suportes manuais: colocar onde o automático errou
 
@@ -767,10 +767,10 @@ O método: depois de lavar a peça, segure-a com luvas e puxe os suportes um a u
 
 > **Atenção:** nunca remova os suportes com a peça ainda suja de resina líquida — você espalha resina não curada nas mãos, na bancada e na peça. Lave primeiro, sempre. E nunca cure a peça com os suportes ainda grudados "para tirar depois": depois da cura, cada suporte vira uma lasca.
 
-## 4.12 Os erros de suporte mais comuns
+## 4.12 Erros de suporte comuns
 
 - **Gerar os suportes antes de orientar.** Os suportes são calculados para a posição atual — mude a orientação e eles ficam errados.
-- **Confiar no automático sem rodar o detector de ilhas.** O automático erra 10% — e os 10% derrubam a peça.
+- **Confiar no automático sem rodar o detector de ilhas.** O automático pode errar — e o erro derruba a peça.
 - **Ponta fina demais em ponto de carga.** O suporte rompe no meio da impressão e a peça cai.
 - **Base individual em peça grande.** Um suporte descola da plataforma e a peça inteira vai junto.
 - **Suporte atravessando a peça.** O automático às vezes coloca um suporte que passa por dentro do modelo — ele vira parte da peça e é impossível de tirar sem cortar.
@@ -818,7 +818,7 @@ Uma peça oca tem uma "parede interna" — e os suportes externos não a seguram
 
 ## 4.23 Os suportes e a paciência: remover sem pressa
 
-A remoção dos suportes é o momento em que mais peças se quebram — e a pressa é a causa. Tire os suportes devagar, um por um, com a pinça, sem puxar vários de uma vez. Se um suporte resistir, corte-o com a pinça em vez de forçar: o suporte que resiste é o que está grudado num detalhe fino, e forçar arranca o detalhe junto. A remoção leva 5 a 10 minutos por miniatura — e é o tempo que separa a peça inteira da peça com o braço quebrado.
+Na remoção dos suportes é fácil quebrar a peça, principalmente com pressa. Tire os suportes devagar, um por um, com a pinça, sem puxar vários de uma vez. Se um suporte resistir, corte-o com o alicate em vez de forçar: o suporte que resiste é o que está grudado num detalhe fino, e forçar arranca o detalhe junto. A remoção leva 5 a 10 minutos por miniatura — e é o tempo que separa a peça inteira da peça com o braço quebrado.
 
 ---
 
@@ -852,7 +852,7 @@ A regra: **peças até 50 mm, 2 mm; peças maiores, 3 mm; miniaturas delicadas q
 
 Na ferramenta **Escavação** (estágio Prepare, faixa à esquerda), o fluxo gratuito é com o **Oco 2D**: selecione o modelo, vá na aba "Oco", ligue "Tornando oco", ajuste a espessura da parede (2 mm) e o preenchimento (100%) — a escavação é aplicada no momento do fatiamento. O corte mostra a peça com a parede uniforme e o interior oco, para você conferir se nenhuma parte fina sumiu. O corte é a ferramenta de conferência — use-o sempre: uma parede que afina até desaparecer num canto é uma parede que vai furar na lavagem.
 
-Os **drenos** ficam na primeira aba da mesma ferramenta ("Esvaziar" / "Buracos"): escolha o diâmetro (1,5 mm é o padrão) e clique na face oca da peça para furar. Depois de furar, rode a "verificação de furos de drenagem" — ela avisa se algum dreno ficou inválido.
+Os **drenos** ficam na primeira aba da mesma ferramenta ("Esvaziar" / "Buracos"): escolha o diâmetro (o programa vem com 1,5 mm; aumente para 3 a 5 mm, seção 5.4) e clique na face oca da peça para furar. Depois de furar, rode a "verificação de furos de drenagem" — ela avisa se algum dreno ficou inválido.
 
 Depois de escavar, o Lychee mostra o volume de resina economizado na barra de status. Compare com a peça maciça: se a economia for menor que 30%, talvez não valha o risco — peças pequenas economizam pouco e complicam muito.
 
@@ -878,7 +878,7 @@ Nem tudo deve ser oco:
 - **Peças pequenas (menos de 20 mm):** a economia é de 1 a 2 ml e o risco não compensa. Imprima maciça.
 - **Peças com paredes finas (menos de 3 mm de espessura total):** não há interior para tirar — o Lychee nem consegue escavar, ou escava e deixa a parede com 0,5 mm, que quebra na lavagem.
 - **Peças que vão receber parafuso, pino ou encaixe:** a região do encaixe precisa ser maciça, ou o pino não segura. Escave o resto e deixe o encaixe maciço (o Lychee permite proteger regiões da escavação).
-- **Peças funcionais que recebem carga:** um suporte, um gancho, uma engrenagem — a casca oca deforma sob carga. Imprima maciça ou use 3 mm de parede com preenchimento interno de resina curada depois.
+- **Peças funcionais que recebem carga:** um suporte, um gancho, uma engrenagem — a casca oca deforma sob carga. Imprima maciça ou use parede de 3 mm.
 
 ## 5.6 Tapar os drenos depois: como esconder o furo
 
@@ -886,7 +886,7 @@ Depois de lavada e curada, a peça tem dois furinhos. Para escondê-los:
 
 - **Resina líquida + luz UV:** pingue uma gota da mesma resina no furo, cure com uma lanterninha UV por 30 segundos e lixe. É o acabamento mais invisível — a cor e o material são os mesmos.
 - **Massa epóxi ou massa para modelar:** para furos maiores, preencha com massa, deixe secar e lixe. Depois pinte por cima.
-- **Deixar como está:** se o dreno ficou num lugar escondido (sola do pé, debaixo da base), ninguém vai ver. É o mais comum — e o mais honesto.
+- **Deixar como está:** se o dreno ficou num lugar escondido (sola do pé, debaixo da base), ninguém vai ver. É a solução mais simples.
 
 > **Atenção:** nunca tape o dreno antes de lavar e escorrer a peça. Tapar o dreno com resina líquida lá dentro é selar a rachadura futura — a resina presa vai expandir na cura e rachar a peça do mesmo jeito, só que agora sem saída.
 
@@ -894,15 +894,15 @@ Depois de lavada e curada, a peça tem dois furinhos. Para escondê-los:
 
 Os números do projeto de demonstração (cubo de 20 mm, esfera de 30 mm e cilindro de 30 × 40 mm, resina a 1,1 g/ml):
 
-- **Peça maciça:** o volume é o volume do modelo inteiro. Um cubo de 20 mm tem 8 ml; a esfera de 30 mm tem 14 ml; o cilindro tem 28 ml. Somados, 50 ml — quase um décimo de um frasco de 500 ml.
+- **Peça maciça:** o volume é o volume do modelo inteiro. Um cubo de 20 mm tem 8 ml; a esfera de 30 mm tem 14 ml; o cilindro tem 28 ml. Somados, 50 ml — um décimo de um frasco de 500 ml.
 - **Peça oca, parede de 2 mm:** o volume é só a casca. O cubo cai para 4,5 ml, a esfera para 5 ml, o cilindro para 9 ml. Somados, 18,5 ml — uma economia de 63%.
-- **O custo:** com a resina a R$ 150 o litro (valor de referência, varia por marca e loja), os 50 ml maciços custam R$ 7,50 e os 18,5 ml ocos custam R$ 2,78. Em dez projetos, a diferença paga um frasco.
+- **O custo:** com a resina a R$ 150 o litro (valor de exemplo; varia por marca e loja), os 50 ml maciços custam R$ 7,50 e os 18,5 ml ocos custam R$ 2,78. Em dez projetos, a diferença paga um frasco.
 
 A barra de status do Lychee mostra o volume antes e depois de escavar — use-a para decidir se vale a pena. E lembre: a economia real é menor que a do cálculo, porque os suportes e a base também consomem resina (2 a 5 ml por impressão, conforme o tamanho da base).
 
 ## 5.8 Escavação e suportes: a ordem certa
 
-A ordem do fluxo é: **orientar, escavar, furar os drenos, colocar os suportes**. Escavar depois dos suportes invalida os suportes (a geometria interna muda e os suportes internos calculados ficam errados); furar os drenos depois dos suportes pode colocar um dreno onde já há um suporte. A ordem do painel direito do Lychee já é essa — Prepare, Supports, Hollow — mas o Lychee permite voltar: se você escavou e depois quis mudar a orientação, refaça os suportes. Não há atalho.
+A ordem do fluxo é: **orientar, escavar, furar os drenos, colocar os suportes**. Escavar depois dos suportes invalida os suportes (a geometria interna muda e os suportes internos calculados ficam errados); furar os drenos depois dos suportes pode colocar um dreno onde já há um suporte. As ferramentas de suporte e de escavação ficam no estágio Prepare, e o Lychee permite voltar: se você escavou e depois quis mudar a orientação, refaça os suportes. Não há atalho.
 
 ## 5.9 A escavação de peças com detalhes internos
 
@@ -934,7 +934,7 @@ Uma peça oca pesa menos — e, numa peça muito grande e oca, o peso pode ficar
 
 ## 5.16 A escavação e o suporte interno: o teto que precisa de apoio
 
-O "teto" interno de uma peça oca — a parte de cima da cavidade, que começa no ar por dentro — precisa de suportes internos. Sem eles, o teto desaba durante a impressão e a peça sai deformada por dentro (e, muitas vezes, racha na cura). O Lychee coloca os suportes internos automaticamente quando você gera os suportes depois de escavar — mas confira no corte (Capítulo 2, seção 2.11) se o teto tem apoio. Um teto sem apoio é o defeito interno mais comum das peças ocas — e o mais difícil de diagnosticar, porque não aparece por fora.
+O "teto" interno de uma peça oca — a parte de cima da cavidade, que começa no ar por dentro — precisa de suportes internos. Sem eles, o teto desaba durante a impressão e a peça sai deformada por dentro (e, muitas vezes, racha na cura). O Lychee coloca os suportes internos automaticamente quando você gera os suportes depois de escavar — mas confira no corte (Capítulo 2, seção 2.11) se o teto tem apoio. Um teto sem apoio é um defeito interno difícil de diagnosticar, porque não aparece por fora.
 
 ## 5.17 A escavação e a lavagem interna: o álcool que não chega
 
@@ -962,13 +962,13 @@ A altura de camada é a espessura de cada fatia:
 - **0,05 mm (50 µm):** o padrão da resina. É o equilíbrio entre detalhe e tempo — uma miniatura de 30 mm de altura tem 600 camadas e leva cerca de 2 horas.
 - **0,03 mm (30 µm):** para miniaturas com muito detalhe (rostos, texturas finas). O detalhe em Z melhora visivelmente, mas o tempo quase dobra (1.000 camadas) e a exposição por camada cai (camada mais fina precisa de menos luz).
 - **0,1 mm (100 µm):** para peças grandes e simples, onde o detalhe não importa e o tempo sim. A "escada" nas superfícies inclinadas fica visível — não use em miniaturas.
-- **0,02 mm ou menos:** só para peças de precisão extrema (joalheria). O tempo triplica e o ganho é invisível a olho nu na maioria das peças.
+- **0,02 mm ou menos:** só para peças de precisão extrema (joalheria). O tempo triplica e o ganho costuma ser invisível a olho nu.
 
 A regra: **0,05 mm para tudo, 0,03 mm para o rosto da miniatura que vai para concurso, 0,1 mm para o terreno que vai ficar debaixo da tinta**. E lembre: ao mudar a altura de camada, a exposição muda junto — camada mais fina, menos exposição (o Capítulo 7 tem a tabela).
 
 ## 6.3 Exposição normal: o tempo que cura cada camada
 
-A exposição normal é o tempo que a tela fica acesa para cada camada comum (todas, menos as da base). É o parâmetro mais importante do Lychee:
+A exposição normal é o tempo que a tela fica acesa para cada camada comum (todas, menos as da base). É um parâmetro central do Lychee:
 
 - **Pouca exposição (subexposição):** a camada não cura por inteiro — os detalhes somem, as paredes ficam finas, os suportes não seguram e a peça descola da plataforma.
 - **Muita exposição (superexposição):** a luz "vaza" para os lados — os detalhes derretem, os furos fecham, a peça gruda no FEP e os suportes ficam grossos demais para tirar.
@@ -1038,7 +1038,7 @@ Esses são os valores do manual da Mars 5 Ultra e da tabela oficial da Elegoo �
 
 Quando você muda a altura de camada, a exposição tem que mudar junto: camada mais fina precisa de menos luz (há menos resina para curar), camada mais grossa precisa de mais. A relação não é linear, mas a regra de bolso funciona: **de 0,05 mm para 0,03 mm, desça a exposição em cerca de 30%; de 0,05 mm para 0,1 mm, suba em cerca de 40%**. Ou seja: 2,5 s a 0,05 mm viram cerca de 1,7 s a 0,03 mm e cerca de 3,5 s a 0,1 mm. São valores de partida — calibre com a matriz depois de mudar a altura de camada, sempre.
 
-> **Atenção:** mudar a altura de camada sem mudar a exposição é o erro mais comum de quem testa 0,03 mm pela primeira vez: a peça sai superexposta (a exposição de 0,05 mm é demais para 0,03 mm) e os detalhes derretem. Mude os dois juntos.
+> **Atenção:** mudar a altura de camada sem mudar a exposição é um erro comum de quem testa 0,03 mm pela primeira vez: a peça sai superexposta (a exposição de 0,05 mm é demais para 0,03 mm) e os detalhes derretem. Mude os dois juntos.
 
 ## 6.10 Exposição e temperatura: a tabela muda com a estação
 
@@ -1052,7 +1052,7 @@ Se você imprime o ano inteiro na mesma sala, anote a exposição de verão e a 
 
 ## 6.11 O que a exposição não resolve
 
-A exposição é o parâmetro mais importante do Lychee — mas não resolve tudo. Ela não resolve:
+A exposição é um parâmetro central do Lychee, mas não resolve tudo. Ela não resolve:
 
 - **Falta de suporte:** nenhuma exposição segura uma ilha no ar.
 - **Peça sem dreno:** nenhuma exposição tira a resina presa de dentro da peça oca.
@@ -1060,7 +1060,7 @@ A exposição é o parâmetro mais importante do Lychee — mas não resolve tud
 - **Resina vencida:** nenhuma exposição cura uma resina que perdeu a sensibilidade.
 - **Nivelamento errado:** nenhuma exposição gruda a base numa plataforma torta.
 
-Quando uma impressão falha, resista à tentação de mexer só na exposição. Passe pelo checklist do Capítulo 11: suportes, ilhas, drenos, FEP, nivelamento, temperatura — e só depois ajuste a exposição. Em 8 de cada 10 falhas, o culpado não é a exposição.
+Quando uma impressão falha, resista à tentação de mexer só na exposição. Passe pelo checklist do Capítulo 11: suportes, ilhas, drenos, FEP, nivelamento, temperatura — e só depois ajuste a exposição. Muitas vezes o culpado não é a exposição.
 
 ## 6.12 Os parâmetros que você nunca deve mexer (sem motivo)
 
@@ -1095,7 +1095,7 @@ Modelos com paredes finas e detalhes pequenos pedem mais exposição que modelos
 
 ## 6.19 A exposição e o lote: o lote que muda tudo
 
-Dois lotes da mesma resina, do mesmo fabricante, podem pedir exposições diferentes — o fotoiniciador varia de lote para lote. Quando abrir um lote novo, faça um teste rápido (o cubo ou a matriz, Capítulo 13, seção 13.2) antes de uma impressão grande. Se a exposição mudar mais de 0,3 s entre lotes, anote o lote na etiqueta (Capítulo 7, seção 7.15) — e não misture os lotes no mesmo tanque sem recalibrar. O lote é a variável que ninguém anota e que explica metade das falhas "sem motivo".
+Dois lotes da mesma resina, do mesmo fabricante, podem pedir exposições diferentes — o fotoiniciador varia de lote para lote. Quando abrir um lote novo, faça um teste rápido (o cubo ou a matriz, Capítulo 13, seção 13.2) antes de uma impressão grande. Se a exposição mudar mais de 0,3 s entre lotes, anote o lote na etiqueta (Capítulo 7, seção 7.15) — e não misture os lotes no mesmo tanque sem recalibrar. O lote é uma variável fácil de esquecer e que pode explicar falhas "sem motivo".
 
 ## 6.20 A exposição e a tela: a tela que decide a luz
 
@@ -1126,7 +1126,7 @@ A cor da resina muda a exposição porque o pigmento bloqueia a luz UV:
 - **Translúcida e transparente:** precisa de menos exposição (a luz atravessa) — mas a luz atravessa também para os lados e "vaza" para as camadas vizinhas, derretendo detalhes finos.
 - **Cores fortes (vermelho, azul):** no meio do caminho — calibre sempre, nunca copie o valor da cinza.
 
-A regra: **trocou a cor, recalibrou**. O Capítulo 7, seção 7.4, ensina a calibração em 15 minutos — não há desculpa para copiar o valor da cor errada.
+A regra: **trocou a cor, recalibrou**. O Capítulo 7, seção 7.4, ensina a calibração com impressões curtas — não há desculpa para copiar o valor da cor errada.
 
 ## 7.3 Guardar resina: luz, temperatura e prazo
 
@@ -1135,20 +1135,20 @@ A regra: **trocou a cor, recalibrou**. O Capítulo 7, seção 7.4, ensina a cali
 - **Prazo:** resina aberta dura meses, se bem guardada — mas absorve umidade e oxida. Se a resina ficou 6 meses parada, agite bem e faça um teste de calibração antes de uma impressão grande. Resina com cheiro forte de "plástico velho" ou com grumos no fundo está vencida — descarte (Capítulo 8, seção 8.6).
 - **No tanque:** resina no tanque, com a tampa, dura dias. Antes de imprimir depois de uma pausa, mexa a resina no tanque com a espátula de plástico (nunca de metal, que risca o FEP) — o pigmento decanta e a primeira camada sai com a cor errada se você não mexer.
 
-## 7.4 A matriz de calibração: 15 minutos que economizam 10 impressões
+## 7.4 A matriz de calibração: testes curtos que economizam impressões
 
-A matriz de calibração (o modelo mais conhecido é a "AmeraLabs Town" e as matrizes de exposição em forma de grade) é uma peça pequena com detalhes de vários tamanhos, impressa com diferentes exposições para descobrir o valor certo. O fluxo:
+A matriz de calibração (por exemplo, a "AmeraLabs Town" ou as matrizes de exposição em forma de grade) é uma peça pequena com detalhes de vários tamanhos, impressa com diferentes exposições para descobrir o valor certo. O fluxo:
 
 1. **Imprima a matriz** com a exposição de partida (2,5 s para a Standard cinza).
 2. **Lave e cure** como uma peça normal.
 3. **Leia o resultado:** se os detalhes finos sumiram e as paredes estão finas, a exposição está baixa — suba 0,2 s. Se os detalhes derreteram e os furos fecharam, a exposição está alta — desça 0,2 s.
 4. **Repita** até os detalhes aparecerem nítidos e os furos terem o diâmetro certo.
 
-O Lychee permite imprimir várias matrizes de uma vez, cada uma com uma exposição diferente? Não — a exposição é uma só por impressão. Imprima uma matriz por vez, ou use o truque: imprima a mesma matriz em 3 exposições diferentes, em 3 impressões curtas seguidas (cada uma leva 15 a 20 minutos). É o tempo mais bem gasto do seu primeiro mês em resina.
+É possível imprimir várias matrizes de uma vez, cada uma com uma exposição diferente? Não: a exposição é uma só por impressão. Para comparar exposições, imprima a mesma matriz, por exemplo, em 3 impressões curtas seguidas, cada uma com um valor (cada uma leva 15 a 20 minutos).
 
 > **Na prática:** anote o resultado na garrafa com uma etiqueta ("Standard cinza — 2,7 s — 24 °C — 29/12"). Daqui a três meses, quando comprar outra garrafa, você vai saber exatamente por onde começar — e vai perceber que a garrafa nova pede um valor um pouco diferente.
 
-## 7.5 O teste da moeda: calibração sem modelo especial
+## 7.5 O teste do cubo: calibração sem modelo especial
 
 Sem matriz de calibração à mão, o teste mais simples é imprimir um cubo de calibração de 20 mm com a exposição de partida e medir com o paquímetro:
 
@@ -1160,7 +1160,7 @@ Sem matriz de calibração à mão, o teste mais simples é imprimir um cubo de 
 
 ## 7.6 Resina de outra marca no perfil genérico
 
-O Lychee traz perfis das resinas mais comuns, mas nem todas. Se a sua resina não estiver na lista, use o perfil genérico da mesma categoria (Standard, ABS-like, lavável em água) e a cor mais próxima, e calibre com a matriz. As resinas "genéricas" de marcas menores costumam ser mais sensíveis (precisam de menos exposição) que as de marca — comece 0,3 s abaixo do valor da resina de marca equivalente e suba se faltar detalhe.
+O Lychee traz perfis das resinas mais comuns, mas nem todas. Se a sua resina não estiver na lista, use o perfil genérico da mesma categoria (Standard, ABS-like, lavável em água) e a cor mais próxima, e calibre com a matriz. As resinas "genéricas" de marcas menores podem ser mais sensíveis (precisar de menos exposição) que as de marca — comece 0,3 s abaixo do valor da resina de marca equivalente e suba se faltar detalhe.
 
 > **Atenção:** resina muito barata, sem marca, é o falso econômico: ela pode ter pigmento irregular (uma camada sai mais escura que a outra), cheiro mais forte e prazo curto. Para aprender, use uma resina de marca conhecida — a diferença de preço por peça é de centavos, e a diferença de dor de cabeça é enorme.
 
@@ -1221,11 +1221,11 @@ Resina guardada por mais de 1 ano, mesmo fechada, envelhece: o fotoiniciador (o 
 
 ## 7.18 A resina e o preço: a mais barata vale a pena?
 
-A resina mais barata do mercado pode custar o dobro na prática: se ela falhar mais (exposição instável, grumos, cheiro forte), cada falha é resina e tempo perdidos. A Standard da Elegoo e a Standard da Anycubic são baratas e estáveis — e é por isso que este guia as recomenda. Resinas de marca desconhecida, com preço muito abaixo do mercado, são uma aposta: às vezes funcionam, às vezes não — e o teste de calibração (Capítulo 7, seção 7.7) é o que decide. Não compre 5 litros de uma resina que você nunca testou.
+Uma resina muito barata pode sair cara na prática: se ela falhar mais (exposição instável, grumos, cheiro forte), cada falha é resina e tempo perdidos. A Standard da Elegoo e a Standard da Anycubic são opções de marca conhecida para começar. Resinas de marca desconhecida, com preço muito abaixo do mercado, são uma aposta: às vezes funcionam, às vezes não — e o teste de calibração (Capítulo 7, seção 7.4) é o que decide. Não compre 5 litros de uma resina que você nunca testou.
 
 ## 7.19 A resina e a cor: a cor que engana
 
-A cor da resina engana a exposição: a resina preta precisa de mais exposição que a cinza (o pigmento bloqueia a luz), e a translúcida precisa de menos (a luz atravessa e cura mais fundo). Trocar a cor sem recalibrar é o erro mais comum de quem compra a segunda garrafa: a cinza calibrou em 2,5 s, a preta precisa de 3,5 s — e a peça sai mole porque "a resina é a mesma". Não é a mesma: a cor muda a exposição. Cada cor é uma calibração nova — anote na etiqueta.
+A cor da resina engana a exposição: a resina preta precisa de mais exposição que a cinza (o pigmento bloqueia a luz), e a translúcida precisa de menos (a luz atravessa e cura mais fundo). Trocar a cor sem recalibrar é um erro comum de quem compra a segunda garrafa: a cinza calibrou em 2,5 s, a preta precisa de 3,5 s — e a peça sai mole porque "a resina é a mesma". Não é a mesma: a cor muda a exposição. Cada cor é uma calibração nova — anote na etiqueta.
 
 ---
 
@@ -1233,7 +1233,7 @@ A cor da resina engana a exposição: a resina preta precisa de mais exposição
 
 ## 8.1 Resina líquida não é filamento: o que muda
 
-Filamento é plástico sólido e inerte. Resina líquida é um produto químico fotossensível, irritante para a pele e para os olhos, e sensibilizante — ou seja, a alergia se desenvolve com a exposição repetida. Muita gente imprime meses sem luvas "e nunca aconteceu nada", até o dia em que a mão incha, coça e não volta ao normal. A alergia a resina, uma vez desenvolvida, não some — e pode impedir você de imprimir para sempre.
+Filamento é plástico sólido e inerte. Resina líquida é um produto químico fotossensível, irritante para a pele e para os olhos, e sensibilizante — ou seja, a alergia se desenvolve com a exposição repetida. É possível imprimir meses sem luvas "e nunca acontecer nada", até o dia em que a mão incha, coça e não volta ao normal. A alergia a resina, uma vez desenvolvida, não some — e pode impedir você de imprimir para sempre.
 
 As regras deste capítulo não são exagero. São o mínimo. Leia antes de abrir o primeiro frasco.
 
@@ -1291,7 +1291,7 @@ Resina líquida não curada é resíduo químico. As regras:
 - **O IPA sujo:** deixe o frasco aberto ao sol até o álcool evaporar e a resina no fundo curar; depois descarte o sólido como lixo comum e o frasco como reciclável. Ou leve a um ponto de coleta de resíduos químicos, se a sua cidade tiver.
 - **O FEP e a tela LCD usados:** vão para o lixo comum (são plástico e vidro), depois de limpos e curados os restos de resina.
 
-> **Na prática:** tenha um "balde de cura" — um pote onde você joga tudo que tocou resina (luvas, papéis, filtros) e deixa ao sol por um dia. No dia seguinte, está tudo curado e pode ir para o lixo comum. É o hábito que separa quem imprime há anos de quem contamina a casa.
+> **Na prática:** tenha um "balde de cura" — um pote onde você joga tudo que tocou resina (luvas, papéis, filtros) e deixa ao sol por um dia. No dia seguinte, está tudo curado e pode ir para o lixo comum. É o hábito que evita contaminar a casa.
 
 ## 8.7 A bancada e a casa: manter a resina no lugar dela
 
@@ -1314,7 +1314,7 @@ Cada resina tem uma Ficha de Informações de Segurança de Produtos Químicos (
 
 ## 8.10 A saúde a longo prazo: o que os veteranos fazem
 
-Quem imprime em resina há anos faz três coisas que o iniciante não faz: usa luvas sempre (sem exceção, nem "rapidinho"), ventila sempre (a impressora nunca fica num cômodo fechado com gente) e lava as mãos depois de imprimir (mesmo de luva). E faz uma quarta: vai ao médico se a pele reagir — sem vergonha e sem adiar. A alergia a resina é o acidente de trabalho mais comum da impressão 3D, e é evitável com os hábitos deste capítulo. Imprimir por anos, com saúde, vale mais que qualquer peça.
+Para imprimir em resina por anos, adote três hábitos: use luvas sempre (sem exceção, nem "rapidinho"), ventile sempre (a impressora nunca fica num cômodo fechado com gente) e lave as mãos depois de imprimir (mesmo de luva). E mais um: vá ao médico se a pele reagir — sem vergonha e sem adiar. A alergia a resina é um risco sério, e os hábitos deste capítulo ajudam a evitá-la. Imprimir por anos, com saúde, vale mais que qualquer peça.
 
 ## 8.11 A ventilação na prática: como ventilar de verdade
 
@@ -1326,7 +1326,7 @@ A impressora ligada, com o tanque cheio, é atraente para crianças (a luz, o mo
 
 ## 8.13 A roupa de impressão: o uniforme que protege
 
-Tenha uma roupa só para imprimir: uma camisa velha de manga longa, uma calça velha e um sapato fechado velho. A manga longa protege os braços dos respingos; o sapato fechado protege os pés de uma gota que cai no chão. A roupa de impressão fica na bancada — não vai para o sofá, não vai para a cama. Resina na roupa não sai na lavagem comum — e a roupa contaminada continua liberando resina na pele. O "uniforme" é o hábito mais simples deste capítulo e o mais ignorado.
+Tenha uma roupa só para imprimir: uma camisa velha de manga longa, uma calça velha e um sapato fechado velho. A manga longa protege os braços dos respingos; o sapato fechado protege os pés de uma gota que cai no chão. A roupa de impressão fica na bancada — não vai para o sofá, não vai para a cama. Resina na roupa não sai na lavagem comum — e a roupa contaminada continua liberando resina na pele. O "uniforme" é um hábito simples deste capítulo.
 
 ## 8.14 O kit de primeiros socorros da bancada
 
@@ -1334,11 +1334,11 @@ Deixe na bancada, sempre: água corrente por perto (a pia), sabão, papel toalha
 
 ## 8.15 A segurança e o cansaço: o acidente que acontece no fim do dia
 
-A maioria dos acidentes com resina acontece no fim do dia, com cansaço: a luva que não foi trocada, o frasco que escorregou, a peça que foi tirada sem óculos. O cansaço corta os hábitos de segurança — e é por isso que o ritual importa (Capítulo 10, seção 10.9): os mesmos passos, na mesma ordem, todos os dias, sem pular nenhum. Quando estiver cansado, faça menos impressões — não faça as mesmas impressões com menos cuidado.
+No fim do dia, com cansaço, é fácil acontecer um acidente com resina: a luva que não foi trocada, o frasco que escorregou, a peça que foi tirada sem óculos. O cansaço corta os hábitos de segurança — e é por isso que o ritual importa (Capítulo 10, seção 10.9): os mesmos passos, na mesma ordem, todos os dias, sem pular nenhum. Quando estiver cansado, faça menos impressões — não faça as mesmas impressões com menos cuidado.
 
 ## 8.16 A segurança e a pressa: o hábito que não se pula
 
-Os hábitos de segurança deste capítulo não se pulam "só dessa vez": a luva, os óculos, a ventilação e a limpeza são o preço de imprimir em resina — e o preço é baixo. Pular um hábito uma vez não faz mal; pular sempre faz. A alergia à resina (Capítulo 8, seção 8.5) não avisa: ela chega depois de meses de exposição repetida, sem um único acidente. O hábito é a proteção — e a proteção é o que permite imprimir por anos.
+Os hábitos de segurança deste capítulo não se pulam "só dessa vez": a luva, os óculos, a ventilação e a limpeza são o preço de imprimir em resina — e o preço é baixo. Não abra exceções. A alergia à resina (Capítulo 8, seção 8.1) não avisa: ela chega depois de meses de exposição repetida, sem um único acidente. O hábito é a proteção — e a proteção é o que permite imprimir por anos.
 
 ## 8.17 A segurança e o descarte: o lixo que não é lixo comum
 
@@ -1412,7 +1412,7 @@ Para exportar tudo junto num único arquivo (o mais comum), basta exportar norma
 
 ## 9.8 O checklist de exportação: antes de tirar o pendrive
 
-1. O Final Check está verde (ou os amarelos têm motivo).
+1. A revisão está feita: detector de ilhas sem pendências (no Plus, Final Check verde ou com os amarelos justificados).
 2. A pré-visualização foi percorrida do começo ao fim.
 3. O tempo estimado faz sentido (uma miniatura de 30 mm, 1 a 3 horas).
 4. O volume de resina cabe no tanque (o tanque da Mars 5 Ultra leva cerca de 200 ml — uma impressão de 150 ml precisa do tanque quase cheio).
@@ -1427,7 +1427,7 @@ Depois de fatiar, o Lychee mostra a estimativa: o tempo (horas e minutos), o vol
 
 - **O tempo:** cabe na sua agenda? Uma impressão de 6 horas que começa às 22h termina às 4h da manhã — e a peça fica na impressora até você acordar (o que não prejudica nada, mas a resina no tanque fica exposta ao ar a noite inteira).
 - **O volume:** cabe no tanque? O tanque da Mars 5 Ultra leva cerca de 200 ml. Uma impressão de 180 ml precisa do tanque quase cheio — complete antes de começar.
-- **O custo:** vale a pena? Uma peça de 100 ml custa R$ 15 de resina. Se for um teste, imprima menor primeiro.
+- **O custo:** vale a pena? A um preço de exemplo de R$ 150 o litro, uma peça de 100 ml custa R$ 15 de resina. Se for um teste, imprima menor primeiro.
 
 > **Dica:** anote o tempo real de cada impressão e compare com o estimado. A diferença é constante para a sua impressora (geralmente 10 a 20% a mais, por causa dos movimentos reais) — e depois de cinco impressões você corrige a estimativa de cabeça.
 
@@ -1449,7 +1449,7 @@ O ritual da exportação: exporte para a pasta de projetos (com o nome e a data)
 
 ## 9.14 O Final Check e o hábito: a revisão que vira reflexo
 
-Depois de um mês usando o Final Check, a revisão vira reflexo: você olha a cena e já sabe onde está a ilha, onde falta o dreno, onde o suporte está errado — antes mesmo do Lychee avisar. É o objetivo do guia: o Final Check é o treinador, não a muleta. Use-o sempre, mas aprenda a ver o que ele vê — e, um dia, você vai exportar com o Final Check verde sem precisar ler os itens, porque já conferiu tudo antes dele.
+Se você usa o Final Check (exclusivo do Plus), com o tempo a revisão vira reflexo: você olha a cena e já sabe onde está a ilha, onde falta o dreno, onde o suporte está errado — antes mesmo do Lychee avisar. É o objetivo do guia: o Final Check é o treinador, não a muleta. Use-o sempre, mas aprenda a ver o que ele vê — e, um dia, você vai exportar com o Final Check verde sem precisar ler os itens, porque já conferiu tudo antes dele.
 
 ## 9.15 O arquivo exportado e o backup: o .ctb também se guarda
 
@@ -1457,7 +1457,7 @@ O arquivo `.ctb` exportado também merece backup: guarde-o na pasta do projeto, 
 
 ## 9.16 A exportação e a pressa: o anúncio do Lite
 
-No Lite, a exportação mostra um anúncio antes de liberar o arquivo — alguns segundos de espera. Não tente "pular" o anúncio com truques (fechar a janela, clicar fora): o anúncio faz parte do acordo do Lite gratuito — é ele que paga o programa que você usa de graça. Se o anúncio incomodar, o Plus (€ 9,99/mês) tira os anúncios — e é uma decisão sua, não uma necessidade do guia. Tudo neste guia funciona no Lite, anúncio incluído.
+No Lite, a exportação mostra um anúncio antes de liberar o arquivo — alguns segundos de espera. Não tente "pular" o anúncio com truques (fechar a janela, clicar fora): o anúncio faz parte do acordo do Lite gratuito — é ele que paga o programa que você usa de graça. Se o anúncio incomodar, o Plus (assinatura paga) tira os anúncios — e é uma decisão sua, não uma necessidade do guia. Tudo neste guia funciona no Lite, anúncio incluído.
 
 ## 9.17 O fatiamento e a paciência: esperar o progresso
 
@@ -1465,7 +1465,7 @@ O fatiamento de uma peça grande pode levar minutos — e a barra de progresso p
 
 ## 9.18 O arquivo e a impressora: o nome que a impressora lê
 
-O nome do arquivo exportado precisa ser curto, sem acentos e sem espaços: `miniatura-dragao.ctb`, não `Miniatura Dragão — versão final (2).ctb`. A impressora lê o nome do arquivo na tela — e nomes longos ou com acentos podem não aparecer, ou aparecer cortados. O nome completo (com a data, a resina e a exposição) vai no `.lys` e na anotação (Capítulo 2, seção 2.14) — no `.ctb`, vai só o essencial. É o mesmo princípio do Capítulo 9, seção 9.10: o arquivo é para a impressora ler, não para você lembrar.
+O nome do arquivo exportado precisa ser curto, sem acentos e sem espaços: `miniatura-dragao.ctb`, não `Miniatura Dragão — versão final (2).ctb`. A impressora lê o nome do arquivo na tela — e nomes longos ou com acentos podem não aparecer, ou aparecer cortados. O nome completo (com a data, a resina e a exposição) vai no `.lys` e na anotação (Capítulo 2, seção 2.14) — no `.ctb`, vai só o essencial. É o mesmo princípio do Capítulo 9, seção 9.11: o arquivo é para a impressora ler, não para você lembrar.
 
 ---
 
@@ -1553,7 +1553,7 @@ Uma peça falhada não é lixo — é informação. Antes de jogar fora:
 3. **Limpe o tanque** (filtre a resina, tire os flocos) antes da próxima impressão — os flocos da falha furam o FEP.
 4. **Cure a peça falhada antes de descartar** (Capítulo 8, seção 8.6) — resina líquida na peça falhada é resíduo químico.
 
-E não desanime: todo mundo que imprime em resina já perdeu uma impressão — e quem diz que nunca perdeu, perdeu e não contou. A diferença entre o iniciante e o experiente não é não falhar; é diagnosticar a falha em 5 minutos em vez de 5 impressões.
+E não desanime: perder uma impressão faz parte de imprimir em resina. A diferença entre o iniciante e o experiente não é não falhar; é diagnosticar a falha em 5 minutos em vez de 5 impressões.
 
 ## 10.8 Imprimir à noite: deixar a impressora trabalhando sozinha
 
@@ -1578,7 +1578,7 @@ Depois de cada impressão, limpe a bancada: o papel da bandeja vai para o balde 
 
 ## 10.12 O descarte da peça que deu errado: curar antes de jogar
 
-A peça falhada, os suportes removidos e os flocos do tanque são resina parcialmente curada — cure tudo ao sol (ou sob a lâmpada UV) antes de descartar. O "balde de cura" (Capítulo 8, seção 8.6) é o lugar: tudo que tocou resina vai para lá, cura por um dia e vai para o lixo comum. É o hábito que mantém a sua casa e o seu lixo sem resina líquida — e é o hábito que os veteranos recomendam primeiro para quem está começando.
+A peça falhada, os suportes removidos e os flocos do tanque são resina parcialmente curada — cure tudo ao sol (ou sob a lâmpada UV) antes de descartar. O "balde de cura" (Capítulo 8, seção 8.6) é o lugar: tudo que tocou resina vai para lá, cura por um dia e vai para o lixo comum. É o hábito que mantém a sua casa e o seu lixo sem resina líquida — e vale adotá-lo desde o começo.
 
 ## 10.13 A lavagem e o cheiro: quando o álcool avisa
 
@@ -1766,11 +1766,11 @@ A cura não termina quando a peça sai da estação: a resina continua curando d
 
 ## 11.21 Depois das 20 fichas: quando nenhuma ficha resolve
 
-Se nenhuma das 20 fichas resolver o seu problema, o diagnóstico muda de nível: anote tudo (resina, exposição, temperatura, camada da falha, fotos da peça e do tanque) e procure ajuda com os dados na mão — na central de ajuda da Lychee (support.mango3d.io), no grupo oficial do Lychee Slicer ou abrindo uma issue no repositório deste guia (github.com/ils15/tutoriais-impressao-3d/issues) com as fotos e os valores. Um problema descrito com dados se resolve em horas; um problema descrito como "não imprime" não se resolve nunca. E lembre: a falha que você documentar hoje é a ficha 21 da próxima versão deste guia.
+Se nenhuma das 20 fichas resolver o seu problema, o diagnóstico muda de nível: anote tudo (resina, exposição, temperatura, camada da falha, fotos da peça e do tanque) e procure ajuda com os dados na mão — na central de ajuda da Lychee (support.mango3d.io), no grupo oficial do Lychee Slicer ou abrindo uma issue no repositório deste guia (github.com/ils15/tutoriais-impressao-3d/issues) com as fotos e os valores. Um problema descrito com dados é muito mais fácil de resolver que um "não imprime". E lembre: a falha que você documentar hoje é a ficha 21 da próxima versão deste guia.
 
 ## 11.22 O diagnóstico em 5 minutos: o fluxo de emergência
 
-Quando uma impressão falhar e você não souber por onde começar, siga o fluxo: 1) Olhe a plataforma — a base grudou? Se não, é exposição da base, nivelamento ou plataforma suja (fichas 11.1 e 11.2). 2) Olhe a peça — falta uma parte? É suporte ou ilha (fichas 11.3 e 11.4). 3) Olhe a superfície — detalhes sumiram ou derreteram? É exposição (fichas 11.6 e 11.7). 4) Olhe o tanque — há flocos? É ilha (ficha 11.4). 5) Olhe a temperatura — está frio? É a resina (Capítulo 7). Cinco minutos, cinco olhares — e o culpado aparece em 9 de cada 10 falhas.
+Quando uma impressão falhar e você não souber por onde começar, siga o fluxo: 1) Olhe a plataforma — a base grudou? Se não, é exposição da base, nivelamento ou plataforma suja (fichas 11.1 e 11.2). 2) Olhe a peça — falta uma parte? É suporte ou ilha (fichas 11.3 e 11.4). 3) Olhe a superfície — detalhes sumiram ou derreteram? É exposição (fichas 11.6 e 11.7). 4) Olhe o tanque — há flocos? É ilha (ficha 11.4). 5) Olhe a temperatura — está frio? É a resina (Capítulo 7). Cinco minutos, cinco olhares — e muitas vezes o culpado aparece.
 
 ## 11.23 A falha que não está neste capítulo: o que fazer
 
@@ -1782,7 +1782,7 @@ Se a sua falha não está em nenhuma das 20 fichas deste capítulo, faça o segu
 
 ## 12.1 O custo real de uma impressão
 
-O custo de uma impressão em resina tem três partes: a resina (o volume da peça + suportes + base), o consumível (o FEP, que dura 20 a 30 impressões, e o álcool de lavagem) e a energia (a impressora e a estação de cura). A resina é a maior parte: uma miniatura de 30 mm, oca, consome 8 a 12 ml — a R$ 150 o litro, R$ 1,20 a R$ 1,80 por peça. Maciça, a mesma peça consome 25 a 30 ml — R$ 3,75 a R$ 4,50. A diferença parece pequena por peça, mas em 100 miniaturas são R$ 250 de resina.
+O custo de uma impressão em resina tem três partes: a resina (o volume da peça + suportes + base), o consumível (o FEP, que dura 20 a 30 impressões, e o álcool de lavagem) e a energia (a impressora e a estação de cura). A resina é a maior parte: uma miniatura de 30 mm, oca, consome 8 a 12 ml — a um preço de exemplo de R$ 150 o litro, R$ 1,20 a R$ 1,80 por peça. Maciça, a mesma peça consome 25 a 30 ml — R$ 3,75 a R$ 4,50. A diferença parece pequena por peça, mas em 100 miniaturas são R$ 250 de resina.
 
 A barra de status do Lychee mostra o volume e o custo estimado (se você informou o preço da resina no perfil) — use-a para decidir se vale escavar, se vale encher a plataforma e se vale imprimir aquela peça grande.
 
@@ -1800,7 +1800,7 @@ A escavação é a maior economia de resina do guia: 50 a 65% de economia em pe�
 
 Os suportes consomem resina — uma base única grande pode consumir 5 ml sozinha. Para economizar sem arriscar:
 
-- **Use a base única só quando precisa** (peças grandes ou com muita sucção). Para miniaturas pequenas, as bases individuais economizam resina.
+- **Use a base única quando precisa** (peças grandes ou com muita sucção, ou enquanto está começando, seção 4.5). Em miniaturas pequenas, as bases individuais economizam resina.
 - **Use suportes em árvore** para miniaturas: um tronco segura vários pontos com menos resina que vários pilares.
 - **Não exagere na densidade:** o automático no médio já é suficiente para a maioria das peças. Dobrar a densidade dobra a resina dos suportes e o tempo de remoção — e raramente salva uma peça que o médio perderia.
 
@@ -1833,11 +1833,11 @@ O FEP dura 20 a 30 impressões, em uso normal — e custa uma fração da resina
 
 ## 12.9 O custo da energia: quanto a impressora gasta
 
-A impressora MSLA consome pouco: a Mars 5 Ultra consome na faixa de 100 W durante a impressão (a tela e os LEDs UV) — uma impressão de 2 horas gasta 0,2 kWh, menos de R$ 0,20 de energia. A estação de cura consome parecido. A energia é o menor custo da impressão em resina — e não vale a pena economizar nela (desligar a impressora no meio, por exemplo, custa a peça). O custo que importa é a resina — e é nela que este capítulo foca.
+A impressora MSLA consome pouco: o consumo exato está nas especificações do fabricante. A energia pesa pouco perto da resina — e não vale a pena economizar nela (desligar a impressora no meio, por exemplo, custa a peça). O custo que importa é a resina — e é nela que este capítulo foca.
 
 ## 12.10 A resina e o frete: o custo escondido
 
-O preço da resina no site raramente é o preço final: o frete (a resina é pesada e, em alguns casos, considerada carga perigosa) pode somar 20 a 30% ao litro. Na hora de calcular o custo por peça (Capítulo 12, seção 12.1), use o preço com frete — é o preço que você pagou. E comprar 2 litros de uma vez geralmente sai mais barato por litro que 1 litro — se você imprime muito, o estoque vale a pena (guardado direito, a resina dura meses).
+O preço da resina no site nem sempre é o preço final: há o frete (a resina é pesada). Na hora de calcular o custo por peça (Capítulo 12, seção 12.1), use o preço com frete — é o preço que você pagou. E comprar 2 litros de uma vez pode sair mais barato por litro que 1 litro — se você imprime muito, o estoque vale a pena (guardado direito, a resina dura meses).
 
 ## 12.11 O estoque de resina: quanto ter em casa
 
@@ -1845,27 +1845,27 @@ Tenha em casa: 1 litro da resina que você usa (a Standard cinza), meio litro da
 
 ## 12.12 O custo do tempo: a hora que vale mais que a resina
 
-O custo de uma impressão não é só a resina — é o seu tempo: 30 a 45 minutos de trabalho manual por peça (Capítulo 10, seção 10.6). A R$ 50 a hora, o trabalho manual de uma miniatura custa R$ 25 a R$ 37 — muito mais que os R$ 1,50 de resina. É por isso que a produção em lote (Capítulo 12, seção 12.2) é a maior economia do guia: ela dilui o trabalho manual, não a resina. Dez miniaturas juntas custam 1 hora de trabalho manual, não 10 — e é essa conta que decide se imprimir para vender vale a pena.
+O custo de uma impressão não é só a resina — é o seu tempo: 30 a 45 minutos de trabalho manual por peça (Capítulo 10, seção 10.6). Supondo R$ 50 a hora, o trabalho manual de uma miniatura custa R$ 25 a R$ 37,50 — muito mais que os R$ 1,50 de resina do exemplo. É por isso que a produção em lote (Capítulo 12, seção 12.2) é a maior economia do guia: ela dilui o trabalho manual, não a resina. Dez miniaturas juntas custam 1 hora de trabalho manual, não 10 — e é essa conta que decide se imprimir para vender vale a pena.
 
 ## 12.13 Vender peças impressas: o básico legal
 
-Se você vender peças impressas em resina, lembre: a peça precisa ser curada por completo (nunca venda peça verde — é tóxica ao toque), o modelo precisa ter licença para uso comercial (modelos gratuitos de repositórios geralmente são só para uso pessoal — leia a licença) e a resina precisa ser adequada ao uso (peças que tocam comida ou a pele por muito tempo precisam de resina certificada — a Standard comum não é). Este guia é gratuito (CC BY-NC-SA 4.0) e não pode ser vendido — mas as peças que você imprimir com ele são suas, dentro da licença do modelo.
+Se você vender peças impressas em resina, lembre: a peça precisa ser curada por completo (nunca venda peça verde — é tóxica ao toque), o modelo precisa ter licença para uso comercial (muitos modelos gratuitos de repositórios são só para uso pessoal — leia a licença) e a resina precisa ser adequada ao uso (peças que tocam comida ou a pele por muito tempo precisam de resina certificada — a Standard comum não é). Este guia é gratuito (CC BY-NC-SA 4.0) e não pode ser vendido — mas as peças que você imprimir com ele são suas, dentro da licença do modelo.
 
 ## 12.14 O custo do aprendizado: as primeiras impressões falham
 
-As primeiras 10 impressões em resina quase sempre têm falhas — e o custo delas faz parte do aprendizado: resina, tempo e FEP. Não tente economizar no aprendizado imprimindo só peças perfeitas: imprima os testes (o cubo, a matriz, os projetos do Capítulo 13), falhe, diagnostique e aprenda. O custo das 10 primeiras impressões (R$ 30 a R$ 50 de resina) é o curso mais barato de impressão em resina que existe — e é o que separa quem desiste na terceira falha de quem imprime por anos.
+As primeiras impressões em resina podem falhar — e o custo delas faz parte do aprendizado: resina, tempo e FEP. Não tente economizar no aprendizado imprimindo só peças perfeitas: imprima os testes (o cubo, a matriz, os projetos do Capítulo 13), falhe, diagnostique e aprenda. Esse custo é parte do curso: não desista na primeira falha.
 
 ## 12.15 O custo do fracasso: quanto custa uma falha
 
-Uma impressão falhada custa: a resina (o volume da peça, R$ 1 a R$ 5), o tempo (a impressão inteira, que pode ser 5 horas) e o FEP (se a falha deixar resina curada no tanque, que precisa ser limpa). O custo total de uma falha típica é R$ 5 a R$ 15 — barato, em dinheiro. O custo caro é o tempo: 5 horas de impressão perdidas não voltam. É por isso que o Final Check (Capítulo 9) vale tanto: 1 minuto de revisão evita 5 horas de impressão falhada. A revisão é o investimento com o melhor retorno deste guia.
+Uma impressão falhada custa: a resina (o volume da peça), o tempo (a impressão inteira, que pode ser 5 horas) e o FEP (se a falha deixar resina curada no tanque, que precisa ser limpa). O custo caro é o tempo: 5 horas de impressão perdidas não voltam. É por isso que a revisão antes de exportar (Capítulo 9) vale tanto: 1 minuto de revisão evita 5 horas de impressão falhada. A revisão é um investimento que compensa.
 
 ## 12.16 O custo do hobby: quanto custa imprimir em resina
 
-O custo total do hobby no primeiro ano: a impressora (R$ 2.000 a R$ 4.000), a resina (R$ 150 a R$ 300 por litro, 1 a 2 litros por mês), o álcool (R$ 30 por litro, 1 litro por mês), os consumíveis (FEP, luvas, papel, R$ 50 por mês) e a estação de lavagem e cura (R$ 500 a R$ 1.500, opcional). O total do primeiro ano fica entre R$ 4.000 e R$ 8.000 — e o custo por peça, depois do investimento inicial, é de R$ 1 a R$ 5 de resina mais o trabalho manual. É um hobby barato por peça e caro para começar — e é por isso que o planejamento (Capítulo 12) importa tanto quanto a calibração.
+O custo do hobby no primeiro ano soma: a impressora, a resina, o álcool, os consumíveis (FEP, luvas, papel) e, se quiser, a estação de lavagem e cura. Os preços variam por loja e por época: pesquise antes e faça a conta com o seu ritmo de impressão. É um hobby com investimento inicial alto em relação ao custo de cada peça — e é por isso que o planejamento (Capítulo 12) importa tanto quanto a calibração.
 
 ## 12.17 O custo da estação: lavar e curar sem gastar demais
 
-A estação de lavagem e cura (ou o conjunto de banhos manuais + lâmpada UV) custa R$ 500 a R$ 1.500 — e vale a pena se você imprime toda semana. Se imprime uma vez por mês, os banhos manuais (dois potes de álcool, uma lâmpada UV de unha) custam menos de R$ 200 e dão o mesmo resultado, com mais trabalho manual. A conta é simples: se o seu tempo vale mais que o preço da estação, compre a estação; se o seu tempo é folgado e o bolso apertado, faça manual. Nos dois casos, o resultado é o mesmo — peça lavada e curada por completo.
+A estação de lavagem e cura tende a valer a pena se você imprime toda semana. Se imprime uma vez por mês, os banhos manuais (dois potes de álcool, uma lâmpada UV de unha) saem mais baratos e servem ao mesmo fim, com mais trabalho manual. A conta é simples: se o seu tempo vale mais que o preço da estação, compre a estação; se o seu tempo é folgado e o bolso apertado, faça manual. Nos dois casos, o resultado é o mesmo — peça lavada e curada por completo.
 
 ---
 
@@ -1879,7 +1879,7 @@ Cada projeto ensina um conceito do guia. Faça-os em ordem: cada um usa o que o 
 
 **O que ensina:** escala, exposição e medição.
 
-Importe um cubo de 20 mm, centralize, sem suportes (o cubo imprime direto na plataforma, com a base grudada). Fatie com o perfil de partida (2,5 s, base 32 s) e imprima. Meça com o paquímetro: 20,0 mm nas três dimensões é a exposição certa; menor é subexposição, maior é superexposição. Ajuste 0,2 s e repita até acertar. É o projeto mais importante do guia — ele calibra a sua impressora.
+Importe um cubo de 20 mm, centralize, sem suportes (o cubo imprime direto na plataforma, com a base grudada). Fatie com o perfil de partida (2,5 s, base 32 s) e imprima. Meça com o paquímetro: 20,0 mm nas três dimensões é a exposição certa; menor é subexposição, maior é superexposição. Ajuste 0,2 s e repita até acertar. É um projeto essencial — ele calibra a sua impressora.
 
 ## 13.3 Projeto 2 — A esfera de 30 mm
 
@@ -1909,7 +1909,7 @@ Escolha uma miniatura com capa ou manto. A capa cria uma cavidade por baixo — 
 
 **O que ensina:** suportes pesados, tempo longo e paciência.
 
-Um busto de 80 mm leva 4 a 6 horas e consome 40 a 60 ml de resina oco. Use o preset pesado, escave com parede de 3 mm, dois drenos de 5 mm e confira o Final Check com calma. É o projeto que ensina que peça grande não se apressa: a impressão longa é normal, e a pressa (acelerar o lift, pular a revisão) é o que estraga.
+Um busto de 80 mm leva 4 a 6 horas e consome 40 a 60 ml de resina oco. Use o preset pesado, escave com parede de 3 mm, dois drenos de 5 mm e revise a cena com calma antes de exportar. É o projeto que ensina que peça grande não se apressa: a impressão longa é normal, e a pressa (acelerar o lift, pular a revisão) é o que estraga.
 
 ## 13.8 Projeto 7 — O terreno de 100 mm (peça plana)
 
@@ -1939,7 +1939,7 @@ Imprima uma peça pequena em resina transparente, com exposição reduzida (a lu
 
 **O que ensina:** tudo, junto.
 
-Modele (ou baixe) uma peça sua, passe pelo fluxo completo — importar, orientar, suportes, escavar, drenos, fatiar, Final Check, exportar, imprimir, lavar, curar, lixar, pintar — e anote cada decisão: o ângulo, o preset, a exposição, o tempo real, o que deu certo e o que falhou. Essa anotação é o seu primeiro perfil calibrado de verdade — e o começo do seu caderno de impressão, que vale mais que qualquer tabela da internet.
+Modele (ou baixe) uma peça sua, passe pelo fluxo completo — importar, orientar, escavar, drenos, suportes, fatiar, revisar, exportar, imprimir, lavar, curar, lixar, pintar — e anote cada decisão: o ângulo, o preset, a exposição, o tempo real, o que deu certo e o que falhou. Essa anotação é o seu primeiro perfil calibrado de verdade — e o começo do seu caderno de impressão, que vale mais que qualquer tabela da internet.
 ## 13.13 O caderno de impressão: o hábito que separa o iniciante do experiente
 
 Depois dos 11 projetos, comece o seu caderno de impressão — um documento (ou um caderno de papel) com uma página por peça: o modelo, a resina (marca, tipo, cor, lote), a exposição, a temperatura, o tempo real, o que deu certo e o que falhou. Em seis meses, o caderno vale mais que qualquer tabela da internet: ele tem os valores da sua impressora, da sua resina, do seu clima. E quando uma peça falhar, o caderno diz o que mudou desde a última vez que ela deu certo — que é quase sempre a resposta.
@@ -1954,11 +1954,11 @@ Depois dos 11 projetos, comece o seu caderno de impressão — um documento (ou 
 
 ## 13.15 O guia não termina aqui
 
-Este guia é a versão 8.0.8 — e o Lychee vai mudar. Quando sair a 8.1 ou a 9, os conceitos continuam os mesmos (orientar, suportes, escavar, expor, fatiar, exportar) e só os nomes e os lugares mudam. Baixe sempre a versão atualizada no link oficial (github.com/ils15/tutoriais-impressao-3d) — e, se encontrar um erro neste guia, abra uma issue no repositório. O guia melhora com quem usa.
+Este guia é a versão 8.0.8 — e o Lychee vai mudar. Quando sair a 8.1 ou a 9, os conceitos continuam os mesmos (orientar, escavar, suportes, expor, fatiar, exportar) e só os nomes e os lugares mudam. Baixe sempre a versão atualizada no link oficial (github.com/ils15/tutoriais-impressao-3d) — e, se encontrar um erro neste guia, abra uma issue no repositório. O guia melhora com quem usa.
 
 ## 13.16 O próximo guia: CHITUBOX
 
-O próximo guia desta série é o CHITUBOX — o segundo fatiador de resina da fila (depois do Lychee Slicer, antes do Photon Workshop, do VoxelDance Tango e do PreForm). Quem dominou o Lychee vai reconhecer o fluxo inteiro no CHITUBOX: importar, orientar, suportes, escavar, fatiar, exportar. O que muda são os nomes, os lugares e os detalhes — e o guia do CHITUBOX mostra cada um deles, no mesmo padrão deste. Até lá, imprima com o Lychee: a prática é o que fixa o guia.
+O próximo guia desta série é o CHITUBOX — o segundo fatiador de resina da fila (depois do Lychee Slicer, antes do Photon Workshop, do VoxelDance Tango e do PreForm). Quem dominou o Lychee vai reconhecer o fluxo inteiro no CHITUBOX: importar, orientar, escavar, suportes, fatiar, exportar. O que muda são os nomes, os lugares e os detalhes — e o guia do CHITUBOX mostra cada um deles, no mesmo padrão deste. Até lá, imprima com o Lychee: a prática é o que fixa o guia.
 
 ## 13.17 O caderno de impressão: o seu guia pessoal
 
@@ -1966,9 +1966,9 @@ Depois dos 11 projetos, o seu caderno de impressão (Capítulo 13, seção 13.13
 
 # Apêndice A — Os parâmetros do Lychee Slicer explicados um a um
 
-Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor inicial* e *exemplo concreto*. Os valores iniciais são os do perfil de referência deste guia — Elegoo Mars 5 Ultra com Elegoo Standard Resin cinza, a 0,05 mm — segundo o manual da Mars 5 Ultra e a tabela oficial da Elegoo. Se a sua impressora ou a sua resina for outra, use-os como ponto de partida e calibre com a matriz do Capítulo 7.
+Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor inicial* e *exemplo concreto*. Os valores iniciais são os do perfil de referência deste guia — Elegoo Mars 5 Ultra com Elegoo Standard Resin cinza, a 0,05 mm — segundo o manual da Mars 5 Ultra e a tabela oficial da Elegoo. Se a sua impressora ou a sua resina for outra, use-os como ponto de partida e calibre com a matriz do Capítulo 7. Os campos *Exemplo* são ilustrativos: mostram o efeito esperado de cada ajuste, não são resultados de testes registrados.
 
-> **Atenção:** os valores deste apêndice foram confirmados no manual da Mars 5 Ultra e na tabela oficial da Elegoo (wiki.elegoo.com), e conferidos na tela do Lychee 8.0.8: o perfil oficial do programa traz valores diferentes (exposição normal 2 s, base 25 s, 4 camadas de base, 6 de transição) — os valores deste apêndice são os da tabela da Elegoo, aplicados no perfil próprio "Standard cinza" (Capítulo 3, seção 3.7). Se o perfil do Lychee trouxer um valor diferente, vale o valor do Lychee — atualize a sua anotação.
+> **Atenção:** os valores deste apêndice foram confirmados no manual da Mars 5 Ultra e na tabela oficial da Elegoo (wiki.elegoo.com), e conferidos na tela do Lychee 8.0.8: o perfil oficial do programa traz valores diferentes (exposição normal 2 s, base 25 s, 4 camadas de base, 6 de transição) — os valores deste apêndice são os da tabela da Elegoo, aplicados no perfil próprio "Standard cinza" (Capítulo 3, seção 3.7). Se os valores na sua tela forem outros, confira qual perfil está selecionado.
 
 ### Altura de camada (Layer Height)
 
@@ -1976,7 +1976,7 @@ Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor ini
 
 **O que é:** A espessura de cada fatia que a impressora cura, em milímetros. É o ajuste que mais afeta o detalhe em Z e o tempo de impressão: cada camada é uma exposição, e o número de camadas é a altura da peça dividida pela altura de camada. Uma miniatura de 30 mm a 0,05 mm tem 600 camadas; a 0,03 mm tem 1.000; a 0,1 mm tem 300. A altura de camada também define a visibilidade da 'escada' nas superfícies inclinadas: quanto menor a camada, mais lisa a superfície.
 
-**Quando mexer:** Quando quiser mais detalhe (rostos, texturas finas) ou menos tempo (peças grandes e simples). Não mexa por hábito: 0,05 mm resolve 90% das peças.
+**Quando mexer:** Quando quiser mais detalhe (rostos, texturas finas) ou menos tempo (peças grandes e simples). Não mexa por hábito: 0,05 mm resolve a maior parte das peças.
 
 **Valor inicial:** 0,05 mm (faixa da Mars 5 Ultra: 0,01 a 0,20 mm).
 
@@ -1986,7 +1986,7 @@ Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor ini
 
 **Grupo:** Exposição
 
-**O que é:** O tempo, em segundos, que a tela LCD fica acesa para curar cada camada comum (todas, menos as da base). É o parâmetro mais importante do Lychee: ele decide se a camada cura por inteiro, se os detalhes aparecem e se os suportes seguram. A exposição certa depende da impressora (a potência da luz UV), da resina (o tipo e a cor) e da temperatura ambiente. Não existe um valor universal — existe o valor da sua garrafa, na sua impressora, no seu clima.
+**O que é:** O tempo, em segundos, que a tela LCD fica acesa para curar cada camada comum (todas, menos as da base). É um parâmetro central do Lychee: ele decide se a camada cura por inteiro, se os detalhes aparecem e se os suportes seguram. A exposição certa depende da impressora (a potência da luz UV), da resina (o tipo e a cor) e da temperatura ambiente. Não existe um valor universal — existe o valor da sua garrafa, na sua impressora, no seu clima.
 
 **Quando mexer:** Sempre que trocar de resina, de cor ou de estação do ano. E sempre depois de uma calibração (Capítulo 7, seção 7.4).
 
@@ -2202,7 +2202,7 @@ Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor ini
 
 **Grupo:** Escavação
 
-**O que é:** A espessura, em milímetros, da casca que sobra depois de escavar a peça (aba Hollow). É o quanto de material fica entre o exterior da peça e a cavidade interna. Parede de 1,5 mm economiza o máximo de resina, mas a peça fica frágil; 2 mm é o padrão para miniaturas; 3 mm é para peças grandes ou que vão ser manuseadas.
+**O que é:** A espessura, em milímetros, da casca que sobra depois de escavar a peça (ferramenta Escavação). É o quanto de material fica entre o exterior da peça e a cavidade interna. Parede de 1,5 mm economiza o máximo de resina, mas a peça fica frágil; 2 mm é o padrão para miniaturas; 3 mm é para peças grandes ou que vão ser manuseadas.
 
 **Quando mexer:** Quando a peça quebrar na mão (suba para 3 mm) ou quando a economia de resina for o objetivo e a peça não for tocada (desça para 1,5 mm).
 
@@ -2214,7 +2214,7 @@ Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor ini
 
 **Grupo:** Escavação
 
-**O que é:** O diâmetro, em milímetros, dos furos de drenagem furados na peça oca (aba Hollow). O dreno deixa a resina líquida sair do interior durante a impressão e na lavagem. Menor que 3 mm, a resina grossa não passa; maior que 5 mm, o furo fica difícil de esconder. Sempre dois drenos, no mínimo — um para a resina sair, outro para o ar entrar.
+**O que é:** O diâmetro, em milímetros, dos furos de drenagem furados na peça oca (ferramenta Escavação). O dreno deixa a resina líquida sair do interior durante a impressão e na lavagem. Menor que 3 mm, a resina grossa não passa; maior que 5 mm, o furo fica difícil de esconder. Sempre dois drenos, no mínimo — um para a resina sair, outro para o ar entrar.
 
 **Quando mexer:** Use 3 mm para resinas finas e peças pequenas, 5 mm para resinas grossas ou no frio. Nunca menos que 3 mm.
 
@@ -2986,7 +2986,7 @@ Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor ini
 
 **Quando mexer:** Sempre: percorra a pré-visualização do começo ao fim antes de exportar.
 
-**Valor inicial:** Disponível após o fatiamento (aba Slice).
+**Valor inicial:** Disponível após o fatiamento (estágio Exportar).
 
 **Exemplo:** Ver Capítulo 9, seção 9.2.
 
@@ -3072,7 +3072,7 @@ Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor ini
 
 **Valor inicial:** Calculado pelo Lychee (pré-visualização).
 
-**Exemplo:** Uma miniatura reta tinha a maior camada com 1.200 mm² (quase toda a mesa de 11.900 mm²). Inclinada a 35 graus, a maior camada caiu para 300 mm² — e a sucção caiu junto.
+**Exemplo:** Uma miniatura reta tinha a maior camada com 1.200 mm² (a base de 40 mm inteira, numa mesa de 11.900 mm²). Inclinada a 35 graus, a maior camada caiu para 300 mm² — e a sucção caiu junto.
 
 ### Tempo de exposição da resina (Resin Exposure Time)
 
@@ -3102,7 +3102,7 @@ Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor ini
 
 **Grupo:** Preparar
 
-**O que é:** A altura do modelo na mesa, em milímetros — a dimensão em Z depois da orientação. É a altura que define o número de camadas e o tempo de impressão. O Lychee mostra as dimensões do modelo selecionado na barra de status e no painel Prepare.
+**O que é:** A altura do modelo na mesa, em milímetros — a dimensão em Z depois da orientação. É a altura que define o número de camadas e o tempo de impressão. O Lychee mostra as dimensões do modelo selecionado na barra de status e no painel Escala (estágio Layout).
 
 **Quando mexer:** Confira antes de fatiar: a altura é o que define o tempo. Uma peça de 150 mm leva 5 vezes mais que uma de 30 mm, na mesma altura de camada.
 
@@ -3114,7 +3114,7 @@ Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor ini
 
 **Grupo:** Preparar
 
-**O que é:** A largura do modelo na mesa, em milímetros — a dimensão em X depois da orientação. O Lychee mostra no painel Prepare. A largura e a profundidade definem se o modelo cabe na mesa e quantos modelos cabem juntos.
+**O que é:** A largura do modelo na mesa, em milímetros — a dimensão em X depois da orientação. O Lychee mostra no painel Escala (estágio Layout). A largura e a profundidade definem se o modelo cabe na mesa e quantos modelos cabem juntos.
 
 **Quando mexer:** Confira antes de fatiar: se a largura passar de 153 mm (Mars 5 Ultra), o modelo não cabe.
 
@@ -3174,7 +3174,7 @@ Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor ini
 
 **Grupo:** Preparar
 
-**O que é:** A posição do modelo na mesa, no eixo X, em milímetros. O centro da mesa é 0. O Lychee mostra no painel Prepare. Use para distribuir os modelos na mesa sem sobreposição — ou use o botão Organizar, que faz isso automaticamente.
+**O que é:** A posição do modelo na mesa, no eixo X, em milímetros. O centro da mesa é 0. O Lychee mostra no painel Mover (estágio Layout). Use para distribuir os modelos na mesa sem sobreposição — ou use o botão Organizar, que faz isso automaticamente.
 
 **Quando mexer:** Digite o valor para posicionar com precisão, ou arraste na tela para ajuste rápido.
 
@@ -3390,7 +3390,7 @@ Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor ini
 
 **Grupo:** Fatiar
 
-**O que é:** O cálculo de cada camada da peça — o botão grande da aba Slice. Gera as imagens das camadas e a estimativa de tempo e resina. Ver Capítulo 9, seção 9.1.
+**O que é:** O cálculo de cada camada da peça — o botão Fatiar do estágio Exportar. Gera as imagens das camadas e a estimativa de tempo e resina. Ver Capítulo 9, seção 9.1.
 
 **Quando mexer:** Sempre que mudar a orientação, os suportes, a escavação ou a exposição, fatie de novo.
 
@@ -3402,9 +3402,9 @@ Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor ini
 
 **Grupo:** Exportar
 
-**O que é:** A geração do arquivo de impressão (`.ctb`) na aba Export. Só habilita depois do fatiamento. No Lite, mostra um anúncio antes de liberar o arquivo. Ver Capítulo 9, seção 9.4.
+**O que é:** A geração do arquivo de impressão (`.ctb`) no estágio Exportar. Só habilita depois do fatiamento. No Lite, mostra um anúncio antes de liberar o arquivo. Ver Capítulo 9, seção 9.4.
 
-**Quando mexer:** Depois do fatiamento e do Final Check verde.
+**Quando mexer:** Depois do fatiamento e da revisão (no Plus, com o Final Check verde).
 
 **Valor inicial:** Disponível após o fatiamento.
 
@@ -3750,13 +3750,13 @@ Cada parâmetro aparece no mesmo formato: *o que é*, *quando mexer*, *valor ini
 
 **Grupo:** Fatiar
 
-**O que é:** Um termo do FDM (o preenchimento interno da peça) — não se aplica à resina. Em resina, a peça é maciça ou oca (escavada), e não há 'preenchimento' em porcentagem. Se você procura o equivalente, é a espessura da parede (Capítulo 5).
+**O que é:** Um termo do FDM (o preenchimento interno da peça) — não se aplica à resina. Em resina, a peça é maciça ou oca (escavada), sem o preenchimento estrutural do FDM (o campo de preenchimento do Oco 2D aparece no Capítulo 5, seção 5.3). O que mais se aproxima do ajuste do FDM é a espessura da parede (Capítulo 5).
 
 **Quando mexer:** Não se aplica à resina. Use a escavação e a espessura da parede.
 
 **Valor inicial:** Não se aplica.
 
-**Exemplo:** Quem vem do FDM procura o 'infill 20%' no Lychee — e não encontra, porque em resina não existe. A peça é maciça ou oca, e a parede é que decide.
+**Exemplo:** Quem vem do FDM procura o 'infill 20%' no Lychee — e não encontra o mesmo ajuste do FDM. A peça é maciça ou oca, e a parede é que decide.
 
 ### Paredes (Walls)
 
@@ -3950,7 +3950,7 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 
 **Altura (da peça):** A dimensão em Z depois da orientação — é o que define o número de camadas e o tempo. Ver 'Altura do modelo (Model Height)'.
 
-**AmeraLabs Town:** Modelo de calibração de resina em forma de cidadezinha, com detalhes de vários tamanhos. É o teste padrão para descobrir a exposição certa de uma resina numa impressora.
+**AmeraLabs Town:** Modelo de calibração de resina em forma de cidadezinha, com detalhes de vários tamanhos. É um teste usado para descobrir a exposição certa de uma resina numa impressora.
 
 **Anisotropia:** A diferença de resistência conforme a direção: em resina, a peça é mais fraca entre as camadas (em Z) que dentro de cada camada. É por isso que a peça quebra 'na camada' — a junção entre camadas é o ponto fraco.
 
@@ -3960,7 +3960,7 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 
 **Aço (resina):** Não existe resina de aço — a confusão vem da 'resina ABS-like', que imita o plástico ABS. Para peças de metal, use resina calcinável e funda o metal depois.
 
-**Bambu Studio:** O fatiador de filamento da Bambu Lab — o primeiro guia desta série (215 páginas). Quem vem dele vai reconhecer o fluxo do Lychee, com os nomes trocados.
+**Bambu Studio:** O fatiador de filamento da Bambu Lab — o primeiro guia desta série. Quem vem dele vai reconhecer o fluxo do Lychee, com os nomes trocados.
 
 **Base (raft):** A placa fina (ou as bases individuais) que liga os suportes à plataforma. Distribui a força de sucção e impede que um suporte isolado descole.
 
@@ -3984,7 +3984,7 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 
 **Cera (resina):** Algumas resinas calcináveis têm cera na composição, para fundição. Não confundir com cera de verdade.
 
-**Chitubox:** Outro fatiador de resina (MSLA), concorrente do Lychee. É Windows e macOS apenas, sem build Linux atual. É o segundo guia da fase de resina desta série.
+**Chitubox:** Outro fatiador de resina (MSLA), concorrente do Lychee. É o segundo guia da fase de resina desta série.
 
 **Cianoacrilato:** A supercola usada para colar partes impressas em resina (e para colar peças divididas). Funciona bem em resina curada e lixada.
 
@@ -4040,7 +4040,7 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 
 **FAT32:** O formato de arquivo do pendrive que as impressoras leem. Pendrives em NTFS ou exFAT não são lidos pela maioria das impressoras.
 
-**Fatiamento:** O cálculo de cada camada da peça — o botão Fatiar da aba Slice. Ver Capítulo 9, seção 9.1.
+**Fatiamento:** O cálculo de cada camada da peça — o botão Fatiar do estágio Exportar. Ver Capítulo 9, seção 9.1.
 
 **FEP:** O filme transparente no fundo do tanque, por onde a luz UV passa. A camada cura grudada no FEP e precisa ser descolada a cada camada (por tilt ou lift). Troque quando ficar opaco ou esticado.
 
@@ -4080,7 +4080,7 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 
 **Lift:** Ver 'Elevação (lift)'.
 
-**Lite (Lychee Lite):** A edição gratuita do Lychee Slicer — grátis para sempre, com anúncios na exportação. É a edição que este guia cobre. A paga é o Lychee Plus (€ 9,99/mês).
+**Lite (Lychee Lite):** A edição gratuita do Lychee Slicer — grátis para sempre, com anúncios na exportação. É a edição que este guia cobre. A paga é o Lychee Plus, por assinatura.
 
 **Lixa:** Ver 'Lixa d'água'.
 
@@ -4100,7 +4100,7 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 
 **Matriz de calibração:** Modelo pequeno com detalhes de vários tamanhos, impresso para descobrir a exposição certa de uma resina. Ver Capítulo 7, seção 7.4.
 
-**Miniatura:** Modelo pequeno e detalhado — 28 mm e 32 mm são os tamanhos clássicos de miniaturas de jogo (RPG e wargame). É o uso mais comum da impressão em resina.
+**Miniatura:** Modelo pequeno e detalhado — 28 mm e 32 mm são os tamanhos clássicos de miniaturas de jogo (RPG e wargame). São um uso típico da impressão em resina.
 
 **MSLA:** Masked Stereolithography — a tecnologia das impressoras de resina com tela LCD: a tela mostra a imagem da camada e a luz UV cura a resina onde a imagem está clara.
 
@@ -4112,9 +4112,9 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 
 **Nivelamento automático:** O nivelamento sem parafusos da Mars 5 Ultra: a impressora nivela a plataforma sozinha. Rode-o quando trocar o FEP ou a plataforma.
 
-**OrcaSlicer:** O fatiador de filamento open-source — o segundo guia desta série (201 páginas).
+**OrcaSlicer:** O fatiador de filamento open-source — o segundo guia desta série.
 
-**Orientação (orientation):** A inclinação da peça na plataforma — o ajuste mais importante do Lychee. Ver Capítulo 3, seções 3.4 a 3.6.
+**Orientação (orientation):** A inclinação da peça na plataforma — um dos ajustes mais importantes do Lychee. Ver Capítulo 3, seções 3.4 a 3.6.
 
 **Papel manteiga:** O papel usado para forrar a bancada de impressão — a resina pinga nele, não na mesa. Ver Capítulo 8, seção 8.7.
 
@@ -4134,7 +4134,7 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 
 **Plataforma (build plate):** A placa de metal onde as peças imprimem — penduradas, de cabeça para baixo. A base dos suportes gruda nela.
 
-**Plus (Lychee Plus):** A edição paga do Lychee Slicer (€ 9,99/mês): sem anúncios na exportação, Magic Button completo, biblioteca completa e presets avançados. Este guia cobre só o Lite gratuito.
+**Plus (Lychee Plus):** A edição paga do Lychee Slicer, por assinatura: sem anúncios na exportação, Magic Button completo, biblioteca completa e presets avançados. Este guia cobre só o Lite gratuito.
 
 **Poeira (do modelo):** Os triângulos minúsculos e os artefatos de um modelo mal feito, que o detector de ilhas pode marcar como ilhas falsas. Ver 'Tolerância de ilha (Island Tolerance)'.
 
@@ -4144,9 +4144,9 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 
 **Protótipo:** Uma peça impressa para testar um formato ou um encaixe, antes da peça final. Em resina, o protótipo sai com detalhe suficiente para testar medidas.
 
-**PrusaSlicer:** O fatiador de filamento da Prusa — o quarto guia desta série (185 páginas).
+**PrusaSlicer:** O fatiador de filamento da Prusa — o quarto guia desta série.
 
-**Pré-visualização (preview):** A vista camada por camada depois do fatiamento, com o controle deslizante. É a revisão mais importante antes de exportar. Ver Capítulo 2, seção 2.10.
+**Pré-visualização (preview):** A vista camada por camada depois do fatiamento, com o controle deslizante. É uma revisão essencial antes de exportar. Ver Capítulo 2, seção 2.10.
 
 **Queda (da peça):** A peça que cai da plataforma no meio da impressão. Ver Capítulo 11, seções 11.1 a 11.3.
 
@@ -4176,7 +4176,7 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 
 **Slicer:** O fatiador — o programa que transforma o modelo 3D no arquivo de impressão. O Lychee Slicer é o fatiador deste guia.
 
-**STL:** O formato de modelo 3D mais comum — o arquivo que o Lychee importa. Um `.stl` guarda só a geometria (triângulos), sem cor nem material.
+**STL:** Um formato comum de modelo 3D — o arquivo que o Lychee importa. Um `.stl` guarda só a geometria (triângulos), sem cor nem material.
 
 **Subexposição:** Exposição menor que a necessária: a camada não cura por inteiro, os detalhes somem e os suportes não seguram. Sintoma: cubo de calibração menor que 20 mm.
 
@@ -4243,8 +4243,6 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 **Y (eixo):** O eixo da profundidade da mesa (77 mm na Mars 5 Ultra). Ver 'Eixo (Axis)'.
 
 **Z (eixo):** O eixo vertical da impressora — a altura. A altura de camada é o passo em Z; o número de camadas é a altura da peça dividida pela altura de camada.
-
-**Z (eixo):** Ver 'Z (eixo)' no glossário principal.
 
 **Z-hop:** Um termo do FDM (o bico subindo ao viajar) — não se aplica à resina. Em resina, o movimento equivalente é o lift/tilt entre camadas.
 
@@ -4350,13 +4348,13 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 
 1. **Importar** o modelo (Arquivo → Importar, ou arrastar para a janela).
 2. **Orientar** — 30 a 45 graus, detalhe importante para cima (estágio Layout).
-3. **Suportes automáticos** — preset médio (estágio Prepare).
-4. **Detector de ilhas** — zero ilhas é o objetivo; suportes manuais onde faltar.
-5. **Escavar** — parede de 2 mm (ferramenta Escavação, estágio Prepare).
-6. **Drenos** — dois, de 3 a 5 mm, no ponto mais baixo da cavidade.
+3. **Escavar** — parede de 2 mm (ferramenta Escavação, estágio Prepare).
+4. **Drenos** — dois, de 3 a 5 mm, no ponto mais baixo da cavidade.
+5. **Suportes automáticos** — preset médio (estágio Prepare).
+6. **Detector de ilhas** — zero ilhas é o objetivo; suportes manuais onde faltar.
 7. **Resina e exposição** — perfil certo, valores calibrados (estágio Exportar).
 8. **Fatiar** — e percorrer a pré-visualização camada por camada.
-9. **Final Check** — verde antes de exportar.
+9. **Revisar** — antes de exportar (no Plus, Final Check verde).
 10. **Exportar** — `.ctb`, nome curto, sem acento.
 11. **Imprimir, lavar, curar** — fora do programa (Capítulo 10).
 12. **Se falhar, diagnosticar** — Capítulo 11, com 20 fichas.
@@ -4366,5 +4364,5 @@ Os termos da impressão em resina e do Lychee Slicer, em ordem alfabética. Quan
 - **Central de ajuda da Lychee:** support.mango3d.io — os artigos oficiais, incluindo o de instalação e atualização ("Install, Update or Roll Back Lychee Slicer").
 - **Changelog oficial:** lychee.co/changelogs — as novidades de cada versão, incluindo a 8.0.8 (Final Check).
 - **Comunidade:** o grupo oficial do Lychee Slicer no Facebook (link no site da Lychee) — para dúvidas de uso e para ver o que os outros estão imprimindo.
-- **Este guia:** o Apêndice A (parâmetros), o Apêndice B (glossário) e o Capítulo 11 (20 problemas) resolvem a maioria dos casos sem sair do PDF.
+- **Este guia:** o Apêndice A (parâmetros), o Apêndice B (glossário) e o Capítulo 11 (20 problemas) cobrem os casos deste guia sem sair do PDF.
 - **Encontrou alguém vendendo este guia?** Denuncie abrindo uma issue no repositório: github.com/ils15/tutoriais-impressao-3d/issues
