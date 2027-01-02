@@ -158,13 +158,13 @@
     },
     {
       "categoria": "modelagem",
-      "description": "Guia completo do Blender para impressão 3D, modelagem gratuita e open-source para miniaturas e peças orgânicas, com telas, uso e passo a passo.",
+      "description": "Guia completo do Blender 5.2.6 LTS para impressão 3D, modelagem gratuita e open-source para miniaturas e peças orgânicas, com telas, uso e passo a passo — 40.073 palavras, 100 páginas, 28 imagens. Segundo tutorial de modelagem da série, depois do FreeCAD.",
       "estimated_time": null,
       "level": "Iniciante ao avançado",
       "path": "tutoriais/blender",
-      "pdf": null,
+      "pdf": "blender.pdf",
       "slug": "blender",
-      "status": "planejado",
+      "status": "em-producao",
       "title": "Blender — Guia Completo",
       "updated_at": "2027-01-01"
     },
