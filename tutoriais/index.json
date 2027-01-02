@@ -170,15 +170,15 @@
     },
     {
       "categoria": "modelagem",
-      "description": "Guia completo do OpenSCAD, modelagem paramétrica por código, gratuita e open-source, para impressão 3D, com telas, uso e passo a passo.",
+      "description": "Guia completo do OpenSCAD 2026.12-RC2 para impressão 3D, modelagem paramétrica por código, gratuita e open-source, com telas, uso e passo a passo — 40.186 palavras, 116 páginas, 30 imagens.",
       "estimated_time": null,
       "level": "Iniciante ao avançado",
       "path": "tutoriais/openscad",
-      "pdf": null,
+      "pdf": "openscad.pdf",
       "slug": "openscad",
-      "status": "planejado",
+      "status": "em-producao",
       "title": "OpenSCAD — Guia Completo",
-      "updated_at": "2027-01-01"
+      "updated_at": "2027-01-02"
     }
   ]
 }
