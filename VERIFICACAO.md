@@ -20,17 +20,17 @@ Compare o SHA256 do arquivo que você baixou com os valores abaixo
 
 | Guia | Páginas | SHA256 |
 |------|---------|--------|
-| `bambu-studio-guia-completo.pdf` | 215 | `8a2b8f9c4d21ce268bd35c33462d77785d1152021fdd74edb286010afc085b6a` |
-| `orca-slicer.pdf` | 201 | `41ca405ad268e46f4e91014928a2711d8f75c56ad1cfa2cb5df0f544c76ab1e1` |
-| `anycubic-next-slicer.pdf` | 198 | `66e6a24351c729a611aeff8e84c4e7e1f4dd375e0e7c1542df5024604fd358e8` |
-| `prusa-slicer.pdf` | 185 | `1d78199ca5a61cc196e8c7461cf233dedf2e0f012718729aebecab15a247ecd4` |
-| `cura.pdf` | 163 | `ef3a1bebd36062680fa2bcd8c49c3b76e0044d954fad109160a25cc58e9f5954` |
-| `lychee-slicer.pdf` | 153 | `c6d66799e60c0fe4f9f95c25fb98d7e680fe50947a779b4e99a97a65f1ba74d0` |
-| `chitubox.pdf` | 119 | `78f89e07d560f31b498149bd36fd2b529706cae3dcbfa67e59758bcee72c24d7` |
-| `openscad.pdf` | 116 | `dce74716574269897c1e43efbf1725a76d1eaa0ea456a12b9f31eedddd85461c` |
-| `creality-print.pdf` | 163 | `dd53e6ee2c5d59696d3144f98c7817d336a724c41e99ab51b2c33c15c9ab7c24` |
-| `freecad.pdf` | 101 | `408f0dfd7c04c4b692c74fb986a96b2a27ec66b231894cb889661a37efb66547` |
-| `blender.pdf` | 100 | `1c8b5935d5fc764a62c18ebeed743358165dc54d5a2b7f2dbc33288b09b516c8` |
+| `bambu-studio-guia-completo.pdf` | 215 | `02054804f95cbe8c0b1e72c868a3627a0e674feb8cff5811fd82559b0bb792b8` |
+| `orca-slicer.pdf` | 201 | `36a77c66f285bbe0db73ece7d96d445ecb8700a666e4ff36099dc0f5539cbb84` |
+| `anycubic-next-slicer.pdf` | 198 | `ca3f7ff53fb009bc0e6c6ec0789df7b2ff8af8d86bb6e7377273e53e1db7e9b4` |
+| `prusa-slicer.pdf` | 185 | `555646382287d541055a75059305fee87e41f186e0da505509354d0dacf629a4` |
+| `cura.pdf` | 163 | `81cbf4119bd88cd037d1bae2afd3fd394c07b7e1e9747cf6378f7163f3008997` |
+| `lychee-slicer.pdf` | 153 | `e568c99c21970b60d488b4a5b3b20fb30f3961a0e4c8ea0f97745d6bc599e9a7` |
+| `chitubox.pdf` | 119 | `9ddf0688e848e778a06831d0c7ef7d9e43a983e91155890316a685ada0b386bb` |
+| `openscad.pdf` | 116 | `c1e39bff021a24568a664b86a59a524d4a44765c0d9470a3ce37deed4eb85c04` |
+| `creality-print.pdf` | 163 | `d8280beb1734fcadcc80a62db39c58b3e0d5c3466c02b9dd270ae731699b81e4` |
+| `freecad.pdf` | 101 | `3d845ebc433777d426f59af57c8e049aac8e9b6586d8ed7160768edf802da663` |
+| `blender.pdf` | 100 | `14475d213ce2c5922c7974b9e1d2e30a8cd0679ff6d0e2794358cced83366bfa` |
 
 No Linux ou macOS, rode no terminal, na pasta do arquivo:
 
