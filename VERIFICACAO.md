@@ -20,15 +20,16 @@ Compare o SHA256 do arquivo que você baixou com os valores abaixo
 
 | Guia | Páginas | SHA256 |
 |------|---------|--------|
-| `bambu-studio-guia-completo.pdf` | 215 | `ad308129963b70782f163364d781639701836ec6bc2eebfffe6e889511abe007` |
-| `orca-slicer.pdf` | 201 | `e9ec52c9578e154c4cd514cd7bede71835eba5ebead431060f9dced068e96435` |
-| `anycubic-next-slicer.pdf` | 198 | `b552fe3634021a2630f51491ddbe26f9452026ba7991194d8491f4b080ca96c1` |
-| `prusa-slicer.pdf` | 185 | `94831f7ec33c6427b66aae03dc4c7e149702023f559e9a3c047af6196546eee3` |
-| `cura.pdf` | 163 | `f2fcac8e041db10ab3d7d5ea0b5792a1f07f3b58a3c533ae6a3f7f8bb89ad773` |
-| `lychee-slicer.pdf` | 153 | `043a59ce52d1b2c33e55d9953be4a698ff7a3dd580a7bef371c7efc1ca8954db` |
-| `chitubox.pdf` | 119 | `f67d065cc507ef82c3d11269af5740b991bad05700985b746f691c3a0975061a` |
-| `creality-print.pdf` | 163 | `357f595a62af68ef64df4c39541260fed41e6603b8639769f184a5ee456471cb` |
-| `freecad.pdf` | 101 | `7c256d1cf9264590bb0030172c7d65800e391c1224e5d45d4c765d5df8d4ba47` |
+| `bambu-studio-guia-completo.pdf` | 215 | `63ed8ce4836ba76a436359136273d1d69acb683a936a664311c0fc00948c4bc2` |
+| `orca-slicer.pdf` | 201 | `14b1f7cc15825d45f598be4c3b2584b489be4159afadb1f1029e86cde65cfcdb` |
+| `anycubic-next-slicer.pdf` | 198 | `83d778796b16750b5488bfe1029ff73adc659ca695f201b44302c889d7f8b89f` |
+| `prusa-slicer.pdf` | 185 | `58226cb207b0c814bbc43889e2bee5e3396100632a88288b7d2e4f356ec3db2a` |
+| `cura.pdf` | 163 | `091b5c207a4ab33c2deab648865b0b0fa94d8e4f0c2423f06907fedadd4f842c` |
+| `lychee-slicer.pdf` | 153 | `7f3d4c0c2ab31b67728233b9be407cbef456f9d044d55d5619473452a71823c4` |
+| `chitubox.pdf` | 119 | `b95a6782e7d077b404c8ba9f979828d6e3883897070edab6c2fa11f944122afa` |
+| `creality-print.pdf` | 163 | `778efa364a4154aa1a5901873af838ec302194de477c8bbf2e1145d16202031a` |
+| `freecad.pdf` | 101 | `9c4ce00c781bb3281a3109731840129c605552e36c80b467a501e8311b80380e` |
+| `blender.pdf` | 100 | `8ab94177ea09755ebac7acdad1c14822a310a7ed3dd402c8cb2ad731f9e8dbed` |
 
 No Linux ou macOS, rode no terminal, na pasta do arquivo:
 
