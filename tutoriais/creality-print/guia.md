@@ -25,10 +25,10 @@ Encontrou alguém vendendo? Denuncie abrindo uma issue no repositório: github.c
 
 Duas versões vizinhas merecem um aviso, porque aparecem na página de lançamentos e confundem:
 
-- **A 7.3.4, de 19 de dezembro de 2026, ainda é uma pré-release.** Ela corrige uma falha de segurança ao importar arquivos de projeto `.3mf` — a Creality recomenda atualizar para a 7.3.4 ou superior, principalmente para quem abre projetos 3MF vindos de plataformas de terceiros. Como ainda não é estável, este guia não a cobre; quando ela virar estável, o fluxo é o mesmo e os valores mudam pouco.
-- **A 8.0.0 também está na página de lançamentos como pré-release.** Ela traz torre de purga sem desperdício (prime-tower-free) para impressão multicolor na SPARKX i8, algoritmo de cor completa CMYW, criação por IA e melhorias na biblioteca de filamentos. É o futuro do programa — e não o presente. Nada deste guia depende dela.
+- **A 7.3.4, de 19 de dezembro de 2026, ainda é uma pré-release.** Ela corrige uma falha de segurança ao importar arquivos de projeto `.3mf` — a Creality recomenda atualizar para a 7.3.4 ou superior, principalmente para quem abre projetos 3MF vindos de plataformas de terceiros. Como ainda não é estável, este guia não a cobre; quando ela virar estável, o fluxo é o mesmo e o fluxo deve ser o mesmo.
+- **A 8.0.0 também está na página de lançamentos como pré-release.** Ela traz torre de purga sem desperdício (prime-tower-free) para impressão multicolor na SPARKX i8, algoritmo de cor completa CMYW, criação por IA e melhorias na biblioteca de filamentos. Nada deste guia depende dela.
 
-**Impressora de referência: Creality K2 Plus.** É a impressora topo de linha da série Flagship da Creality, com mesa de 350 × 350 × 350 mm, e é a impressora usada em todas as capturas e em todos os valores deste guia. O filamento de referência é o **Hyper PLA**, o perfil padrão que o programa seleciona ao ativar a K2 Plus. **Atenção aos valores:** o padrão da 7.3.3 para essa combinação é bico a **220 °C**, camada de **0,2 mm**, duas paredes, preenchimento de **15% em grade**, velocidade de parede externa de **200 mm/s** e interna de **300 mm/s**, retração de **0,8 mm a 40 mm/s** e deslocamento (travel) de **500 mm/s**. O Capítulo 6 explica cada um desses números e o Apêndice A lista todos os parâmetros com os valores exatos do perfil. Se a sua impressora for outra, os valores mudam (cada máquina e cada filamento têm os seus), mas o caminho para encontrá-los é o mesmo — o Capítulo 3 ensina a trocar de impressora e o Capítulo 5 a trocar de filamento.
+**Impressora de referência: Creality K2 Plus.** É uma impressora da série Flagship da Creality, com mesa de 350 × 350 × 350 mm, e é a impressora usada em todas as capturas e em todos os valores deste guia. O filamento de referência é o **Hyper PLA**, o perfil padrão que o programa seleciona ao ativar a K2 Plus. **Atenção aos valores:** o padrão da 7.3.3 para essa combinação é bico a **220 °C**, camada de **0,2 mm**, duas paredes, preenchimento de **15% em grade**, velocidade de parede externa de **200 mm/s** e interna de **300 mm/s**, retração de **0,8 mm a 40 mm/s** e deslocamento (travel) de **500 mm/s**. O Capítulo 6 explica cada um desses números e o Apêndice A lista todos os parâmetros com os valores exatos do perfil. Se a sua impressora for outra, os valores mudam (cada máquina e cada filamento têm os seus), mas o caminho para encontrá-los é o mesmo — o Capítulo 3 ensina a trocar de impressora e o Capítulo 5 a trocar de filamento.
 
 **Como usar o guia:** cada capítulo pode ser lido sozinho, mas a ordem foi pensada para quem está começando em FDM. Se você já imprime em resina e está migrando, os Capítulos 1 e 2 situam você no programa, e o Capítulo 7 (suportes e aderência) é o que mais muda em relação ao que você conhece — em FDM não há tanque nem filme, e a peça se apoia na mesa, não fica pendurada. O Apêndice A explica os parâmetros do programa um a um, para consulta rápida.
 
@@ -98,7 +98,7 @@ O `LIBGL_ALWAYS_SOFTWARE=1` força a renderização 3D por software. Numa máqui
 
 > **Atenção:** o AppImage 7.3.3 baixa, na primeira abertura, a configuração mais recente de parâmetros ("Fetching the latest parameter configuration files, please wait"). É um download pequeno, dos servidores da Creality, e acontece uma vez. Se a rede estiver lenta ou bloqueada, o programa continua com os perfis que já vêm embutidos — nada trava por causa disso.
 
-> **Nota:** os arquivos de configuração do usuário ficam em `~/.config/Creality/Creality Print/7.3/` — perfis de impressora, filamentos e processos que você criar ou modificar, o arquivo `Creality.conf` com as preferências e o caminho de downloads da nuvem. Fazer backup dessa pasta é fazer backup de todos os seus perfis personalizados. O Capítulo 2.8 explica o que cada arquivo guarda.
+> **Nota:** os arquivos de configuração do usuário ficam em `~/.config/Creality/Creality Print/7.3/` — perfis de impressora, filamentos e processos que você criar ou modificar, o arquivo `Creality.conf` com as preferências e o caminho de downloads da nuvem. Fazer backup dessa pasta é fazer backup de todos os seus perfis personalizados. O Capítulo 2.14 explica o que cada arquivo guarda.
 
 ## 1.4 A primeira impressão em 10 passos
 
@@ -122,22 +122,22 @@ Este é o caminho mínimo, do zero ao arquivo na impressora. Os capítulos segui
 Alguns botões do programa levam a funções que pedem conta na Creality Cloud. É melhor saber agora do que descobrir no meio de um projeto:
 
 - **AI Creation (MakeNow):** abre a página de ferramentas de criação por IA — Tada!, Flexi Buddies, Spiral Fidget Toys, WaveTower, MagicRelief, Dragon Maker, Lampshade Generator, FrameStudio, ClickerMaker, FlexiToys, FlexiWeave, CubeMe, SnapForm e SignForge. Ver as ferramentas é grátis, mas clicar em qualquer uma delas abre o diálogo "Tip — Please login first", com os botões Cancel e Sign In. Sem conta, não dá para usar nenhuma. O Capítulo 10 descreve cada ferramenta pelo que se vê na tela, sem precisar entrar.
-- **Online Models:** abre a biblioteca da Creality Cloud — milhares de modelos gratuitos, com visualizações, downloads, curtidas e configurações de impressão prontas. Navegar e ver os modelos é grátis; baixar e abrir um modelo no programa também funcionou sem login neste guia. O que pede conta é favoritar, comentar e publicar.
+- **Online Models:** abre a biblioteca da Creality Cloud — modelos gratuitos, com visualizações, downloads, curtidas e configurações de impressão prontas. Navegar e ver os modelos é grátis; baixar e abrir um modelo no programa também funcionou sem login neste guia. O que pede conta é favoritar, comentar e publicar.
 - **Device — impressão remota:** a aba Device gerencia impressoras na rede. Adicionar por varredura (Scan Add) funciona sem login e procura dispositivos na rede local; já o envio remoto pela nuvem e o monitoramento fora da rede local pedem o login ("Login / Register now to link your device and unlock remote printing").
 - **Upload (3mf) to CrealityCloud:** o item do menu File que envia o projeto para a nuvem. Sem login, fica cinza e não abre.
-- **Login no canto superior direito:** o ícone de fone de ouvido e o botão "Pro" no topo. O "Pro" alterna entre a Professional Edition e a AI Edition (Beta) — não é um plano pago, é o modo de interface. O ícone de fone abre a ajuda e o suporte.
+- **Ícones no canto superior direito:** o ícone de fone de ouvido e o botão "Pro" no topo. O "Pro" alterna entre a Professional Edition e a AI Edition (Beta) — não é um plano pago, é o modo de interface. O ícone de fone abre a ajuda e o suporte.
 
-> **Nota:** nada neste guia precisa de conta, exceto a seção do Capítulo 10 que descreve o uso das ferramentas de IA — e mesmo lá, a descrição é feita a partir do que aparece na tela sem entrar. Todo o fluxo de fatiar, revisar, exportar e imprimir funciona sem login, sem cadastro e sem cartão.
+> **Nota:** nada neste guia precisa de conta. As ferramentas de IA do Capítulo 10 pedem login para uso, e por isso são descritas só a partir do que aparece na tela sem entrar. Todo o fluxo de fatiar, revisar, exportar e imprimir funciona sem login, sem cadastro e sem cartão.
 
 ## 1.6 Creality Print, OrcaSlicer, Bambu Studio, PrusaSlicer e Cura: qual usar
 
-Os cinco grandes fatiadores de FDM fazem o mesmo trabalho — importar, posicionar, escolher filamento e processo, fatiar, revisar, exportar — e a escolha entre eles é mais de ecossistema que de capacidade. O que muda:
+Estes cinco fatiadores de FDM fazem o mesmo trabalho — importar, posicionar, escolher filamento e processo, fatiar, revisar, exportar — e a escolha entre eles é mais de ecossistema que de capacidade. O que muda:
 
-- **Creality Print:** gratuito, baseado no OrcaSlicer, com os perfis da Creality prontos e a integração com a Creality Cloud (MakeNow, Online Models, Device). É o fatiador que a Creality entrega na caixa e o único com suporte oficial às funções de rede das impressoras Creality (K2, K1, Ender-3 V3 e as demais com firmware Creality). O ponto forte é a integração: a impressora que você comprou já vem com o perfil certo e com o caminho de envio pronto.
+- **Creality Print:** gratuito, baseado no OrcaSlicer, com os perfis da Creality prontos e a integração com a Creality Cloud (MakeNow, Online Models, Device). É o fatiador que a Creality entrega na caixa, com suporte oficial às funções de rede das impressoras Creality (K2, K1, Ender-3 V3 e as demais com firmware Creality). O ponto forte é a integração: a impressora que você comprou já vem com o perfil certo e com o caminho de envio pronto.
 - **OrcaSlicer:** o fatiador de código aberto do qual o Creality Print deriva. Gratuito, com os mesmos painéis e os mesmos parâmetros, e com perfis de dezenas de marcas. Se você tem impressoras de marcas diferentes, o OrcaSlicer centraliza tudo num só programa. O ponto fraco é não ter a integração com a nuvem da Creality.
-- **Bambu Studio:** o fatiador da Bambu Lab, também derivado do OrcaSlicer. A interface é quase idêntica à do Creality Print — Prepare, Preview, Device, Filament, Process — e quem usa um vai reconhecer o outro na hora. É a melhor opção para impressoras Bambu, e a pior para Creality (os perfis de rede não funcionam).
-- **PrusaSlicer:** o fatiador da Prusa, também de código aberto, com a maior comunidade e o maior número de recursos de calibração. A interface é mais antiga e os nomes dos parâmetros diferem um pouco, mas o motor de fatiamento é o mesmo (o PrusaSlicer é a base de toda a família Orca/Bambu/Creality).
-- **Cura:** o fatiador da UltiMaker, o mais antigo dos cinco, com o maior número de parâmetros expostos e de plugins. É a melhor opção para quem quer ajustar cada detalhe — e a mais confusa para quem está começando.
+- **Bambu Studio:** o fatiador da Bambu Lab, também derivado do OrcaSlicer. A interface é quase idêntica à do Creality Print — Prepare, Preview, Device, Filament, Process — e quem usa um vai reconhecer o outro na hora. É o fatiador voltado às impressoras Bambu; para as funções de rede das impressoras Creality, não serve.
+- **PrusaSlicer:** o fatiador da Prusa, também de código aberto, com recursos de calibração. A interface e os nomes dos parâmetros diferem um pouco, mas é a base da família Orca/Bambu/Creality.
+- **Cura:** o fatiador da UltiMaker, com muitos parâmetros expostos e plugins. Serve a quem quer ajustar cada detalhe — e pode confundir quem está começando.
 
 > **Dica:** não existe "o melhor fatiador" — existe o que conversa com a sua impressora. Se você tem uma Creality, o Creality Print é o caminho mais curto: perfil pronto, envio pronto e suporte oficial. Se um dia migrar para o OrcaSlicer ou o Bambu Studio, o fluxo é o mesmo e os conceitos são os mesmos — só os nomes e os lugares mudam. O que você aprende aqui (primeira camada, retração, suportes, prévia de G-code) vale em qualquer um dos cinco.
 
@@ -160,9 +160,9 @@ O Capítulo 1, seção 1.4, deu o mapa em 10 passos. Aqui, o mesmo mapa com o qu
 
 Para acompanhar este guia, você precisa de:
 
-- **Uma impressora Creality com perfil no programa** (neste guia, a K2 Plus; qualquer Creality FDM serve, e o Capítulo 3.10 lista as séries).
+- **Uma impressora Creality com perfil no programa** (neste guia, a K2 Plus; qualquer Creality FDM serve, e o Capítulo 3.3 lista as séries).
 - **Um rolo de PLA** — o Hyper PLA é o filamento de referência deste guia, mas qualquer PLA funciona para os primeiros projetos. Evite começar por ABS ou PETG: o PLA é o mais tolerante a erros.
-- **Uma mesa limpa.** Álcool isopropílico e um pano sem fiapos para limpar a mesa antes de cada impressão. Gordura de dedo é a causa mais comum de primeira camada que não gruda.
+- **Uma mesa limpa.** Álcool isopropílico e um pano sem fiapos para limpar a mesa antes de cada impressão. Gordura de dedo é uma causa comum de primeira camada que não gruda.
 - **Um pendrive** (se a impressora não estiver na rede) para levar o `.gcode` até a máquina.
 - **Um paquímetro** — para medir o cubo de calibração e confirmar os 20 mm. Uma régua serve para começar, mas o paquímetro tira a dúvida.
 - **Espátula ou removedor de peças** — para soltar a peça da mesa sem forçar.
@@ -209,7 +209,7 @@ O fluxo completo, para fixar:
 4. **Oriente o modelo** (Rotate) para a melhor posição — faces planas para baixo, detalhes para cima.
 5. **Escolha o filamento** (o chip no painel direito) e o processo (0.20mm Standard).
 6. **Ligue o suporte** se a peça tiver balanços — e o brim se a peça for alta e estreita.
-7. **Fatite (Slice plate)** e revise a prévia — tempo, peso, tipos de linha, primeira camada.
+7. **Fatie (Slice plate)** e revise a prévia — tempo, peso, tipos de linha, primeira camada.
 8. **Exporte o G-code** e copie para o pendrive, ou envie pela rede.
 9. **Imprima** e observe a primeira camada — ela diz se vai dar certo.
 10. **Remova os suportes** depois que a peça esfriar, e lixe se for peça de exposição.
@@ -239,7 +239,7 @@ Quando travar num problema que este guia não cobre:
 
 - **A página de lançamentos do GitHub** (CrealityOfficial/CrealityPrint) tem as notas de cada versão — e os problemas conhecidos.
 - **A biblioteca Online Models** (Capítulo 10) tem modelos com Print Settings testadas pela comunidade.
-- **Os fóruns de impressão 3D** (em português, o grupo Impressão 3D Brasil) têm quem já passou pelo mesmo problema — leve o modelo, o perfil e uma foto da peça.
+- **Os fóruns e grupos de impressão 3D** têm quem já passou pelo mesmo problema — leve o modelo, o perfil e uma foto da peça.
 
 > **Exemplo — como pedir ajuda:** "K2 Plus, Hyper PLA, perfil 0.20mm Standard, o cubo de 20 mm sai com 20,30 mm em X e 19,90 mm em Y. O fluxo está em 0,95. O que ajustar?" — com a impressora, o filamento, o perfil e os números, quem responde sabe por onde começar. Sem os números, ninguém sabe.
 
@@ -266,14 +266,14 @@ O kit mínimo para começar, além da impressora e do filamento:
 - **Lixas 220 e 400** — para o acabamento das peças de exposição.
 - **Sacos zip e sílica** — para guardar os rolos (Capítulo 5.11).
 - **Um pendrive pequeno (8 GB ou 16 GB, FAT32)** — para levar o G-code até a impressora.
-- **Um rolo de PLA a mais** — o primeiro rolo acaba no meio de um projeto, sempre.
+- **Um rolo de PLA a mais** — o primeiro rolo pode acabar no meio de um projeto.
 
 ## 1.17 A impressora e a casa: onde colocar
 
 - **Numa mesa firme e nivelada** — a impressora vibra, e a mesa mole amplifica a vibração (ringing).
 - **Longe de correntes de ar** — janela aberta e ventilador direto na impressora causam warping e delaminação.
 - **Com ventilação** — principalmente para ABS e ASA (Capítulo 5.6).
-- **Com espaço ao redor** — a K2 Plus precisa de espaço atrás e nas laterais para a mesa se mover (350 mm de curso).
+- **Com espaço ao redor** — a K2 Plus precisa de espaço atrás e nas laterais.
 - **Longe do quarto** — a impressora faz barulho (ventoinhas, motores) e imprime por horas. O ideal é um cômodo separado, ou a garagem.
 
 ---
@@ -286,19 +286,19 @@ O Creality Print é baseado no OrcaSlicer — e quem já usou o OrcaSlicer vai r
 - **A aba AI Creation (MakeNow):** as ferramentas de IA são da Creality Cloud — não existem no OrcaSlicer.
 - **A aba Online Models:** a biblioteca da Creality Cloud — o OrcaSlicer tem a sua própria integração com modelos, mas não esta biblioteca.
 - **O Device com a nuvem Creality:** o gerenciamento de impressoras pela Creality Cloud — o OrcaSlicer usa o seu próprio sistema de dispositivos.
-- **O CFS e o mixed filaments:** o sistema de troca de filamento da Creality — o OrcaSlicer tem o AMS da Bambu Lab, que é outro sistema.
+- **O CFS e o mixed filaments:** o sistema de troca de filamento da Creality — o AMS, da Bambu Lab, é outro sistema.
 
 O núcleo é o mesmo — o fatiamento, os perfis, a prévia, o G-code. Quem aprende o Creality Print aprende o OrcaSlicer, e vice-versa. E os perfis são compatíveis em grande parte — um perfil de processo do OrcaSlicer pode ser adaptado para o Creality Print, e o menu Import Configs existe para isso (Capítulo 3.12).
 
 ## 1.19 O Creality Print e os outros fatiadores: quando usar cada um
 
 - **Creality Print:** para quem tem impressora Creality — os perfis prontos, a nuvem e o CFS fazem dele a escolha natural.
-- **OrcaSlicer:** para quem tem impressoras de várias marcas — os perfis de terceiros são mais completos, e a comunidade é maior.
+- **OrcaSlicer:** para quem tem impressoras de várias marcas — com perfis de várias marcas.
 - **Bambu Studio:** para quem tem impressora Bambu Lab — é o fatiador oficial, com o AMS integrado.
-- **PrusaSlicer:** para quem tem impressora Prusa — os perfis da Prusa são os mais testados, e o programa é o mais estável.
-- **Cura:** para quem tem impressora Ultimaker ou genérica — o fatiador mais antigo, com a maior biblioteca de plugins.
+- **PrusaSlicer:** para quem tem impressora Prusa — com os perfis da própria Prusa.
+- **Cura:** para quem tem impressora Ultimaker ou genérica — o fatiador da UltiMaker, com biblioteca de plugins.
 
-A escolha do fatiador é a escolha do ecossistema — e o Creality Print é o ecossistema da Creality. Para a K2 Plus, não há motivo para usar outro: os perfis prontos, a nuvem e o CFS são feitos para ela.
+A escolha do fatiador é a escolha do ecossistema — e o Creality Print é o ecossistema da Creality. Para a K2 Plus, é a escolha natural: os perfis prontos, a nuvem e o CFS são feitos para ela.
 
 ---
 
@@ -431,8 +431,8 @@ O submenu **Import** tem três itens: "Import 3MF/STL/STEP/SVG/OBJ/AMF..." (Ctrl
 As cinco abas no centro da barra superior são as cinco áreas do programa:
 
 - **AI Creation** — a página do MakeNow, com os templates criativos e as ferramentas de criação por IA (Capítulo 10). É uma página web embutida no programa e leva alguns segundos para carregar.
-- **Online Models** — a biblioteca da Creality Cloud, com milhares de modelos gratuitos para baixar (Capítulo 10).
-- **Prepare** — a tela principal de trabalho: a mesa 3D, os modelos, os painéis de impressora, filamento e processo. É onde você passa 90% do tempo.
+- **Online Models** — a biblioteca da Creality Cloud, com modelos gratuitos para baixar (Capítulo 10).
+- **Prepare** — a tela principal de trabalho: a mesa 3D, os modelos, os painéis de impressora, filamento e processo. É onde você passa a maior parte do tempo.
 - **Preview** — a prévia do fatiamento: o G-code renderizado camada por camada, com tempo, peso, comprimento e a tabela de tipos de linha (Capítulo 8).
 - **Device** — o gerenciamento de impressoras: grupos, varredura de rede, adição manual e tarefas (Capítulo 9).
 
@@ -506,7 +506,7 @@ Na lateral direita da mesa, cinco botões redondos aparecem quando há um modelo
 
 ## 2.11 As abas Global e Objects
 
-A aba **Global** é o modo padrão: o painel direito mostra os parâmetros do projeto inteiro, e qualquer mudança vale para todas as peças de todas as placas. É o modo certo para 95% do trabalho — escolher o filamento, o processo, a altura de camada.
+A aba **Global** é o modo padrão: o painel direito mostra os parâmetros do projeto inteiro, e qualquer mudança vale para todas as peças de todas as placas. É o modo certo para a maior parte do trabalho — escolher o filamento, o processo, a altura de camada.
 
 A aba **Objects** muda os dois painéis: o esquerdo vira a árvore de objetos (Plate 1, com o modelo dentro, e Outside, para os objetos fora da mesa), e o direito mostra os parâmetros do objeto selecionado — Bed type, Print sequence (By layer), Spiral vase, First layer filament sequence e Other layers filament sequence.
 
@@ -523,7 +523,7 @@ No canto inferior direito da área 3D ficam os dois botões que fecham o fluxo:
 
 ![A janela de envio (Send print), com o nome do arquivo .gcode, a seleção de impressora e o botão Start Print](imagens/cap-10-01.png)
 
-> **Atenção:** na sessão deste guia, clicar em "Export G-code" no menu trocou o botão para "Export G-code", mas clicar no botão depois disso não abriu o diálogo de salvar nem gerou arquivo `.gcode` — a busca por arquivos novos voltou vazia. É um comportamento observado na 7.3.3 no Linux, possivelmente ligado ao diálogo de arquivos do sistema. Se acontecer com você, use o caminho alternativo: menu File > Export, que abre o diálogo de exportação do projeto. O Capítulo 9.3 explica os dois caminhos.
+> **Atenção:** na sessão deste guia, clicar em "Export G-code" no menu trocou o botão para "Export G-code", mas clicar no botão depois disso não abriu o diálogo de salvar nem gerou arquivo `.gcode` — a busca por arquivos novos voltou vazia. É um comportamento observado na 7.3.3 no Linux, possivelmente ligado ao diálogo de arquivos do sistema. Se acontecer com você, use o caminho alternativo: menu File > Export, que abre o diálogo de exportação do projeto (e não do G-code). O Capítulo 9.3 explica os dois caminhos.
 
 ## 2.13 Atalhos de teclado
 
@@ -597,7 +597,7 @@ Os botões na lateral direita da mesa gerenciam as placas:
 - **Cadeado:** trava a placa — os modelos não podem ser movidos nem apagados por engano.
 - **Engrenagem:** as configurações da placa.
 
-> **Exemplo — quando usar várias placas:** você tem 10 peças para imprimir, mas a mesa só cabe 4. Coloque 4 na placa 1, 4 na placa 2 e 2 na placa 3 — e imprima uma placa por vez. O programa fatia cada placa separadamente, e o G-code de cada placa é um arquivo separado. É mais organizado que apagar e importar de novo a cada impressão.
+> **Exemplo — quando usar várias placas:** você tem 10 peças para imprimir, mas na mesa só cabem 4. Coloque 4 na placa 1, 4 na placa 2 e 2 na placa 3 — e imprima uma placa por vez. O programa fatia cada placa separadamente, e o G-code de cada placa é um arquivo separado. É mais organizado que apagar e importar de novo a cada impressão.
 
 ## 2.18 O que o programa salva e onde
 
@@ -728,7 +728,7 @@ Os atalhos de câmera, para fixar:
 - **FRONT:** a vista de frente — para conferir a altura e a flutuação.
 - **Enquadrar tudo:** o duplo clique no vazio — ou o atalho de enquadrar — ajusta a câmera para mostrar a mesa inteira.
 
-> **Dica:** a câmera é a ferramenta mais usada do programa — e a menos ensinada. Passe 5 minutos girando, dando zoom e mudando de vista antes da primeira impressão: conhecer a câmera é conhecer a mesa.
+> **Dica:** a câmera é uma das ferramentas mais usadas do programa. Passe 5 minutos girando, dando zoom e mudando de vista antes da primeira impressão: conhecer a câmera é conhecer a mesa.
 
 ---
 
@@ -746,7 +746,7 @@ A aba Objects mostra a árvore da placa — e a captura abaixo é a árvore com 
 
 ![A aba Objects com a árvore da placa 1 e o cubo Block20XY.stl](imagens/cap-09-01.png)
 
-A árvore tem a placa (Plate 1), o modelo (Block20XY.stl) e o estado (Outside — fora de qualquer grupo). Clicar no nome do modelo na árvore seleciona o modelo na mesa — e o painel da direita mostra as configurações daquele objeto: o tipo de mesa, a sequência de impressão (By layer), o modo espiral (Spiral vase) e a sequência de filamentos por camada (First layer filament sequence e Other layers filament sequence, ambas em Auto).
+A árvore tem a placa (Plate 1), o modelo (Block20XY.stl) e o grupo Outside (objetos fora da mesa). Clicar no nome do modelo na árvore seleciona o modelo na mesa — e o painel da direita mostra as configurações daquele objeto: o tipo de mesa, a sequência de impressão (By layer), o modo espiral (Spiral vase) e a sequência de filamentos por camada (First layer filament sequence e Other layers filament sequence, ambas em Auto).
 
 A seleção pela árvore é o jeito de selecionar um modelo que está atrás de outro na vista — ou um modelo muito pequeno para clicar na mesa. E a árvore mostra de uma vez tudo o que está na placa — se um modelo sumiu da mesa (Capítulo 11.31), a árvore diz se ele foi importado ou não.
 
@@ -810,7 +810,7 @@ A K2 Plus é uma impressora CoreXY de alta velocidade — 800 mm/s de deslocamen
 A Creality organiza as impressoras em séries, e saber a série da sua máquina acelera a busca:
 
 - **Flagship Series:** K2 Plus (350×350×350), K1 Max (300×300×300), K1 (220×220×250), K1C (220×220×250), K1 SE (220×220×250), K3/Z2 (260×260×260). As máquinas fechadas, rápidas, com nivelamento automático e, na K2 Plus, com CFS para multicolor.
-- **Ender Series:** a linha mais popular da Creality — Ender-3, Ender-3 V3, Ender-3 S1, Ender-3 Max, Ender-5 e as demais. Mesas de 220×220 a 400×400 mm, conforme o modelo.
+- **Ender Series:** a linha Ender — Ender-3, Ender-3 V3, Ender-3 S1, Ender-3 Max, Ender-5 e as demais. Mesas de 220×220 a 400×400 mm, conforme o modelo.
 - **CR Series:** CR-10, CR-10 SE, CR-10 Smart, CR-6 SE, CR-M4 e as demais de mesa grande.
 - **Hi Series:** a linha Hi, compacta e de entrada.
 - **Sermoon Series:** a linha Sermoon, voltada para educação e escritório.
@@ -831,7 +831,7 @@ Se a impressora que você quer não está instalada, clique no lápis ao lado do
 
 ## 3.5 Importar o modelo: formatos e o que verificar na chegada
 
-O botão Add (o cubo com `+`, ou Ctrl+I) abre o seletor de arquivos. Os formatos aceitos aparecem na lista do seletor: `.3mf`, `.stl`, `.oltp`, `.stp`, `.step`, `.svg`, `.amf`, `.obj`, `.gltf`, `.glb`, `.fbx`, `.dae`, `.3ds`, `.ply` e `.off`. O `.stl` é o formato mais comum; o `.3mf` é o mais completo — ele guarda, além da geometria, as cores, os materiais e as configurações do projeto.
+O botão Add (o cubo com `+`, ou Ctrl+I) abre o seletor de arquivos. Os formatos aceitos aparecem na lista do seletor: `.3mf`, `.stl`, `.oltp`, `.stp`, `.step`, `.svg`, `.amf`, `.obj`, `.gltf`, `.glb`, `.fbx`, `.dae`, `.3ds`, `.ply` e `.off`. O `.stl` é um formato muito usado; o `.3mf` é mais completo — ele guarda, além da geometria, as cores, os materiais e as configurações do projeto.
 
 ![O botão Add e os formatos aceitos no seletor de arquivos](imagens/cap-04-01.png)
 
@@ -859,7 +859,7 @@ O campo Bed type controla qual mesa o perfil usa — e cada mesa tem textura, te
 
 Trocar a mesa muda a textura renderizada na tela 3D — a Smooth PEI mostra "Creality Smooth PEI Plate" com as abas "A Plate" e o aviso de cola; a Textured PEI mostra "Creality Textured PEI Plate" com o aviso "Warning hot surface". É uma confirmação visual útil: se a mesa na tela não é a que está na impressora, o perfil está errado.
 
-> **Exemplo — a mesa certa para cada filamento:** PLA vai bem na Textured PEI sem cola. PETG gruda demais na Textured PEI e pode arrancar a textura — use a Smooth PEI com cola, ou a Cool Plate. ABS precisa de mesa quente e de aderência forte — a Textured PEI com brim largo é o ponto de partida. O Capítulo 5.6 detalha as temperaturas de mesa por filamento.
+> **Exemplo — a mesa certa para cada filamento:** PLA vai bem na Textured PEI sem cola. PETG também vai na Textured PEI; na Smooth PEI ele gruda demais — use cola como separador. ABS precisa de mesa quente e de aderência forte — a Textured PEI com brim largo é o ponto de partida. O Capítulo 5.6 detalha as temperaturas de mesa por filamento.
 
 ## 3.7 O diâmetro do bico (nozzle diameter)
 
@@ -940,7 +940,7 @@ O seletor de impressoras tem três grupos — Creality, SPARKX e Other — e cad
 
 **Other:** Anker, Anycubic, Artillery, BBL (Bambu Lab), BIQU, CONSTRUCT3D e outras marcas — o Creality Print aceita perfis de impressoras de terceiros, porque é baseado no OrcaSlicer. Se a sua impressora não é Creality, provavelmente há um perfil dela aqui.
 
-> **Dica:** se a sua impressora não estiver na lista, o perfil mais próximo da mesma marca e do mesmo tamanho funciona como ponto de partida — ajuste a área de impressão e as temperaturas e salve como um perfil personalizado (Capítulo 5.8). O perfil não precisa ser perfeito no primeiro dia — precisa ser ajustável.
+> **Dica:** se a sua impressora não estiver na lista, o perfil mais próximo da mesma marca e do mesmo tamanho funciona como ponto de partida — ajuste a área de impressão e as temperaturas e salve como um perfil personalizado (Capítulo 3.23). O perfil não precisa ser perfeito no primeiro dia — precisa ser ajustável.
 
 ## 3.14 Trocar de impressora no meio do projeto
 
@@ -961,7 +961,7 @@ A Textured PEI Plate é a mesa padrão da K2 Plus — e a textura faz diferença
 - **Acabamento:** a base da peça sai com a textura da mesa — um acabamento fosco e texturizado, que esconde as marcas da primeira camada.
 - **Durabilidade:** a PEI gasta com o tempo — depois de centenas de impressões, a textura some e a aderência cai. Quando a peça começar a descolar sem motivo, é hora de trocar a mesa — ou de usar a Smooth PEI, que dura mais.
 
-A Smooth PEI Plate (a mesa lisa) dá uma base lisa e brilhante — melhor para peças de exposição, em que a base tem que ficar bonita. Mas precisa de cola antes de imprimir (Capítulo 2, seção da mesa lisa) — o aviso aparece na mesa quando você seleciona a Smooth PEI. A Cool Plate (a mesa fria) é para materiais que imprimem sem aquecimento da mesa — e a Epoxy Resin Plate é para resinas, não para FDM.
+A Smooth PEI Plate (a mesa lisa) dá uma base lisa e brilhante — melhor para peças de exposição, em que a base tem que ficar bonita. Mas precisa de cola antes de imprimir (Capítulo 3.6) — o aviso aparece na mesa quando você seleciona a Smooth PEI. A Cool Plate (a mesa fria) é para materiais que imprimem sem aquecimento da mesa — e a Epoxy Resin Plate tem superfície de resina epóxi, para peças que precisam de aderência extra.
 
 ---
 
@@ -978,7 +978,7 @@ A Ender-3 V3 é a alternativa à K2 Plus quando o orçamento é menor — e o Cr
 
 O Creality Print tem perfis para toda a linha Creality — e o que muda de uma impressora para outra são os números do Apêndice A: a área de impressão, as temperaturas, as velocidades e a retração. Os conceitos são os mesmos em todas — e o fluxo é o mesmo.
 
-A exceção é a SPARKX i8 — a linha nova, com impressão multicolor sem torre de purga (prime-tower-free) e o algoritmo de cor completa CMYW, que a 8.0.0 traz (Capítulo "Versão coberta"). Na 7.3.3, a SPARKX i8 já aparece na lista de impressoras, mas os recursos novos dela só chegam na 8.0.0.
+A exceção é a SPARKX i8 — a linha nova, com impressão multicolor sem torre de purga (prime-tower-free) e o algoritmo de cor completa CMYW, que a 8.0.0 traz (veja "Versão coberta e impressora de referência"). Na 7.3.3, a SPARKX i8 já aparece na lista de impressoras, mas os recursos novos dela só chegam na 8.0.0.
 
 ---
 
@@ -1033,7 +1033,7 @@ O Creality Print traz modelos de exemplo em `squashfs-root/resources/creality_mo
 - **ksr_fdmtest_v4.3mf e ksr_fdmtest_v4.stl:** o teste FDM do KSR — um modelo com vários testes juntos (balanço, ponte, retração, detalhe). É o teste mais completo dos que acompanham o programa — imprima quando quiser um diagnóstico geral.
 - **torus.stl:** o toro (a rosquinha) — o teste de curvas e de superfícies arredondadas. As curvas têm que sair lisas, sem facetas visíveis.
 
-> **Exemplo — a sequência de testes:** novo filamento? Imprima o Block20XY (10 minutos) para o fluxo, o Overhang (20 minutos) para o balanço e o 3DBenchy (1h30) para o geral. Em duas horas, você sabe se o filamento funciona — e com que parâmetros.
+> **Exemplo — a sequência de testes:** novo filamento? Imprima o Block20XY (13 minutos) para o fluxo, o Overhang (20 minutos) para o balanço e o 3DBenchy (1h30) para o geral. Em duas horas, você sabe se o filamento funciona — e com que parâmetros.
 
 ---
 
@@ -1057,7 +1057,7 @@ A busca filtra a lista: digitar "K2 Plus" no campo de busca, no topo do diálogo
 
 ![O diálogo de seleção reaberto, com a K2 Plus ainda marcada — a seleção é mantida entre aberturas](imagens/cap-01-08.png)
 
-> **Atenção:** o botão Confirm do diálogo precisa de um duplo clique com pressão (pressionar, segurar 0,3 a 0,4 segundos e soltar, duas vezes) no centro medido do botão — cliques simples não registraram na sessão deste guia. E o centro do botão muda a cada abertura do diálogo — meça com PIL antes de clicar, em vez de estimar (Capítulo 3.1).
+> **Atenção:** o botão Confirm do diálogo precisa de um duplo clique com pressão (pressionar, segurar 0,3 a 0,4 segundos e soltar, duas vezes) no centro medido do botão — cliques simples não registraram na sessão deste guia. E o centro do botão muda a cada abertura do diálogo (Capítulo 3.1).
 
 ## 3.23 O editor de impressora: o lápis ao lado do campo Printer
 
@@ -1150,9 +1150,9 @@ O campo Print sequence, na aba Objects, controla a ordem de impressão quando h�
 
 > **Atenção:** no modo por objeto, a altura máxima das peças é limitada pela folga do extrusor — peças altas demais não cabem, porque o bico não consegue passar por cima das vizinhas. O programa avisa quando a altura passa do limite. Para a maioria dos casos, fique no modo por camada.
 
-## 4.8 A escala e a unidade: o erro mais comum
+## 4.8 A escala e a unidade: um erro comum
 
-O erro mais comum de quem começa em FDM é a unidade. Os arquivos `.stl` não guardam a unidade — só os números. Um modelo desenhado em polegadas chega com os números em polegadas; um modelo desenhado em metros chega com os números em metros. O programa assume milímetros, e o resultado é um modelo 25,4 vezes maior (polegadas) ou 1.000 vezes menor (metros) que o esperado.
+Um erro comum de quem começa em FDM é a unidade. Os arquivos `.stl` não guardam a unidade — só os números. Um modelo desenhado em polegadas chega com os números em polegadas; um modelo desenhado em metros chega com os números em metros. O programa assume milímetros, e o resultado é um modelo 25,4 vezes maior (polegadas) ou 1.000 vezes menor (metros) que o esperado.
 
 O sintoma é inconfundível: o modelo chega minúsculo (um ponto na mesa) ou gigante (maior que a mesa, marcado em vermelho). A correção é a escala: selecione o modelo, abra o Scale e digite o tamanho certo em milímetros no campo de tamanho — ou multiplique por 25,4 (polegadas) ou por 1.000 (metros).
 
@@ -1195,7 +1195,7 @@ O sintoma na prévia é a linha de contorno estranha — um modelo dentro do out
 
 A K2 Plus imprime até 350 mm de altura — mas a altura prática é menor. Peças muito altas têm três problemas:
 
-- **Vibração:** a peça alta vibra com o movimento da mesa — e a vibração deixa marcas (ringing) na superfície.
+- **Vibração:** a peça alta vibra com os movimentos da impressora — e a vibração deixa marcas (ringing) na superfície.
 - **Aderência:** a peça alta tem mais alavanca sobre a base — qualquer vibração descola a base.
 - **Tempo:** a peça alta leva horas — e cada hora é uma chance de algo dar errado.
 
@@ -1210,7 +1210,7 @@ A escala uniforme (X, Y e Z juntos) mantém as proporções — é o padrão. A 
 - **A peça que precisa ser mais larga e não mais alta:** um suporte que precisa de mais largura na base, sem ficar mais alto. Escale X e Y em 110% e deixe Z em 100%.
 - **A peça que precisa ser mais baixa:** uma tampa que precisa ser mais fina, sem mudar o diâmetro. Escale Z em 80% e deixe X e Y em 100%.
 
-Fora esses casos, deixe a escala uniforme ligada — a deformação acidental é o erro mais comum de quem mexe no Scale sem perceber que destravou os eixos.
+Fora esses casos, deixe a escala uniforme ligada — a deformação acidental é um erro comum de quem mexe no Scale sem perceber que destravou os eixos.
 
 ## 4.15 O modelo fora da mesa: o que acontece
 
@@ -1332,7 +1332,7 @@ Os sintomas da retração errada:
 | Filamento | Bico | Mesa | Ventoinha | Cuidados |
 |---|---|---|---|---|
 | PLA / Hyper PLA | 220 °C | 55–65 °C | 100% | O mais fácil; não precisa de câmara |
-| PETG | 240–250 °C | 70–80 °C | 50% | Gruda demais na mesa — use cola ou mesa lisa |
+| PETG | 240–250 °C | 70–80 °C | 50% | Gruda demais na mesa lisa — use cola como separador |
 | ABS / Hyper ABS | 250–260 °C | 90–100 °C | 0–20% | Precisa de câmara fechada e quente; solta fumaça — ventile |
 | ASA | 250–260 °C | 90–100 °C | 0–20% | Como o ABS, mas resistente a UV (para peças externas) |
 | TPU (flexível) | 220–240 °C | 50–60 °C | 50% | Imprima devagar (30 mm/s); a retração curta evita entupimento |
@@ -1345,7 +1345,7 @@ Os sintomas da retração errada:
 
 O recurso "Mixed filaments" do painel direito é para as impressoras com CFS (Creality Filament System) — o sistema de troca automática de filamento da K2 Plus, que alimenta até quatro rolos e troca de cor no meio da impressão. O "Add mixed filament" adiciona um segundo filamento à placa, e o programa gera a torre de purga (prime tower) para limpar o bico a cada troca.
 
-Sem CFS, o recurso não faz nada — a K2 Plus sem o CFS instalado imprime com um só filamento por vez. Para imprimir em duas cores sem CFS, o caminho é pausar a impressão na altura certa, trocar o rolo manualmente e continuar — o programa gera o G-code com a pausa (o comando M600) se você configurar a troca de filamento por camada (Capítulo 6.7).
+Sem CFS, o recurso não faz nada — a K2 Plus sem o CFS instalado imprime com um só filamento por vez. Para imprimir em duas cores sem CFS, o caminho é pausar a impressão na altura certa, trocar o rolo manualmente e continuar — o programa gera o G-code com a pausa (o comando M600) se você configurar a troca de filamento por camada (Capítulo 5.15).
 
 ## 5.8 Criar o seu perfil de filamento
 
@@ -1366,7 +1366,7 @@ Guarde os rolos em saco fechado com sílica, e seque o rolo úmido num secador d
 
 ## 5.10 A secagem do filamento: quando e como
 
-O filamento úmido é a causa mais subestimada de defeitos. Os sinais:
+O filamento úmido é uma causa de defeitos que costuma passar despercebida. Os sinais:
 
 - **Estalos e chiados** durante a impressão — a água no filamento vira vapor no bico e estoura.
 - **Superfície áspera com microbolhas** — o vapor deixa crateras na superfície.
@@ -1380,8 +1380,8 @@ A secagem é simples: secador de filamento a 45 °C por 4 horas para PLA e PETG,
 ## 5.11 Guardar os rolos: o que funciona
 
 - **Saco fechado com sílica:** o básico — o rolo dentro de um saco zip com dois sachês de sílica. Dura semanas.
-- **Caixa hermética com sílica:** o melhor custo-benefício — uma caixa de plástico com vedação e um pote de sílica. Dura meses.
-- **Secador de filamento:** o ideal — o rolo fica seco e pronto para usar. Alguns secadores alimentam a impressora direto, sem tirar o rolo.
+- **Caixa hermética com sílica:** uma opção barata — uma caixa de plástico com vedação e um pote de sílica. Dura meses.
+- **Secador de filamento:** o rolo fica seco e pronto para usar. Alguns secadores alimentam a impressora direto, sem tirar o rolo.
 - **Nunca deixe o rolo na impressora por semanas:** o filamento exposto ao ar absorve umidade em dias — principalmente em clima úmido. Tire o rolo e guarde fechado quando não for imprimir por mais de uma semana.
 
 ## 5.12 Os testes de calibração: temperatura, retração e fluxo
@@ -1430,9 +1430,9 @@ A purga é o passo que decide se a troca fica limpa — se a cor anterior contam
 
 ## 5.16 O PLA-CF e os filamentos abrasivos: o cuidado com o bico
 
-O PLA-CF (PLA com fibra de carbono) e os demais filamentos com fibra (PETG-CF, Nylon-CF) têm fibras curtas misturadas ao plástico — e as fibras desgastam o bico de latão. Um bico de latão dura cerca de 500 horas com PLA comum — com PLA-CF, dura 50 horas ou menos. O sintoma é o bico gasto: o furo alarga, as paredes saem grossas e o fluxo fica errado.
+O PLA-CF (PLA com fibra de carbono) e os demais filamentos com fibra (PETG-CF, Nylon-CF) têm fibras curtas misturadas ao plástico — e as fibras desgastam o bico de latão. Com PLA-CF, um bico de latão dura muito menos que com PLA comum. O sintoma é o bico gasto: o furo alarga, as paredes saem grossas e o fluxo fica errado.
 
-A solução é o bico de aço endurecido ou de rubi — que resiste às fibras. O bico de aço precisa de 5 °C a 10 °C a mais que o de latão, porque o aço conduz pior o calor — ajuste a temperatura quando trocar o bico. E o bico de rubi (com a ponta de rubi) é o mais durável — e o mais caro.
+A solução é o bico de aço endurecido ou de rubi — que resiste às fibras. O bico de aço precisa de 5 °C a 10 °C a mais que o de latão, porque o aço conduz pior o calor — ajuste a temperatura quando trocar o bico. E o bico com a ponta de rubi é uma opção ainda mais resistente, e mais cara.
 
 > **Atenção:** o filamento abrasivo também desgasta o tubo e a engrenagem do extrusor — não só o bico. Se você imprimir muito PLA-CF, confira a engrenagem do extrusor com frequência (Capítulo 11.37). O PLA-CF é ótimo para peças rígidas e leves — mas cobra o preço no desgaste.
 
@@ -1538,7 +1538,7 @@ Os valores do perfil 0.20mm Standard, extraídos do arquivo `0.20mm Standard @Cr
 
 ## 6.2 Altura de camada e largura de linha
 
-A altura de camada é a espessura de cada fatia. 0,2 mm com bico 0,4 é o padrão porque é metade do diâmetro do bico — a regra prática é que a camada não passe de 75% do diâmetro do bico (0,3 mm para o bico 0,4) nem fique abaixo de 25% (0,1 mm). Abaixo disso, o bico "esmaga" a camada e a impressão fica lenta sem ganhar qualidade; acima disso, as camadas não grudam direito.
+A altura de camada é a espessura de cada fatia. 0,2 mm com bico 0,4 é o padrão porque é metade do diâmetro do bico — a regra prática é que a camada não passe de 75% do diâmetro do bico (0,3 mm para o bico 0,4) nem fique abaixo de 25% (0,1 mm) — os limites do perfil, 0,08 mm e 0,32 mm, são um pouco mais largos. Abaixo disso, o bico "esmaga" a camada e a impressão fica lenta sem ganhar qualidade; acima disso, as camadas não grudam direito.
 
 A largura de linha é a largura do fio depositado. O padrão é 0,42 mm — um pouco mais que o diâmetro do bico (0,4 mm), porque o filamento se espalha ao sair do bico. A primeira camada usa linha mais larga (0,5 mm) para grudar melhor na mesa.
 
@@ -1552,23 +1552,23 @@ O topo (top shell) tem 5 camadas (0,8 mm) e a base (bottom shell) tem 3 camadas.
 
 A opção "Only one wall on top surfaces" (marcada por padrão) faz o programa usar uma só parede nas superfícies superiores — o acabamento fica mais limpo, sem a marca da segunda parede no topo. A opção "Only one wall on first layer" (desmarcada) faz o mesmo na primeira camada — marque se a primeira camada estiver com falhas nas bordas.
 
-> **Dica:** para peças que precisam de resistência — um suporte, um gancho, uma engrenagem — suba as paredes para 3 ou 4 em vez de subir o preenchimento. As paredes respondem por quase toda a resistência da peça; o preenchimento é só o recheio. Uma peça com 4 paredes e 15% de infill é mais forte que uma com 2 paredes e 50% de infill — e mais leve.
+> **Dica:** para peças que precisam de resistência — um suporte, um gancho, uma engrenagem — suba as paredes para 3 ou 4 em vez de subir o preenchimento. As paredes respondem por quase toda a resistência da peça; o preenchimento é só o recheio. Em geral, aumentar as paredes rende mais resistência que aumentar o preenchimento.
 
 ## 6.4 Preenchimento (infill): densidade e padrão
 
 O preenchimento é a estrutura interna da peça. O padrão é 15% em grade (grid) — leve, rápido e suficiente para a maioria das peças. O padrão interno sólido (internal solid infill) é monotonic, e o padrão da superfície superior (top surface) é monotonicline — os dois dão o acabamento mais liso no topo.
 
-Os padrões de preenchimento, do mais leve ao mais forte:
+Alguns padrões de preenchimento:
 
 - **Grid (grade):** o padrão. Rápido, leve, bom para peças decorativas e protótipos.
 - **Triangles (triângulos):** mais forte que a grade, um pouco mais lento. Bom para peças funcionais.
-- **Gyroid (giroide):** o mais forte por peso — a estrutura curva distribui a força em todas as direções. Mais lento, mas é o padrão para peças que vão sofrer esforço.
+- **Gyroid (giroide):** muito resistente para o peso — a estrutura curva distribui a força em todas as direções. Mais lento, mas é o padrão para peças que vão sofrer esforço.
 - **Honeycomb (colmeia):** forte e bonito, mas lento. Mais usado por estética que por resistência.
 - **Cubic:** o equilíbrio entre força e velocidade, com estrutura tridimensional.
 
-A densidade segue a mesma lógica: 15% para decorativas, 20–30% para funcionais, 50% ou mais para peças que vão sofrer carga, 100% (sólido) só quando a peça precisa ser maciça — e quase nunca precisa: uma peça com 4 paredes e 50% de gyroid é mais forte que uma peça sólida, e usa metade do filamento.
+A densidade segue a mesma lógica: 15% para decorativas, 20–30% para funcionais, 50% ou mais para peças que vão sofrer carga, 100% (sólido) só quando a peça precisa ser maciça — o que é raro.
 
-> **Exemplo — o custo do preenchimento:** o cubo de 20 mm com 15% de infill usa 4,35 g e leva 13m18s. Com 100% de infill, usaria cerca de 10 g e levaria 25 minutos — para uma peça que não precisa ser maciça. O preenchimento é o ajuste que mais desperdiça filamento quando exagerado.
+> **Exemplo — o custo do preenchimento:** o cubo de 20 mm com 15% de infill usa 4,35 g e leva 13m18s. Com 100% de infill, usaria cerca de 10 g e levaria 25 minutos — para uma peça que não precisa ser maciça. Preenchimento exagerado desperdiça muito filamento.
 
 ## 6.5 Velocidades: o que cada número faz
 
@@ -1616,7 +1616,7 @@ Quando um ajuste funciona — uma altura de camada, uma velocidade, um preenchim
 
 Os perfis personalizados ficam em `~/.config/Creality/Creality Print/7.3/user/default/process/` — arquivos JSON como os do sistema. Fazer backup dessa pasta é fazer backup dos seus processos.
 
-> **Dica:** crie três perfis e pare por aí: um "Rascunho" (camada 0,28 mm, rápido, para protótipos), um "Padrão" (0,20 mm, o do sistema) e um "Qualidade" (0,12 mm, devagar, para peças de exposição). Três perfis cobrem 95% das impressões — mais que isso vira confusão na hora de escolher.
+> **Dica:** crie três perfis e pare por aí: um "Rascunho" (camada 0,28 mm, rápido, para protótipos), um "Padrão" (0,20 mm, o do sistema) e um "Qualidade" (0,12 mm, devagar, para peças de exposição). Três perfis cobrem a maioria das impressões — mais que isso vira confusão na hora de escolher.
 
 ---
 
@@ -1689,12 +1689,12 @@ O HueForge é um programa à parte que gera o litofane — e o perfil 0.08mm Hue
 
 Cada bico tem os seus perfis de processo — e o que muda é a altura de camada:
 
-- **Bico 0,2 mm:** perfis de 0,06 mm a 0,14 mm — para miniaturas e detalhes finos. A camada máxima é 0,15 mm (75% de 0,2 mm).
+- **Bico 0,2 mm:** perfis de 0,06 mm a 0,14 mm — para miniaturas e detalhes finos. A camada máxima é 0,16 mm.
 - **Bico 0,4 mm:** perfis de 0,08 mm a 0,20 mm — o padrão, para a maioria das peças. A camada máxima é 0,32 mm.
-- **Bico 0,6 mm:** perfil de 0,18 mm — para peças grandes e rápidas. A camada máxima é 0,45 mm.
+- **Bico 0,6 mm:** perfil de 0,18 mm — para peças grandes e rápidas. A camada máxima é 0,48 mm.
 - **Bico 0,8 mm:** perfis de camada grossa — para peças muito grandes, em que a velocidade importa mais que o detalhe.
 
-A regra é a mesma em todos: a camada não passa de 75% do diâmetro do bico (Capítulo 6.2). Trocar o bico é trocar os perfis — e o programa mostra só os perfis do bico ativo.
+A regra prática é a mesma em todos: camada em torno de 75% do diâmetro do bico, no máximo (Capítulo 6.2); os perfis aceitam um pouco mais. Trocar o bico é trocar os perfis — e o programa mostra só os perfis do bico ativo.
 
 ---
 
@@ -1707,14 +1707,14 @@ A camada de 0,08 mm tem duas armadilhas:
 - **O fluxo:** a camada fina precisa de fluxo preciso — qualquer erro no fluxo aparece na superfície. Calibre o fluxo com o cubo de parede única (Capítulo 5.4) antes de imprimir com 0,08 mm.
 - **O tempo:** 2h30 para uma peça pequena é muito tempo — e cada hora é uma chance de algo dar errado. Use 0,08 mm só para peças que realmente precisam — miniaturas e litofanes. Para o resto, 0,12 mm já é fino o suficiente.
 
-> **Exemplo — a miniatura em 0,08 mm:** uma miniatura de 80 mm com 0,08 mm leva cerca de 4 horas e mostra detalhes que a de 0,12 mm não mostra — os dedos, as escamas, o relevo do rosto. A de 0,12 mm leva 2h30 e mostra quase tudo — e a diferença só aparece olhando de perto. Para a maioria das miniaturas, 0,12 mm é o ponto certo; 0,08 mm é para as peças que vão ser fotografadas de perto.
+> **Exemplo — a miniatura em 0,08 mm:** uma miniatura com 0,08 mm leva bem mais tempo que com 0,12 mm e mostra detalhes a mais — os dedos, as escamas, o relevo do rosto —, mas a diferença só aparece olhando de perto. Para a maioria das miniaturas, 0,12 mm é o ponto certo; 0,08 mm é para as peças que vão ser fotografadas de perto.
 
 ## 6.20 Os perfis de processo por material: o que muda
 
 O processo muda com o material — e não é só a temperatura (que é do filamento). O que muda no processo:
 
 - **PLA:** ventoinha em 100%, velocidades altas (200–300 mm/s), suporte com folga de 0,2 mm, brim automático.
-- **PETG:** ventoinha em 50%, velocidades um pouco menores, suporte com folga de 0,25 mm (o PETG gruda mais), brim de 5 mm — o PETG descola mais fácil que o PLA.
+- **PETG:** ventoinha em 50%, velocidades um pouco menores, suporte com folga de 0,25 mm (o PETG gruda mais), brim de 5 mm.
 - **ABS:** ventoinha em 0–20%, velocidades menores, câmara fechada e quente, brim de 10 mm — o ABS contrai e descola sem brim largo.
 - **TPU:** velocidades baixas (30 mm/s), retração curta ou desligada, sem suporte — o TPU flexível não sustenta suporte.
 
@@ -1732,9 +1732,9 @@ O nome do perfil é o que você vê na lista — e o nome tem que dizer o que o 
 - **"0.20mm PETG"** — o perfil ajustado para PETG, com a folga do suporte em 0,25 mm e a ventoinha em 50%.
 - **"0.20mm ABS"** — o perfil ajustado para ABS, com o brim de 10 mm e a ventoinha em 10%.
 
-O nome com a camada, o uso e o material — "0.20mm PETG", por exemplo — diz tudo o que você precisa para escolher. E o número de perfis tem limite prático: três perfis de processo e três de filamento cobrem 95% das impressões (Capítulo 6.8). Mais que isso vira confusão na hora de escolher — e a confusão custa impressões erradas.
+O nome com a camada, o uso e o material — "0.20mm PETG", por exemplo — diz tudo o que você precisa para escolher. E o número de perfis tem limite prático: três perfis de processo e três de filamento cobrem a maioria das impressões (Capítulo 6.8). Mais que isso vira confusão na hora de escolher — e a confusão custa impressões erradas.
 
-> **Dica:** quando um perfil novo funcionar melhor que o antigo, apague o antigo — perfis duplicados e desatualizados são a fonte mais comum de "imprimi com o perfil errado". O perfil certo é o que está na lista, com o nome certo, e só ele.
+> **Dica:** quando um perfil novo funcionar melhor que o antigo, apague o antigo — perfis duplicados e desatualizados são uma fonte comum de "imprimi com o perfil errado". O perfil certo é o que está na lista, com o nome certo, e só ele.
 
 ---
 
@@ -1746,7 +1746,7 @@ Em FDM, o filamento derretido precisa de algo embaixo para se apoiar. Uma camada
 
 Na prática, isso significa:
 
-- **Paredes verticais e tetos planos para baixo** precisam de suporte. Um teto horizontal (uma superfície plana virada para baixo) é o pior caso: sem suporte, o filamento cai no vazio.
+- **Tetos planos virados para baixo** precisam de suporte. Um teto horizontal (uma superfície plana virada para baixo) é o pior caso: sem suporte, o filamento cai no vazio.
 - **Balanços (overhangs) até 45°** muitas vezes imprimem sem suporte, com um pouco de queda na ponta — aceitável numa peça funcional, inaceitável numa peça de exposição.
 - **Pontes (bridges) curtas** — até 10 ou 15 mm — imprimem sem suporte, porque o filamento estica de um lado ao outro e se sustenta. Pontes longas precisam de suporte ou de velocidade de ponte baixa (50 mm/s no perfil).
 
@@ -1784,7 +1784,7 @@ A distância Z de 0,2 mm é o ajuste mais sensível: é a folga entre o suporte 
 
 ## 7.4 Brim, skirt e raft: a aderência da primeira camada
 
-A aderência é a "aba" de material ao redor da base da peça, que aumenta a área de contato com a mesa. O perfil usa **brim automático de 5 mm** (`brim_type = auto_brim`, `brim_width = 5`):
+O brim é a "aba" de material ao redor da base da peça, que aumenta a área de contato com a mesa. O perfil usa **brim automático de 5 mm** (`brim_type = auto_brim`, `brim_width = 5`):
 
 - **Brim automático:** o programa coloca brim só quando a peça precisa — peças pequenas, peças altas e estreitas, peças com pouca área de contato. Peças grandes e planas não ganham brim, porque já grudam bem.
 - **Brim manual:** você escolhe a largura — 5 mm para peças normais, 10 mm para peças difíceis, 0 mm para desligar.
@@ -1814,7 +1814,7 @@ A primeira camada diz tudo sobre a impressão. Olhe para ela nos primeiros minut
 - **A peça descola nas bordas (warping):** a mesa está fria demais, ou há corrente de ar. Suba a temperatura da mesa em 5 °C, ligue o brim e feche a porta da impressora.
 - **O filamento não sai do bico:** o bico está entupido ou a temperatura está baixa. Faça a purga manual e confira a temperatura.
 
-> **Atenção:** a K2 Plus tem nivelamento automático — mas o nivelamento automático compensa a mesa torta, não substitui a limpeza. Uma mesa com gordura de dedo descola a peça mesmo nivelada. Limpe a mesa com álcool isopropílico antes de cada impressão — é o hábito que mais evita falhas.
+> **Atenção:** a K2 Plus tem nivelamento automático — mas o nivelamento automático compensa a mesa torta, não substitui a limpeza. Uma mesa com gordura de dedo descola a peça mesmo nivelada. Limpe a mesa com álcool isopropílico antes de cada impressão — é um hábito que evita muitas falhas.
 
 ## 7.7 Suportes em peças com texto e relevos
 
@@ -1902,9 +1902,9 @@ A regra prática: furo vertical, sem suporte; furo horizontal, com suporte — o
 | Smooth PEI | Ótima | Ótima (gruda demais) | Boa | Sim (PLA e PETG) |
 | Cool Plate | Boa | Regular | Ruim | Não |
 | Customized Plate | Depende | Depende | Depende | Depende |
-| Epoxy Resin Plate | Não usar | Não usar | Não usar | — |
+| Epoxy Resin Plate | Depende | Depende | Depende | — |
 
-O PETG na Smooth PEI gruda demais — pode arrancar pedaços da mesa ao tirar a peça. Use cola como separador — a cola evita que o PETG grude na mesa lisa. E a Epoxy Resin Plate é para resina, não para FDM — não use para imprimir com filamento.
+O PETG na Smooth PEI gruda demais — pode arrancar pedaços da mesa ao tirar a peça. Use cola como separador — a cola evita que o PETG grude na mesa lisa. A Epoxy Resin Plate tem superfície de resina epóxi, mais agressiva (Capítulo 3.6).
 
 ## 7.16 O suporte e o tempo: quanto o suporte custa
 
@@ -2042,7 +2042,7 @@ O G-code da K2 Plus tem comandos que vale a pena reconhecer:
 | `;TYPE:...` | Comentário: o tipo da linha que vem a seguir |
 | `;WIDTH:...` | Comentário: a largura da linha que vem a seguir |
 | `;TIME_ELAPSED:...` | Comentário: o tempo decorrido em segundos |
-| `END_PRINT` | Comentário: o fim da impressão |
+| `END_PRINT` | Macro (Klipper): o fim da impressão |
 
 > **Dica:** o comando mais útil para depurar é o `M140` — a temperatura da mesa. Se você não achou a temperatura da mesa nos perfis (Capítulo 5.3), ela está no G-code: procure o primeiro `M140` no arquivo e o valor depois do `S` é a temperatura da mesa. O mesmo vale para o bico (`M104`/`M109`) e para a câmara (`M141`).
 
@@ -2055,7 +2055,7 @@ A estimativa do programa é o tempo de impressão puro — o tempo que o bico le
 - **Purga inicial:** 30 segundos para limpar o bico antes de começar.
 - **Aceleração real:** o programa estima com a aceleração do perfil, mas a máquina real acelera e desacelera em cada canto — o tempo real é um pouco maior.
 
-A soma é 2 a 5 minutos de preparo, mais 5% a 10% no tempo de impressão. Para o cubo (13m18s estimado), o real fica em 17 a 19 minutos. Para uma impressão de 5 horas, o real fica em 5h20 — o preparo some no total.
+A soma é 2 a 5 minutos de preparo, mais 5% a 10% no tempo de impressão. Para o cubo (13m18s estimado), o real fica em 16 a 20 minutos. Para uma impressão de 5 horas, o real fica em 5h20 — o preparo some no total.
 
 ## 8.10 A estimativa de filamento: o que ela não conta
 
@@ -2073,7 +2073,7 @@ Some 10% ao peso estimado para planejar — e confira se o rolo tem filamento su
 Quando você fatia duas vezes e os números mudam, o que mudou foi um parâmetro, a costura ou os caminhos — não a posição do modelo sozinha. Neste guia, o segundo fatiamento do cubo, depois de mover o modelo de X 175,00 para X 188,41, deu os mesmos números do primeiro (13m18s, 4,35 g, 1,46 m, 222 passos): uma translação pura não muda o peso nem o tempo. Para comparar dois fatiamentos:
 
 1. **Anote os números da prévia** (tempo, peso, comprimento) de cada fatiamento.
-2. **Veja a tabela de tipos de linha** — qual tipo mudou? Se o preenchimento mudou, a posição mudou; se o Custom mudou, a purga mudou.
+2. **Veja a tabela de tipos de linha** — qual tipo mudou? Se o preenchimento mudou, a densidade ou o padrão mudou; se o Custom mudou, a purga mudou.
 3. **Confira a posição do modelo** — mover o modelo muda as coordenadas do G-code, mas não o peso nem o tempo; se os números mudaram, a causa está no perfil, no suporte ou na costura.
 
 Neste guia, a diferença entre os dois fatiamentos do cubo foi de 0% — os números ficaram iguais. Diferenças pequenas (até 2%) são normais e não são erro; diferenças acima de 10% merecem investigação: algo mudou no perfil, no modelo ou no suporte.
@@ -2194,7 +2194,7 @@ O G-code da K2 Plus é estilo Klipper, e dá para reconhecer pelos comandos:
 - `;TIME_ELAPSED:800.166346` — o tempo decorrido em segundos (800 s ≈ 13m20s, batendo com os 13m18s da prévia).
 - `END_PRINT` — o fim da impressão.
 
-> **Nota:** o tempo no G-code (`;TIME_ELAPSED:800.166346`) é o tempo de impressão puro — sem o aquecimento e o nivelamento. O tempo real na impressora é maior: some 2 a 5 minutos de preparo. É por isso que a estimativa da prévia (13m18s) e o tempo real (cerca de 18 minutos) diferem — o Capítulo 11.20 explica a conta.
+> **Nota:** o tempo no G-code (`;TIME_ELAPSED:800.166346`) é o tempo de impressão puro — sem o aquecimento e o nivelamento. O tempo real na impressora é maior: some 2 a 5 minutos de preparo. É por isso que a estimativa da prévia (13m18s) e o tempo real (de 16 a 20 minutos, pela conta do Capítulo 8.9) diferem — o Capítulo 11.20 explica a conta.
 
 ## 9.3 O caminho alternativo: File > Export
 
@@ -2381,7 +2381,7 @@ O carrossel "Popular Creative Templates" traz ideias prontas — "Hand-picked id
 - **Festive Wreath** — "Create a festive wreath".
 - **Christmas Badge** — "Make a Christmas photo badge".
 
-Os templates giram no carrossel — os que aparecem mudam com o tempo e com a data (os de Natal aparecem em dezembro). Clicar num template abre a ferramenta correspondente, com o tema já preenchido.
+Os templates giram no carrossel — os que aparecem mudam com o tempo e com a data (os de Natal aparecem em dezembro). Clicar num template leva à ferramenta correspondente.
 
 ## 10.3 As ferramentas de criação por IA
 
@@ -2410,7 +2410,7 @@ A grade "AI Creation Tools" tem 14 ferramentas, cada uma com uma imagem, um nome
 
 ## 10.4 Online Models: a biblioteca da Creality Cloud
 
-A aba **Online Models** abre a biblioteca da Creality Cloud — milhares de modelos gratuitos, enviados pela comunidade. O título é "All Categories — Download free 3D printable models and STL files. Explore a wide range of community-created 3D printer models, parts, art, toys, and DIY projects on Creality Cloud."
+A aba **Online Models** abre a biblioteca da Creality Cloud — modelos gratuitos, enviados pela comunidade. O título é "All Categories — Download free 3D printable models and STL files. Explore a wide range of community-created 3D printer models, parts, art, toys, and DIY projects on Creality Cloud."
 
 ![A biblioteca de modelos online, com as categorias e os modelos em destaque](imagens/cap-07-05.png)
 
@@ -2429,7 +2429,7 @@ Clicar num modelo abre o detalhe, com as fotos, a descrição, os comentários e
 
 ![O detalhe do modelo IronMan Mark 2 helmet, com as Print Settings prontas](imagens/cap-07-06.png)
 
-O exemplo do IronMan Mark 2 helmet, do autor William Parris: 128 comentários, 1,1K curtidas, 2,2K favoritos, 6,2K downloads, publicado em 2026-10-23. As Print Settings (4):
+O exemplo do IronMan Mark 2 helmet, do autor William Parris: 128 comentários, 1,1K curtidas, 2,2K favoritos, 6,2K downloads, publicado em 2026-10-23. As Print Settings (4; três anotadas aqui):
 
 - **"0.2mm layer, 2 walls, 15% infill"** (Author, ★ 5,0) — 21h 15m, 11 plates, 440,98 g.
 - **"Reduced Plates 11-4"** — 23h 57m, 4 plates, 303,24 g.
@@ -2439,9 +2439,9 @@ A descrição diz: "The Iron Man helmet is an intuitive and creative design for 
 
 O botão **Download and Open** baixa o modelo e abre direto no Prepare, com as Print Settings aplicadas. É o caminho mais rápido para imprimir um modelo da biblioteca: em vez de configurar tudo, use as configurações que o autor já testou.
 
-> **Dica:** as Print Settings são a melhor fonte de valores para um modelo novo — o autor já imprimiu e já sabe o que funciona. Mas confira os valores antes de imprimir: o perfil do autor pode ser para outra impressora ou outro filamento. Se o tempo parecer absurdo (21 horas para um capacete é normal — é uma peça grande), confira o tamanho do modelo antes de clicar em Download and Open.
+> **Dica:** as Print Settings são uma boa fonte de valores para um modelo novo — o autor já imprimiu e já sabe o que funciona. Mas confira os valores antes de imprimir: o perfil do autor pode ser para outra impressora ou outro filamento. Se o tempo parecer absurdo (21 horas para um capacete é normal — é uma peça grande), confira o tamanho do modelo antes de clicar em Download and Open.
 
-> **Atenção:** nem todos os modelos da biblioteca são gratuitos para uso comercial. A maioria é para uso pessoal — imprimir para você, para a família e para os amigos. Se for vender a peça impressa, confira a licença do modelo na página de detalhe. E nunca venda um modelo que você baixou — a licença do modelo não é sua.
+> **Atenção:** nem todos os modelos da biblioteca são gratuitos para uso comercial. Muitos são só para uso pessoal — imprimir para você, para a família e para os amigos. Se for vender a peça impressa, confira a licença do modelo na página de detalhe. E nunca venda um modelo que você baixou — a licença do modelo não é sua.
 
 ---
 
@@ -2449,13 +2449,13 @@ O botão **Download and Open** baixa o modelo e abre direto no Prepare, com as P
 
 As 14 ferramentas do MakeNow, em detalhe — a partir do que aparece na tela, sem login:
 
-- **Tada! (Beta):** a ferramenta principal — "Turn ideas into 3D models". Você escreve o que quer ("um dragão articulado", "um vaso geométrico") e a IA gera o modelo 3D. É a ferramenta que mais chama atenção, e a que mais pede login.
-- **Flexi Buddies (Beta):** "Turn ideas into flexi toys" — brinquedos flexíveis e articulados, gerados a partir de uma ideia. Os brinquedos flexíveis são os mais populares da biblioteca (Capítulo 10.4) — e esta ferramenta gera um novo a partir de uma descrição.
-- **Spiral Fidget Toys (Beta):** "Twist into fun!" — fidgets em espiral, os brinquedos de girar e torcer que são populares entre crianças e adultos.
+- **Tada! (Beta):** a ferramenta principal — "Turn ideas into 3D models". Você escreve o que quer ("um dragão articulado", "um vaso geométrico") e a IA gera o modelo 3D. Como as outras, pede login.
+- **Flexi Buddies (Beta):** "Turn ideas into flexi toys" — brinquedos flexíveis e articulados, gerados a partir de uma ideia.
+- **Spiral Fidget Toys (Beta):** "Twist into fun!" — fidgets em espiral, os brinquedos de girar e torcer.
 - **WaveTower (Beta):** "Endless Layers, Endless Fun" — torres em camadas, que se desmontam e remontam.
-- **MagicRelief (New):** "Transform your photos, favorite scenes, or characters into realistic embossed art" — transforma uma foto num relevo 3D, para imprimir como placa ou quadro. É a ferramenta mais nova da lista (o selo "New").
-- **Dragon Maker (Beta):** "Style It. Make It Yours." — dragões articulados, com estilo personalizável. Os dragões flexíveis são os modelos mais baixados da biblioteca — e esta ferramenta gera um dragão com o estilo que você escolher.
-- **Lampshade Generator:** "Turn an image or text prompt into a unique, ready-to-print 3D lampshade" — abajures a partir de uma imagem ou de um texto. O abajur é uma das peças mais impressas em 3D — e o gerador faz um sob medida.
+- **MagicRelief (New):** "Transform your photos, favorite scenes, or characters into realistic embossed art" — transforma uma foto num relevo 3D, para imprimir como placa ou quadro. Aparece com o selo "New".
+- **Dragon Maker (Beta):** "Style It. Make It Yours." — dragões articulados, com estilo personalizável.
+- **Lampshade Generator:** "Turn an image or text prompt into a unique, ready-to-print 3D lampshade" — abajures a partir de uma imagem ou de um texto.
 - **FrameStudio:** "Custom frames to keep every precious memory" — molduras personalizadas para fotos.
 - **ClickerMaker:** "Turn your ideas into custom clickers you can press, click, and play with" — clickers (os brinquedos de apertar) personalizados.
 - **FlexiToys:** "Turn pets into personalized articulated toys, made easy" — brinquedos articulados do seu pet, a partir de uma foto.
@@ -2468,13 +2468,13 @@ As 14 ferramentas do MakeNow, em detalhe — a partir do que aparece na tela, se
 
 ## 10.7 Os templates: como funcionam
 
-Os templates do carrossel são atalhos para as ferramentas — cada template abre uma ferramenta com o tema já preenchido:
+Os templates do carrossel são atalhos para as ferramentas. Sem login, este guia não viu qual ferramenta cada um abre; abaixo, o texto que cada um mostra:
 
-- **Pet Template:** abre o FlexiToys com a foto do pet — "Upload a pet photo and enter a name to create a pet portrait clicker".
-- **Portrait Template:** abre o CubeMe ou o SnapForm com a foto de uma pessoa — "Upload a single-person photo and enter text to create a portrait clicker".
-- **Pixel Puzzle:** abre uma ferramenta de quebra-cabeça — "Describe your own personalised pixel puzzle".
-- **Bookmark:** abre o SnapForm com o tema de marcador — "Describe your own personalised bookmark".
-- **Sunset Poster:** abre o MagicRelief com o tema de pôr do sol — "Describe a scene to create a sunset poster".
+- **Pet Template:** "Upload a pet photo and enter a name to create a pet portrait clicker".
+- **Portrait Template:** "Upload a single-person photo and enter text to create a portrait clicker".
+- **Pixel Puzzle:** "Describe your own personalised pixel puzzle".
+- **Bookmark:** "Describe your own personalised bookmark".
+- **Sunset Poster:** "Describe a scene to create a sunset poster".
 - **Xmas Hunt:** um template sazonal — "A new ornament every day" — um enfeite novo por dia, no Natal.
 - **Festive Wreath:** outro template sazonal — "Create a festive wreath" — uma guirlanda de Natal.
 - **Christmas Badge:** "Make a Christmas photo badge" — um distintivo de Natal com foto.
@@ -2547,11 +2547,11 @@ Se a página ficar nesse estado por mais de 30 segundos, a internet pode estar l
 
 A biblioteca Online Models é gratuita para baixar — os modelos da Creality Cloud são gratuitos, enviados pela comunidade. O que pode ser pago:
 
-- **As ferramentas do MakeNow:** ver é grátis, usar pede login — e algumas ferramentas podem ter limites de uso gratuito, com planos pagos para uso ilimitado. Os limites exatos mudam com o tempo — confira na página da ferramenta, depois do login.
+- **As ferramentas do MakeNow:** ver é grátis, usar pede login. Este guia não verificou se há limites ou planos pagos — confira na página da ferramenta, depois do login.
 - **Os modelos com licença comercial:** o modelo é gratuito para baixar e imprimir para uso pessoal — mas vender a peça impressa pode precisar de uma licença comercial, comprada do autor. A licença está na página de detalhe do modelo (Capítulo 10.8).
 - **O filamento e a impressora:** a biblioteca é grátis, mas imprimir custa filamento e energia (Capítulo 12.1) — o modelo gratuito não significa a peça gratuita.
 
-> **Dica:** antes de baixar um modelo, confira a licença na página de detalhe — "para uso pessoal" é o padrão, e "para uso comercial" é a exceção. Se for vender a peça, só baixe modelos com licença comercial (Capítulo 10.4).
+> **Dica:** antes de baixar um modelo, confira a licença na página de detalhe. Se for vender a peça, só baixe modelos com licença comercial (Capítulo 10.4).
 
 ---
 
@@ -2595,7 +2595,7 @@ A biblioteca Online Models é gratuita para baixar — os modelos da Creality Cl
 
 **Causa:** filamento com impureza, temperatura baixa, retração longa demais, ou o bico gasto.
 
-**Solução:** faça a purga manual (a função de Load/Unload da impressora, ou empurre o filamento à mão com o bico a 220 °C); se não resolver, faça a limpeza com a agulha que veio com a impressora; em último caso, troque o bico — um bico de latão dura cerca de 500 horas de impressão com PLA, menos com filamento abrasivo.
+**Solução:** faça a purga manual (a função de Load/Unload da impressora, ou empurre o filamento à mão com o bico a 220 °C); se não resolver, faça a limpeza com a agulha que veio com a impressora; em último caso, troque o bico — o bico de latão é peça de desgaste, e dura menos com filamento abrasivo.
 
 ## 11.6 A peça sai com a superfície áspera (over-extrusion)
 
@@ -2617,7 +2617,7 @@ A biblioteca Online Models é gratuita para baixar — os modelos da Creality Cl
 
 **Sintoma:** uma linha vertical de marcas na face principal da peça, bem visível.
 
-**Causa:** a costura alinhada está na frente — o programa alinhou as costuras no ponto mais próximo da câmera.
+**Causa:** a costura alinhada caiu na face da frente.
 
 **Solução:** mude a costura para "Rear" (traseira) no perfil, ou gire o modelo para a costura ficar atrás. O Capítulo 6.6 explica as opções de costura.
 
@@ -2707,7 +2707,7 @@ A biblioteca Online Models é gratuita para baixar — os modelos da Creality Cl
 
 **Causa:** o menu seleciona a ação do botão, e o clique no botão é que executa — mas, na 7.3.3 no Linux, o clique no botão pode não abrir o diálogo.
 
-**Solução:** clique no botão depois de escolher a opção no menu; se o diálogo não abrir, use o caminho alternativo File > Export; e confira se o diálogo não abriu atrás da janela principal (Alt+Tab). O Capítulo 9.3 detalha os três caminhos.
+**Solução:** clique no botão depois de escolher a opção no menu; se o diálogo não abrir, tente o menu File > Export (que salva o projeto, não o G-code); e confira se o diálogo não abriu atrás da janela principal (Alt+Tab). O Capítulo 9.3 traz mais detalhes.
 
 ## 11.20 O tempo real é maior que o estimado
 
@@ -2715,7 +2715,7 @@ A biblioteca Online Models é gratuita para baixar — os modelos da Creality Cl
 
 **Causa:** a estimativa é o tempo de impressão puro — não inclui o aquecimento do bico e da mesa, o nivelamento, a purga inicial e as pausas. O G-code confirma: o `;TIME_ELAPSED:800.166346` (13m20s) é o tempo de impressão, e o tempo real soma 2 a 5 minutos de preparo.
 
-**Solução:** some 10% ao tempo da prévia para planejar, e 5 minutos fixos para o preparo. Para impressões longas (mais de 5 horas), o erro relativo some — 10% de 5 horas são 30 minutos, e o preparo é desprezível.
+**Solução:** some 10% ao tempo da prévia para planejar, e 5 minutos fixos para o preparo. Em impressões longas (mais de 5 horas), os 10% pesam mais — 30 minutos em 5 horas —, e o preparo pesa pouco.
 
 ## 11.21 A peça sai com a base alargada (elephant's foot)
 
@@ -2971,13 +2971,13 @@ A biblioteca Online Models é gratuita para baixar — os modelos da Creality Cl
 
 O custo de uma impressão tem três partes:
 
-- **Filamento:** o peso em gramas vezes o preço por grama. O Hyper PLA custa 20 por quilo no perfil — R$ 20,00 por quilo, ou R$ 0,02 por grama. O cubo de 20 mm (4,35 g) custa R$ 0,09 de filamento.
-- **Energia:** a impressora consome cerca de 200 W em média — 0,2 kWh por hora. A 13 minutos, o cubo consome 0,04 kWh — menos de R$ 0,05 de energia na maioria das tarifas.
+- **Filamento:** o peso em gramas vezes o preço por grama. O perfil do Hyper PLA traz 20 por quilo, na moeda configurada — um valor de partida, não o preço do seu rolo. Com ele, o cubo de 20 mm (4,35 g) dá 0,09 de filamento.
+- **Energia:** supondo um consumo médio de 200 W (0,2 kWh por hora; meça o da sua), os 13 minutos do cubo dão cerca de 0,04 kWh.
 - **Tempo:** a impressora ocupada não imprime outra coisa. Não é um custo em dinheiro, mas é um custo de oportunidade — e é o que decide se vale a pena imprimir uma peça ou comprar pronta.
 
-O custo total do cubo de 20 mm fica em torno de R$ 0,15 — filamento e energia. Uma peça de 100 g fica em torno de R$ 3,50. Uma peça de 500 g, em torno de R$ 15,00. São valores pequenos — e é por isso que a impressão 3D doméstica faz sentido para peças sob medida: o custo é baixo, e a peça é exatamente a que você precisa.
+O custo em dinheiro é a soma do filamento e da energia, com o seu preço por quilo e a sua tarifa. É o baixo custo por peça que faz a impressão 3D doméstica fazer sentido para peças sob medida: a peça é exatamente a que você precisa.
 
-> **Dica:** o custo que o programa mostra na prévia é só o filamento (0,09 no cubo). Para o custo total, some a energia: multiplique o tempo em horas por 0,2 kWh e pela sua tarifa. Uma impressão de 5 horas consome 1 kWh — cerca de R$ 1,00. O filamento continua sendo o maior custo.
+> **Dica:** o custo que o programa mostra na prévia é só o filamento (0,09 no cubo). Para o custo total, some a energia: multiplique o tempo em horas por 0,2 kWh e pela sua tarifa. Com 200 W, uma impressão de 5 horas consome 1 kWh.
 
 ## 12.2 Onde o dinheiro vai: o preenchimento e as paredes
 
@@ -2986,33 +2986,21 @@ A tabela de tipos de linha (Capítulo 8.3) mostra onde o filamento vai — e ond
 - **Preenchimento:** 15% é o padrão e já é suficiente para a maioria das peças. Subir para 30% dobra o filamento do preenchimento sem dobrar a resistência. Para peças decorativas, 10% basta.
 - **Paredes:** duas paredes é o padrão. Três paredes adicionam o perímetro inteiro da peça em cada camada — numa peça grande, é muito filamento. Suba as paredes só quando a peça precisa de resistência.
 - **Topo e base:** cinco camadas de topo e três de base são o padrão. Subir o topo para 7 camadas adiciona duas camadas sólidas na peça inteira — só vale a pena se o topo estiver com pillowing (Capítulo 11.9).
-- **Suportes:** o suporte é filamento jogado fora — ele sustenta a peça e vai para o lixo. Orientar a peça para usar menos suporte é a maior economia que existe: uma peça orientada para imprimir sem suporte economiza 20% a 40% de filamento.
+- **Suportes:** o suporte é filamento jogado fora — ele sustenta a peça e vai para o lixo. Orientar a peça para usar menos suporte é uma boa economia.
 
 > **Exemplo — a economia da orientação:** uma peça com um balanço grande precisa de 50 g de suporte. Girando a peça 90°, o balanço some e o suporte vai a zero — 50 g economizados, e a impressão fica 30 minutos mais rápida. A orientação é gratuita e a economia é real.
 
-## 12.3 O custo do filamento por marca
+## 12.3 O custo do filamento
 
-O preço do filamento varia muito por marca e por tipo:
-
-| Filamento | Preço típico (kg) | Custo por grama |
-|---|---|---|
-| PLA comum | R$ 90–130 | R$ 0,09–0,13 |
-| Hyper PLA / PLA rápido | R$ 110–150 | R$ 0,11–0,15 |
-| PETG | R$ 110–150 | R$ 0,11–0,15 |
-| ABS | R$ 110–150 | R$ 0,11–0,15 |
-| TPU flexível | R$ 150–250 | R$ 0,15–0,25 |
-| PLA com fibra de carbono | R$ 200–350 | R$ 0,20–0,35 |
-| Silk PLA | R$ 120–180 | R$ 0,12–0,18 |
-
-O valor 20 do perfil é o preço em dólares por quilo no perfil original — ajuste para o preço real do seu filamento no perfil do filamento (Capítulo 5.1) e a prévia mostra o custo certo. Com o Hyper PLA a R$ 130,00 o quilo, o cubo de 20 mm custa R$ 0,57 de filamento — e não R$ 0,09.
+O preço do filamento varia por marca e por tipo — use o que você pagou. O valor 20 do perfil está na moeda configurada: ajuste-o para o preço real do seu filamento no perfil do filamento (Capítulo 5.1) e a prévia mostra o custo certo. Supondo o Hyper PLA a R$ 130,00 o quilo, o cubo de 20 mm custa R$ 0,57 de filamento.
 
 > **Atenção:** o preço do filamento é o preço do rolo dividido pelo peso — mas o rolo nunca rende 1.000 g: há perdas na purga, no início da impressão e no fim do rolo (os últimos metros não dá para usar). Some 10% de perda no cálculo: um rolo de 1 kg rende cerca de 900 g de peças.
 
 ## 12.4 Economizar sem perder qualidade
 
 - **Use a camada mais grossa que a peça aceita:** 0,28 mm em vez de 0,2 mm corta o tempo em 30% e o filamento em pouco — a qualidade cai, mas para protótipos não importa.
-- **Use 10% de preenchimento em peças decorativas:** o preenchimento é o maior custo de filamento, e 10% já sustenta o topo.
-- **Oriente para evitar suporte:** cada grama de suporte é uma grama jogada fora.
+- **Use 10% de preenchimento em peças decorativas:** o preenchimento pesa no custo de filamento, e 10% já sustenta o topo.
+- **Oriente para evitar suporte:** cada grama de suporte é um grama jogado fora.
 - **Imprima várias peças juntas:** o tempo de aquecimento e nivelamento é dividido entre as peças — imprimir 4 peças juntas leva menos que 4 vezes o tempo de uma.
 - **Use a torre de purga só quando precisar:** em impressão de uma cor, a torre não faz falta — desligue e economize o filamento da purga.
 
@@ -3022,7 +3010,7 @@ A impressão 3D vale a pena quando a peça é sob medida, é difícil de achar, 
 
 A conta é simples: o custo da peça impressa (filamento + energia + tempo) contra o preço da peça pronta (com frete). Se a peça impressa custar menos da metade da pronta, imprima. Se custar mais, compre. E se a peça não existir pronta — porque é sob medida para o seu projeto — a impressão é a única opção.
 
-> **Exemplo — o suporte de parede:** um suporte de parede para o roteador custa R$ 30,00 pronto, com frete. Impresso, custa R$ 2,00 de filamento e 2 horas. A economia é de R$ 28,00 — e o suporte é exatamente do tamanho do roteador. Vale a pena. Um parafuso M3 custa R$ 0,20 pronto — impresso, custa R$ 0,10 de filamento e 20 minutos de impressora. Não vale a pena — o tempo da impressora vale mais que a economia.
+> **Exemplo — o suporte de parede:** suponha que um suporte de parede para o roteador custe R$ 30,00 pronto, com frete. Impresso, custa R$ 2,00 de filamento e 2 horas. A economia é de R$ 28,00 — e o suporte é exatamente do tamanho do roteador. Vale a pena. Já um parafuso M3 de, digamos, R$ 0,20 pronto — impresso, custa R$ 0,10 de filamento e 20 minutos de impressora. Não vale a pena — o tempo da impressora vale mais que a economia.
 
 ---
 
@@ -3031,7 +3019,7 @@ A conta é simples: o custo da peça impressa (filamento + energia + tempo) cont
 Se você vai vender peças impressas, o preço tem três partes:
 
 - **Material:** o filamento (peso × preço por grama) + a energia (tempo × 0,2 kWh × tarifa).
-- **Tempo de máquina:** a impressora ocupada tem um custo — o desgaste, a manutenção e o tempo que ela não imprime outra coisa. Um valor comum é R$ 5,00 a R$ 10,00 por hora de impressão.
+- **Tempo de máquina:** a impressora ocupada tem um custo — o desgaste, a manutenção e o tempo que ela não imprime outra coisa. Defina um valor por hora; na conta abaixo, supomos R$ 5,00 a R$ 10,00.
 - **Tempo de trabalho:** o seu tempo — modelar, fatiar, remover suportes, lixar, embalar. Cobre por hora, como qualquer trabalho.
 
 A conta para uma peça de 100 g e 5 horas: material R$ 13,00 (filamento) + R$ 1,00 (energia) + máquina R$ 25,00 a R$ 50,00 (5 horas) + o seu tempo. O preço final fica entre R$ 50,00 e R$ 100,00 — dependendo do acabamento e da complexidade. Não venda pelo custo do filamento — o filamento é a menor parte do preço.
@@ -3040,35 +3028,35 @@ A conta para uma peça de 100 g e 5 horas: material R$ 13,00 (filamento) + R$ 1,
 
 ## 12.7 A energia: quanto a impressora consome
 
-A K2 Plus consome cerca de 200 W em média durante a impressão — 0,2 kWh por hora. Os picos são no aquecimento inicial (até 500 W por alguns minutos) e a média cai quando a impressora já está quente.
+Para as contas abaixo, supomos um consumo médio de 200 W (0,2 kWh por hora) e tarifa de R$ 1,00 por kWh; meça o consumo da sua impressora. O pico é no aquecimento inicial.
 
 - **Uma impressão de 1 hora:** 0,2 kWh — cerca de R$ 0,20.
 - **Uma impressão de 5 horas:** 1 kWh — cerca de R$ 1,00.
 - **Uma impressão de 20 horas:** 4 kWh — cerca de R$ 4,00.
 
-A energia é o menor custo da impressão — o filamento custa 10 vezes mais. Não vale a pena economizar energia desligando a impressora no meio — o custo de uma impressão perdida é muito maior que a energia economizada.
+Nessas premissas, a energia pesa bem menos que o filamento. Não vale a pena economizar energia desligando a impressora no meio — o custo de uma impressão perdida é muito maior que a energia economizada.
 
 ## 12.8 O desgaste: bicos, mesas e correias
 
 A impressora desgasta com o uso — e o desgaste tem custo:
 
-- **Bico de latão:** dura cerca de 500 horas com PLA — troque quando as paredes saírem com falhas (Capítulo 11.5). Custa poucos reais.
-- **Mesa PEI:** dura centenas de impressões — troque quando a aderência cair sem motivo (Capítulo 3.15).
-- **Correias:** duram milhares de horas — troque quando a peça sair torta (Capítulo 11.27).
-- **Ventoinhas:** duram milhares de horas — troque quando fizerem barulho ou pararem.
+- **Bico de latão:** é peça de desgaste — troque quando as paredes saírem com falhas (Capítulo 11.5).
+- **Mesa PEI:** gasta com o uso — troque quando a aderência cair sem motivo (Capítulo 3.15).
+- **Correias:** também gastam — troque quando a peça sair torta (Capítulo 11.27).
+- **Ventoinhas:** também gastam — troque quando fizerem barulho ou pararem.
 
-Some o desgaste no custo: um bico de R$ 10,00 a cada 500 horas é R$ 0,02 por hora — desprezível. O desgaste só pesa quando a peça é grande e a impressora é usada intensivamente — e mesmo assim, é menor que o filamento.
+Some o desgaste no custo: divida o preço da peça trocada pelas horas que ela durou na sua impressora. O desgaste pesa mais quando a impressora é usada intensivamente.
 
 ## 12.9 O custo do erro: a impressão perdida
 
-O maior custo da impressão 3D não é o filamento nem a energia — é a impressão perdida. Uma impressão de 5 horas que falha na hora 4 custa 4 horas de máquina, 300 g de filamento e o tempo de preparar tudo de novo.
+Um custo que pesa na impressão 3D, além do filamento e da energia, é a impressão perdida. Uma impressão de 5 horas que falha na hora 4 custa 4 horas de máquina, 300 g de filamento e o tempo de preparar tudo de novo.
 
 A prevenção é mais barata que o erro:
 
 - **Observe a primeira camada** (Capítulo 7.6) — 5 minutos de atenção evitam 5 horas perdidas.
 - **Revise a prévia** (Capítulo 8.6) — 2 minutos de revisão evitam uma peça errada.
 - **Teste o filamento novo** (Capítulo 5.12) — 1 hora de testes evita dias de tentativa e erro.
-- **Guarde o filamento seco** (Capítulo 5.9) — o filamento úmido é a causa mais comum de falhas que parecem aleatórias.
+- **Guarde o filamento seco** (Capítulo 5.9) — o filamento úmido é uma causa comum de falhas que parecem aleatórias.
 
 ---
 
@@ -3078,7 +3066,7 @@ A impressão 3D como hobby tem um custo que não aparece na conta: o tempo. Uma 
 
 O tempo vale a pena quando a peça é o que você quer — sob medida, difícil de achar, ou divertida de fazer. Não vale a pena quando a peça é barata pronta e você só quer economizar — o tempo gasto preparando e acompanhando a impressão custa mais que a economia (Capítulo 12.5).
 
-> **Exemplo — o hobby que se paga:** imprimir peças para a casa (suportes, organizadores, peças de reposição) economiza centenas de reais por ano — e cada peça é exatamente a que você precisa. O investimento é a impressora e o tempo de aprender — e o retorno é a peça sob medida, na hora, sem esperar o frete.
+> **Exemplo — o hobby que se paga:** imprimir peças para a casa (suportes, organizadores, peças de reposição) pode economizar dinheiro — e cada peça é exatamente a que você precisa. O investimento é a impressora e o tempo de aprender — e o retorno é a peça sob medida, na hora, sem esperar o frete.
 
 ---
 
@@ -3096,9 +3084,9 @@ A fazenda só faz sentido quando a demanda justifica — quando há encomendas c
 
 ## 12.12 O custo do aprendizado: as primeiras impressões
 
-As primeiras impressões custam mais que as seguintes — porque falham mais. O cubo de 20 mm é barato (R$ 0,15) — mas as primeiras 10 impressões de um iniciante têm uma taxa de falha alta, e cada falha custa o filamento e o tempo.
+As primeiras impressões custam mais que as seguintes — porque falham mais. O cubo de 20 mm é barato — mas as primeiras impressões de um iniciante costumam falhar mais, e cada falha custa o filamento e o tempo.
 
-O custo do aprendizado é o investimento — e ele se paga rápido: depois do primeiro mês (Capítulo 1.15), a taxa de falha cai para menos de 10%, e cada impressão perdida é a exceção, não a regra. O segredo é começar barato — cubos, Benchys e peças pequenas — e só imprimir peças grandes e caras quando o fluxo já estiver dominado.
+O custo do aprendizado é o investimento — e ele se paga rápido: depois do primeiro mês (Capítulo 1.15), a tendência é que a impressão perdida vire exceção. O segredo é começar barato — cubos, Benchys e peças pequenas — e só imprimir peças grandes e caras quando o fluxo já estiver dominado.
 
 ---
 
@@ -3108,21 +3096,21 @@ O custo de começar na impressão 3D tem três partes:
 
 - **A impressora:** a K2 Plus é a referência deste guia — o preço varia com a loja e a época. A Ender-3 V3 é a alternativa mais barata (Capítulo 3.16).
 - **O filamento:** dois ou três rolos para começar — um PLA para aprender, um PETG para peças funcionais, e um de outra cor para as peças de exposição.
-- **O kit mínimo:** o paquímetro, o álcool, o alicate, as lixas, os sacos com sílica e o pendrive (Capítulo 1.16) — menos de R$ 200,00 no total.
+- **O kit mínimo:** o paquímetro, o álcool, o alicate, as lixas, os sacos com sílica e o pendrive (Capítulo 1.16).
 
-O investimento se paga com as peças que você deixa de comprar — suportes, organizadores, peças de reposição (Capítulo 12.5). E o retorno não é só financeiro: a peça sob medida, na hora, é o que a impressora entrega — e nenhuma loja entrega isso.
+O investimento pode se pagar com as peças que você deixa de comprar — suportes, organizadores, peças de reposição (Capítulo 12.5). E o retorno não é só financeiro: a peça sob medida, na hora, é o que a impressora entrega — e nenhuma loja entrega isso.
 
 ## 12.14 O custo do tempo de aprendizado
 
-O primeiro mês com a impressora (Capítulo 1.15) custa mais que os seguintes — em filamento perdido, em tempo e em frustração. As primeiras 10 impressões têm uma taxa de falha alta, e cada falha custa o filamento e as horas.
+O primeiro mês com a impressora (Capítulo 1.15) custa mais que os seguintes — em filamento perdido, em tempo e em frustração. As primeiras impressões costumam falhar mais, e cada falha custa o filamento e as horas.
 
-O custo do aprendizado é o investimento — e ele se paga rápido. Depois do primeiro mês, a taxa de falha cai para menos de 10%, e cada impressão perdida é a exceção. O segredo é começar barato: cubos, Benchys e peças pequenas (Capítulo 12.12) — e só imprimir peças grandes e caras quando o fluxo já estiver dominado. O filamento gasto aprendendo é o filamento mais bem gasto da impressora.
+O custo do aprendizado é o investimento — e ele se paga rápido. Depois do primeiro mês, a tendência é que a impressão perdida vire exceção. O segredo é começar barato: cubos, Benchys e peças pequenas (Capítulo 12.12) — e só imprimir peças grandes e caras quando o fluxo já estiver dominado. O filamento gasto aprendendo é bem gasto.
 
 ## 12.15 O custo de não imprimir: a peça que você compra
 
 A conta final não é só o custo de imprimir — é o custo de não imprimir. A peça que você compra pronta custa o preço da loja mais o frete mais o tempo de espera — e pode não ser exatamente a que você precisa. A peça impressa custa o filamento, a energia e o tempo da impressora — e é exatamente a que você precisa, na hora.
 
-O exemplo do suporte de parede (Capítulo 12.5): R$ 30,00 pronto com frete, contra R$ 2,00 impresso em 2 horas. A economia é de R$ 28,00 — e o suporte é do tamanho exato do roteador. Multiplique por dezenas de peças por ano — suportes, organizadores, peças de reposição, adaptadores — e a impressora se paga em meses, não em anos. O custo de não imprimir é pagar mais por uma peça pior — e esperar o frete.
+O exemplo hipotético do suporte de parede (Capítulo 12.5): R$ 30,00 pronto com frete, contra R$ 2,00 impresso em 2 horas. A economia é de R$ 28,00 — e o suporte é do tamanho exato do roteador. Multiplique por dezenas de peças por ano — suportes, organizadores, peças de reposição, adaptadores — e a economia se acumula. O custo de não imprimir é pagar mais por uma peça pior — e esperar o frete.
 
 ---
 
@@ -3135,7 +3123,7 @@ O cubo de 20 mm é a primeira peça de qualquer impressora — e a primeira dest
 - **Objetivo:** confirmar que a impressora está calibrada — o cubo tem que medir 20,00 mm nos três eixos.
 - **Configuração:** perfil 0.20mm Standard, Hyper PLA, sem suporte, sem brim.
 - **Tempo:** 13m18s. **Filamento:** 4,35 g.
-- **O que medir:** os três lados com o paquímetro — 20,00 mm é o ideal, 19,90 a 20,10 mm é aceitável. Se um lado medir 20,30 mm, o fluxo está alto; se medir 19,70 mm, o fluxo está baixo. Ajuste o flow ratio (Capítulo 5.4) e imprima de novo.
+- **O que medir:** os três lados com o paquímetro — 20,00 mm é o ideal, 19,90 a 20,10 mm é aceitável. Se os lados medirem 20,30 mm, o fluxo está alto; se medirem 19,70 mm, o fluxo está baixo (se só um eixo estiver errado, veja o Capítulo 11.38). Ajuste o flow ratio (Capítulo 5.4) e imprima de novo.
 - **O que aprender:** importar, fatiar, revisar a prévia e exportar o G-code — o fluxo completo do Capítulo 1.4.
 
 ## 13.2 Projeto 2 — O cubo inclinado: orientação e suporte
@@ -3149,7 +3137,7 @@ Imprima o cubo de 20 mm girado 45° em X — apoiado numa aresta.
 
 ## 13.3 Projeto 3 — O Benchy: o teste completo
 
-O `3DBenchy.stl` é o teste mais famoso da impressão 3D — um barquinho com balanços, pontes, texto em relevo e superfícies curvas.
+O `3DBenchy.stl` é um teste conhecido da impressão 3D — um barquinho com balanços, pontes, texto em relevo e superfícies curvas.
 
 - **Objetivo:** testar tudo de uma vez — balanços, pontes, retração, costura e acabamento.
 - **Configuração:** perfil 0.20mm Standard, Hyper PLA, sem suporte, sem brim. O Benchy tem cerca de 60 mm de comprimento.
@@ -3182,13 +3170,13 @@ Modele (ou baixe) um suporte de parede para um objeto que você tem — um rotea
 - **Objetivo:** imprimir uma peça útil, com resistência real.
 - **Configuração:** perfil 0.20mm Standard, Hyper PLA, 3 paredes, 25% de preenchimento em gyroid, brim de 5 mm.
 - **O que observar:** a resistência — a peça tem que segurar o objeto sem flexionar. Se flexionar, suba as paredes para 4 ou o preenchimento para 40%.
-- **O que aprender:** as paredes respondem pela resistência (Capítulo 6.3) e o gyroid é o preenchimento mais forte por peso (Capítulo 6.4).
+- **O que aprender:** as paredes respondem pela resistência (Capítulo 6.3) e o gyroid é muito resistente para o peso (Capítulo 6.4).
 
 ## 13.7 Projeto 7 — O vaso em modo espiral: uma peça decorativa
 
 Imprima um vaso com o modo de vaso em espiral (spiral vase) — uma só parede, em espiral contínua, sem costura.
 
-- **Objetivo:** ver o acabamento mais liso que a FDM consegue — sem costura, sem camadas visíveis.
+- **Objetivo:** ver um acabamento liso, sem costura.
 - **Configuração:** perfil 0.20mm Standard, Hyper PLA, modo spiral vase ligado (na aba Objects, Capítulo 2.11), 1 parede, 0% de preenchimento, sem topo.
 - **Tempo:** cerca de 1 hora para um vaso de 100 mm de altura.
 - **O que observar:** a superfície lisa, sem costura — e a transparência do PLA se usar filamento translúcido.
@@ -3243,10 +3231,10 @@ Cada projeto tem uma variação para quando o básico ficar fácil:
 - **Projeto 4 (balanço):** imprima o teste de balanço com a ventoinha em 50% em vez de 100%, e veja como o ângulo-limite cai — a ventoinha é o que segura o balanço.
 - **Projeto 5 (caixa com tampa):** imprima a caixa com folga de 0,2 mm em vez de 0,3 mm, e veja se a tampa ainda entra. A folga certa depende do fluxo — e o teste mostra qual é a sua.
 - **Projeto 6 (suporte de parede):** imprima o suporte com 100% de preenchimento e compare a resistência com o de 25% de gyroid. O de 100% é mais pesado e mais lento — e nem sempre mais forte.
-- **Projeto 7 (vaso espiral):** imprima o vaso com filamento translúcido e coloque uma luz dentro — o vaso vira uma luminária. O modo espiral com filamento translúcido é o acabamento mais bonito da FDM.
-- **Projeto 8 (organizador):** imprima o organizador com cada compartimento numa cor diferente, trocando o filamento entre as placas. O organizador colorido é o projeto que mais impressiona quem vê.
+- **Projeto 7 (vaso espiral):** imprima o vaso com filamento translúcido e coloque uma luz dentro — o vaso vira uma luminária. O modo espiral combina bem com filamento translúcido.
+- **Projeto 8 (organizador):** imprima o organizador com cada compartimento numa cor diferente, trocando o filamento entre as placas. O organizador colorido chama a atenção.
 - **Projeto 9 (duas cores):** imprima a placa com três cores, com duas pausas — a base numa cor, o texto noutra, e a borda numa terceira. A pausa manual funciona para quantas cores você quiser.
-- **Projeto 10 (miniatura):** imprima a miniatura com camada de 0,08 mm (o perfil 0.08mm Standard) e compare com a de 0,12 mm. A de 0,08 mm leva o dobro do tempo — e o detalhe é visivelmente melhor.
+- **Projeto 10 (miniatura):** imprima a miniatura com camada de 0,08 mm (o perfil 0.08mm Standard) e compare com a de 0,12 mm. A de 0,08 mm leva bem mais tempo — e o detalhe é melhor.
 - **Projeto 11 (biblioteca):** baixe um modelo grande (mais de 200 mm) e imprima em duas partes, cortando no programa (Capítulo 4.6) e colando depois. Cortar e colar é a técnica que permite imprimir peças maiores que a mesa.
 
 ## 13.13 O que fazer depois dos 11 projetos
@@ -3255,7 +3243,7 @@ Depois dos 11 projetos, você domina o fluxo completo — importar, orientar, fa
 
 - **Modelar as suas peças:** aprenda um programa de modelagem (o Tinkercad para começar, o Fusion 360 ou o FreeCAD para peças funcionais, o Blender para peças orgânicas) e imprima o que você desenhar. Modelar é o que transforma a impressora de brinquedo em ferramenta.
 - **Aprofundar a calibração:** faça a torre de temperatura, o teste de retração e o cubo de parede única para cada filamento novo (Capítulo 5.12), e crie os seus perfis. A calibração é o que separa a peça "boa" da peça "perfeita".
-- **Imprimir para os outros:** imprima peças para a família, para os amigos e para a comunidade — e, se quiser, venda (Capítulo 12.6). Ensinar alguém a imprimir é o melhor jeito de aprender o que você ainda não sabe.
+- **Imprimir para os outros:** imprima peças para a família, para os amigos e para a comunidade — e, se quiser, venda (Capítulo 12.6). Ensinar alguém a imprimir é um ótimo jeito de aprender o que você ainda não sabe.
 
 ---
 
@@ -3268,7 +3256,7 @@ O fluxo é o mesmo dos 11 projetos:
 1. **Meça** o lugar onde a peça vai — com o paquímetro e a régua.
 2. **Modele** a peça — no Tinkercad, no Fusion 360 ou no FreeCAD.
 3. **Importe** no Creality Print e oriente para a melhor posição.
-4. **Fatite** com o perfil 0.20mm Standard e revise a prévia.
+4. **Fatie** com o perfil 0.20mm Standard e revise a prévia.
 5. **Imprima** e teste — a peça encaixa? Segura o que devia? Se não, ajuste o modelo e imprima de novo.
 
 A primeira versão raramente fica perfeita — e não precisa. A impressão 3D é iterativa: imprima, teste, ajuste, imprima de novo. Cada iteração leva minutos de preparo e uma impressão — e a terceira versão costuma ser a certa. É assim que a impressora vira ferramenta: não imprimindo modelos prontos, mas resolvendo os seus problemas.
@@ -3282,7 +3270,7 @@ A impressora precisa de manutenção — e o plano mensal é simples:
 - **Toda impressão:** limpe a mesa com álcool isopropílico.
 - **Toda semana:** confira as correias (tensão) e limpe o bico (purga).
 - **Todo mês:** lubrifique a haste Z e os eixos, limpe as ventoinhas e confira os cabos.
-- **A cada 500 horas:** troque o bico (Capítulo 12.8).
+- **Quando o bico gastar:** troque-o (Capítulo 12.8).
 - **Quando a aderência cair:** lave a mesa com detergente ou troque a PEI (Capítulo 11.36).
 - **Quando a peça sair torta:** confira as correias e os motores (Capítulo 11.27).
 
@@ -3336,7 +3324,7 @@ Este apêndice lista os parâmetros do Creality Print 7.3.3 para a K2 Plus com b
 
 **Valor:** 350 × 350 × 350 mm (`printable_area`: 0x0, 350x0, 350x350, 0x350; `printable_height`: 350).
 
-A área de impressão é o volume útil da impressora — o maior objeto que cabe. 350 mm nos três eixos é uma das maiores áreas entre as impressoras de mesa. O modelo tem que caber dentro desse volume; se passar, o programa marca em vermelho e não fatia.
+A área de impressão é o volume útil da impressora — o maior objeto que cabe. O modelo tem que caber dentro desse volume; se passar, o programa marca em vermelho e não fatia.
 
 ### Diâmetro do bico
 
@@ -3530,7 +3518,7 @@ A aceleração das paredes. Bem abaixo do máximo da máquina (30.000 mm/s²). S
 
 **Valor:** classic (clássico).
 
-O algoritmo que gera as paredes. O clássico é o padrão — o mais testado. A alternativa é o Arachne, que ajusta a largura da linha para preencher melhor as paredes finas. O clássico é mais previsível; o Arachne é melhor para peças com paredes de espessura variada.
+O algoritmo que gera as paredes. O clássico é o padrão. A alternativa é o Arachne, que ajusta a largura da linha para preencher melhor as paredes finas. O clássico é mais previsível; o Arachne é melhor para peças com paredes de espessura variada.
 
 ### Ironing (ironing_type)
 
@@ -3854,7 +3842,7 @@ A temperatura da mesa não está em nenhum dos dois arquivos — nem no Hyper PL
 
 **Bambu Lab:** outra marca de impressoras 3D — o Bambu Studio é o fatiador dela, também baseado no OrcaSlicer.
 
-**Cura:** o fatiador da Ultimaker — um dos fatiadores FDM mais usados, com outro conjunto de perfis e de interface.
+**Cura:** o fatiador da Ultimaker, com outro conjunto de perfis e de interface.
 
 **Delaminação:** o defeito em que as camadas se separam — causado por temperatura baixa, corrente de ar ou filamento úmido.
 
@@ -3872,7 +3860,7 @@ A temperatura da mesa não está em nenhum dos dois arquivos — nem no Hyper PL
 
 **Gizmo:** o controle visual sobre o modelo — as setas do Move, os anéis do Rotate e as alças do Scale.
 
-**Gyroid (giroide):** o padrão de preenchimento mais forte por peso — a estrutura curva distribui a força em todas as direções.
+**Gyroid (giroide):** padrão de preenchimento muito resistente para o peso — a estrutura curva distribui a força em todas as direções.
 
 **Klipper:** o firmware que a K2 Plus usa — o G-code do Creality Print é estilo Klipper, com comandos como `SET_VELOCITY_LIMIT`.
 
@@ -3888,7 +3876,7 @@ A temperatura da mesa não está em nenhum dos dois arquivos — nem no Hyper PL
 
 **Spiral vase (vaso em espiral):** o modo que imprime uma peça oca com uma só parede, em espiral contínua, sem costura.
 
-**STL:** o formato de modelo 3D mais comum — só guarda a geometria, sem unidade, sem cor e sem material.
+**STL:** formato de modelo 3D muito usado — só guarda a geometria, sem unidade, sem cor e sem material.
 
 **3MF:** o formato de projeto do Creality Print — guarda os modelos, as posições, os filamentos, os processos e as placas num só arquivo.
 

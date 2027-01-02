@@ -43,7 +43,7 @@ O Anycubic Next Slicer **faz**:
 O Anycubic Next Slicer **não faz**:
 
 - modelagem 3D — para criar peças, use Fusion 360, FreeCAD, Blender ou Tinkercad;
-- conserto automático de modelos quebrados — ele avisa o problema, mas o conserto é feito em outro programa;
+- conserto completo de modelos quebrados — ele avisa o problema e, quando consegue, faz reparos simples; o resto é feito em outro programa;
 - milagres com filamento ruim ou impressora desregulada.
 
 ## 1.2 Baixando e instalando
@@ -68,7 +68,7 @@ O Anycubic Next Slicer é gratuito e não tem versão paga.
 
 ## 1.3 Conta Anycubic: nuvem, rede local ou pen drive?
 
-O login na conta Anycubic é **opcional** para fatiar e para imprimir por pen drive. Ele só é obrigatório para imprimir remotamente e controlar a impressora. A decisão é **como a impressora vai se comunicar com o programa** — e dá para trocar depois, a qualquer momento.
+O login na conta Anycubic é **opcional** para fatiar e para imprimir por pen drive. Ele só é obrigatório para usar a nuvem: imprimir e controlar a impressora remotamente. A decisão é **como a impressora vai se comunicar com o programa** — e dá para trocar depois, a qualquer momento.
 
 ### Com conta, pela nuvem (o padrão)
 
@@ -96,7 +96,7 @@ O login na conta Anycubic é **opcional** para fatiar e para imprimir por pen dr
 
 ## 1.4 O assistente da primeira abertura
 
-Na primeira vez que o programa abre, um assistente guia a configuração inicial. Ele também pode ser aberto depois, em *Help → Setup Wizard* (ou pelo menu *File*, conforme a versão). São quatro telas:
+Na primeira vez que o programa abre, um assistente guia a configuração inicial. Ele também pode ser aberto depois, em *Help → Setup Wizard* (ou pelo menu *File*, conforme a versão). São cinco telas:
 
 ### 1. Get Started
 
@@ -140,13 +140,13 @@ O Anycubic Next Slicer traz perfis prontos para 16 modelos da linha Kobra:
 
 Kobra 1, Kobra 1 Max, Kobra 1 Plus, Kobra 2, Kobra 2 Max, Kobra 2 Neo, Kobra 2 Plus, Kobra 2 Pro, Kobra 3, Kobra 3 Max, Kobra 3 Max V2, Kobra 3 V2, Kobra 4, Kobra S1, Kobra S1 Max e Kobra X.
 
-Os perfis já vêm com mesa, volume de impressão, temperaturas e velocidades certas para cada modelo. Só o Next Slicer tem perfil da **Kobra 4** — outros fatiadores da mesma família, na versão atual, cobrem só a S1, a S1 Max e a X. Se o seu modelo não estiver na lista, comece pelo perfil mais próximo (mesmo tamanho de mesa e mesmo bico) e ajuste depois (Capítulo 3).
+Os perfis já vêm com mesa, volume de impressão, temperaturas e velocidades certas para cada modelo. Se o seu modelo não estiver na lista, comece pelo perfil mais próximo (mesmo tamanho de mesa e mesmo bico) e ajuste depois (Capítulo 3).
 
 ## 1.6 A primeira impressão em 10 minutos
 
 Antes de mexer em qualquer configuração, faça uma primeira impressão com os padrões de fábrica — é assim que você descobre se a impressora está bem regulada, sem culpar o fatiador por um problema mecânico.
 
-1. Na aba *Prepare*, clique com o botão direito num ponto vazio da mesa e escolha *Add Handy models → 3DBenchy*. O Benchy é o barquinho de teste mais usado do mundo.
+1. Na aba *Prepare*, clique com o botão direito num ponto vazio da mesa e escolha *Add Handy models → 3DBenchy*. O Benchy é um barquinho de teste muito conhecido.
 2. Clique em *Slice plate* (canto superior direito).
 3. Confira o tempo e o consumo no painel da direita (com a Kobra S1 e PLA Anycubic, o Benchy dá cerca de 38 minutos e 11 g).
 4. Exporte para o pen drive pelo menu ao lado do botão de impressão, ou envie pela nuvem/LAN se já estiver configurado.
@@ -154,7 +154,7 @@ Antes de mexer em qualquer configuração, faça uma primeira impressão com os 
 
 Se o Benchy sair bom, a impressora está regulada — e você já sabe que os padrões funcionam. Se sair ruim, o Capítulo 11 ajuda a diagnosticar antes de mexer em qualquer parâmetro.
 
-> **Exemplo:** o projeto de demonstração deste guia é um cubo, um cilindro e uma esfera de 25 mm, lado a lado na mesa. Com os padrões da Kobra S1 (perfil *0.20mm Standard @AC KS1*, PLA Anycubic), o fatiamento dá 125 camadas, 23 min 47 s de impressão, 4,70 m de filamento (14,02 g) e custo estimado de 0,28. Você pode reproduzir esse projeto em casa: botão direito na mesa → *Add Primitive → Cube*, depois *Cylinder* e *Sphere*, e o programa arruma as três peças sozinhas na mesa.
+> **Exemplo:** o projeto de demonstração deste guia é um cubo, um cilindro e uma esfera de 25 mm, lado a lado na mesa. Com os padrões da Kobra S1 (perfil *0.20mm Standard @AC KS1*, PLA Anycubic), o fatiamento dá 125 camadas, 23 min 47 s de impressão, 4,70 m de filamento (14,02 g) e custo estimado de 0,28. Você pode reproduzir esse projeto em casa: botão direito na mesa → *Add Primitive → Cube*, depois *Cylinder* e *Sphere*, e o programa arruma sozinho as três peças na mesa.
 
 ## 1.7 Instalando no Linux, passo a passo
 
@@ -167,7 +167,7 @@ A versão Linux é um pacote `.deb` oficial para Ubuntu 24.04. O procedimento:
 
 > **Atenção:** numa instalação mínima, podem faltar bibliotecas de vídeo e de rede (`libglu1-mesa`, `libgtk-3-bin`, `libsoup-2.4-1` e componentes do GStreamer). Se o programa fechar sozinho ao abrir, ou se a prévia 3D ficar preta, instale essas dependências antes de concluir que o programa não funciona no seu sistema.
 
-Se o instalador não rodar na sua distribuição (fora do Ubuntu 24.04), existe um repack não oficial da comunidade (MineTech13/anycubic-slicer-next) em AppImage e Flatpak, construído a partir do `.deb` oficial com verificação de checksum — o aplicativo é idêntico, só muda o empacotamento. Prefira sempre o `.deb` oficial quando ele funcionar no seu sistema.
+Se o instalador não rodar na sua distribuição (fora do Ubuntu 24.04), existe um repack não oficial da comunidade (MineTech13/anycubic-slicer-next) em AppImage e Flatpak, construído a partir do `.deb` oficial com verificação de checksum — o que muda é o empacotamento. Prefira sempre o `.deb` oficial quando ele funcionar no seu sistema.
 
 ## 1.8 Glossário rápido
 
@@ -211,7 +211,7 @@ Quando alguma coisa der errado e este guia não resolver:
 1. Anote a versão do programa (*About*), a impressora, o filamento e o perfil usados.
 2. Fotografe a peça com o defeito — e fotografe a prévia na aba *Preview* (a prévia mostra se o problema está no fatiamento ou na impressora).
 3. Descreva o que você já tentou, numa coisa por vez (Capítulo 11).
-4. Procure no grupo Impressão 3D Brasil e no wiki da Anycubic — quase todo problema comum já foi resolvido por alguém.
+4. Procure no grupo Impressão 3D Brasil e no wiki da Anycubic — é provável que alguém já tenha passado pelo mesmo problema.
 
 > **Dica:** guarde o arquivo `.3mf` do projeto junto com a peça. Se precisar pedir ajuda, o `.3mf` carrega os modelos e todas as configurações — quem for ajudar vê exatamente o que você fatia, sem adivinhar.
 
@@ -227,13 +227,13 @@ As capturas de tela são reais, do programa rodando, com legendas dizendo o que 
 - **Portal de downloads da Anycubic:** os instaladores oficiais (Windows, macOS e Linux).
 - **MakerOnline:** a biblioteca de modelos da Anycubic, acessível pela aba *Model Library* do programa.
 - **Aplicativo Anycubic:** o acompanhamento remoto da impressão (nuvem) e o controle da impressora pelo celular.
-- **Comunidade:** o grupo Impressão 3D Brasil e os fóruns de impressão 3D — onde as dúvidas deste guia nasceram.
+- **Comunidade:** o grupo Impressão 3D Brasil e os fóruns de impressão 3D.
 
 ## 1.13 O que você precisa além do programa
 
 O fatiador é só metade do trabalho. As ferramentas que valem a pena ter:
 
-- **Paquímetro digital:** para medir as peças e calibrar o fluxo e as dimensões (Capítulo 5, seção 5.13). É a ferramenta mais importante depois da impressora.
+- **Paquímetro digital:** para medir as peças e calibrar o fluxo e as dimensões (Capítulo 5, seção 5.13). É uma ferramenta muito importante.
 - **Alicate de corte:** para remover suportes e cortar filamento.
 - **Espátula fina:** para soltar as peças da mesa sem forçar.
 - **Lixas 220, 400 e 600:** para o acabamento (Capítulo 9, seção 9.9).
@@ -248,26 +248,24 @@ O fatiador é só metade do trabalho. As ferramentas que valem a pena ter:
 
 O Anycubic Next Slicer não nasceu do zero — ele é o resultado de uma linhagem de fatiadores de código aberto:
 
-- **Slic3r** (2011, Alessandro Ranellucci) — o primeiro fatiador moderno de código aberto. O *About* do programa o cita nominalmente.
+- **Slic3r** (2011, Alessandro Ranellucci) — um fatiador de código aberto. O *About* do programa o cita nominalmente.
 - **PrusaSlicer** — o fork da Prusa, que organizou o Slic3r num programa profissional.
 - **SuperSlicer** — o fork com mais ajustes finos e calibrações.
 - **Bambu Studio** — o fork da Bambu Lab, que acrescentou a integração com impressoras, nuvem e AMS.
 - **OrcaSlicer** — o fork comunitário do Bambu Studio, que manteve o código aberto e acrescentou calibrações e recursos.
 - **Anycubic Next Slicer** — o fork da Anycubic, baseado no OrcaSlicer, com os perfis Kobra, a nuvem Anycubic, o Workbench, a detecção de espaguete por IA e o ACE Pro.
 
-Por que isso importa para você: quem já usou qualquer um desses fatiadores reconhece 90% da interface do Next Slicer — os nomes dos parâmetros, as abas e o fluxo são os mesmos. E os conceitos deste guia (altura de camada, fluxo, retração, avanço de pressão) valem para todos eles. Se um dia você trocar de impressora, o que aprendeu aqui acompanha.
+Por que isso importa para você: quem já usou qualquer um desses fatiadores reconhece boa parte da interface do Next Slicer — os nomes dos parâmetros, as abas e o fluxo são os mesmos. E os conceitos deste guia (altura de camada, fluxo, retração, avanço de pressão) valem para todos eles. Se um dia você trocar de impressora, o que aprendeu aqui acompanha.
 
 ## 1.15 O que mudou na versão 2.0
 
-A versão 2.0 (setembro de 2026) foi a maior mudança do Slicer Next até agora. O que ela trouxe:
+O que a versão 2.0 (setembro de 2026) trouxe:
 
 - **Workbench:** a aba de controle da impressora, com status, arquivos na nuvem e no local, e histórico de impressões.
 - **Controles do dispositivo:** detecção de espaguete por IA, calibração, assistência de impressão e atualização de firmware da impressora e das unidades ACE.
 - **Perfis de filamento personalizados** sincronizados entre o fatiador, o aplicativo e a impressora.
 - **Novos perfis de material** (PETG High Speed, PETG Translucent e PLA Wood chegaram na 2.0.0.7 para Kobra 3 Max, Kobra 3 Max V2, Kobra S1, Kobra S1 Max e Kobra X).
 - **Correções:** volumes de purga de PLA/PETG otimizados para a Kobra X (menos sangramento de cor), temperaturas de mesa corrigidas na impressão sequencial de objetos e balanços e saliências pequenas que não disparam mais a desaceleração por engano (2.0.0.7).
-
-Se você usava uma versão 1.x, a interface é a mesma — o que mudou foi o Workbench, a nuvem e os perfis. Os parâmetros de fatiamento não mudaram.
 
 ## 1.16 A primeira semana com o programa: o roteiro
 
@@ -292,13 +290,13 @@ O fatiador é poderoso — mas há problemas que ele não resolve, e é melhor s
 - **Modelo ruim:** modelo com malha quebrada, paredes finas demais ou balanços impossíveis não imprime bem com nenhum suporte (Capítulo 2, seção 2.17).
 - **Expectativa errada:** impressão 3D FDM tem linhas de camada visíveis — se você precisa de uma superfície perfeita, o acabamento é pós-processamento (Capítulo 9), não parâmetro.
 
-A regra: quando a peça sai ruim, pergunte primeiro se o problema é o filamento, a impressora ou o modelo — e só depois mexa no perfil. A maioria das frustrações de quem começa vem de ajustar o perfil para resolver um problema que não é do perfil.
+A regra: quando a peça sai ruim, pergunte primeiro se o problema é o filamento, a impressora ou o modelo — e só depois mexa no perfil. É fácil se frustrar ajustando o perfil para resolver um problema que não é do perfil.
 
 ## 1.19 O que fazer quando o programa não abre
 
 Se o Anycubic Next Slicer não abrir ou travar na abertura:
 
-1. **Feche e abra de novo:** a maioria dos travamentos na abertura é passageira — feche o programa e abra de novo.
+1. **Feche e abra de novo:** alguns travamentos na abertura são passageiros — feche o programa e abra de novo.
 2. **Confira a configuração:** se o programa trava sempre no mesmo ponto, a configuração pode estar corrompida — apague a pasta de configuração do programa (ela é recriada na próxima abertura) e passe pelo assistente de novo (Capítulo 1, seção 1.4).
 3. **Confira o espaço em disco:** o programa precisa de espaço para o cache e os arquivos temporários — se o disco estiver cheio, o programa não abre.
 4. **Reinstale:** se nada resolver, desinstale e instale de novo (Capítulo 1, seção 1.2) — os seus perfis ficam na nuvem (Capítulo 3, seção 3.14), se a sincronização estiver ligada.
@@ -313,7 +311,7 @@ O fatiamento é o que o botão *Slice plate* faz — e vale entender o passo a p
 2. **Cada camada é dividida em linhas:** cada fatia é preenchida com linhas — paredes, preenchimento, topo e base (Capítulo 4, seção 4.2).
 3. **As linhas viram comandos:** cada linha vira comandos G-code (Capítulo 4, seção 4.18) — mover o bico, extrudar filamento, aquecer, ventilar.
 4. **O suporte é adicionado:** onde há balanços, o programa gera o suporte (Capítulo 6).
-5. **O tempo e o consumo são calculados:** o programa soma o tempo de cada linha e o filamento de cada linha — e mostra a estimativa (Capítulo 2, seção 2.19).
+5. **O tempo e o consumo são calculados:** o programa soma o tempo de cada linha e o filamento de cada linha — e mostra a estimativa (Capítulo 2, seção 2.5).
 
 O fatiamento leva segundos para peças pequenas e minutos para peças grandes — e o tempo de fatiamento não é o tempo de impressão. Se o fatiamento demorar muito, o modelo pode ser muito detalhado (muitos triângulos) — simplifique o modelo no programa de modelagem.
 
@@ -321,7 +319,7 @@ O fatiamento leva segundos para peças pequenas e minutos para peças grandes �
 
 Você não está sozinho — a comunidade de impressão 3D é grande e prestativa:
 
-- **O grupo Impressão 3D Brasil:** o grupo do Facebook (104 mil membros) e o canal do Telegram são os lugares para perguntar — leve a foto da peça, os parâmetros e o material (Capítulo 11, "Diagnóstico por sintoma").
+- **O grupo Impressão 3D Brasil:** o grupo do Facebook e o canal do Telegram são os lugares para perguntar — leve a foto da peça, os parâmetros e o material (Capítulo 11, "Diagnóstico por sintoma").
 - **O site impressao3dbr.com.br:** o hub de tutoriais e ferramentas — este guia é um dos tutoriais de lá.
 - **A MakerOnline:** a biblioteca de modelos da Anycubic (Capítulo 2, seção 2.7) — modelos prontos para imprimir.
 - **O suporte da Anycubic:** para problemas de hardware e firmware (Capítulo 3, seção 3.20) — o suporte oficial é o caminho.
@@ -347,9 +345,9 @@ Quem domina um fatiador domina todos — e o que muda é a impressora, não o ra
 - **Parede (wall/perimeter):** as linhas que formam o contorno da peça — a parede externa é a superfície visível (Capítulo 4, seção 4.2).
 - **Preenchimento (infill):** o interior da peça — a densidade e o padrão do preenchimento (Capítulo 5, seção 5.4).
 - **Suporte (support):** a estrutura temporária que sustenta os balanços — removida depois da impressão (Capítulo 6).
-- **Brim:** a borda larga ao redor da base da peça, para grudar melhor na mesa (Capítulo 5, seção 5.6).
-- **Skirt:** a linha ao redor da peça, para preparar o fluxo antes de imprimir (Capítulo 5, seção 5.6).
-- **Raft:** a base de camadas sob a peça, para peças que não grudam na mesa (Capítulo 6, seção 6.2).
+- **Brim:** a borda larga ao redor da base da peça, para grudar melhor na mesa (Capítulo 6, seção 6.5).
+- **Skirt:** a linha ao redor da peça, para preparar o fluxo antes de imprimir (Capítulo 6, seção 6.5).
+- **Raft:** a base de camadas sob a peça, para peças que não grudam na mesa (Capítulo 6, seção 6.5).
 - **Stringing:** os fios finos entre as partes da peça — causados por retração insuficiente ou filamento úmido (Capítulo 11, problema 11.4).
 - **Warping:** o empenamento das bordas da peça — causado por resfriamento desigual (Capítulo 11, problema 11.2).
 - **Ghosting:** as ondulações na superfície perto dos cantos — causadas por vibração (Capítulo 11, problema 11.9).
@@ -358,8 +356,8 @@ Quem domina um fatiador domina todos — e o que muda é a impressora, não o ra
 - **Retração (retraction):** o movimento do filamento para trás, para não vazar durante o deslocamento (Capítulo 8, seção 8.10).
 - **Avanço de pressão (pressure advance):** a compensação da pressão no bico, para os cantos saírem limpos (Capítulo 8, seção 8.9).
 - **Fluxo (flow):** a quantidade de filamento extrudado — o *Flow ratio* (Capítulo 8, seção 8.8).
-- **Ironing:** a passada do bico quente sobre o topo, para alisar a superfície (Capítulo 9, seção 9.5).
-- **Costura (seam):** a marca onde cada camada começa e termina (Capítulo 9, seção 9.4).
+- **Ironing:** a passada do bico quente sobre o topo, para alisar a superfície (Capítulo 9, seção 9.1).
+- **Costura (seam):** a marca onde cada camada começa e termina (Capítulo 9, seção 9.5).
 - **Torre de purga (prime tower):** a torre ao lado da peça, onde o filamento é purgado na troca de cor (Capítulo 10, seção 10.13).
 - **ACE Pro:** a unidade de troca de filamento da Anycubic (Capítulo 3, seção 3.18).
 - **Workbench:** a aba de controle da impressora (Capítulo 2, seção 2.6).
@@ -487,7 +485,7 @@ A Model Library é a biblioteca de modelos da MakerOnline, dentro do programa: p
 | `F5` | Recarregar a página interna (Home, Workbench, Model Library) |
 | `Esc` | Fechar diálogo ou cancelar a seleção |
 
-> **Exemplo:** o fluxo mais rápido para uma peça nova é: `Ctrl + O` (abre o arquivo), `Ctrl + L` (centraliza na mesa), *Slice plate*, conferir a prévia e imprimir. Quatro passos, sem tocar no mouse nos menus.
+> **Exemplo:** o fluxo mais rápido para uma peça nova é: `Ctrl + O` (abre o arquivo), `Ctrl + L` (centraliza na mesa), *Slice plate*, conferir a prévia e imprimir. Quatro passos, quase sem passar pelos menus.
 
 ## 2.9 Configurações gerais (Settings)
 
@@ -512,7 +510,7 @@ No menu do avatar (canto superior direito), *Settings* abre as configurações g
 Selecione um modelo na mesa clicando nele. Quatro ferramentas aparecem na barra lateral da mesa (ou no menu de contexto):
 
 - **Mover (Move):** arraste o modelo na mesa, ou digite a posição exata em X, Y e Z. Use *Ctrl + L* para colocar o modelo no centro da mesa.
-- **Girar (Rotate):** gire o modelo nos três eixos. Girar é a ferramenta mais importante da preparação — a orientação decide a resistência (Capítulo 5), a necessidade de suporte (Capítulo 6) e o acabamento (Capítulo 9).
+- **Girar (Rotate):** gire o modelo nos três eixos. Girar é uma ferramenta muito importante da preparação — a orientação decide a resistência (Capítulo 5), a necessidade de suporte (Capítulo 6) e o acabamento (Capítulo 9).
 - **Escalar (Scale):** mude o tamanho do modelo, em porcentagem ou em milímetros. O cadeado mantém as proporções; destrave-o para escalar um eixo só (por exemplo, achatar uma peça).
 - **Espelhar (Mirror):** espelha o modelo num eixo — útil para imprimir pares simétricos (pé esquerdo e direito, por exemplo).
 
@@ -567,13 +565,13 @@ O `.3mf` também guarda a miniatura da mesa (a imagem que aparece na lista de ar
 
 O programa abre vários formatos — e cada um guarda informações diferentes:
 
-- **STL:** só a geometria (triângulos). É o formato mais comum, mas não guarda cor, material, posição nem configurações. Se você baixar um modelo em STL, ele abre sem cor e sem escala garantida — confira o tamanho antes de imprimir.
+- **STL:** só a geometria (triângulos). É um formato muito comum, mas não guarda cor, material, posição nem configurações. Se você baixar um modelo em STL, ele abre sem cor e sem escala garantida — confira o tamanho antes de imprimir.
 - **3MF:** o formato completo — geometria, cores, materiais, posição na mesa e configurações do projeto. É o formato do projeto do programa (*Ctrl + S* salva em 3MF). Prefira 3MF sempre que disponível.
 - **STEP:** o formato de CAD — geometria precisa, com curvas reais em vez de triângulos. O programa converte o STEP em malha ao importar. Use STEP quando o modelo vier de um programa de CAD e você quiser a melhor qualidade de curvas.
 - **OBJ:** geometria com cor e textura. Útil para modelos coloridos vindos de outros programas.
 - **AMF:** parecido com o 3MF, mas menos usado.
 
-> **Dica:** ao baixar um modelo da internet, prefira 3MF ou STEP. O STL é o mais comum, mas é o que mais dá problema — sem escala, sem cor e sem garantia de que a malha está fechada.
+> **Dica:** ao baixar um modelo da internet, prefira 3MF ou STEP. O STL é muito comum, mas pode dar problema — sem escala, sem cor e sem garantia de que a malha está fechada.
 
 ## 2.17 Modelos com problema: malha aberta, normais invertidas e buracos
 
@@ -684,8 +682,8 @@ Os atalhos que valem a pena decorar:
 | `R` | Girar o objeto |
 | `S` | Escalar o objeto |
 | `F` | Colocar o objeto na mesa (assentar) |
-| `Ctrl + L` | Arrastar a vista (ou o botão do meio do mouse) |
-| Roda do mouse | Zoom (botão 4 = aproximar, botão 5 = afastar) |
+| Botão do meio do mouse | Arrastar a vista |
+| Roda do mouse | Zoom (para cima aproxima, para baixo afasta) |
 | `1`–`5` | Mudar a vista (frontal, traseira, superior, etc.) |
 | `Ctrl + P` | Fatiar a mesa |
 
@@ -702,12 +700,12 @@ Troque a vista no menu de vista (ou com os atalhos de teclado, Capítulo 2, seç
 
 ## 2.27 A lista de objetos em detalhe
 
-A lista de objetos (Capítulo 2, seção 2.8) é mais que uma lista — é o controle da mesa:
+A lista de objetos (Capítulo 2, seção 2.11) é mais que uma lista — é o controle da mesa:
 
 - **Visibilidade:** o ícone de olho esconde o objeto da mesa (e da impressão) sem excluí-lo. Use-o para testar uma peça sem as outras.
 - **Bloqueio:** o ícone de cadeado trava o objeto — ele não pode ser movido nem editado por acidente. Trave as peças já posicionadas antes de arrumar as outras.
 - **Nome:** clique duas vezes no nome para renomear. Nomes claros ("base", "tampa", "gancho") evitam confusão em mesas com muitas peças.
-- **Ordem:** a ordem da lista é a ordem de impressão em *By object* (Capítulo 7, seção 7.6) — a primeira peça da lista é impressa primeiro.
+- **Ordem:** a ordem da lista é a ordem de impressão em *By object* (Capítulo 9, seção 9.3) — a primeira peça da lista é impressa primeiro.
 
 > **Dica:** em mesas com muitas peças, use a lista para selecionar — clicar na peça certa na vista 3D, entre dez peças juntas, é difícil. Na lista, um clique seleciona exatamente a peça que você quer.
 
@@ -715,9 +713,9 @@ A lista de objetos (Capítulo 2, seção 2.8) é mais que uma lista — é o con
 
 A câmera da vista 3D tem três controles:
 
-- **Zoom (roda do mouse):** aproxima e afasta. O zoom vai até o cursor, se *Zoom to mouse position* estiver ligado nas configurações (Capítulo 2, seção 2.6) — senão, o zoom vai até o centro da mesa.
+- **Zoom (roda do mouse):** aproxima e afasta. O zoom vai até o cursor, se *Zoom to mouse position* estiver ligado nas configurações (Capítulo 2, seção 2.9) — senão, o zoom vai até o centro da mesa.
 - **Órbita (botão esquerdo arrastando):** gira a vista ao redor da peça.
-- **Pan (botão do meio ou `Ctrl + L`):** move a vista sem girar.
+- **Pan (botão do meio):** move a vista sem girar.
 
 > **Dica:** para inspecionar um detalhe pequeno, aproxime o zoom até o detalhe preencher a tela — e use a vista ortográfica (Capítulo 2, seção 2.26) para medir. Para ver a mesa inteira, afaste o zoom até a mesa caber na tela — e use a vista em perspectiva para apresentar a peça.
 
@@ -725,7 +723,7 @@ A câmera da vista 3D tem três controles:
 
 A janela do programa tem quatro regiões:
 
-- **A barra superior:** as abas (Home, Prepare, Preview, Workbench, Model Library), o menu do avatar e os botões de fatiar e imprimir (Capítulo 2, seção 2.2).
+- **A barra superior:** as abas (Home, Prepare, Preview, Workbench, Model Library), o menu do avatar e os botões de fatiar e imprimir (Capítulo 2, seções 2.1 e 2.3).
 - **A barra lateral esquerda:** os perfis de impressora, filamento e processo, e as abas de configuração (Quality, Strength, Speed, Support, Multimaterial, Others).
 - **A mesa (centro):** a vista 3D, com os modelos, a barra de ferramentas da mesa e a lista de objetos.
 - **A barra de status (embaixo):** o nome do projeto, a posição do cursor e o progresso do fatiamento (Capítulo 2, seção 2.24).
@@ -737,7 +735,7 @@ A janela do programa tem quatro regiões:
 O menu *File* (Arquivo) reúne as operações de arquivo:
 
 - **New Project:** cria um projeto vazio.
-- **Open Project:** abre um projeto `.3mf` (Capítulo 2, seção 2.14).
+- **Open Project:** abre um projeto `.3mf` (Capítulo 2, seção 2.15).
 - **Open:** abre um modelo (`.stl`, `.step`, `.obj`, `.amf`) na mesa atual.
 - **Save / Save As:** salva o projeto (Capítulo 2, seção 2.24).
 - **Export:** exporta o G-code fatiado (`.gcode`) ou o modelo (`.stl`, `.3mf`).
@@ -752,7 +750,7 @@ Se a vista 3D travar ou o programa ficar lento:
 
 1. **Feche as outras abas:** o *Preview* com muitas camadas e a *Model Library* carregando consomem memória — feche-as e volte para o *Prepare*.
 2. **Reduza o modelo:** modelos muito detalhados (milhões de triângulos) travam a vista — simplifique o modelo no programa de modelagem.
-3. **Reinicie o programa:** se a tela travar de vez, feche e abra de novo (Capítulo 1, seção 1.19) — o projeto é salvo automaticamente? Não — salve com `Ctrl + S` antes (Capítulo 2, seção 2.24).
+3. **Reinicie o programa:** se a tela travar de vez, feche e abra de novo (Capítulo 1, seção 1.19). Salve com `Ctrl + S` com frequência (Capítulo 2, seção 2.24): o *Auto backup* (seção 2.9) ajuda, mas não substitui salvar.
 4. **Confira a memória:** o programa com muitos modelos na mesa e a prévia aberta consome memória — em computadores com pouca memória, fatie uma mesa por vez.
 
 > **Dica:** o fatiamento de uma mesa cheia de modelos grandes pode levar minutos — e a tela parece travada durante o fatiamento. Espere terminar antes de clicar de novo: clicar durante o fatiamento só atrasa.
@@ -762,8 +760,8 @@ Se a vista 3D travar ou o programa ficar lento:
 O programa tem ajuda embutida — e vale saber onde ela está:
 
 - **As dicas de ferramenta (tooltips):** passe o mouse sobre um parâmetro e a dica explica o que ele faz — em inglês, mas direta.
-- **O menu Help:** o assistente de configuração (Capítulo 1, seção 1.4), a tela *About* (Capítulo 2, seção 2.6) e os links para a documentação oficial.
-- **A wiki da Anycubic:** o registro de atualizações e o guia de início rápido (Capítulo 1, seção 1.2) — a documentação oficial, em inglês e chinês.
+- **O menu Help:** o assistente de configuração (Capítulo 1, seção 1.4), a tela *About* (Capítulo 2, seção 2.3) e os links para a documentação oficial.
+- **A wiki da Anycubic:** o registro de atualizações e o guia de início rápido (Capítulo 1, seção 1.12) — a documentação oficial, em inglês e chinês.
 
 > **Dica:** quando um parâmetro não fizer sentido, passe o mouse sobre ele e leia a dica — e depois procure o parâmetro no Apêndice A deste guia, que explica em português, com valor inicial e exemplo.
 
@@ -804,7 +802,7 @@ O ícone de engrenagem ao lado de *Printer* abre as configurações da impressor
 
 O campo da impressora é uma lista suspensa com os modelos que você marcou no assistente. A lista completa, com todos os 16 modelos Kobra, aparece no assistente da primeira abertura (Capítulo 1, seção 1.4) — a captura abaixo mostra a seleção com a Kobra S1 marcada.
 
-> **Atenção:** as listas suspensas de impressora, filamento e processo abrem ao clicar na seta do campo. Se a lista não abrir de primeira, clique de novo no campo — e confira se a impressora certa está selecionada antes de fatiar. Fatiar com a impressora errada é o erro mais comum de quem tem mais de um modelo.
+> **Atenção:** as listas suspensas de impressora, filamento e processo abrem ao clicar na seta do campo. Se a lista não abrir de primeira, clique de novo no campo — e confira se a impressora certa está selecionada antes de fatiar. Fatiar com a impressora errada é um erro fácil de cometer para quem tem mais de um modelo.
 
 ## 3.3 O filamento: o que o perfil controla
 
@@ -940,7 +938,7 @@ Como o PLA, um pouco mais resistente e, no caso do High Speed, feito para imprim
 
 ### PETG
 
-O material funcional padrão: mais resistente ao calor e ao impacto que o PLA, e aguenta sol e chuva.
+Um material para peças funcionais: mais resistente ao calor e ao impacto que o PLA, e aguenta sol e chuva.
 
 - **Bico:** 230–250 °C.
 - **Mesa:** 70–85 °C.
@@ -954,7 +952,7 @@ Peças mecânicas e externas: resistentes ao calor (até ~100 °C) e, no caso do
 
 - **Bico:** 240–260 °C.
 - **Mesa:** 90–110 °C.
-- **Ventoinha:** 0–20% nas primeiras camadas, 40–60% no resto.
+- **Ventoinha:** 0% nas primeiras camadas, 0–20% nas demais (40–60% em balanços e pontes).
 - **Retração:** 0,8 mm.
 - **Cuidados:** encolhem e empenam — imprima com a impressora fechada, longe de correntes de ar, com brim largo (8–15 mm). O ABS solta fumos — imprima em ambiente ventilado. O ASA é a escolha para peças externas; o ABS amarela com o sol.
 
@@ -978,7 +976,7 @@ Peças muito resistentes, para uso mecânico e altas temperaturas.
 - **Ventoinha:** 0–20%.
 - **Cuidados:** pede mesa quente e ambiente fechado. Absorve umidade — seque sempre antes de imprimir.
 
-### PA6-CF e PET-CF (nylon e PETG com fibra de carbono)
+### PA6-CF e PET-CF (nylon e PET com fibra de carbono)
 
 Peças rígidas e leves, para uso mecânico.
 
@@ -1071,7 +1069,7 @@ O programa permite programar uma troca de filamento numa camada exata: na prévi
 
 ## 3.17 Guardando o filamento
 
-O filamento absorve umidade do ar — e filamento úmido é a causa de metade dos defeitos do Capítulo 11. Regras básicas:
+O filamento absorve umidade do ar — e filamento úmido é a causa de vários defeitos do Capítulo 11. Regras básicas:
 
 - Rolo em uso: na impressora ou no ACE Pro, com o ambiente seco. Se o ar estiver úmido, guarde o rolo num saco com sílica quando não estiver imprimindo.
 - Rolo guardado: saco fechado (de preferência a vácuo) com sílica, longe do sol e do calor.
@@ -1081,7 +1079,7 @@ O filamento absorve umidade do ar — e filamento úmido é a causa de metade do
 
 O ACE Pro é a unidade de troca de filamento da Anycubic — e vale entender o que ela faz:
 
-- **Até 4 rolos por unidade:** cada unidade segura 4 rolos. Com mais unidades, até 8 cores (Capítulo 10, seção 10.6).
+- **Até 4 rolos por unidade:** cada unidade segura 4 rolos. Com mais unidades, até 8 cores (Capítulo 10, seção 10.8).
 - **Secagem:** o ACE Pro seca os rolos durante a impressão (Capítulo 10, seção 10.16) — o filamento chega seco ao bico.
 - **Detecção de filamento:** o ACE Pro detecta quando o rolo acaba e troca automaticamente para o próximo rolo da mesma cor, se houver — a impressão continua sem parar.
 - **Alimentação:** o ACE Pro empurra o filamento até o extrusor — a troca de cor é feita pelo ACE Pro, não pelo extrusor.
@@ -1114,10 +1112,10 @@ O firmware é o programa que roda dentro da impressora — e ele precisa estar a
 
 Quando você compra uma segunda impressora Kobra (ou troca de modelo), o perfil muda — e é bom saber o que levar:
 
-- **Os perfis de filamento valem para qualquer impressora:** o PLA é o mesmo — o perfil de filamento que você calibrou na Kobra S1 vale na Kobra 3, com pequenos ajustes de temperatura.
-- **Os perfis de processo mudam:** a área de impressão, a altura máxima e as velocidades são da impressora — o perfil de processo da Kobra S1 não vale na Kobra 3 Max, que é maior e mais rápida.
+- **Os valores de filamento servem de ponto de partida:** o PLA é o mesmo — o que você calibrou na Kobra S1 ajuda a começar na Kobra 3, com ajustes de temperatura.
+- **Os perfis de processo mudam:** a área de impressão, a altura máxima e as velocidades são da impressora — o perfil de processo da Kobra S1 não vale na Kobra 3 Max, que é maior.
 - **Os perfis de impressora são separados:** cada impressora tem o seu perfil — e o assistente de configuração (Capítulo 1, seção 1.4) adiciona a impressora nova sem apagar a antiga.
-- **A sincronização ajuda:** com a sincronização ligada (Capítulo 3, seção 3.14), os perfis vão para a nuvem — e a impressora nova baixa os perfis sozinha.
+- **A sincronização ajuda:** com a sincronização ligada (Capítulo 3, seção 3.14), os perfis vão para a nuvem — e o programa os baixa para usar com a impressora nova.
 
 > **Dica:** quando trocar de impressora, imprima o cubo de calibração (Capítulo 5, seção 5.13) com o perfil novo — e ajuste o fluxo e a temperatura. O perfil de filamento calibrado é o ponto de partida, não o ponto final.
 
@@ -1127,7 +1125,7 @@ O filamento mais barato nem sempre é o mais barato — e o mais caro nem sempre
 
 - **O filamento barato de marca desconhecida:** pode ter diâmetro irregular, umidade desde a fábrica e cor inconsistente — e o custo da peça falhada é maior que a economia (Capítulo 12, seção 12.11).
 - **O filamento de marca conhecida:** diâmetro consistente, embalagem selada, temperatura declarada — e o preço por quilo é o que importa, não o preço do rolo (Capítulo 12, seção 12.11).
-- **O filamento especial:** seda, madeira, translúcido, fibra de carbono — custa 2–3 vezes mais que o PLA comum, e vale a pena só quando o efeito importa (Capítulo 9, seção 9.11).
+- **O filamento especial:** seda, madeira, translúcido, fibra de carbono — costuma custar mais que o PLA comum, e vale a pena só quando o efeito importa (Capítulo 9, seção 9.11).
 - **A regra:** comece com o PLA de marca conhecida, calibre com ele (Capítulo 8, seção 8.25) e só depois experimente os especiais. O filamento bom é o que imprime bem na sua impressora — e o diário (Capítulo 8, seção 8.15) diz qual é.
 
 ---
@@ -1205,7 +1203,7 @@ A seção *Precision* corrige pequenos erros de dimensão — peças que saem um
 
 ## 4.5 A regra dos três perfis de qualidade
 
-O programa traz vários perfis de processo prontos. Os três mais usados, para bico de 0,4 mm:
+O programa traz vários perfis de processo prontos. Três deles, para bico de 0,4 mm:
 
 - **0.12mm Fine** — detalhe máximo, tempo maior. Miniaturas, peças de exposição.
 - **0.20mm Standard** — o padrão. A maioria das peças.
@@ -1258,7 +1256,7 @@ A primeira camada merece uma seção própria — ela decide se a impressão aco
 
 **O teste da primeira camada:** antes de uma impressão longa, imprima só a primeira camada de um quadrado de 100 × 100 mm e observe. Se sair perfeita, a impressão inteira tem tudo para dar certo. Se sair ruim, pare ali — o Capítulo 11, problema 11.7, lista as causas em ordem.
 
-> **Exemplo:** a primeira camada sai com as linhas separadas, como macarrão solto. As causas, em ordem: bico longe demais da mesa (nivelamento), mesa suja, mesa fria, primeira camada rápida demais. Confira nessa ordem — na maioria das vezes, é o nivelamento.
+> **Exemplo:** a primeira camada sai com as linhas separadas, como macarrão solto. As causas a conferir: bico longe demais da mesa (nivelamento), mesa suja, mesa fria, primeira camada rápida demais. Confira nessa ordem, começando pelo nivelamento.
 
 ## 4.11 Camadas e o efeito escada (stair-stepping)
 
@@ -1268,13 +1266,13 @@ Não existe altura de camada que elimine o degrau por completo — ele é ineren
 
 ## 4.12 O teste de qualidade: três cubos, três alturas
 
-Imprima o cubo de 25 mm do projeto de demonstração em três alturas de camada e compare:
+Imprima o projeto de demonstração (cubo, cilindro e esfera de 25 mm) em três alturas de camada e compare:
 
 1. **0,28 mm (rápido):** ~15 minutos. As linhas de camada são visíveis de longe; os cantos ficam levemente arredondados. Bom para protótipos.
 2. **0,20 mm (padrão):** ~24 minutos. As linhas são visíveis de perto, mas a peça parece bem acabada. É o equilíbrio.
 3. **0,12 mm (detalhe):** ~40 minutos. As linhas quase somem; os cantos ficam retos e os detalhes, nítidos. Bom para exposição.
 
-Guarde os três cubos lado a lado. Quando for imprimir uma peça nova, olhe para eles e pergunte: "esta peça precisa do acabamento do cubo de 0,12 mm, ou o de 0,28 mm basta?" — a resposta economiza horas ao longo do mês.
+Guarde as três versões lado a lado. Quando for imprimir uma peça nova, olhe para elas e pergunte: "esta peça precisa do acabamento de 0,12 mm, ou o de 0,28 mm basta?" — a resposta economiza horas ao longo do mês.
 
 ## 4.13 A largura de linha e o bico: a tabela completa
 
@@ -1290,7 +1288,7 @@ A largura de linha padrão é um pouco maior que o bico — mas cada tipo de lin
 | Preenchimento | 0,45 mm | Mais larga cobre mais área por passada |
 | Suporte | 0,42 mm | Firme o bastante para sustentar, fino o bastante para remover |
 
-Se você trocar o bico para 0,6 mm, multiplique tudo por 1,5 (padrão 0,63 mm, primeira camada 0,75 mm). Se trocar para 0,2 mm, divida por 2 (padrão 0,21 mm). O perfil da impressora faz essa conta quando você muda o diâmetro do bico — mas confira os valores depois da troca.
+Com outro bico, as larguras acompanham o diâmetro (veja a tabela da seção 4.17) — confira os valores depois da troca.
 
 ## 4.14 O perfil Standard em detalhe: todos os valores
 
@@ -1370,7 +1368,7 @@ O teste mais simples para a primeira camada é o quadrado de 100 × 100 × 0,2 m
 5. Se a superfície tiver falhas (linhas separadas), o fluxo da primeira camada está baixo — suba a *First layer* line width para 0,55 mm ou o fluxo para 1,02.
 6. Se a superfície tiver bolhas (excesso de material), o fluxo está alto — desça a *First layer* line width para 0,45 mm.
 
-O quadrado de uma camada é o teste de primeira camada mais barato que existe — e o mais direto: ele mostra exatamente o que a primeira camada faz, sem o resto da peça para mascarar.
+O quadrado de uma camada é um teste de primeira camada barato e direto: ele mostra exatamente o que a primeira camada faz, sem o resto da peça para mascarar.
 
 ## 4.17 A largura de linha e o bico: a tabela completa
 
@@ -1378,14 +1376,14 @@ A largura de linha padrão é 0,42 mm no bico de 0,4 mm — mas ela muda com o b
 
 | Bico | Largura de linha padrão | Altura de camada máxima | Uso típico |
 |---|---|---|---|
-| 0,2 mm | 0,22 mm | 0,12 mm | Miniaturas, detalhes finos |
-| 0,4 mm | 0,42 mm | 0,28 mm | Uso geral (o padrão) |
-| 0,6 mm | 0,62 mm | 0,42 mm | Peças grandes, rápidas |
-| 0,8 mm | 0,82 mm | 0,56 mm | Peças muito grandes, vasos |
+| 0,2 mm | 0,22 mm | 0,15 mm | Miniaturas, detalhes finos |
+| 0,4 mm | 0,42 mm | 0,30 mm | Uso geral (o padrão) |
+| 0,6 mm | 0,62 mm | 0,45 mm | Peças grandes, rápidas |
+| 0,8 mm | 0,82 mm | 0,60 mm | Peças muito grandes, vasos |
 
-A regra: a largura de linha fica entre 1,0× e 1,2× o diâmetro do bico, e a altura de camada máxima é 75% do diâmetro do bico. Um bico de 0,6 mm imprime uma peça grande em quase metade do tempo do bico de 0,4 mm — mas com metade da resolução. Trocar o bico é a forma mais rápida de mudar a velocidade da impressão — mais rápida que qualquer ajuste de perfil.
+A regra: a largura de linha fica entre 1,0× e 1,2× o diâmetro do bico, e a altura de camada máxima é 75% do diâmetro do bico. Um bico de 0,6 mm imprime uma peça grande em bem menos tempo que o bico de 0,4 mm — mas com menos detalhe.
 
-> **Dica:** o assistente de configuração (Capítulo 1, seção 1.4) pergunta quais bicos você tem — marque todos. O programa só mostra os perfis dos bicos que você marcou.
+> **Dica:** o assistente de configuração (Capítulo 1, seção 1.4) pergunta quais bicos você tem — marque os que você usa. O programa só mostra os perfis dos bicos que você marcou.
 
 ## 4.18 O que é o G-code
 
@@ -1398,7 +1396,7 @@ O G-code é o arquivo que o fatiador gera — uma lista de comandos que a impres
 
 Você não precisa escrever G-code — o fatiador escreve por você. Mas saber ler o G-code ajuda a entender o que a impressora faz:
 
-- **Na prévia:** o painel de G-code (Capítulo 2, seção 2.19) mostra as linhas do arquivo — clique numa linha e veja onde ela está na peça.
+- **Na prévia:** o painel de G-code (Capítulo 2, seção 2.20) mostra as linhas do arquivo — clique numa linha e veja onde ela está na peça.
 - **No problema:** se a impressora fizer algo estranho, o G-code mostra se o problema está no fatiamento (o comando está errado no arquivo) ou na máquina (o comando está certo, mas a impressora não executou).
 - **No perfil:** o *Start G-code* e o *End G-code* (Apêndice A, seção *Machine*) são os comandos que rodam no início e no fim de cada impressão — aquecimento, nivelamento, purga inicial, apresentação da peça.
 
@@ -1408,7 +1406,7 @@ Você não precisa escrever G-code — o fatiador escreve por você. Mas saber l
 
 O bico de 0,2 mm é o bico dos detalhes — miniaturas, letras pequenas, peças com paredes finas. O que muda:
 
-- **Altura de camada máxima:** 0,12 mm (75% de 0,2 mm, Capítulo 4, seção 4.17) — e o ideal é 0,08–0,10 mm.
+- **Altura de camada máxima:** 0,15 mm (75% de 0,2 mm, Capítulo 4, seção 4.6) — e o ideal é 0,08–0,10 mm.
 - **Largura de linha:** 0,22 mm — as paredes ficam mais finas e os detalhes mais nítidos.
 - **Tempo:** o bico de 0,2 mm imprime mais devagar — a mesma peça leva 2–3 vezes mais tempo que com o bico de 0,4 mm.
 - **Entupimento:** o furo pequeno entope mais fácil — use filamento de boa qualidade, seco, e evite materiais com partículas (madeira, fibra de carbono) no bico de 0,2 mm.
@@ -1417,13 +1415,13 @@ O bico de 0,2 mm é o bico dos detalhes — miniaturas, letras pequenas, peças 
 
 ## 4.20 A primeira camada e o Z-offset
 
-O Z-offset é a distância entre o bico e a mesa na primeira camada — e é o ajuste mais importante da impressora:
+O Z-offset é a distância entre o bico e a mesa na primeira camada — e é um ajuste muito importante da impressora:
 
 - **Z-offset certo:** a primeira camada sai lisa, com as linhas grudadas umas nas outras, sem falhas nem excesso.
 - **Z-offset alto (bico longe da mesa):** as linhas não grudam umas nas outras — a primeira camada sai com falhas e descola (Capítulo 11, problema 11.1).
 - **Z-offset baixo (bico perto demais da mesa):** o filamento é esmagado — a primeira camada sai com excesso, o bico raspa a mesa e a peça fica com elephant foot (Capítulo 4, seção 4.4).
 
-A Kobra S1 tem nivelamento automático — o Z-offset é ajustado automaticamente. Mas se a primeira camada sair sempre ruim, confira o Z-offset nas configurações da impressora: um ajuste de 0,05 mm para cima ou para baixo resolve a maioria dos casos. E faça o teste do quadrado (Capítulo 4, seção 4.16) depois de cada ajuste.
+A Kobra S1 tem nivelamento automático — o Z-offset é ajustado automaticamente. Mas se a primeira camada sair sempre ruim, confira o Z-offset nas configurações da impressora: um ajuste de 0,05 mm para cima ou para baixo costuma resolver. E faça o teste do quadrado (Capítulo 4, seção 4.16) depois de cada ajuste.
 
 ## 4.21 A largura de linha e o detalhe
 
@@ -1437,7 +1435,7 @@ A largura de linha decide o detalhe mínimo que a peça pode ter:
 
 ## 4.22 A altura de camada adaptativa em detalhe
 
-A altura de camada adaptativa (Capítulo 2, seção 2.18) é o recurso mais inteligente do fatiador — e o menos usado. Como ela funciona:
+A altura de camada adaptativa (Capítulo 2, seção 2.18) é um recurso muito útil do fatiador. Como ela funciona:
 
 - **Nas curvas suaves:** a camada fica fina (0,08–0,12 mm) — a curva sai lisa, sem degraus.
 - **Nas partes retas:** a camada fica grossa (0,24–0,28 mm) — a impressão vai rápido, sem perder qualidade.
@@ -1449,7 +1447,7 @@ Quando usar:
 - **Peças técnicas e retas:** a altura adaptativa não faz diferença — as partes são retas e a camada grossa já é suficiente.
 - **Peças com texto:** o texto sai mais nítido com a camada fina nas letras — e a altura adaptativa faz isso automaticamente.
 
-> **Exemplo:** uma miniatura de 50 mm de altura: com camada fixa de 0,12 mm, 417 camadas e 2 horas; com camada adaptativa (0,08–0,28 mm), 280 camadas e 1 hora e 20 minutos — e o acabamento das curvas é o mesmo. A altura adaptativa economiza 40 minutos sem perder qualidade.
+> **Exemplo:** numa miniatura de 50 mm de altura, a camada adaptativa (0,08–0,28 mm) usa menos camadas que a camada fixa de 0,12 mm — compare o tempo e o acabamento na prévia antes de imprimir.
 
 ## 4.23 A qualidade e o tempo: o resumo
 
@@ -1476,7 +1474,7 @@ A aba *Strength* controla o quanto a peça aguenta: quantas paredes, quantas cam
 
 ## 5.1 Paredes (wall loops): o primeiro reforço
 
-- **Wall loops** — 2: o número de voltas de parede (o perímetro) da peça. É o ajuste de resistência que mais vale a pena.
+- **Wall loops** — 2: o número de voltas de parede (o perímetro) da peça. É um ajuste de resistência que vale muito a pena.
 
 Mais paredes = peça mais forte e laterais mais lisas; menos paredes = menos tempo e menos filamento. Para a maioria das peças, 2 paredes bastam. Para peças funcionais que vão sofrer esforço — suportes, ganchos, peças de encaixe — use 3 ou 4 paredes.
 
@@ -1523,7 +1521,7 @@ Outros padrões de preenchimento:
 - **Honeycomb** — colmeia, muito resistente, mas lento.
 - **Lightning** — só o necessário para sustentar o topo. O mais econômico de filamento, mas a peça fica oca por dentro — não use em peças funcionais.
 
-> **Exemplo:** um vaso decorativo com 5% de preenchimento *Lightning* usa quase metade do filamento do mesmo vaso com 15% *Grid* — e, como ninguém vai apoiar peso nele, a resistência menor não importa. Já um suporte de prateleira pede 30% *Grid* ou *Cubic*, com 3 paredes.
+> **Exemplo:** um vaso decorativo com 5% de preenchimento *Lightning* usa bem menos filamento que o mesmo vaso com 15% *Grid* — e, como ninguém vai apoiar peso nele, a resistência menor não importa. Já um suporte de prateleira pede 30% *Grid* ou *Cubic*, com 3 paredes.
 
 ## 5.4 Orientação: a resistência está na direção das camadas
 
@@ -1531,7 +1529,7 @@ A peça impressa é mais fraca entre as camadas do que ao longo delas — ela qu
 
 - **Peças que sofrem tração ou flexão:** gire a peça para que o esforço caia ao longo das camadas, não entre elas. Um gancho impresso em pé quebra na base; deitado, aguenta muito mais.
 - **Peças altas e estreitas:** deite, se couber na mesa — além de mais forte, imprime mais rápido (menos camadas).
-- **Furos e encaixes:** furos horizontais (no plano da mesa) saem mais redondos; furos verticais pedem suporte dentro.
+- **Furos e encaixes:** furos com o eixo vertical (abertos para cima) saem mais redondos; furos deitados (eixo horizontal) podem pedir suporte dentro.
 
 > **Atenção:** não adianta aumentar o preenchimento para 100% se a peça vai quebrar entre as camadas. Primeiro oriente a peça do jeito certo; depois ajuste paredes e preenchimento.
 
@@ -1585,8 +1583,8 @@ E lembre-se da compensação de furo e contorno (Capítulo 4, seção 4.4): se o
 O material decide se a peça sobrevive fora de casa:
 
 - **PLA:** não use no sol nem no calor — amolece a 55 °C. Dentro do carro no verão, uma peça de PLA deforma.
-- **PETG:** aguenta sol e chuva, e temperaturas até ~80 °C. É o material padrão para peças externas.
-- **ASA:** o melhor para fora de casa — resiste ao sol (UV), à chuva e ao calor até ~100 °C. Pede impressora fechada e mesa a 90–110 °C.
+- **PETG:** aguenta sol e chuva, e temperaturas até ~80 °C. É uma boa escolha para peças externas.
+- **ASA:** ótima opção para fora de casa — resiste ao sol (UV), à chuva e ao calor até ~100 °C. Pede impressora fechada e mesa a 90–110 °C.
 - **ABS:** parecido com o ASA, mas amarela com o sol ao longo do tempo.
 
 Se a peça vai ficar no sol, use ASA ou PETG — nunca PLA. E pinte ou envernize a peça: a camada de tinta protege do UV e da água.
@@ -1628,7 +1626,7 @@ O cubo de calibração custa minutos e alguns gramas — e salva horas de retrab
 
 Peças impressas para crianças pedem cuidados extras:
 
-- **Material:** use PLA ou PETG — evite ABS (fumegante e frágil em peças finas) e filamentos com partículas (madeira, metal, glow).
+- **Material:** use PLA ou PETG — evite ABS (solta fumos e é frágil em peças finas) e filamentos com partículas (madeira, metal, glow).
 - **Resistência:** peças que vão ser mordidas, jogadas ou pisadas pedem 3–4 paredes e 30% de preenchimento — uma peça oca quebra e forma pontas.
 - **Tamanho:** peças pequenas demais são risco de engasgo. Siga as normas de brinquedos do seu país para o tamanho mínimo das peças.
 - **Acabamento:** lixe todas as bordas e pontas. Uma peça impressa tem bordas vivas — lixa 220 nas arestas resolve.
@@ -1661,7 +1659,7 @@ O interior de um carro no sol passa de 70 °C — e o PLA amolece a 55 °C. Para
 Peças impressas absorvem umidade com o tempo — e a umidade muda as propriedades:
 
 - **PLA:** absorve pouca umidade, mas deforma com água quente (acima de 55 °C). Não use para peças que ficam na água quente.
-- **PETG:** absorve pouca umidade e aguenta água fria e morna — é o melhor material para peças que molham (suportes de banheiro, vasos de plantas).
+- **PETG:** absorve pouca umidade e aguenta água fria e morna — é uma boa escolha para peças que molham (suportes de banheiro, vasos de plantas).
 - **ABS/ASA:** absorvem pouca umidade e aguentam água quente — mas empenam se a peça for grande e fina.
 - **Nylon (PA):** absorve muita umidade — uma peça de nylon molhada fica flexível e perde resistência. Seque antes de usar e guarde seco.
 
@@ -1677,7 +1675,7 @@ Se você modela as suas próprias peças, estas regras evitam a maioria dos prob
 4. **Cantos vivos:** cantos de 90° concentram tensão e quebram — arredonde os cantos (fillet) com raio de 1–2 mm.
 5. **Base larga:** peças altas e estreitas tombam durante a impressão — desenhe a base mais larga que o topo, ou use brim.
 6. **Tolerâncias:** deixe 0,2 mm de folga em encaixes apertados e 0,3–0,4 mm em encaixes deslizantes (Capítulo 5, seção 5.9).
-7. **Orientação:** desenhe pensando na orientação de impressão — a peça é mais forte ao longo das camadas, não entre elas (Capítulo 5, seção 5.8).
+7. **Orientação:** desenhe pensando na orientação de impressão — a peça é mais forte ao longo das camadas, não entre elas (Capítulo 5, seção 5.4).
 
 > **Exemplo:** um gancho de parede desenhado com chanfro de 45° no lugar do balanço horizontal imprime sem suporte, em metade do tempo, e fica mais forte — porque o chanfro é impresso camada por camada, sem material no ar. O desenho certo vale mais que qualquer ajuste de perfil.
 
@@ -1685,8 +1683,8 @@ Se você modela as suas próprias peças, estas regras evitam a maioria dos prob
 
 Peças altas e estreitas tombam durante a impressão — o bico empurra a peça a cada camada, e a vibração acumula. O que decide se a peça tomba:
 
-- **A base:** quanto maior a área da base, mais firme a peça. Peças altas e estreitas pedem brim (Capítulo 5, seção 5.6) ou uma base mais larga no modelo (Capítulo 5, seção 5.18).
-- **A altura:** acima de 100 mm de altura com base estreita, o risco de tombar cresce muito. Considere imprimir a peça deitada (Capítulo 5, seção 5.8) ou cortá-la em duas partes (Capítulo 2, seção 2.10).
+- **A base:** quanto maior a área da base, mais firme a peça. Peças altas e estreitas pedem brim (Capítulo 6, seção 6.5) ou uma base mais larga no modelo (Capítulo 5, seção 5.18).
+- **A altura:** acima de 100 mm de altura com base estreita, o risco de tombar cresce muito. Considere imprimir a peça deitada (Capítulo 5, seção 5.4) ou cortá-la em duas partes (Capítulo 2, seção 2.10).
 - **A velocidade:** velocidades altas vibram mais. Em peças altas e estreitas, baixe a velocidade da parede externa e o deslocamento (Capítulo 7, seção 7.13).
 
 > **Exemplo:** uma torre de 150 mm de altura e 20 mm de base: imprima com brim de 8 mm, parede externa a 150 mm/s e deslocamento a 200 mm/s — e acompanhe as primeiras camadas. Se a torre balançar visivelmente, pare e imprima deitada.
@@ -1705,12 +1703,12 @@ O interior da peça não aparece — mas ele decide se a peça funciona:
 
 O sol degrada o plástico impresso — e a degradação depende do material:
 
-- **PLA:** o sol amolece e deforma o PLA (55 °C, Capítulo 5, seção 5.16) e os raios UV quebram as cadeias do plástico com o tempo. Peças de PLA no sol duram meses, não anos.
+- **PLA:** o sol amolece e deforma o PLA (55 °C, Capítulo 5, seção 5.16) e os raios UV quebram as cadeias do plástico com o tempo. Não use PLA em peças que ficam no sol.
 - **PETG:** aguenta melhor o sol que o PLA — mas também degrada com UV ao longo de meses.
-- **ASA:** o melhor material para o sol — o ASA foi feito para resistir a UV e a intempéries. Peças de ASA no sol duram anos.
+- **ASA:** ótimo material para o sol — o ASA foi feito para resistir a UV e a intempéries.
 - **Proteção:** uma camada de tinta ou verniz com proteção UV protege qualquer material — e é o acabamento recomendado para peças externas (Capítulo 9, seção 9.9).
 
-> **Exemplo:** um suporte de planta para a varanda: imprima em ASA, com 3 paredes e 20% de preenchimento, e pinte com tinta acrílica. O mesmo suporte em PLA deforma no primeiro verão — e o PETG dura um verão, no máximo.
+> **Exemplo:** um suporte de planta para a varanda: imprima em ASA, com 3 paredes e 20% de preenchimento, e pinte com tinta acrílica. O mesmo suporte em PLA deforma no primeiro verão — e o PETG também se degrada com o tempo.
 
 ## 5.22 A peça e a vibração
 
@@ -1727,12 +1725,12 @@ A vibração da impressora afeta a peça — e a peça afeta a vibração:
 
 O banheiro é o ambiente mais úmido da casa — e as peças de lá precisam aguentar:
 
-- **Use PETG:** o PETG aguenta água fria e morna e absorve pouca umidade (Capítulo 5, seção 5.17) — é o melhor material para o banheiro.
+- **Use PETG:** o PETG aguenta água fria e morna e absorve pouca umidade (Capítulo 5, seção 5.17) — é uma boa escolha para o banheiro.
 - **Vede as peças:** suportes de sabonete, porta-escovas e organizadores ficam molhados — vede por dentro com resina epóxi (Capítulo 5, seção 5.11) para a água não entrar nas camadas.
-- **Paredes e preenchimento:** 3–4 paredes e 20% de preenchimento — as peças do banheiro caem no chão com frequência, e precisam aguentar.
+- **Paredes e preenchimento:** 3–4 paredes e 20% de preenchimento — as peças do banheiro podem cair no chão, e precisam aguentar.
 - **Não use PLA:** o PLA absorve umidade com o tempo e deforma com água quente — o suporte de sabonete em PLA deforma no primeiro banho quente.
 
-> **Exemplo:** um porta-escovas para o banheiro: imprima em PETG, com 3 paredes e 20% de preenchimento, vede por dentro com resina e deixe secar 24 horas. O porta-escovas dura anos — e o mesmo em PLA deforma em semanas.
+> **Exemplo:** um porta-escovas para o banheiro: imprima em PETG, com 3 paredes e 20% de preenchimento, vede por dentro com resina e deixe secar 24 horas. O mesmo porta-escovas em PLA pode deformar.
 
 ---
 
@@ -1744,14 +1742,14 @@ Suporte é o material que sustenta as partes da peça que ficam no ar — balan�
 
 ## 6.1 Quando o suporte é necessário
 
-A impressora deposita filamento de cima para baixo. Uma parte inclinada até cerca de 45° em relação à vertical se sustenta sozinha; além disso, o filamento cai no ar.
+A impressora deposita filamento de baixo para cima. Uma parte inclinada até cerca de 45° em relação à vertical se sustenta sozinha; além disso, o filamento cai no ar.
 
 - **Ângulo até ~45°:** não precisa de suporte.
 - **Ângulo de 45° a 60°:** depende do material e do resfriamento — PLA com boa ventoinha aguenta até 60°.
 - **Acima de 60° ou horizontal:** precisa de suporte.
 - **Pontes (bridges):** um vão entre dois pontos apoiados — pontes curtas (até 10–15 mm) saem sem suporte; pontes longas precisam.
 
-O parâmetro que decide isso é o **Threshold angle** — 30° no perfil padrão da Kobra S1. Ele é o ângulo a partir do qual o programa gera suporte: superfícies mais inclinadas que 30° em relação à horizontal recebem suporte. (O nome confunde: 30° aqui significa "superfícies com menos de 30° de inclinação em relação à horizontal" — na prática, deixe em 30° e só suba para 45–50° se quiser menos suporte em peças que aguentam balanço.)
+O parâmetro que decide isso é o **Threshold angle** — 30° no perfil padrão da Kobra S1. Ele é o ângulo a partir do qual o programa gera suporte: superfícies com menos de 30° de inclinação em relação à horizontal recebem suporte. Na prática, deixe em 30° e só baixe o valor se quiser menos suporte em peças que aguentam balanço.
 
 > **Dica:** antes de ligar o suporte, gire a peça na mesa. Muitas vezes, uma rotação de 90° elimina a necessidade de suporte — e uma peça sem suporte é sempre melhor que uma com suporte: mais rápida, mais barata e com acabamento melhor.
 
@@ -1771,9 +1769,9 @@ O parâmetro que decide isso é o **Threshold angle** — 30° no perfil padrão
 
 O suporte em árvore cresce como galhos a partir da mesa (ou da peça) e toca a peça só nos pontos necessários. É o tipo que usa menos filamento, é o mais fácil de remover e deixa menos marca. Use em quase todos os casos — é o padrão da Kobra S1 por um motivo.
 
-Dentro do tipo *Tree*, o estilo *Tree(auto)* escolhe sozinho entre os subtipos:
+Dentro do tipo *Tree(auto)*, o campo *Style* define a estrutura:
 
-- **Tree (auto)** — o programa decide a estrutura.
+- **Default** — o programa decide a estrutura.
 - **Tree (organic)** — galhos mais finos e orgânicos, que acompanham a forma da peça. Bom para miniaturas e peças com curvas.
 
 ### Normal (grade)
@@ -1833,7 +1831,7 @@ O *raft* é uma base grossa impressa sob a peça inteira — só use em último 
 1. Oriente a peça para minimizar os balanços.
 2. Ligue o suporte (*Enable support*) com o tipo *Tree(auto)* e o ângulo em 30°.
 3. Fatie e olhe a prévia: o suporte aparece em cor diferente. Confira se ele sustenta tudo o que está no ar — e só isso.
-4. Se o suporte cobrir demais, suba o ângulo limite para 40–45°.
+4. Se o suporte cobrir demais, baixe o ângulo limite.
 5. Se a superfície apoiada sair áspera, ajuste as distâncias Z (seção 6.4).
 6. Imprima uma peça pequena de teste antes de gastar horas numa peça grande com suporte.
 
@@ -1868,7 +1866,7 @@ O preço é o tempo: o suporte orgânico demora mais para fatiar e para imprimir
 4. Lixe a superfície apoiada com lixa fina (220–400) para tirar as marcas.
 5. Se a superfície apoiada ficar muito áspera, ajuste as distâncias Z (seção 6.4) na próxima impressão.
 
-> **Dica:** uma camada fina de cola bastão na interface do suporte (antes de imprimir) não existe — não invente. O ajuste certo é o *Top Z distance* e as camadas de interface.
+> **Dica:** não passe cola bastão na interface do suporte para tentar facilitar a remoção. O ajuste certo é o *Top Z distance* e as camadas de interface.
 
 ## 6.10 Quando redesenhar em vez de suportar
 
@@ -1934,7 +1932,7 @@ Textos em relevo (letras na superfície da peça) são o caso mais delicado de s
 
 ## 6.16 O suporte e a impressão sequencial
 
-Na impressão sequencial (*By object*, Capítulo 7, seção 7.6), cada peça é impressa inteira antes da próxima — e o suporte de uma peça pode atrapalhar a próxima:
+Na impressão sequencial (*By object*, Capítulo 9, seção 9.3), cada peça é impressa inteira antes da próxima — e o suporte de uma peça pode atrapalhar a próxima:
 
 - **O suporte alto:** o suporte de uma peça alta pode ficar no caminho do bico quando ele imprime a peça ao lado. O programa calcula a altura livre — se o suporte passar da altura livre, a impressão sequencial não é permitida.
 - **A solução:** em mesas com impressão sequencial, prefira peças sem suporte — ou imprima as peças com suporte em *By layer* (todas juntas, camada por camada).
@@ -1948,7 +1946,7 @@ Em impressões multicolor, o suporte tem uma cor — e a cor importa:
 
 - **O suporte na cor da peça:** o suporte da mesma cor que a peça deixa menos marcas visíveis — a interface do suporte é da mesma cor que a superfície apoiada.
 - **O suporte em outra cor:** o suporte de cor diferente marca a superfície apoiada — a cor do suporte aparece na peça. Use o suporte da mesma cor que a peça, sempre que possível.
-- **O suporte solúvel:** o suporte de PVA (Capítulo 10, seção 10.11) não marca a peça — ele dissolve na água e some. É o melhor suporte para peças multicolor com superfícies apoiadas visíveis.
+- **O suporte solúvel:** o suporte de PVA (Capítulo 10, seção 10.11) não marca a peça — ele dissolve na água e some. É um ótimo suporte para peças multicolor com superfícies apoiadas visíveis.
 
 > **Dica:** em peças multicolor com suporte, configure o suporte para usar o filamento da peça (não o filamento da cor 2) — a superfície apoiada sai da cor certa, sem marcas de outra cor.
 
@@ -1956,9 +1954,9 @@ Em impressões multicolor, o suporte tem uma cor — e a cor importa:
 
 Pontes (bridges) são trechos impressos no ar, entre dois apoios — e elas não precisam de suporte, se forem curtas:
 
-- **Pontes curtas (até 10 mm):** imprimem sem suporte — o filamento é esticado entre os apoios e esfria no ar (Capítulo 8, seção 8.7).
-- **Pontes longas (acima de 20 mm):** o filamento cai no meio — use suporte, ou redesenhe a peça com um apoio no meio.
-- **A velocidade da ponte:** pontes imprimem devagar (50 mm/s, Capítulo 7, seção 7.5) e com ventoinha a 100% — o filamento precisa esfriar rápido para não cair.
+- **Pontes curtas (até 10–15 mm):** imprimem sem suporte — o filamento é esticado entre os apoios e esfria no ar (Capítulo 8, seção 8.6).
+- **Pontes longas (acima disso):** o filamento cai no meio — use suporte, ou redesenhe a peça com um apoio no meio.
+- **A velocidade da ponte:** pontes imprimem devagar (50 mm/s, Capítulo 7, seção 7.4) e com ventoinha a 100% — o filamento precisa esfriar rápido para não cair.
 - **O suporte sob a ponte:** se a ponte for longa demais, o suporte em árvore sob ela resolve — mas o suporte sob uma ponte é difícil de remover. Prefira redesenhar a peça.
 
 > **Exemplo:** uma ponte de 15 mm entre duas paredes: sem suporte, com velocidade de ponte a 50 mm/s e ventoinha a 100%, a ponte sai reta. A mesma ponte com 30 mm cai no meio — use suporte, ou divida a ponte em duas de 15 mm com um apoio no meio.
@@ -2001,7 +1999,7 @@ Não acelere a primeira camada para ganhar tempo: são poucos minutos num total 
 - **Top surface** — 200 mm/s: a superfície superior.
 - **Gap infill** — 250 mm/s: o preenchimento de frestas.
 
-> **Exemplo:** a parede externa a 200 mm/s deixa a superfície com pequenas ondulações em curvas. Baixar a *Outer wall* para 100–120 mm/s deixa a superfície visivelmente mais lisa — e custa poucos minutos numa peça média, porque a parede externa é só uma fração do tempo total. É o melhor custo-benefício de acabamento do programa.
+> **Exemplo:** a parede externa a 200 mm/s deixa a superfície com pequenas ondulações em curvas. Baixar a *Outer wall* para 100–120 mm/s deixa a superfície visivelmente mais lisa — e custa poucos minutos numa peça média, porque a parede externa é só uma fração do tempo total. É um ótimo custo-benefício de acabamento.
 
 ## 7.4 Velocidade de balanços e pontes
 
@@ -2017,12 +2015,12 @@ Não acelere a primeira camada para ganhar tempo: são poucos minutos num total 
 
 ## 7.6 Onde ganhar tempo de verdade
 
-1. **Suba a altura de camada** para 0,28 mm em peças funcionais — o maior ganho de tempo que existe.
+1. **Suba a altura de camada** para 0,28 mm em peças funcionais — um dos maiores ganhos de tempo.
 2. **Baixe o preenchimento** para 10–15% em peças decorativas.
 3. **Use o padrão *Lightning*** no preenchimento de peças ocas.
 4. **Reduza as paredes** de 3 para 2 onde a resistência permite.
 5. **Desligue o suporte** girando a peça — suporte custa tempo e filamento.
-6. **Aumente a velocidade do preenchimento esparso** — é o maior consumo de tempo (34,7% no projeto de demonstração) e o acabamento dele não aparece.
+6. **Aumente a velocidade do preenchimento esparso** — é o maior consumo de tempo (34,7% no projeto de demonstração) e o acabamento dele não aparece. Só há ganho se o teto volumétrico permitir (seção 7.7).
 
 E onde **não** ganhar tempo: primeira camada, parede externa e topo. São poucos minutos e decidem a aparência da peça.
 
@@ -2099,22 +2097,22 @@ A regra geral: acelere o que não aparece (preenchimento, paredes internas, desl
 
 O preenchimento esparso é o maior consumo de tempo da impressão (34,7% no projeto de demonstração) — e é onde a velocidade pode subir sem estragar nada, porque o preenchimento não aparece.
 
-- **Sparse infill speed (270 mm/s):** suba para 300 mm/s em peças grandes — o preenchimento é interno e as pequenas falhas não aparecem.
+- **Sparse infill speed (270 mm/s):** o preenchimento é interno e as pequenas falhas não aparecem, mas subir o valor só acelera se o teto volumétrico permitir (camadas finas ou linhas estreitas).
 - **Internal solid infill speed (250 mm/s):** o preenchimento sólido interno sustenta o topo — não suba demais, ou o topo afunda.
 - **Gap infill speed (250 mm/s):** o preenchimento de frestas é pequeno e rápido — deixe como está.
 
 O limite é o teto volumétrico (Capítulo 7, seção 7.7): com camada de 0,20 mm e linha de 0,45 mm, o teto de 16 mm³/s permite no máximo ~178 mm/s de verdade. Para o preenchimento ir mais rápido de verdade, suba a altura de camada (0,28 mm) ou calibre a velocidade volumétrica máxima (Capítulo 8, seção 8.11).
 
-> **Exemplo:** num cubo de 100 mm com 15% de preenchimento, subir o preenchimento de 270 para 300 mm/s economiza poucos minutos — porque o teto volumétrico limita a velocidade real a ~178 mm/s. O ganho real vem de subir a altura de camada para 0,28 mm: o volume por camada aumenta, o número de camadas cai, e o tempo cai junto.
+> **Exemplo:** num cubo de 100 mm com 15% de preenchimento, subir o preenchimento de 270 para 300 mm/s, com camada de 0,20 mm, não acelera — porque o teto volumétrico limita a velocidade real a ~178 mm/s. O ganho real vem de subir a altura de camada para 0,28 mm: o volume por camada aumenta, o número de camadas cai, e o tempo cai junto.
 
 ## 7.13 A velocidade de deslocamento em detalhe
 
 O deslocamento (travel) é o movimento do bico sem extrudar — entre uma parte da peça e outra, entre a peça e a torre de purga, entre as peças. No projeto de demonstração, o deslocamento consumiu 2m37s (11% do tempo) — e é tempo puro, sem depositar material.
 
 - **Travel speed (300 mm/s):** a velocidade do deslocamento. Subir para 400 mm/s economiza tempo, mas aumenta o risco de vibração e de deslocamento impreciso. Em peças com muitos deslocamentos (várias peças pequenas na mesa, peças com muitos furos), o ganho é maior.
-- **Initial layer travel speed (100%):** a velocidade do deslocamento na primeira camada, em porcentagem da velocidade normal. Na primeira camada, o deslocamento rápido pode arrastar o filamento recém-depositado — por isso o padrão é 100% (sem redução) nas Kobra, que têm a primeira camada firme.
+- **Initial layer travel speed (100%):** a velocidade do deslocamento na primeira camada, em porcentagem da velocidade normal. Na primeira camada, o deslocamento rápido pode arrastar o filamento recém-depositado — se isso acontecer, baixe o valor. O padrão é 100% (sem redução).
 
-> **Exemplo:** uma mesa com 10 peças pequenas tem muito mais deslocamentos que uma mesa com 1 peça grande — e o deslocamento pode chegar a 20% do tempo total. Nesses casos, agrupar as peças perto umas das outras (Capítulo 2, seção 2.11) reduz o deslocamento mais que qualquer ajuste de velocidade.
+> **Exemplo:** uma mesa com 10 peças pequenas tem muito mais deslocamentos que uma mesa com 1 peça grande — e o deslocamento pesa mais no tempo total. Nesses casos, agrupar as peças perto umas das outras (Capítulo 2, seção 2.13) reduz o deslocamento.
 
 ## 7.14 A aceleração em detalhe: o que ela faz na prática
 
@@ -2128,11 +2126,11 @@ Por que não deixar a aceleração sempre no máximo? Porque a aceleração alta
 
 A impressora rápida é barulhenta — e o barulho importa se a impressora fica num quarto, num escritório ou num apartamento:
 
-- **O deslocamento é o mais barulhento:** o bico se movendo rápido sem extrudar faz o maior ruído. Baixar o *Travel speed* de 300 para 200 mm/s reduz o ruído visivelmente.
-- **A ventoinha de peça é o segundo:** a ventoinha a 100% é audível. Em PLA, a ventoinha precisa estar alta — mas em ABS e ASA, a ventoinha fica baixa e a impressora fica mais silenciosa.
+- **O deslocamento faz bastante barulho:** é o bico se movendo rápido sem extrudar. Baixar o *Travel speed* de 300 para 200 mm/s reduz o ruído visivelmente.
+- **A ventoinha de peça também:** a ventoinha a 100% é audível. Em PLA, a ventoinha precisa estar alta — mas em ABS e ASA, a ventoinha fica baixa e a impressora fica mais silenciosa.
 - **A vibração da mesa:** a impressora numa mesa oca vibra e amplifica o ruído. Coloque a impressora numa mesa firme e pesada — ou num tapete antivibração.
 
-> **Exemplo:** para imprimir à noite no mesmo cômodo onde alguém dorme, use o perfil noturno (Capítulo 7, seção 7.10): velocidades a 70%, deslocamento a 200 mm/s, ventoinha conforme o material — e a impressora fica num volume de conversa baixa. O custo é o tempo — e à noite, o tempo é de graça.
+> **Exemplo:** para imprimir à noite no mesmo cômodo onde alguém dorme, use os ajustes noturnos (Capítulo 7, seção 7.10), com a ventoinha conforme o material. O custo é o tempo.
 
 ## 7.16 A velocidade e a precisão dimensional
 
@@ -2148,10 +2146,10 @@ A velocidade alta não só piora o acabamento — ela também piora as medidas:
 
 Cada filamento tem uma velocidade máxima — e a velocidade do perfil precisa respeitar o filamento:
 
-- **PLA:** o mais rápido — 200–300 mm/s na parede externa, sem problemas.
+- **PLA:** aceita velocidades altas — o perfil usa 200 mm/s na parede externa (o teto volumétrico ainda limita, seção 7.7).
 - **PETG:** mais devagar que o PLA — 150–200 mm/s na parede externa, para não fazer fios.
 - **ABS/ASA:** 150–200 mm/s — e com ventoinha baixa, para as camadas grudarem.
-- **TPU:** o mais devagar — 30–50 mm/s (Capítulo 8, seção 8.24).
+- **TPU:** bem devagar — 30–50 mm/s (Capítulo 8, seção 8.24).
 - **PLA-CF e PETG-CF:** 100–150 mm/s — os materiais com fibra precisam de velocidade baixa, para não entupir o bico.
 
 > **Exemplo:** trocar de PLA para PETG sem mudar a velocidade: a peça sai com stringing e as paredes saem ásperas — não é o perfil que está errado, é a velocidade que não é do material. Cada material tem o seu perfil (Capítulo 3, seção 3.4) — e cada perfil tem a sua velocidade.
@@ -2162,9 +2160,9 @@ A primeira camada é a mais importante — e a mais sensível à velocidade:
 
 - **Primeira camada devagar (50 mm/s):** o filamento tem tempo de grudar na mesa — a aderência é máxima. É o padrão da Kobra S1, e não mude.
 - **Primeira camada rápida (100 mm/s):** o filamento não gruda direito — a peça descola no meio da impressão (Capítulo 11, problema 11.1).
-- **O deslocamento na primeira camada:** o deslocamento rápido na primeira camada pode arrastar o filamento recém-depositado — por isso o *Initial layer travel speed* é 100% (sem redução) nas Kobra, que têm a primeira camada firme (Capítulo 7, seção 7.13).
+- **O deslocamento na primeira camada:** o deslocamento rápido na primeira camada pode arrastar o filamento recém-depositado. O *Initial layer travel speed* padrão é 100% (sem redução); baixe-o se isso acontecer (Capítulo 7, seção 7.13).
 
-> **Exemplo:** uma peça que descola sempre no mesmo lugar: antes de mexer na temperatura da mesa, confira a velocidade da primeira camada — se alguém subiu para 80 mm/s, volte para 50 mm/s. A primeira camada devagar é o ajuste mais barato contra o descolamento.
+> **Exemplo:** uma peça que descola sempre no mesmo lugar: antes de mexer na temperatura da mesa, confira a velocidade da primeira camada — se alguém subiu para 80 mm/s, volte para 50 mm/s. A primeira camada devagar é um ajuste barato contra o descolamento.
 
 ---
 
@@ -2190,7 +2188,7 @@ Regras práticas:
 
 ### A torre de temperatura
 
-O menu *Calibration* gera uma **torre de temperatura**: uma torre com vários andares, cada um impresso numa temperatura diferente (por exemplo, de 190 a 230 °C, de 5 em 5 °C). Imprima a torre, olhe qual andar saiu melhor — sem fios, sem falhas, com as camadas grudadas — e use essa temperatura no perfil. É o teste mais útil para um filamento novo.
+O menu *Calibration* gera uma **torre de temperatura**: uma torre com vários andares, cada um impresso numa temperatura diferente (por exemplo, de 190 a 230 °C, de 5 em 5 °C). Imprima a torre, olhe qual andar saiu melhor — sem fios, sem falhas, com as camadas grudadas — e use essa temperatura no perfil. É um teste muito útil para um filamento novo.
 
 ## 8.2 Temperatura da mesa
 
@@ -2202,7 +2200,7 @@ A mesa quente segura a peça grudada durante a impressão.
 
 A temperatura da mesa depende do material e da mesa — e o perfil já traz os valores certos para cada combinação. Só mexa se a peça descolar (suba 5 °C por vez) ou se a base ficar deformada pelo calor (desça 5 °C por vez).
 
-> **Atenção:** na versão 2.0.0.7, a Anycubic corrigiu um erro em que a temperatura da mesa ficava incorreta ao imprimir objetos em sequência. Se você imprime vários objetos um depois do outro e a mesa parece fria demais no segundo objeto, atualize para a 2.0.0.7 ou posterior.
+> **Atenção:** na versão 2.0.0.7, a Anycubic corrigiu um erro em que a temperatura da mesa ficava incorreta ao imprimir objetos em sequência. Se você imprime vários objetos um depois do outro e a mesa parece fria demais no segundo objeto, a correção está na 2.0.0.7 (Windows e macOS) — na data deste guia, a versão Linux ainda é a 2.0.0.5.
 
 ## 8.3 Retração: o fim dos fios
 
@@ -2226,7 +2224,7 @@ Regras práticas:
 - **Entupimento no mesmo ponto:** desça o comprimento — retração demais puxa filamento quente para a parte fria do extrusor, onde ele endurece e forma um tampão.
 - **Marcas na superfície ao deslocar:** suba o Z-hop para 0,6 mm.
 
-> **Dica:** retração é o parâmetro que mais varia entre filamentos. TPU, por exemplo, pede retração curta e lenta — ou nenhuma. Nunca copie o valor de retração do PLA para o TPU sem testar.
+> **Dica:** a retração varia bastante entre filamentos. TPU, por exemplo, pede retração curta e lenta — ou nenhuma. Nunca copie o valor de retração do PLA para o TPU sem testar.
 
 ## 8.4 Fluxo (flow ratio): quanto filamento sai de verdade
 
@@ -2307,7 +2305,7 @@ O menu *Calibration*, na barra superior, gera os modelos de teste do programa. O
 2. Imprima com a temperatura já calibrada.
 3. Observe os fios entre as torres: o valor certo é o menor comprimento em que os fios somem.
 4. Coloque o valor no *Retraction length* (aba *Setting Overrides* do filamento).
-5. Se os fios persistirem no menor valor sem fios, baixe a temperatura 5 °C e repita — retração e temperatura trabalham juntas.
+5. Se os fios não sumirem com nenhum comprimento, baixe a temperatura 5 °C e repita — retração e temperatura trabalham juntas.
 
 ## 8.11 A velocidade volumétrica máxima, passo a passo
 
@@ -2358,7 +2356,7 @@ A temperatura do ambiente muda o resultado da impressão — e não está em nen
 - **Ambiente quente (acima de 30 °C):** PLA pode amolecer no extrusor (heat creep) e entupir — principalmente em impressões longas. Ventile o ambiente e confira o resfriamento do extrusor.
 - **Corrente de ar:** janela aberta, ventilador ou ar-condicionado soprando na impressora causam empenamento e delaminação — principalmente em ABS/ASA. Imprima longe de correntes de ar.
 
-> **Exemplo:** a mesma peça em ABS impressa no verão e no inverno sai diferente — no inverno, com o ambiente a 15 °C, os cantos levantam; no verão, a 28 °C, a peça sai perfeita. A diferença não é o perfil — é o ambiente. Anote a temperatura do ambiente no seu diário de impressão (Capítulo 11, seção 11.22) e você verá o padrão.
+> **Exemplo:** a mesma peça em ABS impressa no verão e no inverno sai diferente — no inverno, com o ambiente a 15 °C, os cantos levantam; no verão, a 28 °C, a peça sai perfeita. A diferença não é o perfil — é o ambiente. Anote a temperatura do ambiente no seu diário de impressão (seção 8.15) e você verá o padrão.
 
 ## 8.15 O diário de impressão: anote para não repetir o erro
 
@@ -2374,7 +2372,7 @@ Em poucas semanas, o diário mostra os seus padrões: qual rolo dá problema, qu
 
 ## 8.16 A torre de temperatura, em detalhe
 
-A torre de temperatura é o teste mais útil para um filamento novo. O passo a passo completo:
+A torre de temperatura é um teste muito útil para um filamento novo. O passo a passo completo:
 
 1. **Gere o modelo:** no menu *Calibration*, escolha a torre de temperatura e defina a faixa — para PLA, de 190 a 230 °C, de 5 em 5 °C (9 andares). Para PETG, de 220 a 260 °C.
 2. **Imprima** com os padrões do filamento — não mude mais nada.
@@ -2413,7 +2411,7 @@ Os defeitos mais comuns do hardware:
 
 - **Entupimento no bico:** resíduo carbonizado ou filamento com umidade (Capítulo 11, problema 11.3).
 - **Entupimento na garganta (heat creep):** o calor sobe da parte quente para a fria e o filamento amolece antes da hora — acontece em ambientes quentes ou com o ventilador do dissipador fraco. A solução é ventilar o ambiente e conferir o ventilador do dissipador.
-- **Tubo de PTFE deformado:** a ponta do tubo, perto do hotend, deforma com o calor ao longo do tempo — o filamento trava ali. Troque o tubo a cada 1–2 kg de filamento, ou quando o problema aparecer.
+- **Tubo de PTFE deformado:** a ponta do tubo, perto do hotend, deforma com o calor ao longo do tempo — o filamento trava ali. Confira o tubo a cada 1–2 kg de filamento e troque se estiver deformado, ou quando o problema aparecer.
 - **Bico gasto:** o furo alarga com o uso (Capítulo 11, seção "Quando o problema não está no fatiador") — troque a cada 6 meses, ou antes, se imprimir materiais abrasivos.
 
 > **Dica:** a retração curta das Kobra (0,8 mm) existe porque a extrusão é direta — o motor está no cabeçote, perto do bico. Em impressoras Bowden (motor longe, tubo longo), a retração é de 4–6 mm. Não copie valores de retração de impressoras Bowden para a sua Kobra — nem o contrário.
@@ -2440,7 +2438,7 @@ O teste mais simples para o fluxo e o avanço de pressão é o cubo oco:
 4. Se a parede sair mais grossa (0,46 mm), o fluxo está alto — desça o *Flow ratio* em 0,02.
 5. Confira os cantos do cubo: se houver excesso de material (uma bolha) no canto, o avanço de pressão está baixo — suba o *Pressure advance* em 0,005. Se houver falta de material no canto (um buraco), o avanço de pressão está alto — desça em 0,005.
 
-Repita até a parede medir 0,42 mm e os cantos saírem limpos. O cubo oco é o teste de fluxo mais barato que existe — e o mais preciso, porque não há preenchimento nem topo para mascarar o resultado.
+Repita até a parede medir 0,42 mm e os cantos saírem limpos. O cubo oco é um teste de fluxo barato e preciso, porque não há preenchimento nem topo para mascarar o resultado.
 
 ## 8.21 A temperatura da mesa em detalhe
 
@@ -2455,9 +2453,9 @@ A mesa quente tem dois papéis: grudar a primeira camada e manter as camadas de 
 | TPU | 50–60 °C | — |
 | PC | 90–110 °C | — |
 
-A mesa muito quente deforma a base (elephant foot, Capítulo 4, seção 4.4) e a mesa muito fria descola a peça (Capítulo 11, problema 11.1). Se a peça empenar nas bordas (warping), suba a temperatura da mesa em 5 °C — e, se não resolver, use brim (Capítulo 5, seção 5.6) ou feche a impressora (ABS e ASA pedem câmara fechada).
+A mesa muito quente deforma a base (elephant foot, Capítulo 4, seção 4.4) e a mesa muito fria descola a peça (Capítulo 11, problema 11.1). Se a peça empenar nas bordas (warping), suba a temperatura da mesa em 5 °C — e, se não resolver, use brim (Capítulo 6, seção 6.5) ou feche a impressora (ABS e ASA pedem câmara fechada).
 
-> **Atenção:** a Cool Plate (mesa fria) só serve para PLA e PLA+ — e pede temperatura baixa (35 °C). Usar a Cool Plate com PETG ou ABS descola a peça no meio da impressão. Confira o tipo de mesa selecionado no perfil do filamento (Capítulo 3, seção 3.3) antes de imprimir.
+> **Atenção:** a Cool Plate (mesa fria) só serve para PLA e PLA+ — e pede temperatura baixa (35 °C). Usar a Cool Plate com PETG ou ABS descola a peça no meio da impressão. Confira o tipo de mesa selecionado na barra lateral (Capítulo 3, seção 3.2) antes de imprimir.
 
 ## 8.22 O filamento e a umidade do ambiente
 
@@ -2486,7 +2484,7 @@ O TPU é o filamento flexível — e a retração dele é diferente:
 - **Retração curta:** o TPU é flexível e comprime dentro do extrusor — uma retração longa (como a de PLA) comprime o filamento e ele trava no tubo. Use retração curta (0,4–0,8 mm) e velocidade baixa (20–30 mm/s).
 - **Velocidade baixa:** imprima TPU devagar (30–50 mm/s) — o filamento flexível não aguenta velocidade alta, ele dobra dentro do extrusor e entope.
 - **Sem Bowden:** a Kobra S1 é de extrusão direta (Capítulo 8, seção 8.18) — o motor está no cabeçote, perto do bico. É o melhor tipo de extrusor para TPU — o filamento tem pouco caminho para dobrar.
-- **Temperatura:** TPU imprime a 220–240 °C, com mesa a 50–60 °C (Capítulo 8, seção 8.21) — e sem ventoinha forte, para as camadas grudarem bem.
+- **Temperatura:** TPU imprime a 210–230 °C, com mesa a 40–60 °C (Capítulo 3, seção 3.8) — e sem ventoinha forte, para as camadas grudarem bem.
 
 > **Exemplo:** uma capinha de celular em TPU: imprima a 40 mm/s, com retração de 0,5 mm a 25 mm/s, temperatura de 230 °C e mesa a 55 °C. A capinha sai flexível e resistente — e sem stringing, se o filamento estiver seco (Capítulo 8, seção 8.13).
 
@@ -2499,7 +2497,7 @@ A calibração não é um evento — é um hábito. O diário (Capítulo 8, seç
 - **Cada problema:** anote no diário de falhas (Capítulo 11, seção "O diário de falhas") — o sintoma, os parâmetros e o que resolveu.
 - **Cada acerto:** salve o perfil (Capítulo 3, seção 3.12) e anote no diário — o acerto de hoje é o ponto de partida de amanhã.
 
-Depois de algumas semanas, o diário mostra o seu perfil ideal para cada material — e você para de calibrar do zero. A calibração é o investimento que paga-se sozinho: uma torre de temperatura de 30 minutos economiza horas de peças falhadas.
+Depois de algumas semanas, o diário mostra o seu perfil ideal para cada material — e você para de calibrar do zero. A calibração é um investimento que se paga sozinho: uma torre de temperatura de 30 minutos economiza horas de peças falhadas.
 
 ---
 
@@ -2548,7 +2546,7 @@ O *Spiral vase* (vaso em espiral) imprime a peça numa única parede contínua, 
 
 ## 9.5 A costura, de novo — porque ela decide o acabamento lateral
 
-A costura foi explicada no Capítulo 4, mas vale repetir aqui porque é o defeito de acabamento mais visível:
+A costura foi explicada no Capítulo 4, mas vale repetir aqui porque é um defeito de acabamento bem visível:
 
 - *Aligned* é o melhor para quase tudo: uma linha reta e previsível, que você posiciona na parte de trás da peça girando o modelo na mesa.
 - *Scarf joint seam (beta)* espalha a emenda — vale testar em peças de exposição, mas é experimental e pode mudar entre versões.
@@ -2612,7 +2610,7 @@ Guarde as três peças lado a lado. Na próxima peça de exposição, você sabe
 Os filamentos especiais mudam o acabamento sem mudar o modelo:
 
 - **Silk (seda):** acabamento brilhante e metálico — ótimo para peças decorativas. Pede temperatura um pouco mais alta que o PLA comum e velocidade mais baixa (o brilho some se imprimir rápido demais). Use 200–220 °C e parede externa a 100 mm/s.
-- **Matte (fosco):** acabamento fosco, sem brilho — esconde as linhas de camada melhor que o PLA comum. É o filamento de escolha para peças de exposição que não vão ser pintadas.
+- **Matte (fosco):** acabamento fosco, sem brilho — esconde as linhas de camada melhor que o PLA comum. É uma boa escolha para peças de exposição que não vão ser pintadas.
 - **Wood (madeira):** PLA com pó de madeira — textura e cheiro de madeira, e aceita lixa e verniz como madeira. Pede bico de 0,5–0,6 mm (o pó entope bico de 0,4 mm com facilidade) e temperatura de 200–220 °C. Na versão 2.0.0.7, há perfis de PLA Wood para Kobra 3 Max, Kobra 3 Max V2, Kobra S1, Kobra S1 Max e Kobra X.
 - **TPU (flexível):** peças que dobram — capinhas, juntas, pés de borracha. Imprima devagar (30–50 mm/s), com retração curta (0,5 mm) ou desligada, e sem Bowden longo. O TPU absorve umidade rápido — seque antes de imprimir.
 - **Transparente / translúcido:** peças que deixam passar luz (luminárias, difusores). Use altura de camada fina (0,12 mm) e paredes grossas (3–4) — a transparência vem das paredes, não do preenchimento. Na versão 2.0.0.7, há perfil de PETG Translucent para os modelos citados acima.
@@ -2631,7 +2629,7 @@ A diferença de tempo entre 200 mm/s e 120 mm/s, num cubo de 25 mm, é de poucos
 
 ## 9.13 O acabamento lateral e o ghosting
 
-O ghosting (Capítulo 11, problema 11.9) é o defeito de acabamento lateral mais comum — e o mais confundido com problema de fatiador. As ondulações perto dos cantos são vibração da máquina, não parâmetro de qualidade. Antes de mexer na velocidade da parede externa, confira:
+O ghosting (Capítulo 11, problema 11.9) é um defeito comum de acabamento lateral — e pode ser confundido com problema de fatiador. As ondulações perto dos cantos são vibração da máquina, não parâmetro de qualidade. Antes de mexer na velocidade da parede externa, confira:
 
 1. A impressora está numa mesa firme?
 2. Os parafusos da estrutura estão apertados?
@@ -2641,7 +2639,7 @@ Se as três respostas forem sim e o ghosting continuar, baixe a aceleração (Ca
 
 ## 9.14 Lixando sem estragar a peça
 
-A lixa é o acabamento mais barato — e o mais fácil de estragar a peça se for usada errada:
+A lixa é um acabamento barato — e é fácil estragar a peça se for usada errado:
 
 1. **Comece com lixa 220** para tirar as marcas de camada e de suporte. Lixe sempre no mesmo sentido, com movimentos leves — sem pressionar.
 2. **Passe para a 400** quando as marcas sumirem. A 400 alisa a superfície.
@@ -2680,7 +2678,7 @@ A resina preenche as linhas de camada e deixa a superfície lisa como vidro — 
 
 A base da peça copia a textura da mesa — e a cor do filamento muda a aparência da base:
 
-- **Mesa texturizada:** a base sai com textura granulada, que esconde as linhas da primeira camada. É o acabamento mais bonito para a base — e o mais usado.
+- **Mesa texturizada:** a base sai com textura granulada, que esconde as linhas da primeira camada. É um bom acabamento para a base.
 - **Mesa lisa:** a base sai lisa e brilhante, quase como vidro. É o acabamento mais liso — mas mostra qualquer falha da primeira camada.
 - **Filamentos claros na mesa lisa:** a base sai brilhante e translúcida — bonita, mas mostra as falhas.
 - **Filamentos escuros na mesa texturizada:** a base sai fosca e uniforme — o acabamento mais discreto.
@@ -2710,7 +2708,7 @@ O acabamento não é só beleza — ele protege a peça:
 - **Resina:** a resina epóxi (Capítulo 9, seção 9.16) veda a superfície — a peça fica impermeável e mais resistente a impactos.
 - **Lixa:** a lixa sozinha não protege — ela só alisa. Uma peça lixada e sem pintura absorve umidade e degrada como uma peça sem acabamento.
 
-> **Exemplo:** uma peça para o jardim: imprima em ASA, lixe com 400, aplique primer e pinte com tinta acrílica, e finalize com verniz. A peça dura anos no sol e na chuva. A mesma peça sem acabamento degrada em meses.
+> **Exemplo:** uma peça para o jardim: imprima em ASA, lixe com 400, aplique primer e pinte com tinta acrílica, e finalize com verniz. Assim ela resiste mais ao sol e à chuva que a mesma peça sem acabamento.
 
 ## 9.20 O acabamento e a segurança
 
@@ -2722,7 +2720,7 @@ O pós-processamento tem riscos — e é bom conhecê-los:
 - **Tinta spray:** a tinta spray tem solventes — use-a ao ar livre ou num lugar muito ventilado, com máscara.
 - **Ferramentas:** o alicate e a espátula cortam — corte sempre para longe do corpo, e guarde as ferramentas fora do alcance de crianças.
 
-> **Atenção:** o pós-processamento é a parte mais perigosa da impressão 3D — mais que a impressão em si. Máscara, luvas e ventilação são obrigatórios, não opcionais.
+> **Atenção:** o pós-processamento tem riscos reais. Máscara, luvas e ventilação são obrigatórios, não opcionais.
 
 ## 9.21 O acabamento e a montagem
 
@@ -2859,9 +2857,9 @@ Para usar:
 3. Configure o suporte para usar o material de suporte (o programa faz isso quando o perfil está marcado).
 4. Imprima normalmente. Depois, mergulhe a peça em água (PVA) e aguarde dissolver — de algumas horas a um dia, conforme o tamanho do suporte.
 
-O suporte solúvel custa mais que o suporte comum (o filamento é caro e a dissolução demora), mas é a única forma de imprimir cavidades internas com acabamento bom. Para a maioria das peças, o suporte em árvore basta — reserve o solúvel para os casos em que o suporte comum não sai.
+O suporte solúvel custa mais que o suporte comum (o filamento é caro e a dissolução demora), mas ajuda a imprimir cavidades internas com bom acabamento. Para a maioria das peças, o suporte em árvore basta — reserve o solúvel para os casos em que o suporte comum não sai.
 
-> **Atenção:** o filamento solúvel absorve umidade muito rápido — mais que qualquer outro. Guarde-o em saco fechado com sílica e seque antes de usar, ou ele entope o bico e não dissolve direito.
+> **Atenção:** o filamento solúvel absorve umidade muito rápido. Guarde-o em saco fechado com sílica e seque antes de usar, ou ele entope o bico e não dissolve direito.
 
 ## 10.12 Oito cores: planejando uma peça multicolor grande
 
@@ -2873,7 +2871,7 @@ Com o ACE Pro e mais de uma unidade, dá para imprimir com até 8 cores. Mas uma
 4. **Imprima uma versão de teste pequena** com as mesmas cores e o mesmo número de trocas por camada — e confira se as cores saem limpas.
 5. **Confira o ACE Pro antes:** todos os rolos carregados, sem nó, com os slots sincronizados no programa.
 
-> **Exemplo:** um modelo com 8 cores, 200 trocas e 30 mm³ de purga por troca usa 6.000 mm³ de purga — cerca de 7,5 g de filamento só de purga, além do tempo de cada troca (cerca de 30–60 segundos por troca, ou 2–3 horas a mais). Se a peça em si usa 50 g e leva 5 horas, a purga e as trocas quase dobram o custo. Vale a pena? Para uma peça de exposição, sim; para um protótipo, imprima numa cor só e pinte depois.
+> **Exemplo:** um modelo com 8 cores, 200 trocas e 30 mm³ de purga por troca usa 6.000 mm³ de purga — cerca de 7,5 g de filamento só de purga, além do tempo de cada troca (cerca de 30–60 segundos por troca, ou 2–3 horas a mais). Se a peça em si usa 50 g e leva 5 horas, a purga e as trocas aumentam bastante o custo. Vale a pena? Para uma peça de exposição, sim; para um protótipo, imprima numa cor só e pinte depois.
 
 ## 10.13 A torre de purga em detalhe
 
@@ -2915,7 +2913,7 @@ O ACE Pro não é só um trocador de filamento — ele também seca os rolos:
 - **A temperatura de secagem:** use a temperatura do material (Capítulo 8, seção 8.13) — PLA a 45–50 °C, PETG a 60–65 °C, ABS a 65–70 °C. Secar quente demais deforma o rolo e o filamento.
 - **O tempo de secagem:** 4–6 horas para PLA e PETG, 6–12 horas para nylon. Não adianta secar por 30 minutos — a umidade está dentro do filamento, não só na superfície.
 
-> **Exemplo:** um rolo de PETG aberto há um mês, guardado sem sílica, faz stringing em todas as impressões. Depois de 6 horas de secagem no ACE Pro a 65 °C, o mesmo rolo imprime limpo — sem mudar nenhum parâmetro. A secagem é o ajuste mais barato que existe.
+> **Exemplo:** um rolo de PETG aberto há um mês, guardado sem sílica, faz stringing em todas as impressões. Depois de 6 horas de secagem no ACE Pro a 65 °C, o mesmo rolo imprime limpo — sem mudar nenhum parâmetro. A secagem é um ajuste barato.
 
 ## 10.17 A pintura e o fatiamento
 
@@ -2933,11 +2931,11 @@ A pintura multicolor (Capítulo 10, seção 10.7) muda o fatiamento — e é bom
 A impressão multicolor custa mais — e é bom saber quanto, antes de imprimir:
 
 - **O filamento da purga:** cada troca é purga (Capítulo 10, seção 10.13) — e a purga é filamento jogado fora. Uma peça com 200 trocas e 30 mm³ por troca usa 6.000 mm³ de purga — 7,5 g de PLA.
-- **O tempo da troca:** cada troca leva segundos — a troca de filamento, a purga e a retomada. 200 trocas podem acrescentar 30–60 minutos à impressão.
+- **O tempo da troca:** cada troca leva segundos — a troca de filamento, a purga e a retomada. 200 trocas podem acrescentar horas à impressão (seção 10.12).
 - **O custo total:** some o filamento da peça, o filamento da purga e o tempo — e compare com a peça sem pintura (Capítulo 10, seção 10.17). Se o custo dobrar para um efeito pequeno, pinte a peça depois (Capítulo 9, seção 9.9) — a tinta é mais barata que a purga.
-- **A economia:** use *Flush into objects' infill* e *Flush into objects' support* (Capítulo 10, seção 10.5) — a purga vai para o preenchimento e o suporte, e o desperdício cai pela metade.
+- **A economia:** use *Flush into objects' infill* e *Flush into objects' support* (Capítulo 10, seção 10.3) — a purga vai para o preenchimento e o suporte, e o desperdício cai.
 
-> **Exemplo:** uma plaquinha de duas cores (Capítulo 13, seção 13.4): 1 troca, 30 mm³ de purga, 0,04 g de PLA — o custo é zero. Uma miniatura pintada à mão com 4 cores: 200 trocas, 7,5 g de purga, 1 hora a mais — o custo é alto. A primeira vale a pena; a segunda, só se a peça for de exposição.
+> **Exemplo:** uma plaquinha de duas cores (Capítulo 13, seção 13.4): 1 troca, 30 mm³ de purga, 0,04 g de PLA — o custo é quase zero. Uma miniatura pintada à mão com 4 cores: 200 trocas, 7,5 g de purga, horas a mais — o custo é alto. A primeira vale a pena; a segunda, só se a peça for de exposição.
 
 ---
 
@@ -2950,15 +2948,15 @@ Quase todo defeito tem mais de uma causa possível. A tentação é mexer em cin
 O método deste capítulo vale para os 20 problemas abaixo:
 
 1. **Olhe a peça com calma.** Anote onde o defeito aparece, quando ele começa e se acontece sempre ou só às vezes.
-2. **Suspeite da causa mais comum primeiro.** Cada problema lista as causas da mais comum para a menos comum. Comece pela primeira — na maioria das vezes, é ela.
+2. **Siga a ordem das causas.** Cada problema lista as causas numa ordem sugerida de verificação. Comece pela primeira.
 3. **Mude UMA coisa por vez.** Ajuste um parâmetro, imprima uma peça pequena de teste (um cubo de calibração, por exemplo) e compare.
 4. **Anote o que mudou.** Registre o que você ajustou, em que direção e qual foi o resultado.
 
 ## Antes de mexer em qualquer parâmetro: as cinco verificações de 2 minutos
 
-Antes de abrir a lista, passe por estas cinco verificações — elas resolvem uma parte surpreendente dos defeitos.
+Antes de abrir a lista, passe por estas cinco verificações rápidas.
 
-1. **A mesa está limpa?** Passe o dedo: se houver poeira, gordura ou resíduo, lave a mesa com água morna e detergente neutro e seque bem. Mesa suja é a causa número um de descolamento (problema 11.1).
+1. **A mesa está limpa?** Passe o dedo: se houver poeira, gordura ou resíduo, lave a mesa com água morna e detergente neutro e seque bem. Mesa suja é uma causa comum de descolamento (problema 11.1).
 2. **O filamento no programa é o mesmo que está na impressora?** Confira o perfil na aba *Prepare*: material, marca e cor. Imprimir PETG com perfil de PLA — ou o contrário — dá errado em temperatura, aderência e fluxo ao mesmo tempo.
 3. **O bico é o mesmo do perfil?** Se trocou o bico de 0,4 mm por um de 0,6 mm (ou o contrário) sem atualizar o perfil, todos os cálculos de fluxo e largura de linha saem errados.
 4. **O filamento está seco?** Rolo aberto há semanas, dias úmidos ou estalos durante a impressão: suspeite de umidade (problema 11.15).
@@ -2972,7 +2970,7 @@ Se as cinco passaram e o problema continua, abra o problema correspondente e sig
 
 **Você vê:** a peça começa bem, mas em algum momento se solta da mesa — inteira ou só de um lado — e a impressora continua imprimindo no ar, formando um emaranhado de filamento.
 
-**Causa provável:** (1) mesa suja — gordura, poeira e resíduos, a causa número um; (2) primeira camada mal ajustada — bico longe demais da mesa; (3) mesa fria demais — PLA pede 55 °C na Kobra S1; (4) área de contato pequena — peças altas e estreitas; (5) corrente de ar ou ambiente frio.
+**Causa provável:** (1) mesa suja — gordura, poeira e resíduos; (2) primeira camada mal ajustada — bico longe demais da mesa; (3) mesa fria demais — PLA pede 55 °C na Kobra S1; (4) área de contato pequena — peças altas e estreitas; (5) corrente de ar ou ambiente frio.
 
 **Faça:** (1) Lave a mesa com água morna e detergente neutro, esfregue com esponja macia, enxágue e seque bem. Em mesas texturizadas, água e detergente valem mais que álcool isopropílico. Depois, não toque na superfície. (2) Refaça o nivelamento; as linhas da primeira camada devem sair levemente achatadas e unidas, sem falhas. (3) Suba a mesa 5 °C por vez (por exemplo, de 55 para 60 °C no PLA). (4) Ative o *brim*: aba *Others*, *Brim type → Brim*, com 5–10 mm de largura. Para base muito pequena, use *Raft*. (5) Imprima longe de janelas e correntes de ar.
 
@@ -3102,7 +3100,7 @@ Se as cinco passaram e o problema continua, abra o problema correspondente e sig
 
 **Causa provável:** (1) ângulo além do que o material aguenta sem suporte; (2) resfriamento fraco; (3) velocidade alta demais no balanço; (4) temperatura alta demais.
 
-**Faça:** (1) Ligue o suporte em árvore (Capítulo 6) para balanços acima de 60°. (2) Confira o *Slow down for overhangs* (ligado) e as velocidades de balanço (0/50/30/10). (3) Suba a ventoinha em balanços para 100%. (4) Baixe o bico 5 °C. (5) Na versão 2.0.0.7, a Anycubic corrigiu a desaceleração incorreta em pontes e balanços pequenos — se os balanços pequenos saem deformados na 2.0.0.5, atualizar resolve.
+**Faça:** (1) Ligue o suporte em árvore (Capítulo 6) para balanços acima de 60°. (2) Confira o *Slow down for overhangs* (ligado) e as velocidades de balanço (0/50/30/10). (3) Suba a ventoinha em balanços para 100%. (4) Baixe o bico 5 °C. (5) Na versão 2.0.0.7, a Anycubic corrigiu a desaceleração incorreta em pontes e balanços pequenos — se os balanços pequenos saem deformados na 2.0.0.5, vale atualizar (a 2.0.0.7 é de Windows e macOS).
 
 ---
 
@@ -3217,7 +3215,7 @@ Alguns defeitos não se resolvem com parâmetro nenhum:
 
 ## Manutenção preventiva: o checklist
 
-A maioria dos defeitos do Capítulo 11 é falta de manutenção. Um checklist simples, por frequência:
+Muitos defeitos do Capítulo 11 vêm da falta de manutenção. Um checklist simples, por frequência:
 
 **Toda impressão:**
 
@@ -3245,7 +3243,7 @@ A maioria dos defeitos do Capítulo 11 é falta de manutenção. Um checklist si
 - Conferir as correias: se estiverem com os dentes gastos, troque.
 - Limpar por dentro o extrusor e o dissipador de calor.
 
-> **Exemplo:** uma impressora que imprimia bem e começou a falhar aos poucos — under-extrusion leve, paredes imprecisas — quase sempre é bico gasto ou tubo de PTFE deformado. Troque os dois e a impressora volta a imprimir como nova. O custo é de um bico e alguns minutos.
+> **Exemplo:** uma impressora que imprimia bem e começou a falhar aos poucos — under-extrusion leve, paredes imprecisas — quase sempre é bico gasto ou tubo de PTFE deformado. Troque os dois e a impressora volta a imprimir como nova. O custo é de um bico, um tubo e alguns minutos.
 
 ## Quando nada funciona: o reset dos perfis
 
@@ -3257,7 +3255,7 @@ Se você mexeu em muitos parâmetros e a peça só piora, volte ao zero:
 4. Se o cubo sair bom, o problema estava nos seus ajustes — refaça-os um por vez, a partir do oficial.
 5. Se o cubo sair ruim com o perfil oficial, o problema é hardware ou filamento — bico, mesa, correias ou rolo (seção "Quando o problema não está no fatiador", acima).
 
-O reset dos perfis resolve a maioria dos casos de "mexi em tudo e piorou". E a lição é: ajuste um parâmetro por vez e anote (Capítulo 8, seção 8.15) — assim você sabe o que voltar.
+O reset dos perfis resolve muitos casos de "mexi em tudo e piorou". E a lição é: ajuste um parâmetro por vez e anote (Capítulo 8, seção 8.15) — assim você sabe o que voltar.
 
 ## O checklist da primeira impressão
 
@@ -3268,7 +3266,7 @@ Antes de imprimir pela primeira vez (ou depois de um longo tempo sem imprimir), 
 3. **O filamento está seco?** Se o rolo está aberto há semanas, seque-o (Capítulo 8, seção 8.13).
 4. **O perfil está certo?** Impressora, filamento e processo — os três (Capítulo 3, seção 3.1).
 5. **A primeira camada está boa?** Acompanhe os primeiros minutos (Capítulo 4, seção 4.10).
-6. **O filamento está sobrando?** Confira o comprimento restante no rolo antes de imprimir uma peça grande (Capítulo 12, seção 12.3).
+6. **O filamento está sobrando?** Confira o comprimento restante no rolo antes de imprimir uma peça grande (Capítulo 12, seção 12.18).
 
 ## O diário de falhas
 
@@ -3312,9 +3310,9 @@ A impressora parou no meio da impressão — e agora?
 2. **Filamento acabou:** troque o rolo (ou deixe o ACE Pro trocar automaticamente, Capítulo 3, seção 3.18) e retome a impressão.
 3. **Falta de energia:** a Kobra S1 tem retomada após falta de energia — quando a energia voltar, a impressora pergunta se quer retomar. A retomada deixa uma marca na camada onde parou, mas salva a peça.
 4. **Erro de temperatura:** se o bico ou a mesa esfriou, a impressão pode ter descolado — confira a peça antes de retomar. Se descolou, não adianta retomar: comece de novo.
-5. **Espaguete detectado:** se a IA detectou espaguete (Capítulo 3, seção 3.9), a impressão pausou — confira a peça: se for um falso positivo, retome; se for espaguete de verdade, cancele e recomece.
+5. **Espaguete detectado:** se a IA detectou espaguete (Capítulo 3, seção 3.6), a impressão pausou — confira a peça: se for um falso positivo, retome; se for espaguete de verdade, cancele e recomece.
 
-> **Dica:** a melhor defesa contra a parada no meio é a prevenção — filamento suficiente no rolo (Capítulo 12, seção 12.3), mesa limpa (Capítulo 11, problema 11.1) e primeira camada boa (Capítulo 4, seção 4.10). A maioria das paradas no meio começa na primeira camada.
+> **Dica:** a melhor defesa contra a parada no meio é a prevenção — filamento suficiente no rolo (Capítulo 12, seção 12.18), mesa limpa (Capítulo 11, problema 11.1) e primeira camada boa (Capítulo 4, seção 4.10). Uma parada no meio pode começar com uma primeira camada ruim.
 
 ## A limpeza da impressora
 
@@ -3342,10 +3340,10 @@ Depois de fatiar, o painel da direita mostra a estimativa total: filamento em me
 
 Use a prévia para comparar: mude um parâmetro, fatie de novo e veja quanto tempo e filamento você ganhou — ou perdeu. É o jeito mais rápido de aprender o custo de cada ajuste.
 
-## 12.2 Os cinco cortes que mais economizam
+## 12.2 Cinco cortes que economizam
 
-1. **Preenchimento** — de 15% para 10% em peças decorativas, ou para *Lightning* em peças ocas. É o maior consumo de filamento depois das paredes.
-2. **Altura de camada** — de 0,20 para 0,28 mm: menos camadas, menos tempo, menos filamento nas paredes (a largura de linha cobre a mesma área com menos passadas).
+1. **Preenchimento** — de 15% para 10% em peças decorativas, ou para *Lightning* em peças ocas. É um consumo grande de filamento.
+2. **Altura de camada** — de 0,20 para 0,28 mm: menos camadas e menos tempo.
 3. **Paredes** — de 3 para 2 onde a resistência permite. Cada parede a menos é uma volta inteira de filamento por camada.
 4. **Suporte** — girar a peça para eliminar o suporte economiza o filamento do suporte e o tempo de imprimi-lo.
 5. **Torre de purga** — em impressão multicolor, ligar o *Flush into objects' support* e o *Flush into objects' infill* (Capítulo 10) corta o desperdício da troca de cor.
@@ -3365,7 +3363,7 @@ O custo estimado da prévia vem do campo *Price* do perfil do filamento (20 por 
 
 ## 12.5 Aproveite a mesa
 
-Imprimir várias peças juntas na mesma mesa economiza o tempo de aquecimento e de preparo — e, se a impressora tem *Print sequence → By object*, cada peça termina antes de a próxima começar. Mas atenção: se uma peça falhar e você estiver imprimindo por objeto, as outras já estão prontas; se estiver imprimindo por camada, uma falha pode derrubar a mesa inteira. Para peças pequenas iguais, imprima várias juntas; para peças grandes, imprima uma de cada vez.
+Imprimir várias peças juntas na mesma mesa economiza o tempo de aquecimento e de preparo — e, se a impressora tem *Print sequence → By object*, cada peça termina antes de a próxima começar. Mas atenção: se uma peça falhar e você estiver imprimindo por objeto, as anteriores já estão prontas; se estiver imprimindo por camada, uma falha pode derrubar a mesa inteira. Para peças pequenas iguais, imprima várias juntas; para peças grandes, imprima uma de cada vez.
 
 > **Dica:** o recurso de pular peças do Workbench (Capítulo 3, seção 3.6) salva uma mesa com várias peças quando uma delas falha: você pula só a peça com problema e as outras continuam.
 
@@ -3404,9 +3402,9 @@ Uma peça grande que falha na metade custa o filamento da metade, o tempo da met
 Se você vende peças impressas, o preço precisa cobrir quatro coisas:
 
 1. **Filamento:** peso (g) × preço por grama. Um rolo de 1 kg por R$ 100,00 custa R$ 0,10/g.
-2. **Tempo de impressão:** tempo (h) × custo da hora da impressora. O custo da hora cobre energia, desgaste (bico, mesa, correias) e o capital da máquina. Um valor comum para impressoras de mesa é R$ 3,00–R$ 8,00 por hora.
+2. **Tempo de impressão:** tempo (h) × custo da hora da impressora. O custo da hora cobre energia, desgaste (bico, mesa, correias) e o capital da máquina.
 3. **Tempo de trabalho:** modelagem, preparação, remoção de suporte, lixa e acabamento — cobre a sua hora de trabalho.
-4. **Falhas:** uma margem para as peças que dão errado (5–10% do valor, no começo).
+4. **Falhas:** uma margem para as peças que dão errado (por exemplo, 5–10% do valor, no começo).
 
 > **Exemplo:** uma peça de 50 g (R$ 5,00 de filamento), 3 horas de impressão (R$ 15,00 a R$ 5,00/hora), 30 minutos de acabamento (R$ 15,00 a R$ 30,00/hora) e 10% de margem de falha: R$ 5,00 + R$ 15,00 + R$ 15,00 = R$ 35,00, mais 10% = R$ 38,50. Se você cobrar só o filamento (R$ 5,00), está pagando para trabalhar.
 
@@ -3416,11 +3414,9 @@ A prévia do programa dá o filamento e o tempo — os dois primeiros itens da c
 
 A impressora consome energia — e em impressões longas, a conta aparece:
 
-- **Kobra S1 imprimindo PLA:** cerca de 100–150 W em média (o pico é no aquecimento inicial, 250–350 W).
-- **Uma impressão de 10 horas:** cerca de 1,0–1,5 kWh.
-- **Na tarifa média residencial (cerca de R$ 1,00/kWh):** R$ 1,00–R$ 1,50 por impressão de 10 horas.
+O consumo depende da impressora, do material e do tempo. Para saber o seu, meça com um medidor de tomada e use a conta: **potência média (kW) × horas × tarifa da sua conta de luz (R$/kWh)**.
 
-Ou seja: a energia custa menos que o filamento na maioria das peças. Mas em impressões de 24–48 horas, some R$ 3,00–R$ 7,00 na conta — e inclua na precificação (seção 12.9). Materiais que pedem mesa quente (ABS/ASA a 100 °C) consomem mais que PLA a 55 °C.
+Por exemplo, com números hipotéticos: 0,12 kW × 10 horas = 1,2 kWh; a R$ 1,00 por kWh, são R$ 1,20. Inclua esse valor na precificação (seção 12.9). Materiais que pedem mesa quente (ABS/ASA a 100 °C) consomem mais que PLA a 55 °C.
 
 > **Dica:** o aquecimento inicial é o pico de consumo — imprimir várias peças juntas numa mesa só (Capítulo 12, seção 12.5) divide o aquecimento por todas elas.
 
@@ -3432,7 +3428,7 @@ Nem todo rolo barato é bom negócio. Antes de comprar:
 2. **Embalagem selada com sílica:** o rolo deve vir selado a vácuo, com sílica dentro. Rolo sem selo pode estar úmido desde a fábrica.
 3. **Temperatura declarada:** o fabricante deve informar a faixa de temperatura do bico e da mesa. Rolo sem essa informação é aposta.
 4. **Lote e validade:** filamento não vence, mas rolos velhos guardados sem selo absorvem umidade. Compre de lojas com giro alto.
-5. **Preço por quilo:** compare o preço por quilo, não o preço do rolo — rolos de 500 g parecem baratos e custam o dobro por quilo.
+5. **Preço por quilo:** compare o preço por quilo, não o preço do rolo — rolos de 500 g parecem baratos e podem custar mais por quilo.
 
 > **Exemplo:** um rolo de PLA de 1 kg por R$ 90,00 (R$ 90,00/kg) contra um rolo de 500 g por R$ 55,00 (R$ 110,00/kg): o rolo "barato" custa 22% a mais por quilo. E um rolo de má qualidade que entope o bico e estraga duas impressões custa mais que a diferença de preço.
 
@@ -3447,21 +3443,21 @@ A regra: nunca calibre com o rolo bom, e nunca imprima a peça final com o rolo 
 
 ## 12.13 O custo do tempo de impressão
 
-O tempo é o recurso mais caro da impressão 3D — mais que o filamento. Uma impressora imprimindo uma peça não pode imprimir outra. Para usar o tempo bem:
+O tempo também é um custo da impressão 3D. Uma impressora imprimindo uma peça não pode imprimir outra. Para usar o tempo bem:
 
 - **Imprima à noite** as peças longas (Capítulo 7, seção 7.10) — o tempo noturno é "de graça".
 - **Agrupe peças pequenas** na mesma mesa (Capítulo 12, seção 12.5) — o aquecimento e o preparo são divididos.
 - **Teste pequeno antes da peça grande** (Capítulo 12, seção 12.8) — uma falha na peça grande custa horas; o teste custa minutos.
 - **Não otimize o que não importa:** gastar 30 minutos ajustando parâmetros para economizar 10 minutos de impressão é perder tempo. Ajuste o que muda horas — altura de camada, preenchimento, suporte — e deixe o resto no padrão.
 
-> **Exemplo:** uma peça de 10 horas: subir a altura de camada de 0,20 para 0,28 mm corta 3 horas. Baixar a parede externa de 200 para 150 mm/s acrescenta 20 minutos. O primeiro ajuste vale 3 horas; o segundo custa 20 minutos por um acabamento melhor. Faça os dois com os números na mão — e não o contrário.
+> **Exemplo:** uma peça de 10 horas: subir a altura de camada de 0,20 para 0,28 mm corta 3 horas. Baixar a parede externa de 200 para 150 mm/s acrescenta 20 minutos. O primeiro ajuste vale 3 horas; o segundo custa 20 minutos por um acabamento melhor. Decida os dois com os números na mão.
 
 ## 12.14 O filamento e o meio ambiente
 
 A impressão 3D gera resíduos — suportes, torres de purga, peças que falharam, sobras de rolo. O que fazer com eles:
 
 - **Separe por material:** PLA, PETG e ABS não se misturam na reciclagem. Guarde as sobras separadas, por material.
-- **PLA é compostável industrialmente** — mas não em composteira doméstica, e não no lixo orgânico. Na prática, o PLA vai para o lixo comum na maioria das cidades.
+- **PLA é compostável industrialmente** — mas não em composteira doméstica, e não no lixo orgânico. Na prática, o PLA vai para o lixo comum em muitas cidades.
 - **Reaproveite as sobras:** peças de teste e suportes podem virar material de enchimento, peças de treino para lixar e pintar, ou matéria-prima para quem recicla filamento em casa (com extrusora de filamento).
 - **Reduza o desperdício na origem:** imprima menos suporte (Capítulo 6), menos purga (Capítulo 10) e menos testes desnecessários (Capítulo 12, seção 12.8) — o melhor resíduo é o que não existe.
 - **Rolos vazios:** os carretéis de plástico podem ser reutilizados (algumas marcas vendem refil sem carretel) ou reciclados como plástico rígido.
@@ -3488,7 +3484,7 @@ Antes de começar um projeto grande (um conjunto de peças, uma série para vend
 4. **Falha:** reserve 5–10% de margem para peças que falharem (Capítulo 12, seção 12.9).
 5. **Pós-processamento:** some o tempo de remover suporte, lixar e pintar (Capítulo 9, seção 9.14) — que pode ser maior que o tempo de impressão.
 
-> **Exemplo:** um projeto com 10 peças de 50 g cada: 500 g de filamento (R$ 45,00), 30 horas de impressão, 3 kWh de energia (R$ 3,00), margem de falha de 50 g (R$ 4,50) e 5 horas de pós-processamento. Total: R$ 52,50 de material e energia, 35 horas de trabalho. Com o orçamento na mão, você decide se o projeto vale a pena — antes de gastar o primeiro grama de filamento.
+> **Exemplo:** um projeto com 10 peças de 50 g cada: 500 g de filamento (R$ 45,00), 30 horas de impressão, 3 kWh de energia (R$ 3,00), margem de falha de 50 g (R$ 4,50) e 5 horas de pós-processamento. Total: R$ 52,50 de material e energia, 35 horas entre impressão e pós-processamento. Com o orçamento na mão, você decide se o projeto vale a pena — antes de gastar o primeiro grama de filamento.
 
 ## 12.17 O filamento e o prazo
 
@@ -3499,7 +3495,7 @@ Quando a peça tem prazo (um presente, um evento, uma entrega), o planejamento m
 3. **Imprima as peças críticas primeiro:** as peças mais importantes vão primeiro — se o prazo apertar, as peças menos importantes podem ficar para depois.
 4. **Não mude o perfil no meio do prazo:** um perfil que funciona não se mexe — ajuste o perfil antes, com calma, e imprima com ele (Capítulo 12, seção 12.15).
 
-> **Exemplo:** um presente com prazo de 3 dias: dia 1, imprima o teste e calibre; dia 2, imprima a peça final; dia 3, pós-processamento e margem para reimprimir se falhar. Quem deixa para o último dia imprime com pressa — e a pressa é a maior causa de falha.
+> **Exemplo:** um presente com prazo de 3 dias: dia 1, imprima o teste e calibre; dia 2, imprima a peça final; dia 3, pós-processamento e margem para reimprimir se falhar. Quem deixa para o último dia imprime com pressa — e a pressa aumenta o risco de falha.
 
 ## 12.18 O que fazer com as sobras
 
@@ -3510,7 +3506,7 @@ Todo rolo termina com sobras — 10 a 50 gramas que não dão para uma peça int
 - **Mistura de cores:** não misture rolos de cores diferentes no mesmo rolo — a cor muda no meio da peça. Mas as sobras de cores parecidas podem ser emendadas (com um emendador de filamento) para peças que não precisam de cor uniforme.
 - **Descarte:** as sobras que não dão para nada vão para a reciclagem (Capítulo 12, seção 12.14) — separadas por material.
 
-> **Dica:** pese as sobras antes de começar uma peça — a balança de cozinha resolve. Se a peça precisa de 40 g e o rolo tem 35 g, a impressão vai parar no meio (Capítulo 12, seção 12.3). Melhor saber antes do que no meio da impressão.
+> **Dica:** pese as sobras antes de começar uma peça — a balança de cozinha resolve. Se a peça precisa de 40 g e o rolo tem 35 g, a impressão vai parar no meio. Melhor saber antes do que no meio da impressão.
 
 ## 12.19 O que vender e o que não vender
 
@@ -3518,7 +3514,7 @@ Se você quer vender peças impressas, estas regras evitam problemas:
 
 - **Venda o que você testou:** imprima a peça várias vezes antes de vender — a primeira peça boa não garante a décima (Capítulo 12, seção 12.15).
 - **Não venda peças de segurança:** peças que seguram peso, que ficam no carro ou que protegem pessoas não devem ser vendidas sem testes de resistência — a impressão 3D caseira não tem certificação.
-- **Não venda modelos de outros:** modelos baixados da internet têm licença — confira a licença antes de vender (a maioria é para uso pessoal, não comercial).
+- **Não venda modelos de outros:** modelos baixados da internet têm licença — confira a licença antes de vender (muitos são só para uso pessoal, não comercial).
 - **Precifique com o custo real:** filamento, tempo, energia, falha e pós-processamento (Capítulo 12, seção 12.9) — e o seu tempo de trabalho. Vender abaixo do custo é prejuízo, não divulgação.
 - **Seja honesto sobre o material:** diga o material (PLA, PETG, ASA) e as limitações (não aguenta sol, não aguenta água quente) — o cliente que sabe o que compra não devolve.
 
@@ -3536,7 +3532,7 @@ Este é o projeto usado em todo o guia. Reproduza-o para aprender o fluxo comple
 
 1. Abra a aba *Prepare*.
 2. Clique com o botão direito num ponto vazio da mesa → *Add Primitive → Cube*. Um cubo de 25 × 25 × 25 mm aparece no centro da mesa.
-3. Repita com *Cylinder* e com *Sphere*. O programa arruma as três peças sozinhas na mesa, lado a lado.
+3. Repita com *Cylinder* e com *Sphere*. O programa arruma sozinho as três peças na mesa, lado a lado.
 4. Confira a impressora (*Anycubic Kobra S1 0.4 nozzle*), o filamento (*Anycubic PLA*) e o processo (*0.20mm Standard @AC KS1*).
 5. Clique em *Slice plate*. A aba *Preview* abre com o modelo fatiado.
 
@@ -3554,7 +3550,7 @@ Este é o projeto usado em todo o guia. Reproduza-o para aprender o fluxo comple
 
 ## 13.2 O primeiro Benchy
 
-O 3DBenchy é o barquinho de teste mais usado do mundo — ele testa balanços, pontes, detalhes pequenos e acabamento numa só peça.
+O 3DBenchy é um barquinho de teste muito conhecido — ele testa balanços, pontes, detalhes pequenos e acabamento numa só peça.
 
 1. Botão direito na mesa → *Add Handy models → 3DBenchy*.
 2. *Slice plate*. Com a Kobra S1 e PLA Anycubic, o Benchy dá cerca de 38 minutos e 11 g.
@@ -3638,7 +3634,7 @@ Antes de imprimir uma peça de reposição que precisa encaixar, imprima o teste
 ## 13.11 Uma caixa com tampa
 
 1. Modele (ou importe) uma caixa de 60 × 40 × 30 mm e uma tampa que encaixa por cima.
-2. Desenhe com folga de 0,3 mm de cada lado (Capítulo 5, seção 5.9) — a tampa com 59,4 mm de largura interna para uma caixa de 60 mm.
+2. Desenhe com folga de 0,3 mm de cada lado (Capítulo 5, seção 5.9) — a tampa com 60,6 mm de largura interna para uma caixa de 60 mm de largura externa.
 3. Imprima as duas peças deitadas, com a abertura para cima — sem suporte dentro da caixa.
 4. Configure: 3 paredes, 15% de preenchimento, 5 camadas de topo, altura de camada 0,20 mm.
 5. Teste o encaixe: se a tampa entrar apertada, lixe levemente as bordas; se entrar folgada, reimprima a tampa com 0,1 mm a menos de folga.
@@ -3647,7 +3643,7 @@ Antes de imprimir uma peça de reposição que precisa encaixar, imprima o teste
 ## 13.12 Um suporte de parede com bucha
 
 1. Modele um suporte em L: base de 50 × 30 mm com dois furos para bucha de 6 mm, e braço de 40 mm.
-2. Oriente o suporte deitado, com a base na mesa — os furos ficam na horizontal e saem redondos (Capítulo 5, seção 5.4).
+2. Oriente o suporte deitado, com a base na mesa — os furos ficam com o eixo vertical e saem redondos (Capítulo 5, seção 5.4).
 3. Configure: 4 paredes, 30% de preenchimento *Grid*, 6 camadas de topo, PETG.
 4. Imprima o teste de tolerância primeiro (seção 13.8) para saber a folga certa dos furos — a bucha de 6 mm precisa de um furo de 6,2–6,4 mm impresso.
 5. Fatie, imprima e teste: parafuse o suporte na parede com buchas de 6 mm e pendure o peso que ele vai segurar — com o dobro de margem.
@@ -3680,7 +3676,7 @@ Este exemplo junta tudo o que o guia ensinou — é o projeto final para pratica
 
 1. Importe ou modele um difusor de luminária (um cilindro oco ou uma esfera oca, sem topo).
 2. Use PETG translúcido (perfil da versão 2.0.0.7, se disponível para a sua impressora) — a luz passa pelas paredes.
-3. Configure: altura de camada 0,12 mm, 3–4 paredes, sem preenchimento (a peça é oca), sem suporte, *Spiral vase* desligado (a peça tem topo aberto, mas precisa de paredes múltiplas para difundir a luz).
+3. Configure: altura de camada 0,12 mm, 3–4 paredes, sem preenchimento (a peça é oca), sem suporte, *Spiral vase* desligado (a peça precisa de paredes múltiplas para difundir a luz).
 4. Fatie e confira a prévia: as paredes devem estar completas, sem falhas.
 5. Imprima e teste com a lâmpada dentro: a luz deve sair difusa, sem pontos brilhantes. Se houver pontos brilhantes, aumente as paredes para 4–5.
 
@@ -3763,12 +3759,12 @@ Modelos articulados (robôs, dinossauros, mãos) são impressos já montados —
 ## 13.23 Um modelo em escala
 
 1. Importe o modelo (por exemplo, um prédio, um carro ou uma figura) e confira o tamanho original — modelos de sites geralmente vêm em milímetros, mas alguns vêm em centímetros ou polegadas.
-2. Escale para o tamanho que cabe na mesa: use a ferramenta de escala (Capítulo 2, seção 2.9) e confira a altura final — um modelo de 200 mm de altura a 0,20 mm de camada leva horas; a 0,28 mm, menos.
+2. Escale para o tamanho que cabe na mesa: use a ferramenta de escala (Capítulo 2, seção 2.10) e confira a altura final — um modelo de 200 mm de altura a 0,20 mm de camada leva horas; a 0,28 mm, menos.
 3. Configure: 2 paredes, 10% de preenchimento, altura de camada 0,20 mm — modelos em escala não precisam de resistência, só de acabamento.
-4. Se o modelo tiver balanços (telhados, braços, rodas), use suporte em árvore (Capítulo 6, seção 6.4) e remova com cuidado — os detalhes são frágeis.
+4. Se o modelo tiver balanços (telhados, braços, rodas), use suporte em árvore (Capítulo 6, seção 6.3) e remova com cuidado — os detalhes são frágeis.
 5. Fatie, confira a prévia (os detalhes aparecem? As paredes finas estão completas?) e imprima.
 
-> **Dica:** modelos em escala são o melhor teste de acabamento — eles mostram a costura, as linhas de camada e os detalhes pequenos. Se o modelo em escala sair bem, o seu perfil está bom para qualquer peça.
+> **Dica:** modelos em escala são um bom teste de acabamento — eles mostram a costura, as linhas de camada e os detalhes pequenos. Se o modelo em escala sair bem, o seu perfil está bom para qualquer peça.
 
 ## 13.24 Um presente personalizado
 
@@ -3778,16 +3774,16 @@ Modelos articulados (robôs, dinossauros, mãos) são impressos já montados —
 4. Configure: 3 paredes, 20% de preenchimento, 5 camadas de topo, PLA.
 5. Fatie, imprima e lixe levemente as bordas (Capítulo 9, seção 9.14). Se quiser um acabamento de presente, aplique primer e tinta (Capítulo 9, seção 9.9).
 
-> **Dica:** plaquinhas com nome são o presente mais pedido em impressão 3D — e o mais fácil de personalizar. Modele uma vez, troque só o texto, e cada presente é único. O custo é de poucos gramas de filamento e menos de uma hora de impressão.
+> **Dica:** plaquinhas com nome são um presente fácil de personalizar. Modele uma vez, troque só o texto, e cada presente é único. O custo é de poucos gramas de filamento e menos de uma hora de impressão.
 
 ## 13.25 Um modelo para a escola
 
-Modelos para a escola (células, planetas, relevos, moléculas) são o melhor uso da impressão 3D na educação:
+Modelos para a escola (células, planetas, relevos, moléculas) são um ótimo uso da impressão 3D na educação:
 
 1. Importe o modelo (por exemplo, uma célula animal, com núcleo, mitocôndrias e membrana) e confira o tamanho — modelos didáticos precisam ser grandes o suficiente para ver os detalhes.
 2. Use a pintura multicolor (Capítulo 10, seção 10.7) para colorir cada parte de uma cor — o núcleo de uma cor, a membrana de outra, as mitocôndrias de outra.
 3. Configure: 2 paredes, 10% de preenchimento, altura de camada 0,20 mm, PLA.
-4. Se o modelo tiver partes soltas (organelas), imprima-as separadas e cole depois — ou imprima o modelo inteiro com suporte em árvore (Capítulo 6, seção 6.4).
+4. Se o modelo tiver partes soltas (organelas), imprima-as separadas e cole depois — ou imprima o modelo inteiro com suporte em árvore (Capítulo 6, seção 6.3).
 5. Fatie, imprima e monte o modelo com os alunos — a impressão 3D é uma aula em si.
 
 > **Dica:** modelos didáticos são o projeto perfeito para a primeira semana (Capítulo 1, seção 1.16) — eles são simples, coloridos e úteis. E cada modelo impresso pode ser usado por anos na sala de aula.
@@ -3797,7 +3793,7 @@ Modelos para a escola (células, planetas, relevos, moléculas) são o melhor us
 Brinquedos impressos precisam ser seguros — e a segurança vem do material e do desenho:
 
 1. Escolha o modelo (um dinossauro, um robô, um carrinho) e confira o tamanho — brinquedos para crianças pequenas precisam ser grandes o suficiente para não serem engolidos.
-2. Imprima em PLA (não tóxico) com 3 paredes e 20% de preenchimento — o brinquedo precisa aguentar quedas.
+2. Imprima em PLA ou PETG, com 3–4 paredes e 30% de preenchimento — o brinquedo precisa aguentar quedas (Capítulo 5, seção 5.14).
 3. Configure: altura de camada 0,20 mm, sem suporte (ou suporte em árvore nas partes que precisam), sem peças pequenas soltas.
 4. Lixe as bordas e os cantos (Capítulo 9, seção 9.14) — brinquedos não podem ter rebarbas cortantes.
 5. Não pinte com tinta comum — use tinta atóxica, ou deixe o brinquedo na cor do filamento (Capítulo 5, seção 5.14).
@@ -3806,7 +3802,7 @@ Brinquedos impressos precisam ser seguros — e a segurança vem do material e d
 
 ## 13.27 Um modelo de arquitetura
 
-Modelos de arquitetura (maquetes, prédios, terrenos) são o uso mais impressionante da impressão 3D — e o mais exigente:
+Modelos de arquitetura (maquetes, prédios, terrenos) são um uso muito interessante da impressão 3D — e exigente:
 
 1. Importe o modelo e confira a escala — maquetes geralmente são impressas em 1:100 ou 1:200, e o modelo precisa caber na mesa.
 2. Use altura de camada 0,12–0,16 mm — os detalhes da maquete (janelas, portas, sacadas) precisam de resolução.
@@ -3814,7 +3810,7 @@ Modelos de arquitetura (maquetes, prédios, terrenos) são o uso mais impression
 4. Para as janelas e os detalhes, use a pintura por camada (Capítulo 10, seção 10.7) ou imprima as partes separadas e monte depois.
 5. Fatie, confira a prévia (os detalhes aparecem? As paredes finas estão completas?) e imprima.
 
-> **Dica:** maquetes são o projeto perfeito para o bico de 0,2 mm (Capítulo 4, seção 4.19) — os detalhes saem nítidos. E o tempo é curto, porque a maquete é oca e leve.
+> **Dica:** maquetes são o projeto perfeito para o bico de 0,2 mm (Capítulo 4, seção 4.19) — os detalhes saem nítidos. Conte com mais tempo de impressão que no bico de 0,4 mm.
 
 ## 13.28 Um relógio de parede
 
@@ -3824,7 +3820,7 @@ Modelos de arquitetura (maquetes, prédios, terrenos) são o uso mais impression
 4. Para os números, use a pintura por camada (Capítulo 10, seção 10.7) ou imprima os números separados e cole depois.
 5. Fatie, imprima e monte o mecanismo de relógio no furo central — o mecanismo de relógio de parede (a pilha e os ponteiros) é comprado pronto, e o mostrador impresso é a parte personalizada.
 
-> **Dica:** relógios de parede são o presente mais impressionante da impressão 3D — grandes, úteis e personalizáveis. E o mostrador de 200 mm cabe na mesa da Kobra S1 (250 × 250 mm) com folga.
+> **Dica:** relógios de parede são um ótimo presente — grandes, úteis e personalizáveis. E o mostrador de 200 mm cabe na mesa da Kobra S1 (250 × 250 mm) com folga.
 
 ## 13.29 Um suporte para fone de ouvido
 
@@ -3844,7 +3840,7 @@ Referência de consulta: cada parâmetro em poucas linhas, na ordem das abas de 
 
 **Aviso:** os nomes e a lista exata de parâmetros variam conforme a versão do programa e o perfil de impressora selecionado. Alguns só aparecem quando outro está ativado (as opções de *Ironing*, por exemplo, só aparecem com o *Ironing* ligado), e outros só existem em versões recentes. Se um parâmetro deste apêndice não aparecer na sua tela, sua versão provavelmente é mais antiga — ou mais nova — que a usada como referência (2.0.0.5). Os valores padrão também mudam de um perfil para outro.
 
-Este apêndice cobre os parâmetros de **processo** (as abas *Quality*, *Strength*, *Speed*, *Support*, *Multimaterial* e *Others*) e os de **filamento** (*Filament*, *Cooling* e *Setting Overrides*). Ao todo são mais de 200 parâmetros catalogados aqui — a lista exata varia conforme a versão do programa e o perfil de impressora selecionado.
+Este apêndice cobre os parâmetros de **processo** (as abas *Quality*, *Strength*, *Speed*, *Support*, *Multimaterial* e *Others*) e os de **filamento** (*Filament*, *Cooling* e *Setting Overrides*).
 
 ---
 
@@ -4061,7 +4057,7 @@ Número de camadas iniciais impressas devagar. **Típico:** 0.
 ### Outer wall speed
 
 Velocidade da parede externa, a superfície visível. **Típico:** 200 mm/s.
-**Mexer:** para acabamento, desça para 100–120 mm/s — é o melhor custo-benefício de qualidade do programa.
+**Mexer:** para acabamento, desça para 100–120 mm/s — é um ótimo custo-benefício de qualidade.
 
 ### Inner wall speed
 
@@ -4152,7 +4148,7 @@ Estilo dentro do tipo escolhido. **Típico:** *Default*.
 ### Threshold angle
 
 Ângulo a partir do qual o programa gera suporte. **Típico:** 30°.
-**Mexer:** suba para 40–45° se quiser menos suporte em peças que aguentam balanço.
+**Mexer:** baixe o valor se quiser menos suporte em peças que aguentam balanço.
 
 ### Threshold overlap
 
@@ -4850,7 +4846,7 @@ Os comandos executados no fim de cada filamento. **Típico:** o G-code oficial d
 ### Seam position (detalhe)
 
 Ver *Seam position* (seção *Quality*). **Típico:** *Aligned*.
-**Mexer:** *Random* esconde a costura em peças sem canto; *Nearest* é o mais rápido.
+**Mexer:** *Random* espalha a costura, útil em peças sem canto; *Nearest* é o mais rápido.
 
 ### Staggered inner seams
 
@@ -4860,7 +4856,7 @@ Desloca as costuras das paredes internas para não alinharem com a costura exter
 ### Scarf joint seam (detalhe)
 
 Ver *Scarf joint seam* (seção *Quality*). **Típico:** *None*.
-**Mexer:** experimente em peças de exposição — a costura some, mas o tempo aumenta.
+**Mexer:** experimente em peças de exposição — a costura fica menos visível, mas o tempo aumenta.
 
 ### Slice gap closing radius (detalhe)
 
@@ -4895,7 +4891,7 @@ Ver *Elephant foot compensation* (seção *Quality*). **Típico:** 0,1 mm.
 ### Precise wall
 
 Ver *Precise wall* (seção *Quality*). **Típico:** desligado.
-**Mexer:** ligue em paredes finas (Capítulo 4, seção 4.5).
+**Mexer:** ligue em paredes finas.
 
 ### Only one wall on top surfaces (detalhe)
 
@@ -4919,7 +4915,7 @@ Ver *Min print speed* (seção *Cooling*). **Típico:** 20 mm/s.
 ### Force cooling for overhangs and bridges (detalhe)
 
 Ver *Force cooling for overhangs and bridges* (seção *Cooling*). **Típico:** ligado.
-**Mexer:** desligue em materiais que não gostam de vento (ABS, ASA, PC) — ou desça a velocidade da ventoinha.
+**Mexer:** em materiais que não gostam de vento (ABS, ASA, PC), desça a velocidade da ventoinha.
 
 ### Overhang cooling activation threshold (detalhe)
 
@@ -4929,7 +4925,7 @@ Ver *Overhang cooling activation threshold* (seção *Cooling*). **Típico:** 50
 ### Overhangs and external bridges fan speed (detalhe)
 
 Ver *Overhangs and external bridges fan speed* (seção *Cooling*). **Típico:** 100%.
-**Mexer:** desça para 60–80% em ABS e ASA (Capítulo 8, seção 8.14).
+**Mexer:** desça para 40–60% em ABS e ASA (Capítulo 8, seção 8.12).
 
 ### Internal bridges fan speed (detalhe)
 
@@ -4948,7 +4944,7 @@ Ver *Ironing fan speed* (seção *Cooling*). **Típico:** -1% (usa o valor padr�
 
 ### Auxiliary part cooling fan — Special layers (detalhe)
 
-Ver *Auxiliary part cooling fan* (seção *Cooling*). **Típico:** primeira camada ~0 camadas, ventoinha a 0%.
+Ver *Auxiliary part cooling fan* (seção *Cooling*). **Típico:** na primeira camada, ventoinha a 0%.
 **Mexer:** quase nunca.
 
 ### Auxiliary part cooling fan — Remaining layers (detalhe)
@@ -4959,7 +4955,7 @@ Ver *Auxiliary part cooling fan* (seção *Cooling*). **Típico:** depois da cam
 ### Box fan — Activate air filtration (detalhe)
 
 Ver *Box fan* (seção *Cooling*). **Típico:** ligado.
-**Mexer:** quase nunca — a filtragem limpa o ar da câmara (Capítulo 8, seção 8.17).
+**Mexer:** quase nunca — a filtragem limpa o ar da câmara (Capítulo 3, seção 3.3).
 
 ### Box fan — Filtration fan speed during print (detalhe)
 
@@ -5023,7 +5019,7 @@ Ver *Bottom surface pattern* (seção *Strength*). **Típico:** *Monotonic*.
 ### Sparse infill density (detalhe)
 
 Ver *Sparse infill density* (seção *Strength*). **Típico:** 15%.
-**Mexer:** 10% para peças leves, 20–30% para peças funcionais, 40%+ para peças que sofrem esforço (Capítulo 5, seção 5.4).
+**Mexer:** 10% para peças leves, 20–30% para peças funcionais, 40%+ para peças que sofrem esforço (Capítulo 5, seção 5.3).
 
 ### Fill Multiline (detalhe)
 

@@ -1,14 +1,13 @@
 # OrcaSlicer — Guia Completo
 
 **Status:** em produção ·
-**Versão:** OrcaSlicer 2.5.5 · **Tamanho:** 60.075 palavras, 201 páginas, 40 imagens ·
+**Versão:** OrcaSlicer 2.5.5 · **Tamanho:** cerca de 60 mil palavras, 201 páginas, 40 imagens ·
 **Licença:** CC BY-NC-SA 4.0 (grátis, proibido o uso comercial)
 
 Guia original e gratuito do OrcaSlicer, com telas do fatiador, exemplos de uso
 e passo a passo — no mesmo formato do guia do Bambu Studio. Escrito a partir
-do programa rodando (cada tela, cada valor padrão e cada exemplo foi verificado
-na versão 2.5.5), com linguagem direta e exemplos práticos — não é cópia de
-nenhum material pago.
+do programa rodando (versão 2.5.5) e da documentação oficial, com linguagem
+direta e exemplos práticos — não é cópia de nenhum material pago.
 
 ## Sumário
 

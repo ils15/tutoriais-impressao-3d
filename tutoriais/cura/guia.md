@@ -23,9 +23,9 @@ Encontrou alguém vendendo? Denuncie abrindo uma issue no repositório: github.c
 
 **Versão coberta: UltiMaker Cura 5.14.1** (estável, lançada em 8 de dezembro de 2026). É um patch de segurança sobre a 5.14.0: corrige uma vulnerabilidade ao abrir arquivos `.3mf` de fonte não confiável. A 5.14.0 saiu em 5 de novembro de 2026 e trouxe as novidades que este guia cobre em detalhe: **paint-on supports** (pintar regiões de suporte direto no modelo), o **painel de configurações com abas**, a seleção de superfície, o pacote nativo para Windows ARM e um processamento de G-code revisado. Se a sua versão for outra, quase tudo aqui continua valendo, mas os nomes de menu e os valores padrão podem diferir em detalhes.
 
-O UltiMaker Cura é um fatiador gratuito e de código aberto (licença LGPL-3.0; o motor de fatiamento, o CuraEngine, é AGPL-3.0), mantido pela UltiMaker. Ele transforma um modelo 3D (`.stl`, `.3mf`, `.obj` e outros) em G-code — as instruções que a impressora executa: caminho do bico, filamento, velocidade, temperaturas e suportes. Ele é o fatiador original do ecossistema Ultimaker e a base de onde nasceram muitos outros fatiadores: quem aprende o Cura entende a lógica de todos os outros — os nomes mudam, os conceitos são os mesmos.
+O UltiMaker Cura é um fatiador gratuito e de código aberto (licença LGPL-3.0; o motor de fatiamento, o CuraEngine, é AGPL-3.0), mantido pela UltiMaker. Ele transforma um modelo 3D (`.stl`, `.3mf`, `.obj` e outros) em G-code — as instruções que a impressora executa: caminho do bico, filamento, velocidade, temperaturas e suportes.
 
-Você não precisa ter impressora nenhuma para acompanhar este guia: o Cura é gratuito e pode ser instalado em qualquer computador para estudar, fatiar e estimar tempo e custo. A impressora de referência usada em todo o guia é a **Ultimaker S5, bico 0,4 mm**, com filamento **Generic PLA** e o perfil de impressão **Normal (0,15 mm)** — a combinação que o próprio assistente inicial sugere para começar. A S5 é uma impressora de dupla extrusão, com mesa de 330 × 240 × 300 mm, mesa aquecida e volume de impressão aquecido. Todos os valores padrão citados foram lidos na tela do programa e nos arquivos de perfil da versão 5.14.1: se você repetir os passos com a mesma impressora, vai ver os mesmos números. Quando um valor não pôde ser confirmado nos arquivos, o guia diz isso claramente — nunca invente um número na sua tela, e nunca confie num número inventado aqui.
+Você não precisa ter impressora nenhuma para acompanhar este guia: o Cura é gratuito e pode ser instalado em qualquer computador para estudar, fatiar e estimar tempo e custo. A impressora de referência usada em todo o guia é a **Ultimaker S5, bico 0,4 mm**, com filamento **Generic PLA** e o perfil de impressão **Normal (0,15 mm)** — a combinação que o próprio assistente inicial sugere para começar. A S5 é uma impressora de dupla extrusão, com mesa de 330 × 240 × 300 mm, mesa aquecida e volume de impressão aquecido. Todos os valores padrão citados foram lidos na tela do programa e nos arquivos de perfil da versão 5.14.1: se você repetir os passos com a mesma impressora, vai ver os mesmos números. Quando um valor não pôde ser confirmado nos arquivos, o guia diz isso claramente, em vez de inventar um número.
 
 **Como usar o guia:** cada capítulo pode ser lido sozinho, mas a ordem foi pensada para quem está começando. Se você já imprime há um tempo, pule direto para o capítulo do assunto que precisa. O Apêndice A explica os parâmetros do programa um a um, para consulta rápida.
 
@@ -37,14 +37,13 @@ Você não precisa ter impressora nenhuma para acompanhar este guia: o Cura é g
 
 ## 1.1 O que é o UltiMaker Cura
 
-O UltiMaker Cura é o fatiador da UltiMaker, a fabricante holandesa das impressoras Ultimaker — as máquinas que ajudaram a popularizar a impressão 3D profissional e doméstica. Ele é gratuito, de código aberto (o código está no GitHub, em github.com/Ultimaker/Cura) e roda em Windows, macOS e Linux. Na prática, ele faz o mesmo trabalho de qualquer fatiador: pega um modelo 3D, corta em camadas, decide por onde o bico passa, quanto filamento sai em cada ponto, a que temperatura e a que velocidade — e grava tudo em G-code.
+O UltiMaker Cura é o fatiador da UltiMaker, a fabricante holandesa das impressoras Ultimaker. Ele é gratuito, de código aberto (o código está no GitHub, em github.com/Ultimaker/Cura) e roda em Windows, macOS e Linux. Na prática, ele faz o mesmo trabalho de qualquer fatiador: pega um modelo 3D, corta em camadas, decide por onde o bico passa, quanto filamento sai em cada ponto, a que temperatura e a que velocidade — e grava tudo em G-code.
 
 O que o Cura tem de diferente:
 
-- **É o original.** Muitos fatiadores populares nasceram dele ou copiaram sua lógica de perfis. Quem aprende o Cura entende a lógica de todos os outros — os nomes mudam, os conceitos são os mesmos.
 - **Perfis de centenas de impressoras.** Na primeira execução ele oferece impressoras Ultimaker e de dezenas de outros fabricantes — Creality, Anycubic, Elegoo, Prusa, Voron e muitas outras — cada uma com bico, mesa e limites próprios. Você não precisa montar um perfil do zero para a sua impressora.
 - **Três elementos separados.** Impressora, material e perfil de impressão são três escolhas independentes. Trocar o filamento não apaga seus ajustes de qualidade; trocar o bico não apaga o material. Essa separação é a ideia central do Cura e aparece em todo o guia.
-- **Dois modos de configuração.** O modo Recommended (Recomendado) resolve 90% dos casos com quatro controles; o modo Custom (Personalizado) abre mais de 400 parâmetros, organizados em categorias e com busca. Você começa no simples e só abre o avançado quando precisa.
+- **Dois modos de configuração.** O modo Recommended (Recomendado) resolve os casos comuns com poucos controles; o modo Custom (Personalizado) abre centenas de parâmetros, organizados em categorias e com busca. Você começa no simples e só abre o avançado quando precisa.
 - **Impressão em rede sem complicação.** Com o UltiMaker Connect (na impressora) ou o Digital Factory, você envia o G-code pela rede e acompanha a impressão — sem depender de cartão SD ou pen drive.
 - **Suportes em árvore e relâmpago.** Além do suporte normal, o Cura oferece suportes em árvore (Tree) e relâmpago (Lightning), que gastam menos material e saem mais fácil — e, desde a 5.14, dá para pintar onde o suporte vai e onde ele não vai.
 
@@ -80,10 +79,10 @@ Depois do assistente, o Cura abre a tela principal com a mesa vazia, o painel de
 
 ## 1.4 O primeiro fatiamento em 5 minutos
 
-Você vai fatiar um cubo de calibração de 20 mm — o modelo mais impresso do mundo — sem tocar em nenhum parâmetro avançado. O objetivo é ver o ciclo completo: abrir o modelo, fatiar, olhar o tempo e salvar o G-code.
+Você vai fatiar um cubo de calibração de 20 mm sem tocar em nenhum parâmetro avançado. O objetivo é ver o ciclo completo: abrir o modelo, fatiar, olhar o tempo e salvar o G-code.
 
 1. **Baixe o modelo.** O cubo de 20 mm (conhecido como "cubo de calibração") está em qualquer repositório de modelos 3D — busque por "20mm calibration cube" no Printables, no Thingiverse ou no Thangs. Salve o arquivo `.stl` numa pasta que você lembre. O guia usa os modelos de demonstração que acompanham este capítulo: `cubo-20mm.stl`, `cilindro-30mm.stl` e `vaso.stl`.
-2. **Abra no Cura.** Arraste o arquivo para dentro da janela do Cura, ou use File → Open File(s). O cubo aparece no centro da mesa, em azul.
+2. **Abra no Cura.** Arraste o arquivo para dentro da janela do Cura, ou use File → Open File(s). O cubo aparece no centro da mesa.
 3. **Confira os três elementos.** No topo do painel direito, confirme: impressora **Ultimaker S5**, material **Generic PLA**, perfil **Normal 0,15 mm**. Se algum estiver diferente, clique e escolha.
 4. **Clique em Slice.** O botão azul no canto inferior direito diz "Slice" (Fatiar). Clique. Em poucos segundos ele muda para "Save to File" e mostra o tempo estimado, a quantidade de filamento e o custo.
 5. **Olhe a pré-visualização.** Clique no estágio **Preview** no topo. Arraste o controle de camadas e veja o cubo sendo construído camada por camada. É aqui que você confere se está tudo certo antes de imprimir.
@@ -91,7 +90,7 @@ Você vai fatiar um cubo de calibração de 20 mm — o modelo mais impresso do 
 
 ![O cubo de calibração de 20 mm na mesa do Cura, com o botão Slice no canto inferior direito](imagens/cap-01-04.png)
 
-> **Dica:** o botão Slice só aparece quando há um modelo na mesa. Se ele estiver cinza, confira se o modelo carregou — às vezes o arquivo abre fora da mesa ou minúsculo, e o Cura centraliza com o atalho `Ctrl + Shift + A` (Arrange All Models). Veja o Capítulo 2.7.
+> **Dica:** o botão Slice só aparece quando há um modelo na mesa. Se ele estiver cinza, confira se o modelo carregou — às vezes o arquivo abre fora da mesa ou minúsculo, nesse caso, use o atalho `Ctrl + Shift + A` (Arrange All Models). Veja o Capítulo 2.7.
 
 **O que você acabou de fazer.** O Cura cortou o cubo em 133 camadas de 0,15 mm (20 mm ÷ 0,15 mm), decidiu o caminho do bico em cada camada, calculou a quantidade de filamento e escreveu as instruções em G-code. Tudo isso com três cliques e nenhum parâmetro ajustado. O resto deste guia é aprender a intervir nesse processo — quando vale a pena e quando é melhor deixar quieto.
 
@@ -113,7 +112,7 @@ Imprima os três, nesta ordem, antes de avançar para o Capítulo 4. O cubo vali
 
 O painel de configurações do Cura tem dois modos, e entender a diferença entre eles economiza horas de confusão:
 
-- **Recommended (Recomendado).** Mostra poucos controles: altura de camada (através do perfil), preenchimento (Infill Density), suportes (Generate Support), adesão à mesa (Build Plate Adhesion) e pouco mais. É o modo padrão e resolve a imensa maioria das impressões. Se você está começando, fique aqui por semanas.
+- **Recommended (Recomendado).** Mostra poucos controles: altura de camada (através do perfil), preenchimento (Infill Density), suportes (Generate Support), adesão à mesa (Build Plate Adhesion) e pouco mais. É o modo padrão e resolve as impressões comuns. Se você está começando, fique aqui por semanas.
 - **Custom (Personalizado).** Mostra todas as categorias — Quality, Shell, Infill, Material, Speed, Travel, Cooling, Support, Build Plate Adhesion, Mesh Fixes, Special Modes e Experimental — com centenas de parâmetros, campo de busca e, desde a 5.14, **abas** que organizam as categorias. É aqui que vivem os ajustes deste guia.
 
 Os dois modos fatiam com os mesmos valores: o Recommended é só uma janela menor sobre os mesmos parâmetros. Mudar o preenchimento para 20% no Recommended é exatamente o mesmo que mudar o Infill Density para 20% no Custom. Nada se perde ao trocar de modo — e nada do que você ajustou no Custom some quando volta para o Recommended; os controles simplesmente ficam escondidos.
@@ -138,7 +137,7 @@ O arquivo `.gcode` serve para imprimir, mas não guarda o seu trabalho: ele não
 
 Regra prática: **G-code é para a impressora; `.3mf` é para você.** Salve o projeto sempre que uma impressão der certo e você quiser repeti-la, ou sempre que passar mais de dez minutos ajustando parâmetros. O `.3mf` também é o formato para compartilhar um trabalho com outra pessoa — ela abre e vê os mesmos modelos, na mesma posição, com os mesmos ajustes.
 
-> **Atenção:** desde a 5.14.1, tenha cuidado com arquivos `.3mf` de fonte desconhecida: a atualização corrige justamente uma vulnerabilidade na abertura desses arquivos. Baixou um `.3mf` da internet? Abra com o Cura atualizado — e, se o programa avisar qualquer coisa estranha, não insista.
+> **Atenção:** mesmo com a 5.14.1, tenha cuidado com arquivos `.3mf` de fonte desconhecida: essa atualização corrige justamente uma vulnerabilidade na abertura desses arquivos. Baixou um `.3mf` da internet? Abra com o Cura atualizado — e, se o programa avisar qualquer coisa estranha, não insista.
 
 ## 1.9 Checklist da primeira impressão
 
@@ -225,7 +224,7 @@ Se um passo deste guia mencionar um menu, ele está no mesmo lugar nos três sis
 O Cura não vive sozinho — ele faz parte de um ecossistema da UltiMaker, e conhecer as peças ajuda a entender onde o Cura começa e termina:
 
 - **UltiMaker Cura:** o fatiador — este guia.
-- **CuraEngine:** o motor de fatiamento, de código aberto. Outros programas usam o CuraEngine por baixo — é por isso que a lógica de perfis do Cura aparece em tantos lugares.
+- **CuraEngine:** o motor de fatiamento, de código aberto. Outros programas também podem usar o CuraEngine por baixo.
 - **UltiMaker Connect:** o sistema da impressora que recebe trabalhos pela rede (Capítulo 12.2). A S5 tem o Connect embutido.
 - **UltiMaker Digital Factory:** a plataforma em nuvem para gerenciar várias impressoras — filas, usuários, monitoramento. É para quem tem um parque de impressoras, não para uma máquina só.
 - **Marketplace:** a loja de plugins do Cura (Capítulo 12.4).
@@ -261,7 +260,7 @@ Muitos valores do Cura não são números fixos — são fórmulas que dependem 
 
 ## 1.19 O Cura e a comunidade: onde pedir ajuda
 
-Você não está sozinho com o Cura — há uma comunidade enorme de usuários, e saber onde perguntar economiza horas:
+Você não está sozinho com o Cura — há uma comunidade de usuários, e saber onde perguntar economiza horas:
 
 - **Documentação oficial:** support.makerbot.com (a central de ajuda da UltiMaker, que mantém o Cura) — guias de configuração, solução de problemas e notas de versão.
 - **GitHub do Cura:** github.com/Ultimaker/Cura — o código-fonte, a lista de problemas conhecidos e o lugar para reportar bugs. Se o Cura trava sempre no mesmo lugar, procure o problema lá antes de reinstalar — provavelmente já foi reportado, com solução.
@@ -276,7 +275,7 @@ Você não está sozinho com o Cura — há uma comunidade enorme de usuários, 
 
 ## 2.1 Os três estágios: Prepare, Preview e Monitor
 
-No topo da janela do Cura ficam três botões — **Prepare**, **Preview** e **Monitor** — e eles dividem o trabalho em três momentos. Você vai passar 90% do tempo no Prepare; o Preview é a conferência; o Monitor é o acompanhamento.
+No topo da janela do Cura ficam três botões — **Prepare**, **Preview** e **Monitor** — e eles dividem o trabalho em três momentos. Você vai passar a maior parte do tempo no Prepare; o Preview é a conferência; o Monitor é o acompanhamento.
 
 - **Prepare (Preparar).** É a tela de trabalho: a mesa com os modelos, o painel de configurações à direita, o botão Slice embaixo. Aqui você posiciona modelos, escolhe impressora, material e perfil, e ajusta parâmetros. Tudo o que este guia ensina sobre configuração acontece no Prepare.
 - **Preview (Pré-visualizar).** Depois de fatiar, mostra a peça camada por camada, com o caminho do bico, os tipos de linha coloridos e as estimativas de tempo, filamento e custo. É a sua última chance de pegar um erro antes de gastar filamento. O Capítulo 9 inteiro é sobre o Preview.
@@ -288,7 +287,7 @@ Os três estágios não são janelas separadas: são três vistas da mesma mesa.
 
 ## 2.2 A mesa e os controles de vista
 
-A mesa — o retângulo com a grade — representa a mesa real da impressora, em escala. A S5 tem 330 × 240 mm de mesa, e é isso que você vê: um retângulo de 330 por 240 mm. O modelo azul no centro é o seu arquivo, na posição e no tamanho reais. Se o modelo parecer grande demais para a mesa, ele provavelmente é: o Cura mostra o modelo fora da mesa em cinza, e o botão Slice avisa que não cabe.
+A mesa — o retângulo com a grade — representa a mesa real da impressora, em escala. A S5 tem 330 × 240 mm de mesa, e é isso que você vê: um retângulo de 330 por 240 mm. O modelo no centro é o seu arquivo, na posição e no tamanho reais. Se o modelo parecer grande demais para a mesa, ele provavelmente é: o Cura mostra o modelo fora da mesa em cinza, e o botão Slice avisa que não cabe.
 
 **Controles de vista** (o cubo de navegação no canto superior direito da mesa e o mouse):
 
@@ -334,7 +333,7 @@ Na prática, muda pouco para quem já usava o Cura: os parâmetros são os mesmo
 ![A janela de Preferências do Cura](imagens/cap-12-02.png)
 
 
-O menu **Preferences** (em Windows e Linux, em Settings → Preferences; no Mac, em UltiMaker Cura → Preferences) guarda os ajustes do programa — não do fatiamento. Os que valem a pena configurar na primeira semana:
+O menu **Preferences** (no Mac, em UltiMaker Cura → Preferences) guarda os ajustes do programa — não do fatiamento. Os que valem a pena configurar na primeira semana:
 
 - **Language (Idioma).** Português brasileiro está disponível. Trocar o idioma reinicia o programa.
 - **Theme (Tema).** Claro ou escuro. O tema escuro cansa menos a vista em sessões longas de fatiamento.
@@ -365,7 +364,7 @@ Você não precisa decorar todos — decore estes dez e o resto vem com o uso. A
 
 No Mac, troque `Ctrl` por `Cmd` em todos os atalhos acima. As letras (`M`, `R`, `S`, `T`) são iguais nos três sistemas.
 
-> **Dica:** o atalho mais subestimado é o `Ctrl + Shift + A` (Arrange All Models). Importou vários modelos e eles caíram um em cima do outro no centro da mesa? Um toque e o Cura espalha todos sem sobreposição, respeitando a distância mínima entre peças.
+> **Dica:** um atalho que vale lembrar é o `Ctrl + Shift + A` (Arrange All Models). Importou vários modelos e eles caíram um em cima do outro no centro da mesa? Um toque e o Cura espalha todos sem sobreposição, respeitando a distância mínima entre peças.
 
 ## 2.7 A lista de objetos e o botão direito
 
@@ -450,7 +449,7 @@ O painel padrão do modo Custom mostra os parâmetros mais usados — mas "mais 
 ![A busca de configurações: digite o nome do ajuste e o Cura mostra onde ele está](imagens/cap-02-04.png)
 
 
-O campo de busca no topo do painel Custom é a ferramenta mais subestimada do Cura. Ele busca pelo nome do parâmetro em inglês e em português (conforme o idioma da interface), pela descrição e pela categoria. Exemplos que resolvem na hora:
+O campo de busca no topo do painel Custom é uma ferramenta que vale usar. Ele busca pelo nome do parâmetro em inglês e em português (conforme o idioma da interface), pela descrição e pela categoria. Exemplos que resolvem na hora:
 
 - Digite "retração" e aparecem distância, velocidade, viagem mínima, combing e Z Hop — todos os ajustes de retração, sem você lembrar em qual categoria cada um mora.
 - Digite "suporte" e aparecem estrutura, ângulo, densidade, interface e distâncias — tudo que o Capítulo 6 explica, numa lista só.
@@ -471,8 +470,8 @@ Se você preferir a interface em inglês (para acompanhar tutoriais sem traduzir
 
 A aparência da mesa pode ser ajustada nas Preferências — e não é só estética: uma mesa bem configurada ajuda a enxergar o modelo.
 
-- **Tema claro ou escuro.** O tema escuro cansa menos a vista em sessões longas e faz o modelo azul se destacar mais; o tema claro é melhor em ambientes muito iluminados.
-- **Cor do modelo.** O modelo aparece em azul por padrão; o modelo selecionado fica em azul mais claro, e os modelos fora da mesa ficam em cinza. Não há como mudar a cor do modelo — é o padrão do programa.
+- **Tema claro ou escuro.** O tema escuro cansa menos a vista em sessões longas e pode fazer o modelo se destacar mais; o tema claro é melhor em ambientes muito iluminados.
+- **Cor do modelo.** Nas capturas deste guia, o modelo aparece em amarelo e o selecionado ganha um contorno azul; modelos fora da mesa ficam em cinza.
 - **Grade da mesa.** A grade tem linhas a cada 10 mm. Não há ajuste de espaçamento — mas a régua visual é suficiente para estimar tamanhos a olho (Capítulo 8.8).
 - **Mostrar ou esconder a mesa.** Em modelos muito grandes, a mesa pode atrapalhar a vista — o menu View permite esconder a grade temporariamente.
 
@@ -550,7 +549,7 @@ A impressora de referência deste guia é a **Ultimaker S5**, com o bico **AA 0,
 | Velocidade máxima X / Y | 300 mm/s |
 | Velocidade máxima Z | 40 mm/s |
 
-**Dupla extrusão.** A S5 tem dois bicos (extrusores), o que permite imprimir com dois materiais na mesma peça: por exemplo, PLA no bico 1 e PVA (material de suporte solúvel em água) no bico 2. O segundo bico também serve para duas cores. Os capítulos 6.8 e 12.6 tratam disso. Se você usa só um material, o segundo extrusor fica parado — e está tudo bem.
+**Dupla extrusão.** A S5 tem dois bicos (extrusores), o que permite imprimir com dois materiais na mesma peça: por exemplo, PLA no bico 1 e PVA (material de suporte solúvel em água) no bico 2. O segundo bico também serve para duas cores. Os capítulos 6.8 e 12.3 tratam disso. Se você usa só um material, o segundo extrusor fica parado — e está tudo bem.
 
 **O bico AA.** A UltiMaker vende bicos com letras: AA (uso geral), BB (suporte solúvel PVA/BVOH) e CC (materiais com fibra de carbono, com bico endurecido). O AA 0,4 mm é o bico padrão, de latão, para PLA, PETG, ABS e os materiais comuns. Os tamanhos disponíveis são 0,25 mm, 0,4 mm, 0,6 mm e 0,8 mm — quanto maior o bico, mais rápido e menos detalhado.
 
@@ -560,7 +559,7 @@ A impressora de referência deste guia é a **Ultimaker S5**, com o bico **AA 0,
 
 O Cura traz definições de centenas de impressoras de dezenas de fabricantes: Creality (Ender-3, CR-10, K1), Anycubic (Kobra, Mega), Elegoo (Neptune), Prusa (MK3, MINI), Voron, Artillery, Flashforge e muitas outras. A lista completa está no assistente de adição de impressora, organizada por fabricante. Para a maioria das impressoras populares, basta escolher o modelo: mesa, bico, limites e G-code de início e fim já vêm prontos.
 
-Duas ausências chamam a atenção — e são deliberadas:
+Duas ausências chamam a atenção:
 
 - **Não há perfil nativo da Bambu Lab.** As impressoras Bambu usam o Bambu Studio, fatiador próprio da fabricante. Dá para cadastrar uma Bambu como impressora personalizada no Cura, mas sem perfil oficial e sem os recursos próprios dela (como a calibração automática de fluxo).
 - **Não há perfil nativo da Prusa MK4S.** A Prusa mantém o PrusaSlicer, e o Cura não inclui a geração mais recente das Prusas. Há perfis de Prusa MK3 e MINI, mas a MK4S não está na lista oficial.
@@ -571,7 +570,7 @@ Isso não é um defeito — é uma questão de ecossistema. Cada fabricante mant
 
 ## 3.4 Perfis de impressão (intenções)
 
-O perfil de impressão é o conjunto de ajustes de fatiamento. Para a S5 com PLA e bico 0,4 mm, o Cura 5.14.1 traz cinco intenções, uma para cada altura de camada:
+O perfil de impressão é o conjunto de ajustes de fatiamento. Para a S5 com PLA e bico 0,4 mm, o Cura 5.14.1 traz cinco alturas de camada (o menu as agrupa nas intenções Balanced, Visual, Engineering e Draft):
 
 | Perfil | Altura de camada | Uso típico |
 |---|---|---|
@@ -642,7 +641,7 @@ Você comprou um PLA de outra marca e não há perfil com o nome dela? Use o **G
 
 Se o fabricante do filamento publica um perfil para o Cura, melhor ainda: importe o arquivo `.xml.fdm_material` (ou o pacote do fabricante) em Settings → Materials → Import. O material aparece na lista com o nome da marca e os valores recomendados por ela.
 
-> **Dica:** anote na caixa do rolo a temperatura que funcionou. Rolo aberto há meses absorve umidade e muda de comportamento — a temperatura que funcionava em janeiro pode não funcionar em julho. Filamento úmido estala e faz bolhas (Capítulo 11.11).
+> **Dica:** anote na caixa do rolo a temperatura que funcionou. Rolo aberto há meses absorve umidade e muda de comportamento — a temperatura que funcionava em janeiro pode não funcionar em julho. Filamento úmido estala e faz bolhas (Capítulo 11.16).
 
 ## 3.8 Guardar rolos: preço, cor e quantidade
 
@@ -733,7 +732,7 @@ O Cura traz materiais de duas origens: **genéricos** (Generic PLA, Generic PETG
 
 ## 3.14 Guardando filamento: umidade e secagem
 
-Filamento é higroscópico — absorve umidade do ar — e filamento úmido é a causa silenciosa de metade dos defeitos de impressão: bolhas, estalos, stringing pior, camadas fracas, entupimento. A umidade não aparece no Cura e não se resolve com parâmetro nenhum.
+Filamento é higroscópico — absorve umidade do ar — e filamento úmido é uma causa silenciosa de defeitos de impressão: bolhas, estalos, stringing pior, camadas fracas, entupimento. A umidade não aparece no Cura e não se resolve com parâmetro nenhum.
 
 **Quanto tempo até um rolo ficar úmido:** depende do material e do ambiente. PLA aberto num lugar úmido começa a dar sinais em 2–4 semanas; nylon e PVA, em 1–2 dias; PETG, em 1–2 meses. Num lugar seco e arejado, os prazos dobram. O sinal é o estalo durante a impressão e as bolhas na superfície (Capítulo 11.16).
 
@@ -769,7 +768,7 @@ A S5 pode receber trabalhos de três formas — e cada uma tem o seu lugar:
 ![O ajuste Layer Height no painel Custom, com 0,15 mm no perfil Normal](imagens/cap-04-01.png)
 
 
-**O que é:** a espessura de cada camada impressa. É o ajuste que mais muda a qualidade visível e o tempo de impressão. **Quando mexer:** quando quiser mais detalhe (desça) ou mais velocidade (suba). **Valor inicial:** 0,15 mm no perfil Normal de referência. **Exemplo concreto:** o cubo de 20 mm tem 133 camadas a 0,15 mm; a 0,1 mm, teria 200 camadas, o dobro do tempo e uma superfície bem mais lisa.
+**O que é:** a espessura de cada camada impressa. É o ajuste que mais muda a qualidade visível e o tempo de impressão. **Quando mexer:** quando quiser mais detalhe (desça) ou mais velocidade (suba). **Valor inicial:** 0,15 mm no perfil Normal de referência. **Exemplo concreto:** o cubo de 20 mm tem 133 camadas a 0,15 mm; a 0,1 mm, teria 200 camadas (50% a mais), mais tempo de impressão e uma superfície bem mais lisa.
 
 A regra prática é: a altura de camada deve ficar entre 25% e 75% do diâmetro do bico. Para o bico 0,4 mm, isso significa de 0,1 mm a 0,3 mm. Abaixo de 0,1 mm, o bico mal deposita material e a impressão fica lentíssima; acima de 0,3 mm, as camadas mal se grudam e a peça fica frágil.
 
@@ -778,7 +777,7 @@ A regra prática é: a altura de camada deve ficar entre 25% e 75% do diâmetro 
 | 0,06 mm | 333 | ~3× | Quase liso, miniaturas |
 | 0,10 mm | 200 | ~2× | Muito bom |
 | 0,15 mm | 133 | ~1,4× | Bom |
-| 0,20 mm | 100 | 1× (referência) | Padrão, linhas visíveis de perto |
+| 0,20 mm | 100 | 1× (referência) | Linhas visíveis de perto |
 | 0,30 mm | 67 | ~0,7× | Grosso, linhas bem visíveis |
 | 0,40 mm | 50 | ~0,5× | Muito grosso, só para rascunhos |
 
@@ -822,7 +821,7 @@ A largura da linha costuma ser igual ao diâmetro do bico, e o Cura ajusta autom
 
 **O que é:** quantas camadas sólidas fecham o topo e a base da peça. **Quando mexer:** quando o topo mostra o preenchimento por baixo (os famosos "buracos" no topo) ou quando a base precisa ser lixada. **Valor inicial:** 7 camadas no topo (1,0 mm de espessura total) e 7 camadas na base (1,0 mm). **Exemplo concreto:** um porta-copos com o topo furado precisa de mais camadas no topo — suba de 7 para 10 e o problema some; uma peça que vai ser lixada por baixo precisa de base mais grossa.
 
-A espessura do topo e da base é medida em milímetros (Top Thickness e Bottom Thickness), mas o Cura mostra também em número de camadas. A regra é simples: o topo precisa de pelo menos 0,8 mm de material sólido para cobrir o preenchimento sem afundar; a base precisa de pelo menos 0,6 mm. Com preenchimento baixo (10–15%), suba o topo para 1,0–1,2 mm, porque há menos apoio por baixo.
+A espessura do topo e da base é medida em milímetros (Top Thickness e Bottom Thickness), mas o Cura mostra também em número de camadas. A regra é simples: o topo precisa de pelo menos 0,8 mm de material sólido para cobrir o preenchimento sem afundar; a base precisa de pelo menos 0,6 mm. Com preenchimento baixo (10–15%), suba o topo para 1,2 mm, porque há menos apoio por baixo.
 
 > **Dica:** topo com buracos (Capítulo 11.9) quase nunca é problema de temperatura — é falta de camadas sólidas ou preenchimento baixo demais para sustentar o topo. Antes de mexer na temperatura, suba o número de camadas do topo.
 
@@ -856,7 +855,7 @@ O ironing tem dois ajustes principais: **Ironing Flow** (quanto material sai na 
 A primeira camada merece uma seção própria porque é onde mais impressões falham. Três ajustes controlam o comportamento dela:
 
 - **Initial Layer Height (0,3 mm):** a espessura, já vista na seção 4.2.
-- **Initial Layer Speed (17,25 mm/s):** a velocidade da primeira camada. É cerca de um quarto da velocidade normal (70 mm/s) de propósito: devagar, o filamento tem tempo de grudar na mesa. Se a primeira camada descolar, desça para 20 mm/s antes de mexer em qualquer outra coisa.
+- **Initial Layer Speed (17,25 mm/s):** a velocidade da primeira camada. É cerca de um quarto da velocidade normal (70 mm/s) de propósito: devagar, o filamento tem tempo de grudar na mesa. Se a primeira camada descolar, confira antes se essa velocidade não foi aumentada.
 - **Initial Layer Flow:** o fluxo da primeira camada. Um pouco acima de 100% (105–110%) ajuda o material a preencher a mesa e grudar — é o famoso "amassar" a primeira camada.
 
 **Como saber se a primeira camada está boa:** as linhas devem estar grudadas umas nas outras, sem falhas entre elas, e a camada deve parecer uma folha única e lisa. Se houver falhas entre as linhas, o bico está longe demais da mesa (ou o fluxo está baixo). Se o material sair "esmagado" e transbordar para os lados, o bico está perto demais (ou o fluxo está alto). A ficha 11.6 detalha o diagnóstico.
@@ -927,7 +926,7 @@ Mas há um detalhe: nem todo o tempo está nas camadas. As viagens, as retraçõ
 
 **Topo inclinado.** Um topo que não é plano — uma cúpula, um telhado — não tem "camadas do topo" no sentido plano: cada camada é parcialmente topo e parcialmente parede. O Cura trata as superfícies inclinadas como pele, e o acabamento depende da altura de camada: quanto mais fina, mais lisa a inclinação. Para cúpulas e telhados, desça para 0,12–0,15 mm — a diferença é visível.
 
-**Base com relevo.** Uma base com texto ou relevo embaixo (por exemplo, uma placa com o nome gravado na base) imprime o relevo invertido na primeira camada. A primeira camada grossa (0,3 mm) borra relevos finos — desça a altura da primeira camada para 0,2 mm e a velocidade para 20 mm/s para o relevo sair nítido.
+**Base com relevo.** Uma base com texto ou relevo embaixo (por exemplo, uma placa com o nome gravado na base) imprime o relevo invertido na primeira camada. A primeira camada grossa (0,3 mm) borra relevos finos — desça a altura da primeira camada para 0,2 mm para o relevo sair nítido.
 
 **Peças sem topo (abertas).** Vasos, caixas e recipientes sem tampa têm Top Layers em 0 — a peça fica aberta. Nesse caso, o acabamento da borda superior é o acabamento da parede: uma parede externa lenta (30 mm/s) deixa a borda lisa; uma parede rápida deixa a borda áspera. O ironing não funciona sem topo — a borda é parede, não pele.
 
@@ -935,7 +934,7 @@ Mas há um detalhe: nem todo o tempo está nas camadas. As viagens, as retraçõ
 
 ## 4.15 Imprimindo peças com texto
 
-Texto em relevo (um nome, uma etiqueta, uma placa) é um dos detalhes mais pedidos — e um dos mais difíceis, porque o texto é pequeno e o bico é grosso.
+Texto em relevo (um nome, uma etiqueta, uma placa) é um detalhe difícil de imprimir, porque o texto é pequeno e o bico é grosso.
 
 **As regras do texto impresso:**
 
@@ -1011,12 +1010,12 @@ A qualidade da peça não termina na impressora — o pós-processamento é a ou
 
 **O que é:** quanto do interior da peça é preenchido com material. 0% é oco; 100% é maciço. **Quando mexer:** quando a peça precisa aguentar esforço ou quando quer economizar filamento. **Valor inicial:** 20% no perfil Normal da S5 com PLA. **Exemplo concreto:** o cubo de 20 mm com 20% de preenchimento pesa poucos gramas e aguenta ser apertado com a mão; com 100%, pesa quase cinco vezes mais e demora quase o dobro — para um cubo de teste, é desperdício.
 
-A densidade de preenchimento é o ajuste mais superestimado da impressão 3D. Acima de 30–40%, o ganho de resistência é pequeno e o custo em tempo e filamento é grande. A tabela mostra o que cada faixa entrega:
+Acima de 30–40%, o ganho de resistência é pequeno e o custo em tempo e filamento é grande. A tabela mostra o que cada faixa entrega:
 
 | Densidade | Uso | Tempo e material |
 |---|---|---|
 | 0–5% | Vasos, peças decorativas ocas | Mínimo |
-| 10–15% | Protótipos, peças decorativas | Padrão — o equilíbrio |
+| 10–15% | Protótipos, peças decorativas | Baixo |
 | 20–30% | Peças de uso diário | Um pouco mais de tempo |
 | 40–60% | Peças funcionais com esforço | Bem mais tempo e material |
 | 80–100% | Peças mecânicas, encaixes sob carga | Máximo — só quando necessário |
@@ -1029,13 +1028,13 @@ A resistência de uma peça impressa vem, em ordem de importância: **orientaç�
 
 **Wall Line Count** (padrão 2, ou 0,8 mm) é o ponto de partida. Para peças funcionais, suba para 3 ou 4. Cada parede extra custa pouco tempo (o bico só faz mais uma volta) e devolve muita resistência. A tabela da seção 4.4 mostra a correspondência entre número de paredes e espessura.
 
-**Top/Bottom Thickness** também é casca: o topo e a base são paredes horizontais. Uma peça com topo fino afunda quando apertada por cima; uma peça com base fina racha quando flexionada por baixo. Os valores padrão (0,8 mm no topo, 0,6 mm na base) servem para peças decorativas; peças funcionais pedem 1,2 mm nos dois.
+**Top/Bottom Thickness** também é casca: o topo e a base são paredes horizontais. Uma peça com topo fino afunda quando apertada por cima; uma peça com base fina racha quando flexionada por baixo. Os valores padrão (1,0 mm no topo e na base) servem para peças decorativas; peças funcionais pedem 1,2 mm nos dois.
 
 **A regra dos 3 números:** para uma peça funcional típica em PLA, comece com **4 paredes, 30% de preenchimento e 1,2 mm de topo/base**. Se quebrar, suba as paredes para 5 antes de subir o preenchimento para 50%. Se ainda quebrar, o problema provavelmente é a orientação (seção 5.4) ou o material (PETG ou nylon no lugar do PLA).
 
 ## 5.3 Infill Pattern (padrão de preenchimento)
 
-**O que é:** o desenho que o preenchimento faz dentro da peça. **Quando mexer:** quando a peça tem um esforço específico (flexão, compressão, torção) ou quando o tempo de impressão importa. **Valor inicial:** Grid (grade) na S5 com PLA; o perfil usa Zigzag quando a densidade passa de 80% (a linha é uma fórmula no arquivo do perfil: `'zigzag' if infill_sparse_density > 80 else 'triangles'` — na prática, o padrão muda conforme a densidade). **Exemplo concreto:** uma prateleira que vai segurar peso por cima pede Triangles ou Cubic (resistem bem à compressão); uma peça que vai ser dobrada pede Gyroid (distribui o esforço em todas as direções).
+**O que é:** o desenho que o preenchimento faz dentro da peça. **Quando mexer:** quando a peça tem um esforço específico (flexão, compressão, torção) ou quando o tempo de impressão importa. **Valor inicial:** Triangles na S5 com PLA; o perfil usa Zigzag quando a densidade passa de 80% (a regra é uma fórmula no arquivo do perfil: `'zigzag' if infill_sparse_density > 80 else 'triangles'` — na prática, o padrão muda conforme a densidade). **Exemplo concreto:** uma prateleira que vai segurar peso por cima pede Triangles ou Cubic (resistem bem à compressão); uma peça que vai ser dobrada pede Gyroid (distribui o esforço em todas as direções).
 
 | Padrão | Forte em | Fraco em | Velocidade |
 |---|---|---|---|
@@ -1048,9 +1047,9 @@ A resistência de uma peça impressa vem, em ordem de importância: **orientaç�
 | Concentric | Flexão em peças redondas | Compressão | Médio |
 | Cross | Flexibilidade | Rigidez | Médio |
 
-**Gyroid** merece destaque: é um padrão ondulado que resiste igualmente em todas as direções e usa pouco material para a resistência que entrega. É o padrão preferido para peças funcionais que sofrem esforço em direções variadas. O preço é o tempo: o bico faz curvas constantes, e a impressão fica mais lenta.
+**Gyroid** merece destaque: é um padrão ondulado que resiste igualmente em todas as direções e usa pouco material para a resistência que entrega. É uma boa escolha para peças funcionais que sofrem esforço em direções variadas. O preço é o tempo: o bico faz curvas constantes, e a impressão fica mais lenta.
 
-> **Na prática:** para 90% das peças, Grid ou Triangles a 15–20% resolvem. Troque o padrão só quando souber qual esforço a peça vai sofrer. Padrão de preenchimento é engenharia, não decoração — o desenho não aparece do lado de fora.
+> **Na prática:** para a maioria das peças, Grid ou Triangles a 15–20% resolvem. Troque o padrão só quando souber qual esforço a peça vai sofrer. Padrão de preenchimento é engenharia, não decoração — o desenho não aparece do lado de fora.
 
 ## 5.4 Orientação: a decisão mais importante
 
@@ -1121,7 +1120,7 @@ Preenchimento de 100% parece a escolha óbvia para "a peça mais forte possível
 - **Tempo e material:** quase o dobro de uma peça a 40%.
 - **Defeitos:** peças maciças acumulam calor, empenam mais e mostram mais as marcas de retração.
 
-**Quando usar 100%:** peças pequenas que sofrem compressão pura (um espaçador, um calço, um pino de impacto), ou quando o modelo é tão pequeno que o preenchimento mal existe. Para todo o resto, 40–60% com paredes grossas entrega 90% da resistência com metade do material.
+**Quando usar 100%:** peças pequenas que sofrem compressão pura (um espaçador, um calço, um pino de impacto), ou quando o modelo é tão pequeno que o preenchimento mal existe. Para todo o resto, 40–60% com paredes grossas entrega boa parte da resistência com bem menos material.
 
 > **Dica:** se você está em 100% de preenchimento e a peça ainda quebra, o problema não é o preenchimento — é a orientação, o material ou o desenho. Volte para a seção 5.4 antes de gastar mais filamento.
 
@@ -1129,9 +1128,9 @@ Preenchimento de 100% parece a escolha óbvia para "a peça mais forte possível
 
 **Uma prateleira para livros.** O esforço é compressão de cima para baixo e flexão no meio do vão. Estratégia: imprima deitada (a flexão acontece no plano das camadas), 4 paredes, preenchimento Triangles a 30% (rígido contra compressão), topo e base com 1,2 mm. O padrão Triangles é a escolha certa porque a prateleira não torce — ela só apoia peso.
 
-**Um suporte de monitor articulado.** O esforço é torção e flexão em várias direções, e a peça tem partes finas que vibram. Estratégia: imprima em pé (a haste vertical trabalha no plano das camadas quando a peça está em pé? Não — repense: a haste em pé tem as camadas horizontais, e a flexão tenta separar as camadas. Imprima a haste deitada e monte depois, ou use Gyroid a 40% e 5 paredes para compensar). O Gyroid distribui o esforço em todas as direções — é o padrão para peças que torcem. Material: PETG, não PLA — o suporte vibra e esquenta com o monitor.
+**Um suporte de monitor articulado.** O esforço é torção e flexão em várias direções, e a peça tem partes finas que vibram. Estratégia: imprima a haste deitada e monte depois (em pé, as camadas ficam horizontais e a flexão tenta separá-las); se imprimir em pé, use Gyroid a 40% e 5 paredes para compensar. O Gyroid distribui o esforço em todas as direções — é o padrão para peças que torcem. Material: PETG, não PLA — o suporte vibra e esquenta com o monitor.
 
-**Uma capinha de celular.** O esforço é impacto (quedas) e flexão ao colocar e tirar. Estratégia: TPU, 3 paredes, preenchimento Gyroid a 20% — o material flexível absorve o impacto e o Gyroid distribui. Altura de camada 0,2 mm, velocidade 30 mm/s (TPU não gosta de pressa). A capinha é o projeto que prova que material e padrão de preenchimento valem mais que densidade: 20% de Gyroid em TPU protege mais que 100% de Grid em PLA.
+**Uma capinha de celular.** O esforço é impacto (quedas) e flexão ao colocar e tirar. Estratégia: TPU, 3 paredes, preenchimento Gyroid a 20% — o material flexível absorve o impacto e o Gyroid distribui. Altura de camada 0,2 mm, velocidade 30 mm/s (TPU não gosta de pressa). Aqui o material e o padrão de preenchimento pesam mais que a densidade.
 
 **A lição dos três casos:** não existe uma receita única de resistência. Existe a pergunta certa — "que esforço esta peça sofre?" — e a resposta certa para cada esforço. Paredes para rigidez, Gyroid para torção, Triangles para compressão, PETG para calor e impacto, TPU para flexibilidade. Decore a pergunta, não a receita.
 
@@ -1171,7 +1170,7 @@ Nem toda peça precisa sair inteira da impressora. Dividir um modelo grande em p
 
 | Cola | Para que serve | Tempo de cura | Observações |
 |---|---|---|---|
-| Supercola (cianoacrilato) | Juntas pequenas e precisas | Segundos | A mais usada — cole com as partes bem encaixadas, sem folga |
+| Supercola (cianoacrilato) | Juntas pequenas e precisas | Segundos | Cole com as partes bem encaixadas, sem folga |
 | Epóxi de dois componentes | Juntas estruturais | Horas | A mais forte — para peças que vão sofrer esforço |
 | Cola quente | Juntas temporárias e posicionamento | Segundos | Fraca — só para segurar enquanto outra cola cura |
 | Solvente (diclorometano) | Solda química do PLA | Minutos | Funde as superfícies — junta quase tão forte quanto a peça |
@@ -1228,7 +1227,7 @@ O suporte normal é previsível e forte: ele segura bem, mas gasta material e gr
 
 Vantagens da árvore: toca a peça em poucos pontos (menos marca), usa menos material e sai mais fácil. Desvantagens: é mais lenta para fatiar, pode falhar em balanços muito grandes e planos (onde o suporte normal é superior) e, em peças altas, o tronco pode balançar. A árvore tem seus próprios ajustes — **Tree Support Branch Angle**, **Branch Diameter** e **Branch Distance** — mas os padrões funcionam para a maioria dos casos.
 
-> **Dica:** árvore é a escolha padrão de quem imprime miniaturas e peças orgânicas. Normal é a escolha padrão de quem imprime peças mecânicas e arquitetônicas. Se você não sabe qual usar, pergunte: "a parte suspensa é grande e plana, ou pequena e redonda?" — plana vai de normal, redonda vai de árvore.
+> **Dica:** árvore costuma ser a melhor escolha para miniaturas e peças orgânicas. Normal, para peças mecânicas e arquitetônicas. Se você não sabe qual usar, pergunte: "a parte suspensa é grande e plana, ou pequena e redonda?" — plana vai de normal, redonda vai de árvore.
 
 ## 6.4 Support Structure: Lightning (relâmpago)
 
@@ -1246,7 +1245,7 @@ O relâmpago é o suporte mais econômico e o mais fácil de remover — e tamb�
 
 ## 6.5 Paint-on supports (novidade da 5.14)
 
-A novidade mais prática da versão 5.14.0 é o **paint-on supports**: em vez de ligar ou desligar suporte para o modelo inteiro, você **pinta** diretamente no modelo onde o suporte vai e onde ele não vai.
+Uma das novidades da versão 5.14.0 é o **paint-on supports**: em vez de ligar ou desligar suporte para o modelo inteiro, você **pinta** diretamente no modelo onde o suporte vai e onde ele não vai.
 
 **Como funciona:** com o modelo selecionado, abra a ferramenta de pintura de suporte (no painel de ferramentas de objeto). Escolha o pincel "adicionar suporte" e pinte as regiões que precisam de apoio; escolha o pincel "bloquear suporte" e pinte as regiões onde o suporte não pode encostar — por exemplo, um detalhe fino que o suporte marcaria, ou um furo que o suporte entupiria. O Cura gera suporte só onde você pintou para adicionar, e respeita os bloqueios onde você pintou para bloquear.
 
@@ -1292,7 +1291,7 @@ Na S5, com dois bicos, trocar de material no meio da impressão exige limpar o b
 
 ## 6.9 Suportes em material solúvel
 
-O uso mais nobre da dupla extrusão da S5 é o **suporte solúvel**: imprimir a peça em PLA e os suportes em PVA (ou BVOH), um material que dissolve em água. Depois da impressão, mergulhe a peça em água morna e o suporte some — sem marcas, sem alicate, sem lixa.
+Um uso importante da dupla extrusão da S5 é o **suporte solúvel**: imprimir a peça em PLA e os suportes em PVA (ou BVOH), um material que dissolve em água. Depois da impressão, mergulhe a peça em água morna e o suporte some — sem marcas, sem alicate, sem lixa.
 
 **Como configurar:**
 
@@ -1462,7 +1461,7 @@ Cada material gruda de um jeito — e a adesão certa muda com o material:
 | PC | Brim largo + cola | 90–110 °C | Como o ABS, mas pior — ambiente fechado e mesa bem quente |
 | PVA | Brim | 60 °C | Gruda bem; o problema do PVA é a umidade, não a adesão |
 
-**O caso do PETG no vidro.** PETG gruda tão bem no vidro que, ao esfriar, pode arrancar lascas da mesa de vidro. A solução é contraintuitiva: passe uma camada fina de cola bastão na mesa antes de imprimir PETG. A cola funciona como desmoldante — a peça gruda na cola, não no vidro, e solta sem danificar a mesa. É o único material em que a cola serve para desgrudar, não para grudar.
+**O caso do PETG no vidro.** PETG gruda tão bem no vidro que, ao esfriar, pode arrancar lascas da mesa de vidro. A solução é contraintuitiva: passe uma camada fina de cola bastão na mesa antes de imprimir PETG. A cola funciona como desmoldante — a peça gruda na cola, não no vidro, e solta sem danificar a mesa. Nesse caso, a cola serve para desgrudar, não para grudar.
 
 ## 7.9 Quando a peça solta mesmo com brim
 
@@ -1500,7 +1499,7 @@ Na dupla extrusão, a adesão tem uma complicação extra: dois materiais grudan
 
 - **Brim na peça e na torre.** O brim vale para os dois — a torre com brim não tomba, e a peça com brim não solta. O Cura aplica o brim à torre quando o brim está ligado.
 - **Mesa na temperatura do material mais exigente.** Se o PLA pede 60 °C e o outro material pede 70 °C, use 70 °C — a mesa serve aos dois.
-- **Primeira camada mais lenta.** Na dupla extrusão, a primeira camada é impressa duas vezes (uma por material) — desça a velocidade da primeira camada para 20 mm/s para as duas grudarem bem.
+- **Primeira camada lenta.** Na dupla extrusão, mantenha a velocidade padrão da primeira camada (17,25 mm/s) ou menor, para os dois materiais grudarem bem.
 - **PVA seco, sempre.** O PVA úmido não gruda na mesa, não gruda na peça e entope o bico — é o material que mais sofre com umidade (Capítulo 3.14). Seque o PVA antes de qualquer impressão com suporte solúvel.
 
 > **Na prática:** antes de uma impressão longa com dois materiais, imprima um teste pequeno com os dois — um cubo bicolor de 20 mm, por exemplo. Se o teste sair bom, a impressão longa vai sair boa. Se o teste falhar na adesão, você descobriu em 25 minutos em vez de 8 horas.
@@ -1649,7 +1648,7 @@ Escalar um modelo é fácil — digitar 150% no painel de Scale. Saber quando es
 
 **A regra da escala:** escale para testar a forma, não para corrigir a função. Se a peça precisa ser maior para funcionar, modele maior — não escale. Se a peça precisa ser menor para caber, escale — mas confira as paredes e as folgas depois, porque elas mudaram junto.
 
-> **Atenção:** escalar sem o cadeado de proporção destravado escala só num eixo — e distorce o modelo. Um cubo escalado 150% só em X vira um paralelepípedo, não um cubo maior. Use a escala sem trava só quando a distorção for intencional (corrigir uma medida errada numa direção, Capítulo 11.20).
+> **Atenção:** escalar com o cadeado de proporção destravado escala só num eixo — e distorce o modelo. Um cubo escalado 150% só em X vira um paralelepípedo, não um cubo maior. Use a escala sem trava só quando a distorção for intencional (corrigir uma medida errada numa direção, Capítulo 11.20).
 
 [ILUSTRAÇÃO: Um grupo de modelos selecionados juntos na mesa]
 
@@ -1667,7 +1666,7 @@ Depois de clicar em Slice, o estágio **Preview** mostra a peça como ela vai se
 2. **As camadas do meio.** Suba o controle devagar e observe as paredes, o preenchimento e os suportes aparecendo. Procure por ilhas soltas (partes que começam no ar), paredes que somem e preenchimento que não encosta na parede.
 3. **A última camada.** O topo deve estar fechado, sem buracos. Se o topo mostra o preenchimento por baixo, volte e suba o número de camadas do topo (Capítulo 4.5).
 
-> **Dica:** passe o Preview inteiro pelo menos uma vez antes de cada impressão importante. Leva dois minutos e pega 90% dos erros de fatiamento — modelo flutuando, suporte faltando, parede sumindo. É o hábito que separa quem imprime bem de quem imprime muito e erra muito.
+> **Dica:** passe o Preview inteiro pelo menos uma vez antes de cada impressão importante. Leva dois minutos e pega a maioria dos erros de fatiamento — modelo flutuando, suporte faltando, parede sumindo. É o hábito que separa quem imprime bem de quem imprime muito e erra muito.
 
 ## 9.2 Esquemas de cor: o que cada cor significa
 
@@ -1763,7 +1762,7 @@ Mudou um parâmetro e quer saber se melhorou ou piorou? O Cura não tem um botã
 
 O Preview não serve só para conferir antes de imprimir — serve para aprender como o Cura pensa. Use-o como ferramenta de estudo:
 
-- **Mude um parâmetro e olhe o Preview.** Suba o preenchimento de 15% para 50% e veja o amarelo ficar mais denso. Mude o padrão de Grid para Gyroid e veja o desenho mudar. Ligue o suporte e veja o azul escuro aparecer. Cada mudança no painel tem um reflexo visual imediato no Preview — e ver é aprender.
+- **Mude um parâmetro e olhe o Preview.** Suba o preenchimento de 15% para 50% e veja o amarelo ficar mais denso. Mude o padrão de Triangles para Gyroid e veja o desenho mudar. Ligue o suporte e veja o azul escuro aparecer. Cada mudança no painel tem um reflexo visual imediato no Preview — e ver é aprender.
 - **Siga o caminho do bico.** No Preview, com o esquema de tipo de linha, siga com os olhos o caminho do bico numa camada: parede externa, paredes internas, preenchimento, viagens em roxo. Você vai entender por que a impressão demora — e onde o tempo vai.
 - **Mostre para alguém.** O Preview é a melhor forma de explicar impressão 3D para quem nunca viu: "olha, a impressora vai desenhar isto, camada por camada, nesta ordem". Cinco minutos de Preview ensinam mais que meia hora de explicação.
 
@@ -1808,11 +1807,11 @@ A velocidade de impressão é um valor de referência: o Cura calcula as velocid
 
 **A regra de ouro da velocidade:** a parede externa é sempre a mais lenta, porque é a que se vê. O preenchimento pode ser rápido, porque ninguém vê. Se você quer ganhar tempo sem perder qualidade, suba a velocidade do preenchimento e das paredes internas, e deixe a parede externa devagar.
 
-> **Atenção:** velocidade alta demais causa vibração (ghosting/ringing — Capítulo 11.14), cantos estourados e subextrusão em curvas. Se a peça piorou quando você subiu a velocidade, o problema não é o material — é a física. Desça 10 mm/s de cada vez até o defeito sumir.
+> **Atenção:** velocidade alta demais causa vibração (ghosting/ringing — Capítulo 11.13), cantos estourados e subextrusão em curvas. Se a peça piorou quando você subiu a velocidade, o problema não é o material — é a física. Desça 10 mm/s de cada vez até o defeito sumir.
 
 ## 10.2 Travel Speed (velocidade de viagem)
 
-**O que é:** a velocidade do bico quando ele se move sem depositar material — de um ponto a outro da peça. **Quando mexer:** quase nunca; viagem rápida economiza tempo, mas viagem rápida demais causa vibração e imprecisão. **Valor inicial:** 150 mm/s na S5. **Exemplo concreto:** numa peça com muitas ilhas (como uma grade), o bico viaja dezenas de vezes por camada — cada viagem a 120 mm/s leva frações de segundo, mas somadas são minutos.
+**O que é:** a velocidade do bico quando ele se move sem depositar material — de um ponto a outro da peça. **Quando mexer:** quase nunca; viagem rápida economiza tempo, mas viagem rápida demais causa vibração e imprecisão. **Valor inicial:** 150 mm/s na S5. **Exemplo concreto:** numa peça com muitas ilhas (como uma grade), o bico viaja dezenas de vezes por camada — cada viagem a 150 mm/s leva frações de segundo, mas somadas são minutos.
 
 A viagem não deposita material, então ela não afeta a qualidade da superfície — mas afeta o **stringing** (fios): quanto mais tempo o bico passa viajando com filamento quente vazando, mais fios aparecem. Viagem rápida demais, porém, pode fazer o bico bater numa parte já impressa. O padrão de 150 mm/s é um bom equilíbrio.
 
@@ -1856,7 +1855,7 @@ O ventilador de resfriamento (part cooling fan) sopra ar sobre o material recém
 
 Na S5 com PLA, os dois vêm **desligados** por padrão (Acceleration Enable e Jerk Enable em False): o Cura deixa a impressora usar os seus próprios limites (a aceleração da máquina é 3000 mm/s², definida na impressora). Ligar o controle no Cura permite limitar a aceleração por tipo de linha — por exemplo, aceleração menor na parede externa (cantos mais precisos) e maior no preenchimento (mais rápido).
 
-**Quando mexer:** quando a peça mostra **ghosting** (ondulações repetidas ao lado de detalhes — Capítulo 11.14) ou quando os cantos estouram. Desça a aceleração da parede externa para 500–1000 mm/s² e veja se as ondulações somem. **Quando não mexer:** se a peça está boa, não toque — aceleração é ajuste fino, e o padrão da impressora já é bom.
+**Quando mexer:** quando a peça mostra **ghosting** (ondulações repetidas ao lado de detalhes — Capítulo 11.13) ou quando os cantos estouram. Desça a aceleração da parede externa para 500–1000 mm/s² e veja se as ondulações somem. **Quando não mexer:** se a peça está boa, não toque — aceleração é ajuste fino, e o padrão da impressora já é bom.
 
 [ILUSTRAÇÃO: O esquema de cores por velocidade no Preview: azul devagar, vermelho rápido]
 
@@ -1864,7 +1863,7 @@ Na S5 com PLA, os dois vêm **desligados** por padrão (Acceleration Enable e Je
 
 Se a impressão está lenta demais, corte nesta ordem — do menor impacto na qualidade para o maior:
 
-1. **Suba a velocidade do preenchimento** (Infill Speed) para 70–80 mm/s. Ninguém vê o preenchimento.
+1. **Suba a velocidade do preenchimento** (Infill Speed) acima dos 70 mm/s padrão, por exemplo 80 mm/s. Ninguém vê o preenchimento.
 2. **Suba a velocidade das paredes internas** (Inner Wall Speed). A parede externa continua devagar.
 3. **Desça o preenchimento** de 20% para 15% ou 10%, se a peça permitir.
 4. **Suba a altura de camada** de 0,2 mm para 0,28 mm. O acabamento piora, mas o tempo cai quase pela metade.
@@ -1929,9 +1928,9 @@ A forma mais rápida de encontrar a sua velocidade ideal é o teste do cubo: imp
 1. **Imprima o cubo a 70 mm/s** (o padrão) e guarde como referência.
 2. **Imprima o cubo a 80 mm/s** e compare lado a lado com o primeiro: as paredes estão iguais? Os cantos estouraram? Há ghosting?
 3. **Imprima o cubo a 40 mm/s** e compare: as paredes ficaram mais lisas? Valeu o tempo extra?
-4. **Escolha a velocidade em que a qualidade para de melhorar.** Se o cubo a 40 mm/s está igual ao de 60 mm/s, não há motivo para imprimir a 40 mm/s — você só perde tempo. Se o cubo a 80 mm/s está visivelmente pior, 60 mm/s é o seu teto.
+4. **Escolha a velocidade em que a qualidade para de melhorar.** Se o cubo a 40 mm/s está igual ao de 70 mm/s, não há motivo para imprimir a 40 mm/s — você só perde tempo. Se o cubo a 80 mm/s está visivelmente pior, 70 mm/s é o seu teto.
 
-**O resultado típico:** para a maioria das S5 com PLA, 60 mm/s é o equilíbrio — 40 mm/s melhora pouco e custa muito tempo; 80 mm/s piora os cantos e o ghosting aparece. Mas cada máquina é uma máquina: a sua pode aceitar 80 mm/s sem problemas, ou pode pedir 50 mm/s. O teste do cubo mede a sua máquina, não a média.
+Cada máquina é uma máquina: a sua pode aceitar 80 mm/s sem problemas, ou pode pedir menos que o padrão. O teste do cubo mede a sua máquina, não a média.
 
 > **Na prática:** faça o teste do cubo sempre que trocar de bico ou de material. A velocidade ideal muda com o bico (0,25 mm pede mais calma) e com o material (PETG pede mais calma que PLA). Três cubos de 25 minutos cada e você sabe a velocidade certa para meses.
 
@@ -1969,7 +1968,7 @@ Cada ficha segue o mesmo formato: **Você vê** (o sintoma), **Causa provável**
 1. Desça a temperatura do bico em 5 °C e imprima de novo. PLA a 200 °C raramente faz fio; a 215 °C, quase sempre faz.
 2. Suba a retração em 0,5 mm (de 6,5 mm para 7,0 mm) e teste. Não passe de 8 mm em Bowden sem testar — retração longa demais causa falhas no início das linhas.
 3. Confira o combing: deixe em "All" (o padrão), para o bico viajar por dentro da peça.
-4. Suba a velocidade de viagem para 150 mm/s — menos tempo no ar, menos vazamento.
+4. Confira a velocidade de viagem (padrão 150 mm/s) — menos tempo no ar, menos vazamento.
 5. Se o filamento estala ao imprimir, ele está úmido: seque o rolo antes de culpar os ajustes.
 
 > **Dica:** um isqueiro passado rapidamente sobre a peça remove os fios que sobraram — mas isso é acabamento, não solução. A solução é a temperatura e a retração.
@@ -1991,10 +1990,10 @@ Cada ficha segue o mesmo formato: **Você vê** (o sintoma), **Causa provável**
 
 **Você vê:** linhas finas e falhadas, com buracos entre elas; a peça parece "magra", com paredes que se separam e topo que mostra o preenchimento. Em casos graves, o bico imprime no ar em alguns trechos.
 
-**Causa provável:** menos material sai do bico do que o Cura pede. Causas comuns: bico parcialmente entupido, filamento patinando no extrusor, temperatura baixa demais para a velocidade, diâmetro de filamento errado no material (1,75 mm cadastrado quando o rolo é 2,85 mm), ou fluxo abaixo de 100%.
+**Causa provável:** menos material sai do bico do que o Cura pede. Causas comuns: bico parcialmente entupido, filamento patinando no extrusor, temperatura baixa demais para a velocidade, diâmetro de filamento errado no material (2,85 mm cadastrado quando o rolo é 1,75 mm), ou fluxo abaixo de 100%.
 
 **Faça:**
-1. Confira o diâmetro do filamento no material: Generic PLA na S5 usa 2,85 mm. Se estiver 1,75 mm, o Cura manda menos da metade do material necessário.
+1. Confira o diâmetro do filamento no material: Generic PLA na S5 usa 2,85 mm. Se o material estiver com 2,85 mm e o rolo for de 1,75 mm, o Cura manda menos da metade do material necessário.
 2. Suba a temperatura do bico em 5–10 °C — material frio demais não flui.
 3. Desça a velocidade de impressão em 10 mm/s — velocidade alta demais para a temperatura pede mais material do que o bico consegue derreter.
 4. Limpe o bico: faça um cold pull (puxar o filamento a frio) ou troque o bico se ele estiver gasto.
@@ -2004,7 +2003,7 @@ Cada ficha segue o mesmo formato: **Você vê** (o sintoma), **Causa provável**
 
 **Você vê:** a peça sai "gorda" — linhas que transbordam umas sobre as outras, cantos com excesso de material, superfície áspera e irregular, detalhes pequenos que somem embaixo de material extra.
 
-**Causa provável:** mais material sai do que o Cura pede. Causas: fluxo acima de 100% sem motivo, temperatura alta demais (o material sai líquido demais e espalha), diâmetro de filamento errado (2,85 mm cadastrado quando o rolo é 1,75 mm — o Cura manda material demais), ou primeira camada com o bico perto demais da mesa.
+**Causa provável:** mais material sai do que o Cura pede. Causas: fluxo acima de 100% sem motivo, temperatura alta demais (o material sai líquido demais e espalha), diâmetro de filamento errado (1,75 mm cadastrado quando o rolo é 2,85 mm — o Cura manda material demais), ou primeira camada com o bico perto demais da mesa.
 
 **Faça:**
 1. Confira o diâmetro do filamento no material (2,85 mm para a S5).
@@ -2035,7 +2034,7 @@ Cada ficha segue o mesmo formato: **Você vê** (o sintoma), **Causa provável**
 **Faça:**
 1. Limpe a mesa com álcool isopropílico e não toque na área de impressão.
 2. Nivele a mesa (a S5 tem nivelamento automático — rode-o) e confira a distância do bico: a primeira camada deve sair levemente "amassada", com as linhas grudadas umas nas outras.
-3. Desça a velocidade da primeira camada para 20 mm/s.
+3. Confira a velocidade da primeira camada (padrão 17,25 mm/s): se foi aumentada, volte ao padrão.
 4. Suba o fluxo da primeira camada para 105–110%.
 5. Suba a temperatura da mesa em 5 °C.
 6. Se nada resolver, troque o skirt por brim — e se o brim também não grudar, o problema é a mesa, não o Cura: limpe com água e detergente e seque bem.
@@ -2076,8 +2075,8 @@ Cada ficha segue o mesmo formato: **Você vê** (o sintoma), **Causa provável**
 **Causa provável:** poucas camadas sólidas no topo, preenchimento baixo demais para sustentar o topo, ou resfriamento insuficiente (o topo afunda antes de endurecer).
 
 **Faça:**
-1. Suba o número de camadas do topo de 8 para 10–12 (ou a espessura de 0,8 mm para 1,2 mm).
-2. Suba o preenchimento de 15% para 25% — mais apoio por baixo do topo.
+1. Suba o número de camadas do topo de 7 para 10–12 (ou aumente a espessura a partir de 1,0 mm).
+2. Suba o preenchimento de 20% para 25% — mais apoio por baixo do topo.
 3. Suba o ventilador para 100% no topo, se não estiver.
 4. Desça a velocidade do topo/base (Top/Bottom Speed) para 25–30 mm/s — camadas do topo mais lentas fecham melhor.
 5. Se o problema persistir, ligue o ironing (Capítulo 4.7) — a passada extra fecha os últimos buracos.
@@ -2234,7 +2233,7 @@ Quando a peça sai errada e nenhuma ficha parece se aplicar, siga este roteiro �
 4. **Mude uma coisa só.** Escolha a hipótese mais provável, mude um parâmetro, imprima de novo. Se melhorar, você achou; se piorar, volte e tente a próxima hipótese. Mudar duas coisas ao mesmo tempo é a forma mais rápida de não aprender nada.
 5. **Anote o que funcionou.** Um caderno com "problema → causa → solução" vale mais que qualquer guia — é a sua experiência, e ela acumula.
 
-> **Na prática:** 90% dos problemas de impressão 3D têm quatro causas: primeira camada, temperatura, filamento úmido e orientação. Se você verificar essas quatro antes de mexer nos parâmetros avançados, vai resolver a maioria dos casos em minutos — e vai parecer que entende muito mais do que realmente entende. Com o tempo, vai entender de verdade.
+> **Na prática:** primeira camada, temperatura, filamento úmido e orientação são causas frequentes de problemas. Se você verificar essas quatro antes de mexer nos parâmetros avançados, pode resolver muitos casos em minutos. Com o tempo, vai entender de verdade.
 
 ## 11.22 Tabela rápida de sintomas
 
@@ -2247,7 +2246,7 @@ Quando não souber por onde começar, procure o sintoma na tabela e siga a prime
 | Linhas finas e falhadas | Diâmetro do filamento | Temperatura (+5–10 °C) | 11.3 |
 | Peça "gorda" | Fluxo (volte a 100%) | Temperatura (−5 °C) | 11.4 |
 | Camadas separando | Temperatura (+10 °C) | Ventilador (desça) | 11.5 |
-| Primeira camada não gruda | Mesa limpa + nivelamento | Velocidade da 1ª camada (20 mm/s) | 11.6 |
+| Primeira camada não gruda | Mesa limpa + nivelamento | Velocidade da 1ª camada (17,25 mm/s) | 11.6 |
 | Suporte não sai | Distância Z (+0,1 mm) | Interface (75%) | 11.7 |
 | Linha vertical na peça | Costura em Random | Velocidade da parede externa | 11.8 |
 | Topo com buracos | Camadas do topo (10–12) | Preenchimento (25%) | 11.9 |
@@ -2259,7 +2258,7 @@ Quando não souber por onde começar, procure o sintoma na tabela e siga a prime
 | Detalhes somem | Altura de camada (0,1 mm) | Tempo mínimo por camada | 11.15 |
 | Bolhas e estalos | Seque o filamento | — | 11.16 |
 | Superfície áspera | Temperatura (−5 °C) | Fluxo (100%) | 11.17 |
-| Impressão lenta | Altura de camada (0,15 mm) | Preenchimento (20%) | 11.18 |
+| Impressão lenta | Altura de camada (0,2 mm) | Preenchimento (15%) | 11.18 |
 | Impressora não lê o arquivo | Extensão (.gcode) | Impressora certa no Cura | 11.19 |
 | Medida errada | Paquímetro + encolhimento | Fluxo calibrado | 11.20 |
 
@@ -2457,7 +2456,7 @@ Se mais de uma pessoa usa a mesma impressora — em casa, num makerspace, numa e
 
 ## 12.12 Impressão noturna: deixar imprimindo sozinho
 
-A maioria das impressões longas acontece à noite, com a impressora sozinha. É seguro — desde que com alguns cuidados:
+Impressões longas muitas vezes atravessam a noite, com a impressora sozinha. Isso pede alguns cuidados:
 
 - **Impressora em local adequado.** Sobre uma superfície firme e nivelada, longe de cortinas, papéis e materiais inflamáveis. A S5 é uma impressora fechada, o que reduz o risco — mas o local continua importando.
 - **Primeira camada conferida.** Nunca deixe uma impressão longa sozinha sem conferir a primeira camada. Fique os primeiros 30 minutos — se a primeira camada estiver boa, a impressão provavelmente vai até o fim sozinha.
@@ -2495,7 +2494,7 @@ Cada projeto traz o objetivo, os ajustes principais e o que observar. Imprima na
 
 ## 13.3 Vaso em modo espiral
 
-**O que é:** um vaso impresso em **modo espiral** (Spiralize Outer Contour) — uma única parede contínua subindo em espiral, sem camadas, sem preenchimento e sem topo. **O que aprende:** o modo especial mais bonito do Cura.
+**O que é:** um vaso impresso em **modo espiral** (Spiralize Outer Contour) — uma única parede contínua subindo em espiral, sem camadas, sem preenchimento e sem topo. **O que aprende:** um modo especial do Cura.
 
 **Ajustes:** ligue **Spiralize Outer Contour** (em Special Modes), paredes 1, preenchimento 0%, camadas do topo 0, altura de camada 0,2 mm. **Como imprimir:** o modelo `vaso.stl` de demonstração foi desenhado para isso — uma forma simples, sem detalhes que exijam suporte.
 
@@ -2838,19 +2837,19 @@ O que é: a largura mínima aceita para uma linha de parede. Padrão: confira na
 
 ### Top Thickness (Espessura do topo)
 
-O que é: a espessura total das camadas sólidas do topo. Padrão: 0,8 mm. Quando mexer: suba para 1,0–1,2 mm se o topo mostra o preenchimento por baixo (Capítulo 11.9).
+O que é: a espessura total das camadas sólidas do topo. Padrão: 1,0 mm. Quando mexer: suba para 1,2 mm se o topo mostra o preenchimento por baixo (Capítulo 11.9).
 
 ### Bottom Thickness (Espessura da base)
 
-O que é: a espessura total das camadas sólidas da base. Padrão: 0,6 mm. Quando mexer: suba para 1,0 mm se a base vai ser lixada ou se a peça apoia peso por baixo.
+O que é: a espessura total das camadas sólidas da base. Padrão: 1,0 mm. Quando mexer: suba para 1,2 mm se a base vai ser lixada ou se a peça apoia peso por baixo.
 
 ### Top Layers (Camadas do topo)
 
-O que é: o número de camadas sólidas no topo. Padrão: 8. Quando mexer: é o mesmo ajuste que a espessura, contado em camadas — suba para 10–12 em peças com preenchimento baixo.
+O que é: o número de camadas sólidas no topo. Padrão: 7. Quando mexer: é o mesmo ajuste que a espessura, contado em camadas — suba para 10–12 em peças com preenchimento baixo.
 
 ### Bottom Layers (Camadas da base)
 
-O que é: o número de camadas sólidas na base. Padrão: 6. Quando mexer: suba para 8 se a base mostrar falhas.
+O que é: o número de camadas sólidas na base. Padrão: 7. Quando mexer: suba para 8 se a base mostrar falhas.
 
 ### Top Pattern (Padrão do topo)
 
@@ -2896,11 +2895,11 @@ O que é: aplica o ironing só no topo mais alto da peça, ignorando topos inter
 
 ### Infill Density (Densidade do preenchimento)
 
-O que é: quanto do interior da peça é preenchido. Padrão: 15% no perfil da S5 com PLA (o padrão da definição base é 20%, mas o perfil da S5 define 15%). Quando mexer: 10% para peças decorativas, 20–30% para uso diário, 40–60% para peças funcionais. Veja o Capítulo 5.1.
+O que é: quanto do interior da peça é preenchido. Padrão: 20% no perfil Normal da S5 com PLA. Quando mexer: 10% para peças decorativas, 20–30% para uso diário, 40–60% para peças funcionais. Veja o Capítulo 5.1.
 
 ### Infill Pattern (Padrão do preenchimento)
 
-O que é: o desenho do preenchimento. Padrão: Grid (grade); o perfil usa Zigzag quando a densidade passa de 80%. Quando mexer: Triangles para rigidez, Cubic para compressão em 3D, Gyroid para esforço em todas as direções. Veja o Capítulo 5.3.
+O que é: o desenho do preenchimento. Padrão: Triangles; o perfil usa Zigzag quando a densidade passa de 80%. Quando mexer: Triangles para rigidez, Cubic para compressão em 3D, Gyroid para esforço em todas as direções. Veja o Capítulo 5.3.
 
 ### Infill Line Width (Largura da linha do preenchimento)
 
@@ -2986,7 +2985,7 @@ O que é: quanto o filamento recua nas viagens. Padrão: 6,5 mm na S5 (Bowden). 
 
 ### Retraction Speed (Velocidade de retração)
 
-O que é: a velocidade do recuo. Padrão: 25 mm/s. Quando mexer: desça para 15–20 mm/s com TPU (o material flexível não gosta de recuo brusco); suba para 30–35 mm/s se a retração parecer lenta demais.
+O que é: a velocidade do recuo. Padrão: 45 mm/s. Quando mexer: desça com TPU (o material flexível não gosta de recuo brusco).
 
 ### Retraction Prime Speed (Velocidade de retorno da retração)
 
@@ -3016,19 +3015,19 @@ O que é: a temperatura do bico que não está imprimindo, na dupla extrusão. P
 
 ### Print Speed (Velocidade de impressão)
 
-O que é: a velocidade de referência do bico enquanto deposita material. Padrão: 60 mm/s. Quando mexer: desça para 40–50 mm/s para mais qualidade; suba para 70–80 mm/s para mais velocidade, observando ghosting e cantos. Veja o Capítulo 10.1.
+O que é: a velocidade de referência do bico enquanto deposita material. Padrão: 70 mm/s. Quando mexer: desça para 40–50 mm/s para mais qualidade; suba para 80 mm/s para mais velocidade, observando ghosting e cantos. Veja o Capítulo 10.1.
 
 ### Infill Speed (Velocidade do preenchimento)
 
-O que é: a velocidade das linhas de preenchimento. Padrão: 60 mm/s. Quando mexer: suba para 70–80 mm/s para ganhar tempo — o preenchimento não se vê.
+O que é: a velocidade das linhas de preenchimento. Padrão: 70 mm/s. Quando mexer: suba para 80 mm/s para ganhar tempo — o preenchimento não se vê.
 
 ### Wall Speed (Velocidade da parede)
 
-O que é: a velocidade das paredes internas. Padrão: calculado como 55/70 da velocidade de impressão (cerca de 47 mm/s com Print Speed 60). Quando mexer: suba para ganhar tempo em peças com muitas paredes internas.
+O que é: a velocidade das paredes internas. Padrão: calculado como 45/70 da velocidade de impressão (45 mm/s com Print Speed 70). Quando mexer: suba para ganhar tempo em peças com muitas paredes internas.
 
 ### Outer Wall Speed (Velocidade da parede externa)
 
-O que é: a velocidade da parede visível. Padrão: calculado como 45/50 da velocidade de parede (cerca de 43 mm/s). Quando mexer: desça para 25–30 mm/s para a melhor superfície possível; é o ajuste que mais melhora o acabamento.
+O que é: a velocidade da parede visível. Padrão: calculado como 35/70 da velocidade de parede (23 mm/s). Quando mexer: desça para 25–30 mm/s para a melhor superfície possível; é o ajuste que mais melhora o acabamento.
 
 ### Inner Wall Speed (Velocidade da parede interna)
 
@@ -3036,7 +3035,7 @@ O que é: a velocidade das paredes que ficam entre a externa e o preenchimento. 
 
 ### Top/Bottom Speed (Velocidade do topo e da base)
 
-O que é: a velocidade das camadas sólidas do topo e da base. Padrão: calculado como 40/70 da velocidade de impressão (cerca de 35 mm/s). Quando mexer: desça para 25 mm/s se o topo mostrar falhas; suba para 45 mm/s se o topo já sai bom e você quer tempo.
+O que é: a velocidade das camadas sólidas do topo e da base. Padrão: calculado como 35/70 da velocidade de impressão (35 mm/s). Quando mexer: desça para 25 mm/s se o topo mostrar falhas; suba para 45 mm/s se o topo já sai bom e você quer tempo.
 
 ### Support Speed (Velocidade do suporte)
 
@@ -3048,11 +3047,11 @@ O que é: a velocidade da camada de interface do suporte (a que encosta na peça
 
 ### Travel Speed (Velocidade de viagem)
 
-O que é: a velocidade do bico sem extrudar. Padrão: 120 mm/s. Quando mexer: suba para 150 mm/s para ganhar tempo em peças com muitas viagens; desça para 80–100 mm/s se o bico bater nas peças ou vibrar demais. Veja o Capítulo 10.2.
+O que é: a velocidade do bico sem extrudar. Padrão: 150 mm/s. Quando mexer: desça para 80–100 mm/s se o bico bater nas peças ou vibrar demais. Veja o Capítulo 10.2.
 
 ### Initial Layer Speed (Velocidade da primeira camada)
 
-O que é: a velocidade da primeira camada. Padrão: 30 mm/s. Quando mexer: desça para 20 mm/s se a primeira camada não grudar; nunca suba acima de 35 mm/s — a adesão depende da calma da primeira camada.
+O que é: a velocidade da primeira camada. Padrão: 17,25 mm/s. Quando mexer: se a primeira camada não grudar, confira se esse valor não foi aumentado — a adesão depende da calma da primeira camada.
 
 ### Initial Layer Travel Speed (Velocidade de viagem da primeira camada)
 
@@ -3464,7 +3463,7 @@ O que é: onde o bico faz a purga ao ser ativado. Padrão: confira na sua tela. 
 
 **Adesão à mesa (Build Plate Adhesion).** O quanto a primeira camada gruda na mesa. Skirt, brim e raft são as três estratégias do Cura (Capítulo 7).
 
-**Altura de camada (Layer Height).** A espessura de cada camada impressa. 0,2 mm é o padrão de referência; 0,1 mm é mais detalhado e mais lento; 0,3 mm é mais rápido e mais grosso.
+**Altura de camada (Layer Height).** A espessura de cada camada impressa. 0,15 mm é a referência deste guia; 0,1 mm é mais detalhado e mais lento; 0,3 mm é mais rápido e mais grosso.
 
 **Anisotropia.** A característica das peças impressas de serem fortes no plano da camada e fracas entre as camadas. A orientação da peça decide onde fica a fraqueza (Capítulo 5.4).
 
@@ -3526,7 +3525,7 @@ O que é: onde o bico faz a purga ao ser ativado. Padrão: confira na sua tela. 
 
 **Gyroid.** Padrão de preenchimento ondulado que resiste igualmente em todas as direções. É o preferido para peças funcionais.
 
-**Infill (Preenchimento).** O interior da peça — o material que preenche o espaço entre as paredes. A densidade (15% no padrão) e o padrão (Grid, Triangles, Gyroid) decidem a resistência e o peso.
+**Infill (Preenchimento).** O interior da peça — o material que preenche o espaço entre as paredes. A densidade (20% no perfil Normal) e o padrão (Grid, Triangles, Gyroid) decidem a resistência e o peso.
 
 **Ironing (Alisamento).** Uma passada extra do bico quente sobre o topo, para alisar a superfície (Capítulo 4.7).
 
@@ -3550,7 +3549,7 @@ O que é: onde o bico faz a purga ao ser ativado. Padrão: confira na sua tela. 
 
 **Paint-on Supports (Suportes pintados).** Recurso da 5.14: pintar diretamente no modelo onde o suporte vai e onde não vai (Capítulo 6.5).
 
-**Parede (Wall).** As linhas que formam a casca externa da peça. O número de paredes (padrão 2) é o ajuste que mais influencia a resistência.
+**Parede (Wall).** As linhas que formam a casca externa da peça. O número de paredes (padrão 2) é um dos ajustes que mais influenciam a resistência.
 
 **Pele (Skin).** As camadas sólidas do topo e da base da peça.
 
@@ -3580,7 +3579,7 @@ O que é: onde o bico faz a purga ao ser ativado. Padrão: confira na sua tela. 
 
 **Resfriamento (Cooling).** O ventilador que sopra ar sobre o material recém-depositado, endurecendo-o. Essencial para PLA e pontes; prejudicial para ABS.
 
-**Retração (Retraction).** O recuo do filamento dentro do bico durante as viagens, para não vazar e formar fios. Na S5, 6,5 mm a 25 mm/s (Capítulo 10.3).
+**Retração (Retraction).** O recuo do filamento dentro do bico durante as viagens, para não vazar e formar fios. Na S5, 6,5 mm a 45 mm/s (Capítulo 10.3).
 
 **Skirt (Saia).** Linhas impressas ao redor da peça, sem encostar nela, para preparar o bico (Capítulo 7.2).
 
@@ -3604,7 +3603,7 @@ O que é: onde o bico faz a purga ao ser ativado. Padrão: confira na sua tela. 
 
 **TPU (Poliuretano Termoplástico).** Filamento flexível — imprime peças que dobram: capas, juntas, pés. Imprime a 220–230 °C, com retração lenta.
 
-**Travel (Viagem).** O movimento do bico sem depositar material — de um ponto a outro da peça. A velocidade de viagem na S5 é 120 mm/s.
+**Travel (Viagem).** O movimento do bico sem depositar material — de um ponto a outro da peça. A velocidade de viagem na S5 é 150 mm/s.
 
 **UltiMaker Connect.** O sistema da impressora que recebe trabalhos pela rede e permite acompanhar a impressão pelo Monitor.
 

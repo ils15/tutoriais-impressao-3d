@@ -31,7 +31,7 @@ e exemplos passo a passo.
 - **Capítulo 10 — Multicolor e ACE Pro:** cores, trocas e desperdício.
 - **Capítulo 11 — 20 problemas comuns,** com causa e solução.
 - **Capítulo 12 — Economia de filamento:** onde cortar sem enfraquecer a peça.
-- **Capítulo 13 — Exemplos práticos passo a passo:** 29 projetos, do cubo de
+- **Capítulo 13 — Exemplos práticos passo a passo:** 28 projetos, do cubo de
   calibração e do Benchy ao organizador de mesa, à luminária de PETG
   translúcido e ao modelo articulado.
 - **Apêndice A — Os parâmetros do Anycubic Next Slicer explicados um a um,**

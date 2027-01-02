@@ -59,7 +59,7 @@ O Blender também não é um programa de desenho técnico 2D, embora tenha ferra
 
 ## 1.2 O que você precisa
 
-O Blender roda em Linux, Windows e macOS. Os requisitos são modestos para o uso deste guia: qualquer computador dos últimos dez anos roda os quatro projetos de referência sem engasgar. O programa é pesado no disco — o tarball de Linux da versão 5.2.6 tem 384.196.244 bytes, cerca de 366 MB compactado, e ocupa mais de 1 GB depois de extraído — mas leve na memória para peças deste tamanho. Uma placa de vídeo dedicada não é necessária; a renderização por software dá conta, embora uma GPU acelere a navegação em modelos grandes e o Material Preview.
+O Blender roda em Linux, Windows e macOS. Os requisitos são modestos para o uso deste guia: os quatro projetos de referência são peças pequenas e leves. O programa é pesado no disco — o tarball de Linux da versão 5.2.6 tem 384.196.244 bytes, cerca de 366 MB compactado, e ocupa mais de 1 GB depois de extraído — mas leve na memória para peças deste tamanho. Uma placa de vídeo dedicada não é necessária; a renderização por software dá conta, embora uma GPU acelere a navegação em modelos grandes e o Material Preview.
 
 Você não precisa de conta em nada. O Blender não pede login, não pede e-mail e não sincroniza nada com a nuvem. O que você precisa é:
 
@@ -91,10 +91,10 @@ Clique no campo **Language** e abra a lista. Ela traz todas as línguas com trad
 
 As outras escolhas do diálogo:
 
-- **Theme** — **Blender Dark** (escuro) ou **Blender Light** (claro). Tanto faz para o conteúdo; as capturas deste guia foram feitas com o tema escuro, que é o padrão. O tema claro existe, mas o escuro é o que quase todo mundo usa — e é o que as capturas de tutoriais do Blender mostram.
+- **Theme** — **Blender Dark** (escuro) ou **Blender Light** (claro). Tanto faz para o conteúdo; as capturas deste guia foram feitas com o tema escuro, que é o padrão. O tema claro também está disponível.
 - **Keymap** — deixe em **Blender**. É o mapa de teclas que este guia assume: os atalhos citados aqui — `Tab` para trocar de modo, `N` para a barra lateral, `Ctrl + S` para salvar — são os do mapa Blender. O mapa **Blender 27x** é o dos atalhos antigos, de antes da versão 2.80; não use, a menos que você já seja usuário antigo e saiba o que está fazendo.
 - **Mouse Select** — deixe em **Left** (botão esquerdo). É o padrão desde a versão 2.80 e o que este guia assume: clicar com o esquerdo seleciona, clicar com o direito abre o menu de contexto.
-- **Spacebar Action** — deixe em **Search** (pesquisar). A barra de espaço abre a busca de operadores — o jeito mais rápido de achar qualquer comando pelo nome, e uma das ferramentas mais úteis do Blender para quem está aprendendo. A alternativa, **Play**, faz a barra de espaço rodar a animação; a terceira, **Tools**, abre a barra de ferramentas.
+- **Spacebar Action** — deixe em **Search** (pesquisar). A barra de espaço abre a busca de operadores — o jeito mais rápido de achar qualquer comando pelo nome, e uma ferramenta muito útil para quem está aprendendo. A alternativa, **Play**, faz a barra de espaço rodar a animação; a terceira, **Tools**, abre a barra de ferramentas.
 
 Clique fora do diálogo ou pressione `Esc` para fechá-lo. Na próxima abertura, a tela inicial aparece sem o diálogo — o Blender lembra as suas escolhas. Se você já passou da primeira abertura sem trocar o idioma, não precisa reinstalar nada: vá em **Editar → Preferências → Interface → Idioma** e escolha **Portuguese (Brazil)** na lista. A troca também é imediata. O Capítulo 2.5 mostra essa tela.
 
@@ -108,7 +108,7 @@ Vale alinhar as expectativas antes de começar, porque o Blender decepciona quem
 - **O Blender não é um fatiador.** Ele não sabe o que é uma camada de 0,2 mm, nem gera G-code. O que ele sabe é geometria: se a malha está fechada, se as normais apontam para fora, se as paredes têm espessura suficiente. O resto é com o fatiador — e o Capítulo 11 mostra exatamente onde termina o trabalho de um e começa o do outro.
 - **O Blender não modela sozinho.** Ele não tem um assistente que adivinha a peça que você quer, nem uma biblioteca de peças prontas embutida. O que ele tem é um conjunto pequeno de operações que, combinadas, fazem qualquer peça: criar primitivas, mover vértices, extrudar faces, aplicar modificadores, esculpir. Este guia ensina as combinações.
 
-O que o Blender faz, e faz muito bem, é **modelagem de malha livre**. Para peças orgânicas — um vaso, uma miniatura, um personagem, um relevo — não há ferramenta gratuita melhor. Para peças funcionais — suportes, caixas, adaptadores — ele exige mais disciplina com as medidas, porque nada impede você de mover um vértice 0,3 mm sem perceber. A disciplina deste guia é simples: digite os números em vez de arrastar o mouse, confira as dimensões no painel Item, e rode a verificação do 3D Print Toolbox antes de exportar. Com esses três hábitos, o Blender modela peças funcionais tão bem quanto qualquer CAD — e modela as orgânicas melhor que todos eles.
+O que o Blender faz, e faz muito bem, é **modelagem de malha livre**. Ele é indicado para peças orgânicas — um vaso, uma miniatura, um personagem, um relevo. Para peças funcionais — suportes, caixas, adaptadores — ele exige mais disciplina com as medidas, porque nada impede você de mover um vértice 0,3 mm sem perceber. A disciplina deste guia é simples: digite os números em vez de arrastar o mouse, confira as dimensões no painel Item, e rode a verificação do 3D Print Toolbox antes de exportar. Com esses três hábitos, o Blender modela bem peças funcionais, além das orgânicas.
 
 ## 1.6 A cena padrão: cubo, câmera e luz
 
@@ -153,7 +153,7 @@ Os workspaces ficam no topo da tela, numa faixa de abas: **Layout, Modeling, Scu
 
 Os outros workspaces — UV Editing, Texture Paint, Animation, Rendering, Compositing, Geometry Nodes, Scripting — existem para animação e renderização, e este guia não os usa. Se você clicar num deles por acidente, clique de volta no **Layout**: nada se perde, porque trocar de workspace não muda o modelo, só a disposição das áreas na tela.
 
-> **Dica:** o nome do workspace ativo fica destacado no topo. Se você não souber onde está, olhe para a faixa de abas: a aba com o fundo mais claro é o workspace atual. E se a tela parecer "diferente do guia", a primeira coisa a conferir é o workspace — nove em cada dez vezes, é só isso.
+> **Dica:** o nome do workspace ativo fica destacado no topo. Se você não souber onde está, olhe para a faixa de abas: a aba com o fundo mais claro é o workspace atual. E se a tela parecer "diferente do guia", a primeira coisa a conferir é o workspace — muitas vezes, é só isso.
 
 ## 2.2 O Viewport 3D: navegar, selecionar, transformar
 
@@ -167,7 +167,7 @@ Se você não tem botão do meio — num notebook com touchpad, por exemplo — 
 
 Além da navegação livre, o Blender tem vistas exatas, que são essenciais para modelar com medidas: **1** no teclado numérico mostra a vista frontal, **3** a vista da direita, **7** a vista de cima, e **0** a vista da câmera. Sem teclado numérico, use o menu **Visualizar → Viewpoint**, ou o gizmo de navegação no canto superior direito do Viewport — aquele eixozinho colorido com X vermelho, Y verde e Z azul. Clicar num eixo do gizmo alinha a vista com ele: clicar no **Z** mostra a vista de cima, clicar no **-Z** mostra a vista de baixo. As capturas deste guia foram feitas quase todas em vista ortográfica — sem perspectiva — porque na vista ortográfica as medidas não se distorcem com a distância, e o que você vê é o que a peça mede.
 
-Selecionar é clicar com o **botão esquerdo**. Clicar num objeto seleciona ele; clicar no vazio deseleciona tudo. **A** seleciona tudo na cena, **Alt + A** deseleciona tudo. Para selecionar vários objetos, segure **Shift** enquanto clica. O objeto selecionado fica com o contorno laranja, e o objeto ativo — o último selecionado — aparece destacado na lista do Outliner.
+Selecionar é clicar com o **botão esquerdo**. Clicar num objeto seleciona ele; clicar no vazio desseleciona tudo. **A** seleciona tudo na cena, **Alt + A** desseleciona tudo. Para selecionar vários objetos, segure **Shift** enquanto clica. O objeto selecionado fica com o contorno laranja, e o objeto ativo — o último selecionado — aparece destacado na lista do Outliner.
 
 Transformar é mover, girar e escalar — os três botões da barra de ferramentas à esquerda do Viewport, e os três atalhos que você vai usar centenas de vezes: **G** move (*grab*), **R** gira (*rotate*), **S** escala (*scale*). Depois de pressionar a tecla, mova o mouse e clique para confirmar, ou pressione `Esc` para cancelar. Para mover num eixo só, pressione a letra do eixo depois do atalho: **G + Z** move só para cima e para baixo, **G + X** só para a esquerda e para a direita. Para mover um valor exato, digite o número depois do atalho: **G + Z + 10** move o objeto 10 mm para cima. Este último gesto — atalho, eixo, número — é o coração da modelagem precisa no Blender, e aparece em todos os capítulos de construção.
 
@@ -191,7 +191,7 @@ O Blender trabalha por **modos**. O modo diz o que os seus cliques e atalhos faz
 - **Modo de Edição** (*Edit Mode*) — o modo da malha. Você seleciona e move vértices, arestas e faces do objeto ativo. É o modo da construção do suporte, do cubo quebrado e da limpeza. A tecla **Tab** alterna entre Objeto e Edição — é o atalho mais usado deste guia.
 - **Modo de Escultura** (*Sculpt Mode*) — o modo do pincel. Você deforma a malha empurrando a superfície com o mouse, como argila. É o modo do Capítulo 6.
 
-O seletor de modo fica no canto superior esquerdo do Viewport, e ele muda conforme o workspace: no workspace Modeling, o seletor oferece o Modo de Edição; no Sculpting, o Modo de Escultura. A regra de ouro é: **se um comando não aparece ou dá erro, confira o modo**. A maioria dos erros de principiante no Blender é estar no modo errado: tentar extrudar uma face no Modo de Objeto, tentar mover o objeto inteiro no Modo de Edição, tentar esculpir sem estar no Modo de Escultura.
+O seletor de modo fica no canto superior esquerdo do Viewport, e ele muda conforme o workspace: no workspace Modeling, o seletor oferece o Modo de Edição; no Sculpting, o Modo de Escultura. A regra de ouro é: **se um comando não aparece ou dá erro, confira o modo**. Um erro comum de principiante no Blender é estar no modo errado: tentar extrudar uma face no Modo de Objeto, tentar mover o objeto inteiro no Modo de Edição, tentar esculpir sem estar no Modo de Escultura.
 
 O Modo de Edição tem três sub-modos de seleção, na barra de ferramentas do topo: **Vértices** (o ponto), **Arestas** (a linha) e **Faces** (o quadrado). O atalho **1**, **2** e **3** alterna entre eles. Para apagar a face de cima do cubo no Capítulo 7, você seleciona por faces (**3**), clica na face de cima e pressiona **X → Faces**. Para selecionar as arestas não interligadas, você seleciona por vértices (**1**) — porque a seleção de arestas não interligadas é feita por vértices. O guia diz o sub-modo em cada passo; se a seleção não sair como descrita, confira os três botões no topo do Viewport.
 
@@ -203,7 +203,7 @@ As Preferências ficam em **Editar → Preferências**. A janela tem uma lista d
 
 ![As Preferências, seção Interface, com o idioma Portuguese (Brazil) selecionado](imagens/cap-01-02.png)
 
-**Navegação** é onde fica a emulação do botão do meio, para quem não tem mouse com botão central: ative **Emular botão do meio com Alt**. É também onde fica a opção de **Zoom para o cursor**, que faz a rodinha dar zoom no ponto onde o mouse está, em vez de no centro da vista — deixe ativada, é o comportamento que a maioria das pessoas espera.
+**Navegação** é onde fica a emulação do botão do meio, para quem não tem mouse com botão central: ative **Emular botão do meio com Alt**. É também onde fica a opção de **Zoom para o cursor**, que faz a rodinha dar zoom no ponto onde o mouse está, em vez de no centro da vista — deixe ativada.
 
 **Get Extensions** é onde ficam as extensões — e é a porta de entrada do Capítulo 7. O Blender 5.2 não traz mais os complementos embutidos como nas versões antigas: as extensões agora são instaladas pela internet, do repositório oficial `extensions.blender.org`. A seção mostra duas partes: **Instaladas**, com as extensões que já estão no seu computador, e **Disponível**, com as que podem ser instaladas. Para instalar, o Blender precisa de acesso à internet — a opção **Permitir acesso online** fica no topo da seção. A captura abaixo mostra a seção com o acesso online desligado: o aviso diz que é preciso acesso à internet para instalar e atualizar extensões online, e que, sem ele, o caminho é **Instalar do disco**.
 
@@ -211,7 +211,7 @@ As Preferências ficam em **Editar → Preferências**. A janela tem uma lista d
 
 Um detalhe honesto, registrado porque aconteceu durante a preparação deste guia: o repositório de extensões pode recusar o download direto em algumas redes — o endereço `extensions.blender.org/download` devolve erro 403 por trás de certos proxies — enquanto a lista de extensões disponíveis carrega normalmente. Se o botão **Instalar** falhar com erro de rede, o caminho é baixar o arquivo `.zip` da extensão por outro meio e usar **Instalar do disco**, no menu do canto superior direito da seção Get Extensions. O Capítulo 7 mostra os dois caminhos, e os dois terminam no mesmo lugar: a extensão instalada, ativada e pronta para usar.
 
-> **Atenção:** depois de instalar uma extensão, salve as preferências — o botão **Salvar preferências** fica no canto inferior direito da janela, ou use **Arquivo → Defaults → Save Startup File**? Não: as preferências de extensão se salvam em **Editar → Preferências → Salvar preferências**. Se você fechar o Blender sem salvar, a extensão instalada continua instalada, mas o estado de ativada pode se perder na próxima abertura. É um detalhe pequeno que já fez gente reinstalar extensão duas vezes.
+> **Atenção:** depois de instalar uma extensão, salve as preferências — em **Editar → Preferências → Salvar preferências** (não é o mesmo que **Arquivo → Defaults → Save Startup File**). Se você fechar o Blender sem salvar, a extensão instalada continua instalada, mas o estado de ativada pode se perder na próxima abertura. É um detalhe pequeno que pode obrigar você a reinstalar a extensão.
 
 ## 2.6 O workspace Modeling: a bancada de modelagem
 
@@ -231,7 +231,7 @@ O workspace Sculpting é a bancada do Capítulo 6. A captura abaixo mostra ele c
 
 ![O workspace Sculpting, com a esfera UV e o pincel Draw ativo](imagens/cap-02-02.png)
 
-A diferença mais importante do Sculpting para o Modeling é que aqui você não seleciona vértices: você **pinta** a deformação. O pincel tem um tamanho em pixels na tela, uma força e uma direção — empurrar para fora (**Add**) ou puxar para dentro (**Subtract**). O pincel padrão é o **Draw**, que empurra a superfície na direção da normal. A paleta embaixo da tela mostra todos os pincéis: Draw, Smooth, Pinch, Inflate, Grab, Crease, Clay, Flatten, Fill, Scrape, e outros. Para impressão 3D, você vai usar três: **Draw** (levantar e abaixar relevo), **Smooth** (alisar a superfície depois de deformar) e **Crease** (vincar arestas).
+A diferença mais importante do Sculpting para o Modeling é que aqui você não seleciona vértices: você **pinta** a deformação. O pincel tem um tamanho em pixels na tela, uma força e uma direção — empurrar para fora (**Add**) ou puxar para dentro (**Subtract**). O pincel padrão é o **Draw**, que empurra a superfície na direção da normal. A paleta embaixo da tela mostra todos os pincéis: Draw, Smooth, Pinch, Inflate, Grab, Crease, Clay, Flatten, Fill, Scrape, e outros. Para impressão 3D, você vai usar principalmente três: **Draw** (levantar e abaixar relevo), **Smooth** (alisar a superfície depois de deformar) e **Crease** (vincar arestas).
 
 O **Tamanho** do pincel é medido em pixels na tela, não em milímetros. Isso tem uma consequência que o Capítulo 6 registra com números: o mesmo pincel, com o mesmo tamanho em pixels, deforma mais ou menos a malha conforme o zoom da vista — porque 100 pixels cobrem mais milímetros quando a vista está afastada. É por isso que o guia sempre diz o zoom junto com o tamanho do pincel, e é por isso que o resultado da escultura varia um pouco de uma sessão para outra. Não é erro: é o pincel funcionando como pincel.
 
@@ -306,7 +306,7 @@ A configuração correta, e a única deste guia, é: **sistema métrico, comprim
 Os três campos importam, e é preciso entender o que cada um faz — porque um deles, sozinho, não faz nada:
 
 - **Sistema de unidades: Métrico** — diz ao Blender que as unidades são do sistema métrico, e não imperial (pés e polegadas).
-- **Comprimento: Milímetros** — diz ao Blender que a unidade de comprimento exibida é o milímetro. **Sozinho, ele só muda o rótulo.** Se você trocar só este campo, os números na tela passam a dizer "mm", mas a malha continua medindo a mesma coisa em unidades internas do Blender. É a armadilha mais comum da configuração de unidades, e a mais difícil de perceber — porque a tela parece certa.
+- **Comprimento: Milímetros** — diz ao Blender que a unidade de comprimento exibida é o milímetro. **Sozinho, ele só muda o rótulo.** Se você trocar só este campo, os números na tela passam a dizer "mm", mas a malha continua medindo a mesma coisa em unidades internas do Blender. É uma armadilha difícil de perceber — porque a tela parece certa.
 - **Escala das unidades: 0,001** — este é o campo que muda a geometria. Ele diz que 1 unidade interna do Blender vale 0,001 metros — ou seja, 1 milímetro. Com a escala em 0,001, um cubo de 20 unidades internas mede 20 mm, e o painel Item mostra 20 mm. Sem ela, o mesmo cubo mede 20 metros, e o painel Item mostra 20 m.
 
 A regra, então, é: **troque o comprimento para Milímetros E a escala para 0,001, sempre juntos**. Depois de configurar, salve o arquivo: as unidades são da cena, e cada arquivo novo volta para metros. O hábito que este guia recomenda é configurar as unidades no primeiro arquivo e salvar esse arquivo como base — **Arquivo → Defaults → Save Startup File** salva a cena atual como a cena padrão de todos os arquivos novos. A partir daí, todo arquivo novo já nasce em milímetros.
@@ -317,7 +317,7 @@ A regra, então, é: **troque o comprimento para Milímetros E a escala para 0,0
 
 Com as unidades configuradas, o primeiro modelo é o cubo da cena padrão. Ele já existe — é o cubo que vem com o arquivo novo — e tem 2 unidades internas de lado. Com a escala em 0,001, ele mede 2 mm. Para transformá-lo no cubo de calibração, selecione-o, pressione **S** (escala), digite **10** e pressione **Enter**: o cubo passa de 2 mm para 20 mm de lado.
 
-Confira no painel Item (tecla **N**, aba **Item**): **Localização 0/0/10 mm** e **Dimensões 20/20/20 mm**. A localização Z é 10 mm porque o cubo está centrado na origem: metade dele fica abaixo do plano do chão (Z de 0 a 20 mm, centrado em 10 mm). Para a impressão, isso não importa — o fatiador coloca a peça sobre a mesa pela face mais baixa — mas para a organização da cena, o hábito é deixar a base da peça no Z zero. Pressione **G + Z**, digite **10** e **Enter**: o cubo sobe 10 mm e fica com a base no chão, de Z 0 a 20 mm. A captura abaixo mostra o cubo no painel Item, com as dimensões conferidas.
+Confira no painel Item (tecla **N**, aba **Item**): **Dimensões 20/20/20 mm**. O cubo está centrado na origem: metade dele fica abaixo do plano do chão (Z de −10 a +10 mm). Para a impressão, isso não importa — o fatiador coloca a peça sobre a mesa pela face mais baixa — mas para a organização da cena, o hábito é deixar a base da peça no Z zero. Pressione **G + Z**, digite **10** e **Enter**: o cubo sobe 10 mm e fica com a base no chão, de Z 0 a 20 mm, com **Localização 0/0/10 mm**. A captura abaixo mostra o cubo no painel Item, com as dimensões conferidas.
 
 ![O cubo de 20 mm no Layout, com o painel Item mostrando Localização Z 10 mm e Dimensões 20 mm](imagens/cap-01-03.png)
 
@@ -333,7 +333,7 @@ Diferente do FreeCAD, que guarda o histórico paramétrico, o `.blend` guarda a 
 
 ## 3.4 Exportar o cubo: a armadilha da escala
 
-Exportar é o momento em que a unidade do Blender encontra o mundo do fatiador. O formato STL não guarda unidade: ele guarda só números. Um cubo de 20 mm vira um arquivo com coordenadas de −10 a +10 — e o fatiador precisa decidir se esses números são milímetros, centímetros ou metros. Quase todos os fatiadores assumem milímetros. Se o Blender exportar os números certos, a peça sai com 20 mm. Se exportar os números errados, sai com 20 metros ou 0,02 mm.
+Exportar é o momento em que a unidade do Blender encontra o mundo do fatiador. O formato STL não guarda unidade: ele guarda só números. Um cubo de 20 mm vira um arquivo com coordenadas de −10 a +10 — e o fatiador precisa decidir se esses números são milímetros, centímetros ou metros. Os fatiadores costumam assumir milímetros. Se o Blender exportar os números certos, a peça sai com 20 mm. Se exportar os números errados, sai com 20 metros ou 0,02 mm.
 
 O exportador STL do Blender tem uma opção que decide isso: **Unidades da cena** (*Scene Unit*). E é aqui que mora a armadilha que este guia documentou com os arquivos lidos de volta:
 
@@ -359,7 +359,7 @@ Os capítulos seguintes repetem esse ciclo com peças maiores. O suporte em L re
 
 ## 3.6 O cubo de calibração: imprimir o primeiro teste
 
-O cubo de 20 mm não é só o primeiro modelo do guia — é também a primeira peça que você deve imprimir. O **cubo de calibração** é a peça de teste universal da impressão 3D: um cubo de 20 × 20 × 20 mm, impresso com as configurações padrão do fatiador, que diz tudo sobre a impressora em dez minutos de impressão. Se o cubo sair com 20,0 mm nos três eixos, a impressora está calibrada. Se sair com 20,4 mm em X e 19,8 mm em Y, a impressora tem um problema de calibração — e o problema está na impressora, não no modelo.
+O cubo de 20 mm não é só o primeiro modelo do guia — é também a primeira peça que você deve imprimir. O **cubo de calibração** é uma peça de teste clássica da impressão 3D: um cubo de 20 × 20 × 20 mm, impresso com as configurações padrão do fatiador, que ajuda a avaliar a impressora rapidamente. Se o cubo sair com 20,0 mm nos três eixos, a impressora está calibrada. Se sair com 20,4 mm em X e 19,8 mm em Y, a impressora tem um problema de calibração — e o problema está na impressora, não no modelo.
 
 O procedimento é: exporte o cubo em STL — o Capítulo 3.4 mostrou como, com as Unidades da cena desligadas — abra no fatiador, fatie com camada de 0,2 mm e preenchimento de 20%, e imprima. Meça o cubo impresso com um paquímetro, nos três eixos, e anote: X, Y e Z. As três medidas devem ser 20,0 mm, com uma tolerância de 0,1 mm. Se alguma medida estiver fora, o ajuste é no fatiador ou na impressora — **passos por milímetro** (*steps/mm*) no firmware, ou **expansão horizontal** (*horizontal expansion*) no fatiador — e não no modelo. O modelo está certo: 20 mm no Blender, 20 mm no STL, 20 mm no fatiador. Se a peça impressa mede outra coisa, o erro está depois do modelo.
 
@@ -371,7 +371,7 @@ O cubo de calibração também testa a **aderência** — a primeira camada grud
 
 O Blender salva com **Ctrl + S**, e o arquivo é um `.blend` — a cena inteira num arquivo só. A cada salvamento, o Blender guarda uma cópia do arquivo anterior como `.blend1` — e a cada salvamento seguinte, o `.blend1` vira `.blend2`, o `.blend2` vira `.blend3`, até o limite que você configurar nas preferências. O `.blend1` é o desfazer do arquivo: se você salvar por cima de um trabalho bom com um trabalho ruim, o `.blend1` tem o trabalho bom — basta renomear para `.blend` e abrir.
 
-A regra deste guia é: **salve sempre que algo ficar pronto** — a base pronta, salva; a parede pronta, salva; a booleana aplicada, salva. E salve uma cópia antes de aplicar um modificador que não pode ser desfeito com segurança — **Arquivo → Salvar como** e um nome novo: `suporte-l-pilha.blend` com a pilha viva, `suporte-l-aplicado.blend` com a pilha aplicada. O arquivo com a pilha é o projeto; o arquivo aplicado é o produto — e o Capítulo 5.6 já disse isso. Vale repetir, porque a perda mais comum no Blender não é o programa fechar — é o usuário aplicar um modificador, salvar, e descobrir depois que precisava do parâmetro.
+A regra deste guia é: **salve sempre que algo ficar pronto** — a base pronta, salva; a parede pronta, salva; a booleana aplicada, salva. E salve uma cópia antes de aplicar um modificador que não pode ser desfeito com segurança — **Arquivo → Salvar como** e um nome novo: `suporte-l-pilha.blend` com a pilha viva, `suporte-l-aplicado.blend` com a pilha aplicada. O arquivo com a pilha é o projeto; o arquivo aplicado é o produto — e o Capítulo 5.5 já disse isso. Vale repetir, porque uma perda comum no Blender não é o programa fechar — é o usuário aplicar um modificador, salvar, e descobrir depois que precisava do parâmetro.
 
 O nome do arquivo também decide o nome do STL na exportação: o exportador sugere o nome do `.blend` com a extensão trocada — `suporte-l.blend` sugere `suporte-l.stl`. É por isso que os arquivos deste guia têm o nome da peça: o nome do arquivo é o nome da peça, e o nome da peça é o nome do arquivo exportado. A convenção é: minúsculas, hífen no lugar do espaço, sem acento — `suporte-l.blend`, `caixa-tampa.blend`, `vaso.blend`, `esfera-esculpida.blend`, `cubo-20mm.blend`. O arquivo `grupo-projetos.blend` segue a mesma convenção.
 
@@ -387,7 +387,7 @@ A construção usa três operações: **criar dois cubos**, **unir com booleana*
 
 ## 4.2 A base e a parede: dois cubos
 
-Comece com um arquivo novo, em milímetros. Apague a câmera e a luz. O cubo da cena padrão vira a base: selecione-o, pressione **S**, digite as dimensões? Não — a escala multiplica, e o cubo tem 2 mm de lado; escalar por 30 daria 60 mm num eixo, mas 60 mm nos três. Para uma base de 60 × 40 × 5 mm, o jeito certo é **digitar as dimensões no painel Item**: com o cubo selecionado, abra o painel Item (tecla **N**), e digite 60 em **Dimensões X**, 40 em **Dimensões Y** e 5 em **Dimensões Z**. O cubo vira a base. Renomeie-o para **Base** — clique duas vezes no nome no Outliner.
+Comece com um arquivo novo, em milímetros. Apague a câmera e a luz. O cubo da cena padrão vira a base: selecione-o. A tecla **S** não resolve aqui: a escala multiplica os três eixos, e o cubo tem 2 mm de lado — escalar por 30 daria 60 mm nos três, não só num. Para uma base de 60 × 40 × 5 mm, o jeito certo é **digitar as dimensões no painel Item**: com o cubo selecionado, abra o painel Item (tecla **N**), e digite 60 em **Dimensões X**, 40 em **Dimensões Y** e 5 em **Dimensões Z**. O cubo vira a base. Renomeie-o para **Base** — clique duas vezes no nome no Outliner.
 
 Ajuste a posição: a base deve ficar com a face de baixo no chão. O cubo está centrado na origem, então metade dele está abaixo do Z zero. No painel Item, digite **2,5** em **Localização Z**: a base sobe e fica de Z 0 a 5 mm.
 
@@ -395,7 +395,7 @@ A parede é um segundo cubo: **Adicionar → Malha → Cubo**. Ele nasce com 2 m
 
 Confira as medidas antes de continuar: a base, 60 × 40 × 5 mm, de Z 0 a 5; a parede, 40 × 5 × 30 mm, de Z 5 a 35, encostada na traseira. Se os números estiverem certos, a peça já parece um L visto de lado.
 
-> **Dica:** digitar as dimensões no painel Item muda o tamanho do objeto sem mudar a escala? Não exatamente: o painel Item mostra as dimensões **com** a escala aplicada, e digitar um valor ali muda a escala do objeto para chegar naquele tamanho. A malha continua com 2 mm de lado, e a escala fica 30, 20 e 2,5. Para transformar esses números em geometria de verdade — e evitar surpresas nas booleanas — aplique a escala: selecione o objeto, pressione **Ctrl + A** e escolha **Escala**. A escala volta para 1, 1, 1, e as dimensões continuam 60 × 40 × 5 — agora como geometria, não como multiplicador. Faça isso na base e na parede antes de unir: booleanas com escala não aplicada são a segunda causa mais comum de resultados estranhos no Blender, atrás só das normais invertidas.
+> **Dica:** digitar as dimensões no painel Item muda o tamanho do objeto sem mudar a escala? Não exatamente: o painel Item mostra as dimensões **com** a escala aplicada, e digitar um valor ali muda a escala do objeto para chegar naquele tamanho. A malha continua com 2 mm de lado, e a escala fica 30, 20 e 2,5. Para transformar esses números em geometria de verdade — e evitar surpresas nas booleanas — aplique a escala: selecione o objeto, pressione **Ctrl + A** e escolha **Escala**. A escala volta para 1, 1, 1, e as dimensões continuam 60 × 40 × 5 — agora como geometria, não como multiplicador. Faça isso na base e na parede antes de unir: booleanas com escala não aplicada são uma causa comum de resultados estranhos no Blender.
 
 ## 4.3 Unir com booleana: um objeto só
 
@@ -405,7 +405,7 @@ Juntar não é unir: as duas malhas continuam separadas dentro do mesmo objeto, 
 
 O fluxo certo, então, é outro: **não junte antes de unir**. Deixe a base e a parede como dois objetos. Selecione a base, adicione o modificador **Boolean** no modo **União**, escolha a parede como objeto, e aplique o modificador. A base engole a parede e vira o suporte em L, com as faces internas removidas. A parede some da cena — o modificador a consome — e o objeto resultante se chama **SuporteL**. O Capítulo 10 mostra a booleana ao vivo, com o painel do modificador aberto, e o Capítulo 5 explica a diferença entre aplicar e deixar o modificador vivo.
 
-O resultado da união: uma peça única, com **552 vértices e 483 faces**, volume de **17.781,7 mm³** — conferido no 3D Print Toolbox. O volume é um pouco menor que a soma dos dois cubos (60 × 40 × 5 = 12.000 mm³ mais 40 × 5 × 30 = 6.000 mm³, total 18.000 mm³), porque a região onde a parede encosta na base — 40 × 5 × 5 mm, 1.000 mm³ — era contada duas vezes, e o arredondamento de 1 mm do Capítulo 5 tira mais um pouco. Se o seu volume for muito diferente de 17.781,7 mm³, confira as medidas da base e da parede antes de continuar: o volume é o primeiro alarme de medida errada.
+O resultado da união: uma peça única, com **552 vértices e 483 faces**, volume de **17.781,7 mm³** — conferido no 3D Print Toolbox. Esse é o volume da peça pronta, um pouco menor que a soma dos dois cubos (60 × 40 × 5 = 12.000 mm³ mais 40 × 5 × 30 = 6.000 mm³, total 18.000 mm³), porque os furos do Capítulo 4.4 e o arredondamento de 1 mm do Capítulo 5 tiram material. Se o seu volume for muito diferente de 17.781,7 mm³, confira as medidas da base e da parede antes de continuar: o volume é o primeiro alarme de medida errada.
 
 ## 4.4 Os furos: cortar com cilindros
 
@@ -431,7 +431,7 @@ Confira as medidas finais no painel Item, com o suporte selecionado: **Dimensõe
 
 ## 4.6 Renomear, organizar e o Outliner
 
-O suporte tem três objetos no meio da construção — Base, Parede e os dois cilindros — e a caixa do Capítulo 10 tem três — Caixa, Cortador e Tampa. Sem nomes, o Outliner mostra **Cubo**, **Cubo.001**, **Cilindro**, **Cilindro.001** — e você não sabe qual é qual. O gesto de renomear é o mais barato do Blender — clique duas vezes no nome no Outliner, digite o nome novo, Enter — e é o que separa um projeto que você consegue retomar depois de um mês de um projeto que você precisa desmontar para entender.
+O suporte tem quatro objetos no meio da construção — Base, Parede e os dois cilindros — e a caixa do Capítulo 10 tem três — Caixa, Cortador e Tampa. Sem nomes, o Outliner mostra **Cubo**, **Cubo.001**, **Cilindro**, **Cilindro.001** — e você não sabe qual é qual. O gesto de renomear é o mais barato do Blender — clique duas vezes no nome no Outliner, digite o nome novo, Enter — e é o que separa um projeto que você consegue retomar depois de um mês de um projeto que você precisa desmontar para entender.
 
 A convenção deste guia é: nomes com a função da peça, em português, sem acento, com a primeira letra maiúscula — **Base**, **Parede**, **Cortador**, **Caixa**, **Tampa**, **SuporteL**, **Vaso**, **Esfera**. Os nomes sem acento evitam problemas na exportação: alguns fatiadores e alguns sistemas de arquivos lidam mal com acentos no nome do objeto, e o nome do objeto vira o nome do arquivo na exportação em lote. O nome **SuporteL** — sem espaço — é o exemplo: o arquivo exportado é `suporte-l.stl`, e o nome do objeto é **SuporteL**.
 
@@ -441,17 +441,17 @@ As **coleções** organizam os objetos em grupos: a Coleção da Cena é a cole�
 
 ## 4.7 Medir o volume: por que 17.781,7 mm³
 
-O volume do suporte — **17.781,7 mm³** — não é um número decorativo: é a conferência de que as medidas estão certas, e é o número que o fatiador usa para calcular o filamento e o tempo. A conta, feita à mão, é: base 60 × 40 × 5 = 12.000 mm³, mais parede 40 × 5 × 30 = 6.000 mm³, menos a interseção — 40 × 5 × 5 = 1.000 mm³, contada duas vezes —, menos os dois furos — cada furo é um cilindro de Ø 5 mm por 5 mm de parede, π × 2,5² × 5 = 98,2 mm³, dois furos 196,3 mm³ —, menos o Bevel de 1 mm nas arestas. A conta dá 12.000 + 6.000 − 1.000 − 196,3 = 16.803,7 mm³ antes do Bevel — e o Bevel tira mais um pouco das quinas, chegando aos 17.781,7 mm³ medidos? Não — a conta não fecha, e o motivo é que o Bevel não tira 1.000 mm³: o número medido é maior que a conta porque a parede do suporte, depois da união, tem as faces internas removidas mas o volume da interseção contado uma vez só — e a conta à mão acima já descontou a interseção. O valor exato, 17.781,7 mm³, é o que o Toolbox mede na malha — e é ele que vale, não a conta.
+O volume do suporte — **17.781,7 mm³** — não é um número decorativo: é a conferência de que as medidas estão certas, e é o número que o fatiador usa para calcular o filamento e o tempo. A conta, feita à mão, é: base 60 × 40 × 5 = 12.000 mm³, mais parede 40 × 5 × 30 = 6.000 mm³ (a parede fica em cima da base, sem sobreposição), menos os dois furos — cada furo é um cilindro de Ø 5 mm por 5 mm de parede, π × 2,5² × 5 = 98,2 mm³, dois furos 196,3 mm³ —, menos o Bevel de 1 mm nas arestas. A conta dá 12.000 + 6.000 − 196,3 = 17.803,7 mm³ antes do Bevel — e o Bevel tira mais um pouco das quinas, chegando aos 17.781,7 mm³ medidos. O valor que o Toolbox mede na malha é o que vale.
 
 A lição é: **o volume medido é a verdade, e a conta é a estimativa**. Quando o volume medido difere da conta em mais de 5%, alguma medida está errada — um furo no lugar errado, uma parede com a espessura trocada, um Bevel maior que o devido. Quando difere em menos de 1%, é o arredondamento das facetas — o círculo aproximado por polígonos, como no vaso. O suporte difere da conta simples porque a conta simples ignora o Bevel e a triangulação — e o Toolbox não ignora nada.
 
-O volume também é o custo: com PLA a 1,24 g/cm³, o suporte pesa 22 g; com o filamento a R$ 100 o quilo, o suporte custa R$ 2,20 de material. A caixa pesa 37,5 g e custa R$ 3,75; a tampa pesa 28,3 g e custa R$ 2,83; o vaso pesa 6,7 g e custa R$ 0,67. O volume é o orçamento da peça — e é o número que você anota quando alguém pergunta quanto custa imprimir.
+O volume também é o custo: maciço, em PLA a 1,24 g/cm³, o suporte pesa 22 g; supondo o filamento a R$ 100 o quilo, são R$ 2,20 de material. A caixa pesa 37,5 g e custa R$ 3,75; a tampa pesa 28,3 g e custa R$ 2,83; o vaso pesa 6,7 g e custa R$ 0,67. O volume é o orçamento da peça — e é o número que você anota quando alguém pergunta quanto custa imprimir.
 
 ## 4.8 O suporte na mesa: imprimir e usar
 
-O suporte imprime em pé, com a base no chão e a parede em pé — a orientação da modelagem. A primeira camada é a base inteira, 60 × 40 mm, sobre a mesa — uma área grande, que gruda bem. As paredes sobem 35 mm, com os furos de Ø 5 mm imprimindo como ponte — 5 mm é o limite prático da ponte em PLA, e os furos do suporte estão no limite: se a sua impressora tiver dificuldade com pontes, os furos saem com um pouco de fio caído dentro — e um fio caído dentro de um furo de parafuso não atrapalha o parafuso.
+O suporte imprime em pé, com a base no chão e a parede em pé — a orientação da modelagem. A primeira camada é a base inteira, 60 × 40 mm, sobre a mesa — uma área grande, que gruda bem. As paredes sobem 35 mm, com os furos de Ø 5 mm imprimindo como ponte — furos desse tamanho costumam imprimir sem suporte, mas, se a sua impressora tiver dificuldade com pontes, os furos saem com um pouco de fio caído dentro — e um fio caído dentro de um furo de parafuso não atrapalha o parafuso.
 
-O suporte usa cerca de 22 g de PLA e leva cerca de uma hora, com camada de 0,2 mm e preenchimento de 20%. A orientação de impressão é a orientação de uso: a base parafusa na parede — ou na mesa — e a parede segura a carga. Os dois furos recebem parafusos de 5 mm — ou buchas de 5 mm, se for parede de alvenaria. A carga que o suporte aguenta depende do filamento e do preenchimento: com PLA e 20% de preenchimento, o suporte aguenta alguns quilos na parede — o suficiente para um roteador, uma luminária, uma prateleira pequena. Com PETG e 40% de preenchimento, aguenta mais — e com a parede virada para a carga, a resistência é maior que com a parede de lado.
+O suporte usa no máximo 22 g de PLA e leva cerca de uma hora, com camada de 0,2 mm e preenchimento de 20%. A orientação de impressão é a orientação de uso: a base parafusa na parede — ou na mesa — e a parede segura a carga. Os dois furos recebem parafusos de 5 mm — ou buchas de 5 mm, se for parede de alvenaria. A carga que o suporte aguenta depende do filamento, do preenchimento e da orientação: teste antes de confiar nele.
 
 Para prender alguma coisa no suporte, o gesto é o parafuso: um parafuso de 5 mm passa pelo furo, com uma arruela por baixo da cabeça, e prende a carga na parede do suporte. A arruela distribui a pressão — sem ela, a cabeça do parafuso afunda no PLA com o tempo. O furo de Ø 5 mm é o furo do parafuso de 5 mm — sem folga, com atrito: o parafuso entra justo, e não balança. Se o parafuso entrar folgado, a impressora imprimiu o furo maior que o modelo — e a correção é a calibração do Capítulo 3.6, não o modelo.
 
@@ -463,7 +463,7 @@ Para prender alguma coisa no suporte, o gesto é o parafuso: um parafuso de 5 mm
 
 Um modificador é uma operação que o Blender aplica à malha **sem mudar a malha original**. Ele fica numa pilha — a lista de modificadores do objeto — e é calculado toda vez que a vista é desenhada. Você pode mudar os parâmetros, reordenar, desligar temporariamente e, no fim, aplicar — transformar o resultado em malha de verdade. Enquanto não aplica, tudo é reversível.
 
-É essa pilha que faz do Blender um modelador preciso sem ser paramétrico: em vez de editar cotas num esboço, você edita os números do modificador. A largura do chanfro, a contagem da repetição, o ângulo da revolução — tudo fica guardado, com o valor digitado, pronto para mudar. Os cinco modificadores deste guia são: **Bevel** (arredondar), **Array** (repetir), **Screw** (girar um perfil), **Boolean** (somar e subtrair) e **Solidify** (dar espessura). Cada um tem um capítulo de projeto; este capítulo apresenta os dois primeiros no suporte e na placa de furos, e os outros três nos capítulos 9, 10 e 12.
+É essa pilha que faz do Blender um modelador preciso sem ser paramétrico: em vez de editar cotas num esboço, você edita os números do modificador. A largura do chanfro, a contagem da repetição, o ângulo da revolução — tudo fica guardado, com o valor digitado, pronto para mudar. Os cinco modificadores deste guia são: **Bevel** (arredondar), **Array** (repetir), **Screw** (girar um perfil), **Boolean** (somar e subtrair) e **Solidify** (dar espessura). Cada um tem um capítulo de projeto; este capítulo apresenta os dois primeiros no suporte e na placa de furos, e os outros três ficam nos capítulos 9, 10 e 12.
 
 Para adicionar um modificador, selecione o objeto e clique em **Adicionar modificador** no Properties — ou no painel da direita do workspace Modeling. A lista é longa; os cinco deste guia ficam no topo, nos grupos **Gerar** e **Deformar**. O modificador novo aparece na pilha com os seus parâmetros. O botão do olho desliga o efeito na vista; o botão da câmera desliga na renderização; o **X** remove; a seta para baixo aplica.
 
@@ -482,7 +482,7 @@ Os parâmetros do Bevel, um a um:
 - **Método de limitação** — quais arestas o Bevel afeta. **Ângulo** é o certo para peças impressas: só as arestas com ângulo maior que o valor — 30° por padrão — são arredondadas. As faces planas continuam planas, e as arestas suaves não são tocadas.
 - **Width Type** — como a quantidade é medida. **Deslocamento** mede a distância ao longo da face, e é o mais intuitivo: 2 mm de deslocamento é 2 mm de chanfro.
 
-O Bevel do suporte é de 1 mm com 2 segmentos, limitado por ângulo. Ele é o último modificador da pilha do suporte — depois da união e dos furos — e é ele que leva o volume de 18.000 mm³ para 17.781,7 mm³: o arredondamento tira material das quinas.
+O Bevel do suporte é de 1 mm com 2 segmentos, limitado por ângulo. Ele é o último modificador da pilha do suporte — depois da união e dos furos — e é ele que, junto com os furos, leva o volume de 18.000 mm³ para 17.781,7 mm³: o arredondamento tira material das quinas.
 
 > **Atenção:** o Bevel pode criar faces não planas e arestas degeneradas se a quantidade for maior que a menor face da peça. Um Bevel de 2 mm numa parede de 2 mm de espessura não tem para onde ir — as duas faces do arredondamento se encontram no meio da parede. A regra é: a quantidade do Bevel nunca passa da metade da menor espessura da peça. No suporte, a menor espessura é a parede de 5 mm, então 1 mm é seguro. O Capítulo 7 mostra o que acontece quando o Bevel exagera — e como o verificador denuncia.
 
@@ -495,7 +495,7 @@ O Array repete o objeto numa fileira, sem duplicar a malha: ele guarda a contage
 Os parâmetros do Array:
 
 - **Contagem** — quantas cópias. 4 na captura.
-- **Deslocamento relativo** — o espaçamento entre as cópias, em múltiplos do tamanho do objeto. Fator X 1,250 significa que cada cópia fica a 1,25 vezes a largura do objeto da anterior — 75 mm para uma placa de 60 mm, ou 15 mm de vão entre as placas. O fator 1,0 encostaria as cópias; o fator 1,25 deixa o vão.
+- **Deslocamento relativo** — o espaçamento entre as cópias, em múltiplos do tamanho do objeto. Fator X 1,250 significa que cada cópia fica a 1,25 vezes a largura do objeto da anterior — 75 mm para uma placa de 60 mm, ou seja, 15 mm de vão entre as placas. O fator 1,0 encostaria as cópias; o fator 1,25 deixa o vão.
 - **Deslocamento constante** e **Deslocamento de objeto** — as outras duas formas de espaçar: uma distância fixa em milímetros, ou a transformação de outro objeto. Para peças impressas em fileira, o deslocamento relativo é o mais prático: se você mudar o tamanho da placa, o vão acompanha.
 
 O Array é a ferramenta da produção em série: quatro suportes numa fileira, seis tampas numa placa, dez ganchos num pente. Em vez de copiar e colar dez vezes — e ter que refazer as dez cópias quando mudar a peça — você muda a peça original e as cópias acompanham. E quando for exportar, o exportador aplica o Array automaticamente: o STL sai com as quatro placas, cada uma no seu lugar.
@@ -546,7 +546,7 @@ O suporte é simétrico — os dois furos estão a 10 mm do centro, um de cada l
 
 O Mirror espelha a malha em torno de um eixo — X, Y ou Z — e o plano de espelhamento é a origem do objeto. Para o suporte, o fluxo seria: modelar a base e a parede com um furo só — o da esquerda, em X −10 mm —, adicionar o Mirror no eixo X, e o furo da direita aparece sozinho, espelhado. Mudar a posição do furo esquerdo move o direito junto — a simetria é garantida pelo modificador, não pela digitação. E o Mirror tem a opção **Clipping**, que funde os vértices no plano de espelhamento — sem ela, as duas metades ficam com uma fresta no meio, e a peça tem uma aresta não interligada no plano.
 
-O Mirror é o modificador das peças simétricas — e quase toda peça funcional é simétrica: o suporte, a caixa, o vaso. O vaso nem precisa do Mirror — o Screw já é simétrico por rotação. A caixa não precisa — as medidas são digitadas, e a simetria vem da digitação. Mas para peças orgânicas — um rosto, um corpo, uma miniatura — o Mirror é indispensável: modelar metade de um rosto é metade do trabalho, e a outra metade é o espelho.
+O Mirror é o modificador das peças simétricas — e muitas peças funcionais são simétricas: o suporte, a caixa, o vaso. O vaso nem precisa do Mirror — o Screw já é simétrico por rotação. A caixa não precisa — as medidas são digitadas, e a simetria vem da digitação. Mas para peças orgânicas — um rosto, um corpo, uma miniatura — o Mirror é indispensável: modelar metade de um rosto é metade do trabalho, e a outra metade é o espelho.
 
 > **Dica:** o Mirror deve vir antes do Bevel na pilha — primeiro a simetria, depois o acabamento. Um Bevel antes do Mirror arredonda só metade da peça, e o Mirror espelha a metade arredondada — o resultado é o mesmo, mas a pilha fica mais difícil de ler. A ordem da pilha é a ordem da construção: forma, simetria, detalhe, acabamento.
 
@@ -556,7 +556,7 @@ O Mirror é o modificador das peças simétricas — e quase toda peça funciona
 
 ## 6.1 Para que esculpir uma peça que vai imprimir
 
-A escultura é o oposto da modelagem por números: em vez de digitar medidas, você empurra a superfície com o pincel, como argila. Para peças funcionais, ela é inútil. Para peças orgânicas — um relevo, uma miniatura, um cabo anatômico, um vaso com textura — ela é a ferramenta certa, e é a razão de muita gente escolher o Blender em vez de um CAD.
+A escultura é o oposto da modelagem por números: em vez de digitar medidas, você empurra a superfície com o pincel, como argila. Para peças funcionais, ela é inútil. Para peças orgânicas — um relevo, uma miniatura, um cabo anatômico, um vaso com textura — ela é a ferramenta certa, e é um bom motivo para escolher o Blender em vez de um CAD.
 
 O projeto deste capítulo é modesto de propósito: uma esfera de Ø 30 mm deformada com o pincel Draw, para aprender o gesto e medir o resultado. Não é uma escultura para imprimir e expor: é a demonstração de que a escultura deforma a malha de verdade, em milímetros medíveis, e de que a malha esculpida precisa passar pela mesma limpeza das outras peças antes de ir para o fatiador.
 
@@ -601,7 +601,7 @@ A escultura tem dois limites para impressão 3D, e este capítulo termina com os
 
 O fluxo certo para peças esculpidas é: esculpir, alisar com o pincel **Smooth**, verificar com o 3D Print Toolbox (Capítulos 7 e 8), e só então exportar. A esfera deste capítulo passou na verificação com zero arestas não interligadas — e foi exportada como está, com o relevo de 0,83 mm. O Capítulo 13 mostra ela junto com os outros projetos, na foto final.
 
-> **Dica:** o pincel **Smooth** é o segundo pincel mais usado da escultura para impressão: ele alisa a superfície sem mudar a forma geral, e tira as marcas do pincel Draw que o fatiador transformaria em defeito de camada. Passe o Smooth com força 0,5 sobre o relevo, uma ou duas vezes, e confira o resultado com a cavidade ligada: se o relevo sumiu, a força estava alta demais; se as marcas continuam, passe de novo.
+> **Dica:** o pincel **Smooth** é um pincel muito útil na escultura para impressão: ele alisa a superfície sem mudar a forma geral, e tira as marcas do pincel Draw que o fatiador transformaria em defeito de camada. Passe o Smooth com força 0,5 sobre o relevo, uma ou duas vezes, e confira o resultado com a cavidade ligada: se o relevo sumiu, a força estava alta demais; se as marcas continuam, passe de novo.
 
 ## 6.6 Os outros pincéis: Smooth, Crease, Grab e Inflate
 
@@ -615,7 +615,7 @@ O Draw é o pincel da forma — mas a escultura para impressão usa quatro pinc�
 
 **Inflate** — o pincel de inflar. Ele empurra a superfície para fora ao longo da normal, em todas as direções — como encher um balão. O Inflate é o pincel do volume: engrossar uma parede fina, arredondar uma forma, dar volume a uma região esculpida. A diferença para o Draw é que o Draw empurra numa direção só — a direção do pincel — e o Inflate empurra para fora em todas as direções, seguindo a normal de cada vértice. Para impressão 3D, o Inflate é o caminho rápido para engrossar uma parede que saiu fina demais — uma passada com força 0,5 sobre a parede, e a espessura cresce sem mudar a forma.
 
-Os quatro pincéis — Draw, Smooth, Crease, Grab e Inflate — mais o **Flatten**, que achata a superfície num plano, cobrem a escultura para impressão. Os outros pincéis do Blender — Clay, Scrape, Pinch, Snake Hook — são de escultura de personagens, e raramente aparecem numa peça que vai imprimir. A paleta completa tem mais de vinte pincéis; os cinco deste capítulo são os que decidem se uma peça orgânica imprime bem.
+Os cinco pincéis — Draw, Smooth, Crease, Grab e Inflate — mais o **Flatten**, que achata a superfície num plano, cobrem a escultura para impressão. Os outros pincéis do Blender — Clay, Scrape, Pinch, Snake Hook — são de escultura de personagens, e raramente aparecem numa peça que vai imprimir. A paleta completa tem mais de vinte pincéis; os cinco deste capítulo são os que decidem se uma peça orgânica imprime bem.
 
 > **Dica:** todos os pincéis de escultura têm o mesmo **Tamanho** e a mesma **Força** — e os dois números valem para o pincel ativo. Mudar de pincel não muda o tamanho: se você esculpiu com o Draw em 150 px e mudou para o Smooth, o Smooth também está em 150 px. Ajuste o tamanho ao trocar de pincel — o Smooth trabalha melhor grande, com 200 px, e o Crease trabalha melhor pequeno, com 30 px. O tamanho certo é o tamanho do detalhe que você está fazendo.
 
@@ -623,7 +623,7 @@ Os quatro pincéis — Draw, Smooth, Crease, Grab e Inflate — mais o **Flatten
 
 O fluxo da escultura para impressão, do começo ao fim, é: criar a base, esculpir, alisar, verificar, exportar. A base é uma primitiva com vértices suficientes — a esfera de 48 segmentos e 24 anéis deste guia. A escultura é o Draw com força 1,0 e tamanho 150 px, em três passadas — o relevo de 0,83 mm medido no Capítulo 6.4. O alisamento é o Smooth com força 0,5, uma ou duas vezes, para tirar as marcas do pincel. A verificação é o Check All do Toolbox — zero arestas não interligadas, um shell. A exportação é o STL com as Unidades da cena desligadas — ou o 3MF.
 
-O erro mais comum do fluxo é esculpir demais: o relevo fica alto demais, a malha fica esticada, e o verificador acusa arestas não interligadas onde a malha rasgou. A correção é o Smooth — ou o desfazer. O segundo erro é esculpir de menos: o relevo some na impressão, porque a camada de 0,2 mm não reproduz um relevo de 0,3 mm. A regra é: o relevo precisa ter pelo menos duas camadas de altura — 0,4 mm com camada de 0,2 mm — para aparecer na peça impressa. O relevo deste guia tem 0,83 mm — quatro camadas — e aparece.
+Um erro comum do fluxo é esculpir demais: o relevo fica alto demais, a malha fica esticada, e o verificador acusa arestas não interligadas onde a malha rasgou. A correção é o Smooth — ou o desfazer. O segundo erro é esculpir de menos: o relevo some na impressão, porque a camada de 0,2 mm não reproduz um relevo de 0,3 mm. A regra é: o relevo precisa ter pelo menos duas camadas de altura — 0,4 mm com camada de 0,2 mm — para aparecer na peça impressa. O relevo deste guia tem 0,83 mm — quatro camadas — e aparece.
 
 O terceiro erro é esquecer que a escultura é oca: a esfera esculpida é uma casca, e a casca basta para o fatiador — mas se você cortar a esfera ao meio no fatiador, não há interior. Para uma peça esculpida que precisa de interior — um pote esculpido, por exemplo — o fluxo é esculpir a casca e dar espessura com o Solidify — 1,2 mm, Rim Fill marcado — antes de exportar. A casca com espessura é um sólido; a casca sem espessura é uma superfície — e o Capítulo 12.1 explicou a diferença.
 
@@ -633,13 +633,13 @@ O terceiro erro é esquecer que a escultura é oca: a esfera esculpida é uma ca
 
 ## 7.1 Instalar a extensão
 
-O Blender não traz, instalado, nenhuma ferramenta de verificação para impressão 3D. A ferramenta é uma extensão: o **3D Print Toolbox**, versão 1.5.0, mantida por Mikhail Rachinskiy, com mais de 728 mil downloads, sob a licença GPL-3.0. Ela não vem com o Blender desde a versão 4.2 — é preciso instalar.
+O Blender não traz, instalado, nenhuma ferramenta de verificação para impressão 3D. A ferramenta é uma extensão: o **3D Print Toolbox**, versão 1.5.0, mantida por Mikhail Rachinskiy, sob a licença GPL-3.0. Ela não vem com o Blender desde a versão 4.2 — é preciso instalar.
 
 O caminho é **Editar → Preferências → Get Extensions**: ligue o **acesso online**, procure por **3D Print Toolbox** e clique em **Instalar**. A extensão aparece na lista de instaladas, e uma aba nova — **3D Print** — aparece na barra lateral do Viewport (tecla **N**). Se o botão Instalar falhar com erro de rede — o endereço de download da extensão pode devolver 403 por trás de certos proxies, como aconteceu na preparação deste guia — o caminho alternativo é baixar o arquivo `.zip` da extensão no site `extensions.blender.org` por outro meio e usar **Instalar do disco**, no menu do canto superior direito da seção Get Extensions. Os dois caminhos terminam no mesmo lugar.
 
 A segunda extensão deste guia é a de **3MF Import/Export**, versão 2.7.8, mantida por Clonephaze. Ela é a que coloca o **3D Manufacturing Format (.3mf)** no menu Exportar — o Capítulo 11 mostra o item no menu. O Blender não exporta 3MF sem ela. Instale do mesmo jeito, pela mesma seção.
 
-> **Atenção:** as extensões são instaladas por usuário, não por arquivo. Uma vez instalada, a extensão está disponível em todos os arquivos, em todas as aberturas — até você desinstalá-la. E depois de instalar, salve as preferências: o estado de ativada se perde se você fechar o Blender sem salvar. O Capítulo 2.5 já avisou; vale repetir, porque reinstalar uma extensão que já estava instalada é a frustração mais boba do Blender.
+> **Atenção:** as extensões são instaladas por usuário, não por arquivo. Uma vez instalada, a extensão está disponível em todos os arquivos, em todas as aberturas — até você desinstalá-la. E depois de instalar, salve as preferências: o estado de ativada se perde se você fechar o Blender sem salvar. O Capítulo 2.5 já avisou; vale repetir, porque reinstalar uma extensão que já estava instalada é uma frustração fácil de evitar.
 
 ## 7.2 O painel Analyze: o que o programa verifica
 
@@ -721,7 +721,7 @@ No suporte, a verificação de saliência — ângulo de 45° — encontra **61 
 
 ![A vista de baixo do suporte, com as faces salientes selecionadas em laranja](imagens/cap-08-01.png)
 
-A leitura correta é: **61 faces salientes não é um problema — é a orientação**. O suporte foi modelado com a base no chão e a parede em pé, e nessa orientação a face de baixo da base aponta para baixo por definição: ela é a face que encosta na mesa. O fatiador não imprime suporte para a face que encosta na mesa — ele imprime a primeira camada sobre a mesa. As saliências que importam são as que ficam **no ar**: a parte de baixo dos furos, que a impressora imprime como ponte, e a parte de baixo do arredondamento. No suporte, os furos de Ø 5 mm imprimem como ponte sem suporte — 5 mm é o limite prático de uma ponte em PLA — e o arredondamento de 1 mm não precisa de suporte.
+A leitura correta é: **61 faces salientes não é um problema — é a orientação**. O suporte foi modelado com a base no chão e a parede em pé, e nessa orientação a face de baixo da base aponta para baixo por definição: ela é a face que encosta na mesa. O fatiador não imprime suporte para a face que encosta na mesa — ele imprime a primeira camada sobre a mesa. As saliências que importam são as que ficam **no ar**: a parte de baixo dos furos, que a impressora imprime como ponte, e a parte de baixo do arredondamento. No suporte, os furos de Ø 5 mm costumam imprimir como ponte sem suporte, e o arredondamento de 1 mm não precisa de suporte.
 
 Se você girar o suporte de lado — a parede no chão e a base em pé — as saliências mudam completamente: a parede vira uma saliência de 90° no ar, e a peça precisa de suporte. O Capítulo 12 volta a isso com a regra da orientação: a melhor orientação é a que deixa as saliências no chão, não no ar. Por enquanto, basta saber ler o número: 61 faces salientes, com a maior delas encostada na mesa, é um suporte que imprime sem suporte.
 
@@ -833,9 +833,9 @@ O vaso é o projeto que mostra a força do modificador: o perfil tem 6 pontos e 
 
 O perfil do vaso é uma receita — e trocar os números faz outra peça. Três variações, com o mesmo Screw:
 
-**O copo** — o vaso com a parede mais alta e mais fina: perfil (0, 0), (14, 0), (14, 40), (12,5, 40), (12,5, 2), (0, 2). Diâmetro de 28 mm, altura de 40 mm, parede de 1,5 mm. O copo é mais alto que largo, e a parede de 1,5 mm é o limite do confortável: abaixo de 1,2 mm, a parede some no fatiador. O volume é de cerca de 7.800 mm³. O copo imprime em pé, sem suporte, com a boca para cima — a mesma orientação do vaso.
+**O copo** — o vaso com a parede mais alta e mais fina: perfil (0, 0), (14, 0), (14, 40), (12,5, 40), (12,5, 2), (0, 2). Diâmetro de 28 mm, altura de 40 mm, parede de 1,5 mm. O copo é mais alto que largo, e a parede de 1,5 mm é o limite do confortável: abaixo de 1,2 mm, a parede some no fatiador. O copo imprime em pé, sem suporte, com a boca para cima — a mesma orientação do vaso.
 
-**O pote** — o vaso com a boca mais larga que o fundo: perfil (0, 0), (20, 0), (25, 30), (23, 30), (23, 2), (0, 2). Diâmetro de 50 mm na boca, 40 mm no fundo, altura de 30 mm, parede de 2 mm. O pote tem a parede inclinada — o raio cresce de 20 para 25 mm ao longo da altura — e a inclinação é de cerca de 10° com a vertical, dentro do limite de 45° da saliência: a parede externa imprime sem suporte. O volume é de cerca de 12.000 mm³.
+**O pote** — o vaso com a boca mais larga que o fundo: perfil (0, 0), (20, 0), (25, 30), (23, 30), (23, 2), (0, 2). Diâmetro de 50 mm na boca, 40 mm no fundo, altura de 30 mm, parede de 2 mm. O pote tem a parede inclinada — o raio cresce de 20 para 25 mm ao longo da altura — e a inclinação é de cerca de 10° com a vertical, dentro do limite de 45° da saliência: a parede externa imprime sem suporte.
 
 **A bucha** — um cilindro oco para parafuso: perfil (0, 0), (6, 0), (6, 15), (4, 15), (4, 2), (0, 2). Diâmetro externo de 12 mm, interno de 8 mm, altura de 15 mm, parede de 2 mm. A bucha é a peça funcional mais simples do Screw — um tubo com fundo — e é o teste de tolerância do Capítulo 12.6 aplicado a uma peça redonda: o furo interno de 8 mm recebe um parafuso de 8 mm com 0,2 mm de folga por lado, ou seja, um furo de 8,4 mm no modelo.
 
@@ -845,7 +845,7 @@ As três variações usam o mesmo procedimento do vaso — perfil aberto, Screw 
 
 O vaso tem uma opção de impressão que os outros projetos não têm: o **modo espiral** (*vase mode*), em que a impressora imprime a parede em uma espiral contínua, sem trocar de camada — uma linha só, subindo sem parar, do fundo até a boca. O modo espiral imprime um vaso em uma fração do tempo — sem preenchimento, sem troca de camada, sem costura — e a superfície sai lisa, sem a marca da troca de camada.
 
-Para imprimir o vaso em modo espiral, o modelo precisa de uma condição: a parede tem que ser uma linha só — e o vaso deste guia tem parede de 2 mm, que são cinco linhas de um bico de 0,4 mm. No modo espiral, o fatiador ignora a espessura da parede e imprime uma linha só — a parede de 2 mm vira uma parede de 0,4 mm. O vaso fica mais frágil — uma parede só, em vez de cinco — mas imprime em vinte minutos, em vez de uma hora, e a superfície fica perfeita.
+Para imprimir o vaso em modo espiral, o modelo precisa de uma condição: a parede tem que ser uma linha só — e o vaso deste guia tem parede de 2 mm, que são cinco linhas de um bico de 0,4 mm. No modo espiral, o fatiador ignora a espessura da parede e imprime uma linha só — a parede de 2 mm vira uma parede de 0,4 mm. O vaso fica mais frágil — uma parede só, em vez de cinco — mas imprime bem mais rápido, e a superfície fica lisa.
 
 A decisão é do uso: vaso decorativo, para flores secas ou para enfeite — modo espiral, parede de 0,4 mm, rápido e bonito. Vaso funcional, para água ou para peso — modo normal, parede de 2 mm, com preenchimento e troca de camada. O modelo é o mesmo — o fatiador decide. E o modo espiral é o teste da parede: se o vaso em modo espiral sair com a parede furada, o perfil tem um problema — um ponto fora do lugar, uma aresta invertida — e o Capítulo 7 diz como verificar.
 
@@ -869,7 +869,7 @@ O modificador é o **Boolean** no modo **Diferença**, com o solucionador **Exat
 
 ![A caixa com o modificador Boolean ao vivo, em modo Diferença com o solucionador Exato](imagens/cap-10-02.png)
 
-O detalhe que decide tudo é o Cortador atravessar o topo: ele vai de Z 2 a 40 mm, e o topo da caixa está em Z 40 mm — o Cortador termina **exatamente** no topo, sem ultrapassar. Na prática, isso funciona aqui porque o solucionador Exato lida bem com faces coincidentes — mas a regra do Capítulo 4.4 continua valendo: o cortador deve atravessar com folga. Se a sua booleana deixar uma face estranha no topo da caixa, suba o Cortador 1 mm — Z 3 a 41 mm — e a face coincidente some. A caixa deste guia foi verificada depois da booleana: **16 vértices, 12 faces, zero arestas não interligadas**, volume de 30.272,0 mm³ — o valor exato da conta: 80 × 60 × 40 menos 76 × 56 × 38.
+O detalhe que decide tudo é o Cortador atravessar o topo: ele vai de Z 2 a 40 mm, e o topo da caixa está em Z 40 mm — o Cortador termina **exatamente** no topo, sem ultrapassar. Na prática, isso funciona aqui porque o solucionador Exato lida bem com faces coincidentes — mas a regra do Capítulo 4.4 continua valendo: o cortador deve atravessar com folga. Se a sua booleana deixar uma face estranha no topo da caixa, aumente a altura do Cortador em 1 mm — Z 2 a 41 mm — e a face coincidente some. A caixa deste guia foi verificada depois da booleana: **16 vértices, 12 faces, zero arestas não interligadas**, volume de 30.272,0 mm³ — o valor exato da conta: 80 × 60 × 40 menos 76 × 56 × 38.
 
 Aplique o modificador quando a caixa estiver certa. O Cortador some da cena, e a caixa fica com a cavidade aberta em cima. É a primeira vez neste guia que aplicar é o passo certo — porque o próximo passo, a tampa, precisa da boca da caixa como referência, e a referência é mais fácil de medir na malha aplicada.
 
@@ -879,7 +879,7 @@ A tampa é dois cubos unidos: a **placa** de 80 × 60 × 3 mm, que cobre a boca 
 
 > **Atenção:** o ressalto fica **embaixo** da placa, dentro da boca da caixa — não em cima. Durante a preparação deste guia, o ressalto foi construído em cima da placa por engano — Z 43 a 45 mm — e a tampa ficou com uma saliência para cima, em vez de um encaixe para baixo. Os volumes eram os mesmos — 22.806,7 mm³ — e nada no verificador acusou: a peça estava errada e os números estavam certos. A lição é que o verificador confere a malha, não o projeto: ele não sabe que o ressalto devia entrar na boca. Quem sabe é você, olhando a peça. Confira o encaixe na vista antes de exportar: a tampa fechada deve mostrar só a placa, com o ressalto escondido dentro da caixa.
 
-Una a placa e o ressalto com um Boolean de **União** — o mesmo gesto do suporte — e renomeie o resultado para **Tampa**. Os números: **16 vértices, 12 faces, volume de 22.806,7 mm³**. A tampa é a peça mais simples do guia em contagem de faces — dois cubos unidos, 12 faces — e a mais exigente em tolerância: 0,2 mm por lado é o que separa a tampa que fecha da tampa que não entra.
+Una a placa e o ressalto com um Boolean de **União** — o mesmo gesto do suporte — e renomeie o resultado para **Tampa**. Os números: **16 vértices, 12 faces, volume de 22.806,7 mm³**. A tampa é, junto com a caixa, a peça mais simples do guia em contagem de faces — dois cubos unidos, 12 faces — e a mais exigente em tolerância: 0,2 mm por lado é o que separa a tampa que fecha da tampa que não entra.
 
 ## 10.4 A vista explodida: conferir o encaixe
 
@@ -893,7 +893,7 @@ Para fazer a vista explodida, selecione a tampa e suba 15 mm em Z — **G + Z + 
 
 A caixa e a tampa imprimem em orientações diferentes, e a orientação decide a qualidade do encaixe. A caixa imprime com a **boca para cima** — a cavidade aberta para cima, as paredes subindo da base. Nessa orientação, as paredes externas são verticais — sem saliência — e a cavidade interna imprime com as paredes subindo, sem suporte dentro. O fundo de 2 mm é a primeira camada sobre a mesa — uma área de 80 × 60 mm, que precisa de uma mesa bem nivelada para grudar por inteiro. Se a mesa estiver desnivelada, um canto da caixa descola — e a caixa sai torta.
 
-A tampa imprime com a **placa para baixo e o ressalto para cima** — o ressalto de 2 mm imprimindo no ar sobre a placa. O ressalto tem 75,6 × 55,6 mm e 2 mm de altura: ele imprime como uma segunda camada de base, sobre a placa, sem suporte — a primeira camada do ressalto gruda na placa, que já está impressa. A orientação inversa — ressalto para baixo — faria o ressalto imprimir no ar, com suporte, e a superfície do ressalto — a superfície que encaixa na caixa — sairia marcada pelo suporte. A superfície do encaixe precisa ser lisa: é ela que desliza na boca da caixa, e uma marca de suporte ali é um encaixe que trava.
+A tampa imprime com a **placa para baixo e o ressalto para cima** — o ressalto de 2 mm imprimindo sobre a placa. O ressalto tem 75,6 × 55,6 mm e 2 mm de altura: ele imprime como uma segunda camada de base, sobre a placa, sem suporte — a primeira camada do ressalto gruda na placa, que já está impressa. A orientação inversa — ressalto para baixo — faria o ressalto imprimir no ar, com suporte, e a superfície do ressalto — a superfície que encaixa na caixa — sairia marcada pelo suporte. A superfície do encaixe precisa ser lisa: é ela que desliza na boca da caixa, e uma marca de suporte ali é um encaixe que trava.
 
 O **preenchimento** das duas peças é 20% — o padrão para peças funcionais. As paredes são 2 mm, e o preenchimento de 20% dá rigidez à caixa sem gastar filamento: uma caixa de 30.272 mm³ com 20% de preenchimento usa cerca de 12 g de PLA. A tampa, com 22.806 mm³, usa cerca de 9 g. O tempo de impressão das duas juntas, com camada de 0,2 mm, é de cerca de duas horas — e a maior parte do tempo é a caixa, que é a peça maior.
 
@@ -903,7 +903,7 @@ O **preenchimento** das duas peças é 20% — o padrão para peças funcionais.
 
 A tampa do Capítulo 10 encaixa por atrito — o ressalto entra na boca e segura por fricção. O próximo passo é a tampa com rosca — a tampa que gira e fecha — e o caminho é o Screw do Capítulo 9, aplicado à tampa.
 
-O projeto é: um perfil de rosca — um triângulo de 1 mm de altura e 1 mm de base, repetido ao longo da parede interna da tampa — girado com o Screw, com o **Rosquear** igual ao passo da rosca e o **Ângulo** maior que 360° para fazer mais de uma volta. A rosca métrica M80 não existe na tabela — a rosca da tampa é uma rosca de passo 2 mm, com 3 voltas, numa parede de 2 mm de espessura. O perfil da rosca é um triângulo: base de 2 mm na parede, altura de 1 mm para dentro — e o triângulo gira em torno do eixo da tampa, subindo 2 mm por volta.
+O projeto é: um perfil de rosca — um triângulo, repetido ao longo da parede interna da tampa — girado com o Screw, com o **Rosquear** igual ao passo da rosca e o **Ângulo** maior que 360° para fazer mais de uma volta. Em vez de uma rosca métrica padronizada, a rosca da tampa é uma rosca de passo 2 mm, com 3 voltas, numa parede de 2 mm de espessura. O perfil da rosca é um triângulo: base de 2 mm na parede, altura de 1 mm para dentro — e o triângulo gira em torno do eixo da tampa, subindo 2 mm por volta.
 
 A tolerância da rosca é mais apertada que a do encaixe liso: a folga radial da rosca é de 0,15 mm por lado, e o passo precisa ser igual nos dois lados — a rosca da tampa e a rosca da caixa precisam ter o mesmo passo, ou não giram. A rosca impressa em FDM funciona — com camada de 0,15 mm ou 0,2 mm, o filete sai legível — mas exige uma impressora calibrada: o cubo de calibração do Capítulo 3.6 precisa medir 20,0 mm nos três eixos antes de tentar a rosca.
 
@@ -950,7 +950,7 @@ As opções, uma a uma:
 - **Aplicar modificadores** — marcado por padrão. É o que faz o STL sair com o Bevel, o Array e o Screw aplicados, mesmo com a pilha viva. Deixe marcado.
 - **Para frente / Para cima** — a orientação dos eixos no arquivo. **Y para frente, Z para cima** é o padrão, e é o que os fatiadores esperam: a peça sai em pé, com a base no chão.
 
-Depois de exportar, **leia o arquivo de volta**. O Capítulo 3 fez isso com o cubo: o STL de 12 triângulos e 684 bytes, com as coordenadas de −10 a +10 mm. Para o suporte, o STL tem 966 triângulos — 483 faces, duas por triângulo — e o volume lido de volta é 17.781,7 mm³, o mesmo do modelo. Se o volume lido de volta for diferente, a exportação errou — e o erro é quase sempre a unidade.
+Depois de exportar, **leia o arquivo de volta**. O Capítulo 3 fez isso com o cubo: o STL de 12 triângulos e 684 bytes, com as coordenadas de −10 a +10 mm. Para o suporte, o STL tem 966 triângulos — 483 faces, dois triângulos por face — e o volume lido de volta é 17.781,7 mm³, o mesmo do modelo. Se o volume lido de volta for diferente, a exportação errou — e o erro é quase sempre a unidade.
 
 ## 11.3 Exportar 3MF: unidade, materiais e vários objetos
 
@@ -998,7 +998,7 @@ A alternativa é a exportação em **Batch** — a opção do diálogo STL que e
 
 A terceira opção é o **3MF com vários objetos** — um arquivo só, com as cinco peças dentro, cada uma no seu lugar. O 3MF com Use Components marcado guarda a cena inteira, e o fatiador importa as cinco peças de uma vez. É o caminho da foto final: as cinco peças, num arquivo, na mesma mesa. E é o caminho da impressão simultânea: as cinco peças juntas, numa impressão só, com o tempo da peça mais alta.
 
-> **Dica:** o arquivo por peça é o arquivo de arquivo — o que você guarda, versiona e envia. O arquivo com várias peças é o arquivo de impressão — o que você fatia. Guarde um por peça, imprima vários por vez. E anote, no nome do arquivo, a versão da peça: `suporte-l-v2.stl` é a segunda versão do suporte — e a primeira continua guardada, caso a segunda tenha um problema.
+> **Dica:** o arquivo por peça é o arquivo de guarda — o que você guarda, versiona e envia. O arquivo com várias peças é o arquivo de impressão — o que você fatia. Guarde um por peça, imprima vários por vez. E anote, no nome do arquivo, a versão da peça: `suporte-l-v2.stl` é a segunda versão do suporte — e a primeira continua guardada, caso a segunda tenha um problema.
 
 ## 11.8 O que o fatiador faz com o STL: camadas, paredes e preenchimento
 
@@ -1008,7 +1008,7 @@ O STL que o Blender exporta é uma casca — vértices e triângulos, sem interi
 
 **Gerar paredes** é desenhar o contorno de cada camada com linhas de filamento. A parede é o perímetro da peça — e o número de perímetros decide a resistência: 2 perímetros são 0,8 mm de parede; 3 perímetros são 1,2 mm; 4 perímetros são 1,6 mm. A parede do vaso tem 2 mm — cinco linhas de um bico de 0,4 mm — e o fatiador desenha cinco perímetros, um ao lado do outro. A parede da caixa tem 2 mm — cinco perímetros. A parede do suporte tem 5 mm — e o fatiador desenha os perímetros de fora e preenche o meio. O número de perímetros é do fatiador, não do modelo — mas a espessura da parede é do modelo, e é por isso que o Capítulo 12 insiste nos 1,2 mm mínimos: com menos de três perímetros, a parede é fraca; com menos de um perímetro, a parede some.
 
-**Preencher** é o interior: o fatiador preenche o espaço dentro das paredes com uma estrutura — grade, giroide, favo de mel — com a densidade que você pedir. O preenchimento de 20% é o padrão para peças funcionais: o interior é 80% vazio, e a peça é leve e resistente. O preenchimento de 100% é sólido: o interior é todo filamento, e a peça é pesada e cara. O suporte com 20% de preenchimento pesa 22 g; com 100%, pesaria mais de 60 g — e demoraria três vezes mais. O preenchimento é a economia da impressão: menos material, menos tempo, resistência suficiente.
+**Preencher** é o interior: o fatiador preenche o espaço dentro das paredes com uma estrutura — grade, giroide, favo de mel — com a densidade que você pedir. O preenchimento de 20% é o padrão para peças funcionais: o interior é 80% vazio, e a peça é leve e resistente. O preenchimento de 100% é sólido: o interior é todo filamento, e a peça é pesada e cara. O suporte maciço, com 100%, pesa cerca de 22 g; com 20%, usa menos filamento e imprime mais rápido. O preenchimento é a economia da impressão: menos material, menos tempo, resistência suficiente.
 
 Os três passos — fatiar, paredes, preenchimento — acontecem no fatiador, não no Blender. Mas o modelo decide os três: a altura decide o número de camadas; a espessura da parede decide o número de perímetros; o volume decide o preenchimento. O modelo é a receita; o fatiador é o cozinheiro. E a receita deste guia — paredes de 2 mm, tolerância de 0,2 mm, saliências no chão — é a receita que o cozinheiro executa sem reclamar.
 
@@ -1024,9 +1024,9 @@ A orientação é a decisão mais importante: a peça é impressa camada por cam
 
 A espessura mínima é o limite do bico: um bico de 0,4 mm imprime paredes de 0,4 mm para cima, e uma parede de 0,2 mm some no fatiador — ele não tem como desenhar uma linha mais fina que o bico. A regra prática é: **paredes de 1,2 mm no mínimo** — três linhas de 0,4 mm — para peças funcionais, e 0,8 mm no mínimo para peças decorativas. O vaso tem parede de 2 mm; a caixa tem parede de 2 mm; o suporte tem parede de 5 mm. Todas passam. A parede que não passa é a que não tem espessura nenhuma: uma superfície plana, com uma face só, sem o outro lado. O fatiador ignora superfícies sem espessura — e o Solidify é o que dá espessura a elas.
 
-A tolerância é o acordo entre a peça e a impressora: o plástico impresso é sempre um pouco maior que o modelo, porque o filamento expande ao sair do bico. Um encaixe com folga zero no modelo não entra na impressão. A folga de 0,2 mm por lado da caixa do Capítulo 10 é o valor que funciona na maioria das impressoras — e a tabela do Capítulo 12.5 mostra como ajustar para a sua.
+A tolerância é o acordo entre a peça e a impressora: o plástico impresso é sempre um pouco maior que o modelo, porque o filamento expande ao sair do bico. Um encaixe com folga zero no modelo não entra na impressão. A folga de 0,2 mm por lado da caixa do Capítulo 10 é um valor que costuma funcionar — e a tabela do Capítulo 12.5 mostra como ajustar para a sua.
 
-Este capítulo tem duas partes: primeiro a parede fina e o Solidify, com a captura do modificador; depois as fichas de problemas — as dez situações que mais aparecem quando a peça vai do Blender para o fatiador, cada uma com a causa e a correção.
+Este capítulo tem duas partes: primeiro a parede fina e o Solidify, com a captura do modificador; depois as fichas de problemas — nove situações que aparecem quando a peça vai do Blender para o fatiador, cada uma com a causa e a correção.
 
 ## 12.1 A parede fina: dar espessura com o Solidify
 
@@ -1039,7 +1039,7 @@ A captura abaixo mostra o Solidify numa placa de 60 × 40 mm: o painel **Solidif
 Os parâmetros do Solidify:
 
 - **Espessura** — a distância entre as duas faces. **1,2 mm** é o valor deste guia: três linhas de um bico de 0,4 mm. Para uma parede decorativa, 0,8 mm basta; para uma parede que vai segurar peso, 2 mm é mais seguro.
-- **Deslocamento** — para que lado a espessura cresce. **0** cresce para os dois lados, meio milímetro para cada um; **1** cresce para fora; **−1** cresce para dentro. Para uma parede que precisa manter a medida de fora, use 1; para uma parede que precisa manter a medida de dentro, use −1; para uma parede sem referência, use 0.
+- **Deslocamento** — para que lado a espessura cresce. **0** cresce para os dois lados, metade para cada um; **1** cresce para fora; **−1** cresce para dentro. Para uma parede que precisa manter a medida de fora, use −1; para uma parede que precisa manter a medida de dentro, use 1; para uma parede sem referência, use 0.
 - **Rim Fill** — fecha a borda entre as duas faces. Marcado, sempre: sem ele, a placa fica com a borda aberta, e a borda aberta é uma aresta não interligada — o primeiro problema do Capítulo 7.
 - **Modo Simples** — o modo de cálculo. O modo **Complexo** lida melhor com cantos e curvas, mas é mais lento e cria mais faces. Para paredes planas, o Simples basta.
 
@@ -1049,7 +1049,7 @@ Depois de aplicar o Solidify, verifique a peça com o Toolbox: a placa de 60 × 
 
 **Sintoma:** a peça aparece no fatiador como um ponto, ou com 0,02 mm de altura. O fatiador mostra a peça minúscula, no canto da mesa.
 
-**Causa:** a opção **Unidades da cena** estava marcada na exportação STL. Com a cena em milímetros, a escala da unidade é 0,001, e o exportador multiplicou as coordenadas por 0,001. A peça de 20 mm saiu com 0,02 mm. É a armadilha do Capítulo 3.4 — a mais comum de todas, e a que mais tempo rouba de quem está começando.
+**Causa:** a opção **Unidades da cena** estava marcada na exportação STL. Com a cena em milímetros, a escala da unidade é 0,001, e o exportador multiplicou as coordenadas por 0,001. A peça de 20 mm saiu com 0,02 mm. É a armadilha do Capítulo 3.4 — comum e capaz de roubar tempo de quem está começando.
 
 **Correção:** exporte de novo, com **Unidades da cena desligada** e **Escala 1,000**. Antes de exportar, confira as unidades da cena no Properties: **Sistema de unidades Métrico**, **Comprimento Milímetros**, **Escala das unidades 0,001**. E depois de exportar, leia o STL de volta e confira as coordenadas — o Capítulo 3 mostrou o procedimento com o cubo de 20 mm: 12 triângulos, coordenadas de −10 a +10 mm. Se as coordenadas lidas de volta forem de −0,01 a +0,01, a exportação errou de novo.
 
@@ -1059,7 +1059,7 @@ Depois de aplicar o Solidify, verifique a peça com o Toolbox: a placa de 60 × 
 
 **Sintoma:** o fatiador acusa "malha não manifold", "buracos na malha" ou "a peça não é estanque", e se recusa a fatiar — ou fatia com falhas.
 
-**Causa:** a peça tem arestas não interligadas — buracos na superfície, faces soltas ou arestas que pertencem a uma face só. A causa mais comum é uma booleana que deixou uma face coincidente, ou uma escultura que rasgou a malha, ou um Bevel que exagerou e criou faces degeneradas.
+**Causa:** a peça tem arestas não interligadas — buracos na superfície, faces soltas ou arestas que pertencem a uma face só. Uma causa comum é uma booleana que deixou uma face coincidente, ou uma escultura que rasgou a malha, ou um Bevel que exagerou e criou faces degeneradas.
 
 **Correção:** volte ao Blender, selecione a peça, abra a aba **3D Print** e clique em **Verificar Tudo**. Leia o resultado: o número de **Bordas Não Interligadas** diz quantas arestas estão no buraco. Clique na linha do resultado para selecionar as arestas, em Modo de Edição, e veja onde está o buraco. Feche com **Malha → Preencher** (*Fill*), ou use **Fazer Interligações** (*Make Manifold*) na seção Limpeza do Toolbox — ele fecha o buraco, remove as faces soltas e corrige as normais. Verifique de novo: Bordas Não Interligadas deve ser 0. Só então exporte.
 
@@ -1071,7 +1071,7 @@ Depois de aplicar o Solidify, verifique a peça com o Toolbox: a placa de 60 × 
 
 **Causa:** a orientação. A peça está deitada ou de lado, com as saliências no ar. O Capítulo 8.1 mostrou o suporte com 61 faces salientes — mas com a maior delas encostada na mesa, e o resto imprimível como ponte. A mesma peça, girada 90°, tem a parede inteira como saliência no ar.
 
-**Correção:** gire a peça no fatiador — ou no Blender, antes de exportar — até a maior face plana ficar embaixo. A regra é: a face que encosta na mesa não precisa de suporte, e as saliências que ficam no ar precisam. Para o suporte, a orientação certa é a base no chão. Para a caixa, a boca para cima — a cavidade imprime com a parede subindo, sem suporte dentro. Para o vaso, a base no chão — a parede sobe em círculo, sem saliência. Para a tampa, a placa para baixo e o ressalto para cima — o ressalto imprime no ar sobre a placa, com 2 mm de altura, sem suporte.
+**Correção:** gire a peça no fatiador — ou no Blender, antes de exportar — até a maior face plana ficar embaixo. A regra é: a face que encosta na mesa não precisa de suporte, e as saliências que ficam no ar precisam. Para o suporte, a orientação certa é a base no chão. Para a caixa, a boca para cima — a cavidade imprime com a parede subindo, sem suporte dentro. Para o vaso, a base no chão — a parede sobe em círculo, sem saliência. Para a tampa, a placa para baixo e o ressalto para cima — o ressalto imprime sobre a placa, com 2 mm de altura, sem suporte.
 
 **Prevenção:** modele já na orientação de impressão. O suporte, o vaso, a caixa e a tampa deste guia foram todos modelados em pé, com a base no chão — a orientação de impressão é a orientação de modelagem. Quando você modelar uma peça nova, pergunte antes de começar: como ela vai ficar na mesa? A resposta decide a orientação da modelagem.
 
@@ -1122,7 +1122,7 @@ A caixa deste guia usa **0,2 mm por lado** — ressalto de 75,6 × 55,6 mm na bo
 
 **Correção:** no Blender, entre no Modo de Edição, selecione tudo (**A**) e use **Malha → Normais → Recalcular para Fora** (**Shift + N**). Verifique com o Toolbox: o número de **Faces Sobrepostas** cai, e a peça passa a ter todas as normais para fora. Para ver as normais antes de corrigir, ative **Visualizar → Sobreposições → Normais** no Viewport — as normais aparecem como linhas azuis, e as invertidas apontam para dentro da peça.
 
-**Prevenção:** recalcule as normais depois de cada booleana. As booleanas são a causa mais comum de normal invertida — o solucionador cria faces novas, e algumas nascem viradas. O gesto é rápido — **Shift + N** — e evita o erro que mais confunde quem está começando, porque a peça parece certa na tela e sai errada na impressão.
+**Prevenção:** recalcule as normais depois de cada booleana. As booleanas são uma causa comum de normal invertida — o solucionador cria faces novas, e algumas nascem viradas. O gesto é rápido — **Shift + N** — e evita um erro que confunde quem está começando, porque a peça parece certa na tela e sai errada na impressão.
 
 ## 12.9 O exportador 3MF não aparece no menu
 
@@ -1138,7 +1138,7 @@ A caixa deste guia usa **0,2 mm por lado** — ressalto de 75,6 × 55,6 mm na bo
 
 **Sintoma:** o STL tem dezenas de megabytes, o fatiador demora minutos para abrir, ou o arquivo não abre no programa de envio.
 
-**Causa:** a malha tem faces demais. As causas mais comuns são um Screw com 128 fatias em vez de 32, uma escultura com Dyntopo sem limite, ou um Bevel com 8 segmentos numa peça pequena. Cada face vira 50 bytes no STL binário — 1 milhão de faces são 50 MB.
+**Causa:** a malha tem faces demais. Causas comuns são um Screw com 128 fatias em vez de 32, uma escultura com Dyntopo sem limite, ou um Bevel com 8 segmentos numa peça pequena. Cada face vira 50 bytes no STL binário — 1 milhão de faces são 50 MB.
 
 **Correção:** reduza a contagem onde ela é desnecessária: o Screw com **Steps 32** em vez de 64 ou 128; o Bevel com **Segmentos 2 ou 3** em vez de 6 ou 8; a escultura com o modificador **Decimate** — **Razão 0,5** reduz a malha à metade, sem mudar a forma visível. O vaso deste guia tem 160 faces e o STL tem poucos kilobytes; o suporte tem 483 faces; a caixa tem 12. Uma peça funcional raramente precisa de mais que alguns milhares de faces.
 
@@ -1161,15 +1161,15 @@ Se algum passo falhar, a ficha correspondente neste capítulo diz a causa e a co
 
 ## 12.12 O fatiador que você usa: PrusaSlicer, OrcaSlicer, Cura e Bambu Studio
 
-O Blender exporta o modelo; o fatiador transforma o modelo em impressão. Os quatro fatiadores cobertos pelos outros guias do projeto leem os arquivos deste guia sem nenhuma conversão:
+O Blender exporta o modelo; o fatiador transforma o modelo em impressão. Quatro dos fatiadores cobertos pelos outros guias do projeto leem os arquivos deste guia sem nenhuma conversão:
 
-**PrusaSlicer** — o fatiador da Prusa, open-source, que lê STL, 3MF e OBJ. É o fatiador de referência deste guia: as medidas, as orientações e as tolerâncias foram conferidas nele. O PrusaSlicer mostra as dimensões do modelo na lista de objetos, e a prévia da primeira camada no modo de prévia. O projeto tem um guia próprio no repositório — o guia do PrusaSlicer — e é o fatiador recomendado para quem está começando com o Blender, porque a interface é direta e os perfis de impressão são bons por padrão.
+**PrusaSlicer** — o fatiador da Prusa, open-source, que lê STL, 3MF e OBJ. É o fatiador de referência deste guia: as medidas, as orientações e as tolerâncias foram conferidas nele. O PrusaSlicer mostra as dimensões do modelo na lista de objetos, e a prévia da primeira camada no modo de prévia. O projeto tem um guia próprio no repositório — o guia do PrusaSlicer.
 
-**OrcaSlicer** — o fatiador open-source baseado no Bambu Studio, que lê STL, 3MF e OBJ, e que tem os melhores recursos de calibração: o teste de tolerância, o teste de temperatura e o teste de fluxo são embutidos. Para a caixa com tampa, o OrcaSlicer tem o teste de tolerância pronto — imprima o teste, meça, e use a folga que funcionou. O projeto tem um guia próprio do OrcaSlicer.
+**OrcaSlicer** — o fatiador open-source baseado no Bambu Studio, que lê STL, 3MF e OBJ, e que tem recursos de calibração: o teste de tolerância, o teste de temperatura e o teste de fluxo são embutidos. Para a caixa com tampa, o OrcaSlicer tem o teste de tolerância pronto — imprima o teste, meça, e use a folga que funcionou. O projeto tem um guia próprio do OrcaSlicer.
 
-**UltiMaker Cura** — o fatiador da UltiMaker, o mais antigo dos quatro, que lê STL, 3MF e OBJ. O Cura tem o maior número de perfis de impressora — quase toda impressora do mercado tem um perfil no Cura — e é o fatiador recomendado quando a impressora não tem perfil nos outros. O projeto tem um guia próprio do Cura.
+**UltiMaker Cura** — o fatiador da UltiMaker, que lê STL, 3MF e OBJ. O projeto tem um guia próprio do Cura.
 
-**Bambu Studio** — o fatiador da Bambu Lab, que lê STL, 3MF e OBJ, e que é o fatiador das impressoras Bambu. O Bambu Studio é o único dos quatro que aproveita o 3MF completo — materiais, cores e vários objetos — porque o formato 3MF foi desenhado para a impressão multicolor das Bambu. Para o vaso vermelho do Capítulo 13, o Bambu Studio mostra a peça vermelha e o slot de filamento correspondente. O projeto tem um guia próprio do Bambu Studio.
+**Bambu Studio** — o fatiador da Bambu Lab, que lê STL, 3MF e OBJ, e que é o fatiador das impressoras Bambu. O Bambu Studio aproveita os materiais, as cores e os vários objetos do 3MF. Para o vaso vermelho do Capítulo 13, o Bambu Studio mostra a peça vermelha e o slot de filamento correspondente. O projeto tem um guia próprio do Bambu Studio.
 
 Os quatro fatiadores concordam nas medidas — 20 mm no Blender são 20 mm em todos eles — e discordam nos detalhes: cada um tem os seus perfis, os seus testes e a sua interface. O modelo é o mesmo; o fatiador é a escolha de quem imprime. E o guia de cada fatiador, no repositório, mostra o passo a passo do fatiamento — da importação do STL à impressão.
 
@@ -1179,7 +1179,7 @@ A peça sai da impressora com as marcas da impressão — as linhas de camada, a
 
 **Lixar** tira as linhas de camada e as marcas do suporte. A lixa d'água — 220, 400 e 800, nesta ordem — alisa o PLA sem derreter: lixe com água, em movimentos circulares, e a superfície vai ficando lisa. A peça lixada perde um pouco de medida — a lixa tira material — então não lixe as superfícies de encaixe: a tampa lixada no ressalto fica folgada, e a folga de 0,2 mm some. Lixe as superfícies visíveis — a base do suporte, a parede do vaso, a tampa da caixa — e deixe as superfícies de encaixe como saíram da impressora.
 
-**Colar** junta as peças que não cabem na mesa — ou que quebraram. A cola de cianoacrilato — a supercola — cola PLA em segundos, e a junta fica mais forte que a peça: a peça quebra ao lado da cola, não na cola. Para colar, as superfícies precisam estar limpas e planas — lixe as duas faces com a lixa 220, passe a cola numa só, pressione por trinta segundos. A cola de cianoacrilato não cola PETG bem — para PETG, use a cola específica, ou a solda por fricção.
+**Colar** junta as peças que não cabem na mesa — ou que quebraram. A cola de cianoacrilato — a supercola — cola PLA em segundos, e a junta costuma ficar firme. Para colar, as superfícies precisam estar limpas e planas — lixe as duas faces com a lixa 220, passe a cola numa só, pressione por trinta segundos. A cola de cianoacrilato não cola PETG bem — para PETG, use a cola específica, ou a solda por fricção.
 
 **Pintar** cobre as linhas de camada e dá a cor final. O primer — o fundo preparador — é obrigatório: o PLA não segura tinta sem primer, e a tinta descasca. Passe duas demãos de primer, lixe com a 400 entre elas, e pinte com tinta acrílica em spray — duas demãos finas, não uma grossa. A tinta grossa escorre e cobre o detalhe; a tinta fina cobre sem esconder. E a cor do material — o PLA Vermelho do vaso — é a cor da peça sem pintar: para peças que vão ser pintadas, o filamento pode ser qualquer cor — o primer cobre tudo.
 
@@ -1222,7 +1222,7 @@ O material é a ponte entre o modelo e a impressão multicolor: no 3MF, o materi
 Cada projeto tem uma variação que usa a mesma técnica com um número diferente — e que vale como exercício:
 
 - **Suporte com três furos** — o suporte do Capítulo 4, com um terceiro furo no meio, a 10 mm dos outros dois. O gesto é o mesmo: duplicar o cilindro, posicionar, booleana de diferença. O volume cai um pouco — cada furo tira cerca de 98 mm³ — e a verificação continua com zero arestas não interligadas.
-- **Vaso mais alto** — o vaso do Capítulo 9, com o perfil subindo até 40 mm em vez de 25 mm. Mude o ponto (15, 25) para (15, 40) e o ponto (13, 25) para (13, 40): o Screw refaz o vaso sozinho. O volume sobe para cerca de 8.700 mm³.
+- **Vaso mais alto** — o vaso do Capítulo 9, com o perfil subindo até 40 mm em vez de 25 mm. Mude o ponto (15, 25) para (15, 40) e o ponto (13, 25) para (13, 40): o Screw refaz o vaso sozinho. O volume sobe junto.
 - **Caixa maior** — a caixa do Capítulo 10, com 100 × 80 × 50 mm. Mude o cubo de fora e o Cortador — 96 × 76 × 48 mm — e o ressalto da tampa — 95,6 × 75,6 × 2 mm. A folga continua 0,2 mm por lado: a tolerância não muda com o tamanho, e é por isso que a tabela do Capítulo 12.6 não depende da medida.
 - **Esfera com Dyntopo** — a esfera do Capítulo 6, com a topologia dinâmica ligada e o detalhe em 2 mm. Esculpa um relevo mais fino — um rosto, uma textura — e compare o volume e a contagem de faces com a esfera sem Dyntopo. A malha cresce, e o Capítulo 12.10 diz quando parar.
 
@@ -1231,12 +1231,12 @@ Cada projeto tem uma variação que usa a mesma técnica com um número diferent
 O Blender é maior que este guia — muito maior. O que ficou de fora, de propósito:
 
 - **Animação** — o Blender é um programa de animação, e a modelagem para impressão usa uma fração dele. Os workspaces Animation, Rendering e Compositing não aparecem neste guia.
-- **Geometry Nodes** — o sistema procedural do Blender, que gera malhas por nós. É a ferramenta mais poderosa do Blender para peças paramétricas — e a mais complexa. Vale um guia próprio.
+- **Geometry Nodes** — o sistema procedural do Blender, que gera malhas por nós. É uma ferramenta poderosa do Blender para peças paramétricas — e complexa. Vale um guia próprio.
 - **Texturização** — UV, pintura de textura e materiais complexos. Para impressão 3D, a textura é o relevo da escultura — e o Capítulo 6 cobre o básico.
 - **Roscas** — o Screw faz roscas, com o perfil certo e o deslocamento certo. É um projeto para depois, com a tabela de roscas métricas.
 - **Peças articuladas** — dobradiças impressas, encaixes móveis, peças com folga de movimento. A tolerância do Capítulo 12.6 é o começo — a folga de movimento é o próximo passo.
 
-A documentação oficial do Blender — `docs.blender.org/manual` — é a referência para tudo isso, e o manual em português cobre a maior parte da interface. O repositório dos guias — `github.com/ils15/tutoriais-impressao-3d` — tem os outros nove guias, e o próximo da fila de modelagem depois do Blender é o Tinkercad, para quem quer começar sem instalar nada.
+A documentação oficial do Blender — `docs.blender.org/manual` — é a referência para tudo isso, e o manual em português cobre a maior parte da interface. O repositório dos guias — `github.com/ils15/tutoriais-impressao-3d` — tem os outros dez guias; o de Tinkercad, ainda planejado, é para quem quer começar sem instalar nada.
 
 ## 13.5 Montar o arquivo final: as cinco peças numa cena
 
@@ -1254,7 +1254,7 @@ A ordem de impressão das peças deste guia é a ordem do aprendizado: primeiro 
 
 Cada peça impressa é uma verificação do modelo: meça a peça impressa com o paquímetro e compare com o modelo. O suporte impresso deve medir 60 × 40 × 35 mm; o vaso, Ø 30 × 25 mm; a caixa, 80 × 60 × 40 mm. Se alguma medida estiver fora em mais de 0,2 mm, a impressora precisa de calibração — e o cubo de calibração diz onde. Se a tampa não entrar na caixa, a folga precisa aumentar — e o Capítulo 12.6 diz quanto. Se a esfera sair com o relevo apagado, a camada estava grossa demais — e 0,15 mm de camada mostra o relevo melhor que 0,3 mm.
 
-O guia termina aqui — mas o projeto continua: o próximo guia da fila de modelagem é o Tinkercad, para quem quer modelar sem instalar nada, e os guias de fatiamento — PrusaSlicer, OrcaSlicer, Cura e Bambu Studio — mostram o passo a passo do fatiamento de cada peça deste guia. O Blender é a ferramenta de modelar; o fatiador é a ferramenta de imprimir; e os dois juntos são a impressão 3D.
+O guia termina aqui — mas o projeto continua: o guia de Tinkercad, ainda planejado, é para quem quer modelar sem instalar nada, e os guias de fatiamento — PrusaSlicer, OrcaSlicer, Cura e Bambu Studio — mostram o passo a passo do fatiamento de cada peça deste guia. O Blender é a ferramenta de modelar; o fatiador é a ferramenta de imprimir; e os dois juntos são a impressão 3D.
 
 ## 13.7 Depois do guia: o que modelar a seguir
 
@@ -1268,7 +1268,7 @@ O guia termina com quatro peças — mas a modelagem para impressão 3D começa 
 
 **O suporte articulado** — dois suportes em L unidos por uma dobradiça impressa: um cilindro de Ø 6 mm atravessando as duas peças, com 0,3 mm de folga por lado — a folga de movimento do Capítulo 12.6. A dobradiça impressa é a peça que se move depois de impressa — e é o projeto que usa tudo: booleana, tolerância, orientação e o fatiador.
 
-Cada projeto é uma variação de um capítulo deste guia — e cada variação ensina uma coisa nova. O guia é o vocabulário; os projetos são as frases. Modele um por semana, imprima, meça, ajuste — e em dois meses você modela sem o guia.
+Cada projeto é uma variação de um capítulo deste guia — e cada variação ensina uma coisa nova. O guia é o vocabulário; os projetos são as frases. Modele, imprima, meça e ajuste — com a prática, você modela sem o guia.
 
 ---
 
@@ -1436,7 +1436,7 @@ Este apêndice lista os parâmetros que aparecem neste guia, um por um, com o va
 
 ### Saliência: 45°
 
-**Valor usado:** 45°. **Onde:** 3D Print → Analyze → Saliência. **O que faz:** o ângulo máximo de uma face com a vertical para não precisar de suporte. **Quando mudar:** quando a sua impressora imprimir saliências maiores sem suporte — 60° é comum em impressoras bem calibradas — mude o ângulo e verifique de novo. O relatório passa a refletir a sua impressora.
+**Valor usado:** 45°. **Onde:** 3D Print → Analyze → Saliência. **O que faz:** o ângulo máximo de uma face com a vertical para não precisar de suporte. **Quando mudar:** quando a sua impressora imprimir saliências maiores sem suporte — 60° é possível em algumas impressoras — mude o ângulo e verifique de novo. O relatório passa a refletir a sua impressora.
 
 ## A.8 A exportação STL
 
@@ -1572,7 +1572,7 @@ Este apêndice lista os parâmetros que aparecem neste guia, um por um, com o va
 
 **Face fina** — a face menor que 0,001 mm de espessura. As lascas da booleana. O suporte tem 4, de 0,01 mm², e imprime bem.
 
-**Fatiador** (*slicer*) — o programa que transforma o modelo 3D em camadas e gera o G-code para a impressora. PrusaSlicer, OrcaSlicer, Cura e Bambu Studio são os fatiadores cobertos pelos outros guias do projeto.
+**Fatiador** (*slicer*) — o programa que transforma o modelo 3D em camadas e gera o G-code para a impressora. PrusaSlicer, OrcaSlicer, Cura e Bambu Studio são alguns dos fatiadores cobertos pelos outros guias do projeto.
 
 **Fundir** (*merge*) — juntar vértices que caem no mesmo lugar. No Screw, funde os vértices do eixo e fecha o fundo do vaso. No Modo de Edição, funde os vértices selecionados.
 
@@ -1640,7 +1640,7 @@ Este apêndice lista os parâmetros que aparecem neste guia, um por um, com o va
 
 **Suporte** (*support*) — o material que o fatiador imprime para segurar as saliências — as faces com mais de 45° no ar. O suporte é removido depois da impressão e deixa marca. A melhor impressão é a que não precisa de suporte.
 
-**Ponte** (*bridging*) — a linha de filamento impressa no ar, entre dois pontos de apoio. Furos de até 5 mm imprimem como ponte sem suporte — o suporte do Capítulo 4 usa isso.
+**Ponte** (*bridging*) — a linha de filamento impressa no ar, entre dois pontos de apoio. Furos de até 5 mm costumam imprimir como ponte sem suporte — o suporte do Capítulo 4 usa isso.
 
 **Aderência** — a capacidade da primeira camada de grudar na mesa. Mesa nivelada e limpa, primeira camada bem calibrada. O cubo de calibração testa a aderência.
 
@@ -1744,7 +1744,7 @@ Este apêndice lista os parâmetros que aparecem neste guia, um por um, com o va
 
 > **Nota:** os atalhos deste apêndice são os do **mapa de teclas padrão** do Blender 5.2, com a seleção com o botão esquerdo e o botão direito para o menu de contexto — o mapa que o Quick Setup oferece na primeira abertura. Se você escolheu outro mapa na primeira abertura — seleção com o botão direito, por exemplo — os atalhos do mouse mudam, e os atalhos do teclado continuam os mesmos. O mapa pode ser trocado a qualquer momento em **Editar → Preferências → Mapa de teclas**.
 
-## C.5 Os atalhos do Modo de Edição
+## C.4 Os atalhos do Modo de Edição
 
 | Atalho | O que faz |
 |---|---|
@@ -1777,11 +1777,11 @@ Este apêndice lista os parâmetros que aparecem neste guia, um por um, com o va
 | **/** | Isolar a seleção na vista |
 | **Shift + H** | Ocultar tudo menos a seleção |
 
-Os atalhos **1, 2 e 3** trocam o modo de seleção — vértices, arestas, faces — e são os atalhos que você mais usa no Modo de Edição: o cubo quebrado do Capítulo 7.3 é feito selecionando a face com o modo de faces (tecla **3**) e apagando com **X**. O **E** extruda — empurra a seleção para fora, criando geometria nova — e é a ferramenta de modelagem mais usada depois dos modificadores: uma face extrudada vira uma parede, uma aresta extrudada vira uma face. O **Ctrl + R** corta a malha em laço — divide as faces ao meio, criando uma linha de vértices nova — e é o que você usa para dar mais detalhe a uma região sem subdividir a peça inteira.
+Os atalhos **1, 2 e 3** trocam o modo de seleção — vértices, arestas, faces — e são os atalhos que você mais usa no Modo de Edição: o cubo quebrado do Capítulo 7.3 é feito selecionando a face com o modo de faces (tecla **3**) e apagando com **X**. O **E** extruda — empurra a seleção para fora, criando geometria nova — e é uma ferramenta de modelagem essencial: uma face extrudada vira uma parede, uma aresta extrudada vira uma face. O **Ctrl + R** corta a malha em laço — divide as faces ao meio, criando uma linha de vértices nova — e é o que você usa para dar mais detalhe a uma região sem subdividir a peça inteira.
 
 > **Nota:** os atalhos do Modo de Edição só funcionam no Modo de Edição — no Modo de Objeto, a tecla **1** muda para a vista frontal (no teclado numérico) ou para outra coisa. O modo decide o atalho — e a barra de status mostra o que cada tecla faz no modo atual. Quando um atalho não fizer o que você espera, confira o modo: a tecla certa no modo errado não faz nada, ou faz outra coisa.
 
-## C.4 Os painéis: Properties, Outliner e barra lateral
+## C.5 Os painéis: Properties, Outliner e barra lateral
 
 **Properties** — o painel da direita, com as abas de contexto: Ferramenta, Renderizar, Saída, Vista, Cena, Mundo, Objeto, Modificadores, Material, Textura. A aba **Modificadores** é a da pilha — Adicionar modificador, os parâmetros, aplicar, remover. A aba **Cena** é a das unidades — Métrico, Milímetros, Escala 0,001. A aba **Material** é a do material — a cor de base, a rugosidade. Cada aba aparece conforme a seleção: sem objeto selecionado, as abas de objeto somem; com um objeto selecionado, as abas dele aparecem.
 

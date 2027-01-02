@@ -8,11 +8,12 @@ automaticamente em cada atualização.
 
 ## Tutoriais
 
-Cada tutorial traz telas do fatiador, exemplos de uso e passo a passo. Ordem de
+Cada tutorial traz telas do programa, exemplos de uso e passo a passo. Ordem de
 produção: Bambu Studio, OrcaSlicer, Anycubic Next Slicer, PrusaSlicer, Cura,
 Lychee Slicer, CHITUBOX, Creality Print, Anycubic Photon Workshop, VoxelDance
-Tango e Formlabs PreForm (CHITUBOX, Photon Workshop, Tango e PreForm são de
-resina).
+Tango e Formlabs PreForm (Lychee Slicer, CHITUBOX, Photon Workshop, Tango e
+PreForm são de resina). Há também guias de modelagem: FreeCAD, Blender e
+OpenSCAD.
 
 | Tutorial | Nível | Status |
 |---|---|---|
@@ -24,9 +25,12 @@ resina).
 | [Lychee Slicer — Guia Completo](tutoriais/lychee-slicer/) | Iniciante ao avançado | Em produção — 153 páginas, 20 imagens |
 | [CHITUBOX — Guia Completo](tutoriais/chitubox/) | Iniciante ao avançado | Em produção — CHITUBOX Basic 2.3.1 (119 págs, 36.704 palavras, 35 imagens) |
 | [Creality Print — Guia Completo](tutoriais/creality-print/) | Iniciante ao avançado | Em produção — Creality Print 7.3.3 (163 páginas, 55.297 palavras, 32 imagens) |
-| [Anycubic Photon Workshop — Guia Completo](tutoriais/photon-workshop/) | Iniciante ao avançado | Planejado — depois do Creality Print (resina) |
-| [VoxelDance Tango — Guia Completo](tutoriais/voxeldance-tango/) | Iniciante ao avançado | Planejado — depois do Photon Workshop (resina) |
-| [Formlabs PreForm — Guia Completo](tutoriais/preform/) | Iniciante ao avançado | Planejado — depois do VoxelDance Tango (resina) |
+| [FreeCAD — Guia Completo](tutoriais/freecad/) | Iniciante ao avançado | Em produção — 101 páginas, 26 imagens |
+| [Blender — Guia Completo](tutoriais/blender/) | Iniciante ao avançado | Em produção — 100 páginas, 28 imagens |
+| [OpenSCAD — Guia Completo](tutoriais/openscad/) | Iniciante ao avançado | Em produção — 116 páginas, 30 imagens |
+| Anycubic Photon Workshop — Guia Completo | Iniciante ao avançado | Planejado — depois do Creality Print (resina) |
+| VoxelDance Tango — Guia Completo | Iniciante ao avançado | Planejado — depois do Photon Workshop (resina) |
+| Formlabs PreForm — Guia Completo | Iniciante ao avançado | Planejado — depois do VoxelDance Tango (resina) |
 
 ## Como baixar
 
