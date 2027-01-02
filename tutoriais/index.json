@@ -179,6 +179,18 @@
       "status": "em-producao",
       "title": "OpenSCAD — Guia Completo",
       "updated_at": "2027-01-02"
+    },
+    {
+      "categoria": "modelagem",
+      "description": "Guia completo do Onshape, modelagem 3D online e gratuita da PTC para impressão 3D, com telas, uso e passo a passo.",
+      "estimated_time": null,
+      "level": "Iniciante ao avançado",
+      "path": "tutoriais/onshape",
+      "pdf": null,
+      "slug": "onshape",
+      "status": "planejado",
+      "title": "Onshape — Guia Completo",
+      "updated_at": "2027-01-02"
     }
   ]
 }
