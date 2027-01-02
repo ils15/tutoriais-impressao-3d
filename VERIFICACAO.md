@@ -16,20 +16,21 @@ repassadas por aí podem estar desatualizadas ou alteradas.
 ## Como conferir se o seu PDF é o oficial
 
 Compare o SHA256 do arquivo que você baixou com os valores abaixo
-(atualizados em 2027-01-01):
+(atualizados em 2027-01-02):
 
 | Guia | Páginas | SHA256 |
 |------|---------|--------|
-| `bambu-studio-guia-completo.pdf` | 215 | `63ed8ce4836ba76a436359136273d1d69acb683a936a664311c0fc00948c4bc2` |
-| `orca-slicer.pdf` | 201 | `14b1f7cc15825d45f598be4c3b2584b489be4159afadb1f1029e86cde65cfcdb` |
-| `anycubic-next-slicer.pdf` | 198 | `83d778796b16750b5488bfe1029ff73adc659ca695f201b44302c889d7f8b89f` |
-| `prusa-slicer.pdf` | 185 | `58226cb207b0c814bbc43889e2bee5e3396100632a88288b7d2e4f356ec3db2a` |
-| `cura.pdf` | 163 | `091b5c207a4ab33c2deab648865b0b0fa94d8e4f0c2423f06907fedadd4f842c` |
-| `lychee-slicer.pdf` | 153 | `7f3d4c0c2ab31b67728233b9be407cbef456f9d044d55d5619473452a71823c4` |
-| `chitubox.pdf` | 119 | `b95a6782e7d077b404c8ba9f979828d6e3883897070edab6c2fa11f944122afa` |
-| `creality-print.pdf` | 163 | `778efa364a4154aa1a5901873af838ec302194de477c8bbf2e1145d16202031a` |
-| `freecad.pdf` | 101 | `9c4ce00c781bb3281a3109731840129c605552e36c80b467a501e8311b80380e` |
-| `blender.pdf` | 100 | `8ab94177ea09755ebac7acdad1c14822a310a7ed3dd402c8cb2ad731f9e8dbed` |
+| `bambu-studio-guia-completo.pdf` | 215 | `8a2b8f9c4d21ce268bd35c33462d77785d1152021fdd74edb286010afc085b6a` |
+| `orca-slicer.pdf` | 201 | `41ca405ad268e46f4e91014928a2711d8f75c56ad1cfa2cb5df0f544c76ab1e1` |
+| `anycubic-next-slicer.pdf` | 198 | `66e6a24351c729a611aeff8e84c4e7e1f4dd375e0e7c1542df5024604fd358e8` |
+| `prusa-slicer.pdf` | 185 | `1d78199ca5a61cc196e8c7461cf233dedf2e0f012718729aebecab15a247ecd4` |
+| `cura.pdf` | 163 | `ef3a1bebd36062680fa2bcd8c49c3b76e0044d954fad109160a25cc58e9f5954` |
+| `lychee-slicer.pdf` | 153 | `c6d66799e60c0fe4f9f95c25fb98d7e680fe50947a779b4e99a97a65f1ba74d0` |
+| `chitubox.pdf` | 119 | `78f89e07d560f31b498149bd36fd2b529706cae3dcbfa67e59758bcee72c24d7` |
+| `openscad.pdf` | 116 | `dce74716574269897c1e43efbf1725a76d1eaa0ea456a12b9f31eedddd85461c` |
+| `creality-print.pdf` | 163 | `dd53e6ee2c5d59696d3144f98c7817d336a724c41e99ab51b2c33c15c9ab7c24` |
+| `freecad.pdf` | 101 | `408f0dfd7c04c4b692c74fb986a96b2a27ec66b231894cb889661a37efb66547` |
+| `blender.pdf` | 100 | `1c8b5935d5fc764a62c18ebeed743358165dc54d5a2b7f2dbc33288b09b516c8` |
 
 No Linux ou macOS, rode no terminal, na pasta do arquivo:
 
