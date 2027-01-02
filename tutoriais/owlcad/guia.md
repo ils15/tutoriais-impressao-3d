@@ -132,7 +132,7 @@ Depois de criar o projeto, aparece o diálogo **Start with a shape** — "Drop o
 
 ---
 
-## 1.5 Um pouco de contexto: de onde veio o OwlCAD
+## 1.6 Um pouco de contexto: de onde veio o OwlCAD
 
 O OwlCAD é um produto da **Spare Matter Corp** — uma empresa pequena, com um produto jovem. O beta foi lançado por volta de setembro de 2026, e o editor ainda muda toda semana: o painel de novidades ("What's new") deste guia, da semana de 28 de dezembro de 2026, lista dezenas de recursos que chegaram no mês anterior — texto no sketch, importação de DXF/SVG, AutoConstrain, exportação Bambu, perfis de impressora com calibração, quatro fidgets novos.
 
@@ -143,7 +143,7 @@ O modelo de negócio é simples e está escrito na página inicial: modelagem, i
 > **Atenção:** um beta de uma única empresa é um risco real — se a empresa fechar, o serviço some. É por isso que o Capítulo 13.9 insiste nos três jeitos de guardar: o arquivo .owlcad é seu, o STL é seu, e nenhum dos dois depende do OwlCAD existir amanhã. Guarde os arquivos; não confie só na nuvem.
 
 
-## 1.6 O que o OwlCAD não é
+## 1.7 O que o OwlCAD não é
 
 É útil dizer o que o OwlCAD não é, porque a confusão mais comum de quem chega é esperar dele o que ele não promete.
 
@@ -155,7 +155,7 @@ O modelo de negócio é simples e está escrito na página inicial: modelagem, i
 
 **Não é offline.** Sem internet, não há OwlCAD. O editor é um aplicativo web: ele carrega do servidor a cada visita. Se a sua oficina não tem internet estável, o OwlCAD não é a ferramenta certa para ela — guarde os arquivos .owlcad e os STLs, que são os únicos artefatos que sobrevivem sem o serviço.
 
-## 1.7 O que você precisa para acompanhar o guia
+## 1.8 O que você precisa para acompanhar o guia
 
 - Um navegador atual (Chrome, Edge, Firefox ou Safari) com WebGL2 e aceleração de hardware ligada.
 - Uma conta gratuita no OwlCAD — opcional, mas recomendada para o backup na nuvem. Sem ela, tudo neste guia funciona, com a ressalva da seção 1.4.
@@ -165,7 +165,7 @@ O modelo de negócio é simples e está escrito na página inicial: modelagem, i
 > **Na prática:** faça os projetos na ordem. O cubo ensina o ciclo; o suporte em L ensina o paramétrico; o vaso ensina o revolve; a engrenagem ensina os geradores. Pular direto para a engrenagem sem ter feito o suporte em L é como aprender a correr antes de andar: funciona, mas você tropeça no primeiro furo.
 
 
-## 1.8 A primeira sessão, passo a passo
+## 1.9 A primeira sessão, passo a passo
 
 A primeira vez que você abre o OwlCAD, o fluxo é:
 
@@ -178,9 +178,9 @@ A primeira vez que você abre o OwlCAD, o fluxo é:
 Depois disso, o fluxo é o do Capítulo 3: um Box, uma medida, uma exportação. E, ao terminar a sessão, **File → Download a copy (.owlcad)** — o gesto que o Capítulo 13.9 explica.
 
 
-## 1.9 Grátis vs. Pro, linha a linha
+## 1.10 Grátis vs. Pro, linha a linha
 
-A tabela do Capítulo 1.3 resume; aqui está o detalhe, linha a linha, com o que foi confirmado na tela:
+A tabela do Capítulo 1.2 resume; aqui está o detalhe, linha a linha, com o que foi confirmado na tela:
 
 | Recurso | Grátis | Pro (US$ 12/mês) |
 |---|---|---|
@@ -204,7 +204,7 @@ A tabela do Capítulo 1.3 resume; aqui está o detalhe, linha a linha, com o que
 A linha que mais confunde é a do **MCP server**: ele permite que um agente de IA externo (um Claude, um Codex) leia e edite o documento OwlCAD por API. É Pro — e é o recurso que o painel de novidades anuncia como "MCP server for AI agents is part of Pro". Para modelar à mão, você não precisa dele.
 
 
-## 1.10 O que "paramétrico" significa, na prática
+## 1.11 O que "paramétrico" significa, na prática
 
 A palavra que define o OwlCAD é **paramétrico** — e vale a pena entender o que ela significa antes de modelar, porque ela explica quase tudo no programa.
 
@@ -221,7 +221,7 @@ As três consequências práticas:
 O preço do paramétrico é a rigidez: um modelo paramétrico quebrado (uma aresta apagada que outro passo usava) precisa de conserto — o Capítulo 8.6 trata disso. Mas para peças funcionais, com medidas exatas, o paramétrico é o caminho certo — e é o caminho deste guia.
 
 
-## 1.11 Por que um CAD no navegador
+## 1.12 Por que um CAD no navegador
 
 A pergunta que o OwlCAD responde é: por que instalar um CAD pesado se o navegador já está aberto? A resposta tem três partes:
 
@@ -231,10 +231,10 @@ A pergunta que o OwlCAD responde é: por que instalar um CAD pesado se o navegad
 
 **Sempre atualizado.** Não há versão para baixar nem atualização para instalar: o editor que abre hoje é o mais novo. O preço é que a interface muda — e é por isso que este guia registra a data de acesso em cada afirmação. O que o OwlCAD era em setembro de 2026 não é o que ele é em janeiro de 2027 — e o que ele é em janeiro não será o que ele é em junho.
 
-O preço do navegador é o desempenho: sem aceleração de hardware, o editor é lento (Capítulo 12.1). E o preço da nuvem é a dependência: sem internet, não há OwlCAD (Capítulo 1.6). Para a peça funcional que você modela em casa, com internet e um navegador atual, o navegador é suficiente — e é mais rápido que instalar um CAD.
+O preço do navegador é o desempenho: sem aceleração de hardware, o editor é lento (Capítulo 12.1). E o preço da nuvem é a dependência: sem internet, não há OwlCAD (Capítulo 1.7). Para a peça funcional que você modela em casa, com internet e um navegador atual, o navegador é suficiente — e é mais rápido que instalar um CAD.
 
 
-## 1.12 O menu File, item a item
+## 1.13 O menu File, item a item
 
 O menu **File** é o centro de comando do documento. O que cada item faz:
 
@@ -259,13 +259,13 @@ O menu **File** é o centro de comando do documento. O que cada item faz:
 O item que mais importa é o **Download a copy (.owlcad)** — o backup do projeto. E o segundo é o **Save**: com conta, ele grava na nuvem; sem conta, ele grava no navegador. O atalho Ctrl+S é o reflexo que vale a pena criar: salve sempre que terminar um passo importante.
 
 
-## 1.13 O que mudou neste guia em relação aos outros
+## 1.14 O que mudou neste guia em relação aos outros
 
 Quem leu os guias anteriores desta série — FreeCAD, Blender, OpenSCAD — vai notar três diferenças neste:
 
 **Não há número de versão.** Os outros guias cobrem uma versão com número (FreeCAD 26.3.0, Blender 5.2.6 LTS, OpenSCAD 2026.12-RC2). O OwlCAD não publica número de versão — é um beta web que muda toda semana. Este guia registra a data de acesso (2 de janeiro de 2027) em vez de uma versão — e o Apêndice "Como este guia foi verificado" diz o que foi testado, para você conferir se ainda é verdade.
 
-**Não há instalação.** Os outros guias começam instalando o programa. Este começa abrindo um endereço — owlcad.com/app. O capítulo de instalação virou o Capítulo 1.8: a primeira sessão, passo a passo.
+**Não há instalação.** Os outros guias começam instalando o programa. Este começa abrindo um endereço — owlcad.com/app. O capítulo de instalação virou o Capítulo 1.9: a primeira sessão, passo a passo.
 
 **O programa é o mais jovem da série.** FreeCAD tem mais de vinte anos; o OwlCAD tem meses. Isso aparece no texto: as ressalvas são mais numerosas, os limites são registrados como limites, e cada afirmação traz a sua fonte — a tela, o arquivo gerado, ou o painel de novidades. Quando um recurso não foi confirmado até o fim, o texto diz que não foi confirmado — em vez de descrevê-lo como se tivesse sido.
 
@@ -584,6 +584,18 @@ O arquivo `Untitled.stl` do cubo tem 684 bytes e 12 triângulos. Vale a pena abr
 O mesmo teste vale para o suporte em L: o 3MF lido de volta tinha 424 triângulos — o mesmo número da verificação de impressão. Se o arquivo exportado tivesse mais triângulos que a verificação promete, alguma coisa não foi combinada (Capítulo 12.11). **Leia o arquivo de volta antes de fatiar** — é o teste mais barato que existe.
 
 
+## 3.10 O que o cubo ensina sobre o resto do guia
+
+O cubo é um projeto bobo — um quadrado empurrado para cima. Mas ele contém o ciclo inteiro do OwlCAD em miniatura:
+
+1. **Criar** — um sólido pronto, sem sketch.
+2. **Medir** — os campos do painel Properties, com as medidas certas.
+3. **Verificar** — o print check, que passou de primeira.
+4. **Exportar** — o STL, lido de volta e conferido.
+5. **Guardar** — o .owlcad, para o modelo não se perder.
+
+Cada projeto seguinte acrescenta um passo ao ciclo: o suporte em L acrescenta o sketch e o Combine; o vaso acrescenta o Revolve; a engrenagem acrescenta os geradores; a montagem acrescenta os mates. Mas o ciclo é sempre o mesmo — criar, medir, verificar, exportar, guardar. Se um projeto falhar, volte ao ciclo e descubra em qual passo: a medida está errada, a verificação apontou alguma coisa, ou a exportação não saiu.
+
 ## 3.11 As opções de exportação, uma a uma
 
 O menu **File → Export…** tem mais do que os formatos: tem opções que mudam o arquivo gerado. O que cada uma faz:
@@ -756,19 +768,6 @@ Vamos desenhar, do zero, a placa que o suporte em L usa como base — mas agora 
 9. **Finish (Enter).** O sketch está pronto: retângulo 60 × 40, dois furos de 3,4 mm, tudo travado.
 
 Extrude 5 mm e você tem a base com os furos — sem o gerador Screw hole, sem Combine. É o caminho "à mão", mais trabalhoso que o Screw hole, mas que ensina o sketch de verdade: cada cota é uma decisão, cada DOF é uma liberdade que você fechou. Quando o DOF chega a zero, o sketch não se move mais — e é isso que "totalmente travado" significa.
-
-
-## 3.10 O que o cubo ensina sobre o resto do guia
-
-O cubo é um projeto bobo — um quadrado empurrado para cima. Mas ele contém o ciclo inteiro do OwlCAD em miniatura:
-
-1. **Criar** — um sólido pronto, sem sketch.
-2. **Medir** — os campos do painel Properties, com as medidas certas.
-3. **Verificar** — o print check, que passou de primeira.
-4. **Exportar** — o STL, lido de volta e conferido.
-5. **Guardar** — o .owlcad, para o modelo não se perder.
-
-Cada projeto seguinte acrescenta um passo ao ciclo: o suporte em L acrescenta o sketch e o Combine; o vaso acrescenta o Revolve; a engrenagem acrescenta os geradores; a montagem acrescenta os mates. Mas o ciclo é sempre o mesmo — criar, medir, verificar, exportar, guardar. Se um projeto falhar, volte ao ciclo e descubra em qual passo: a medida está errada, a verificação apontou alguma coisa, ou a exportação não saiu.
 
 
 ## 4.13 Restrições, uma a uma
@@ -1675,101 +1674,6 @@ O que a família ensina: **o modelo paramétrico é um programa**. As variáveis
 
 ---
 
-# Capítulo 13 — Montagens, verificação e exportação
-
-## 13.1 Componentes e instâncias
-
-O painel **Components** (trilho esquerdo) resolve o problema da peça repetida: "Select objects and press Make component to define a component, then place instances that all update when you edit the original." — selecione objetos e pressione Make component para definir um componente, depois coloque instâncias que se atualizam todas quando você edita o original.
-
-Um componente é um original com instâncias: edite o original e todas as instâncias acompanham. É a ferramenta certa para um conjunto de suportes idênticos, para as quatro pernas de uma mesa, para os dentes de uma engrenagem que se repetem. O painel **Assembly** conta os componentes uma vez por instância — "Components are counted once per instance" — e o total de peças para imprimir soma as instâncias.
-
-![O painel Mates: novo mate, tipo Coincident, corpos fixo e móvel.](imagens/cap-12-01.png)
-
-## 13.2 Mates: peças que se segur
-
-O painel **Mates** (trilho direito) cria relações entre corpos: "A mate holds two bodies in a relationship — coincident faces, a shared axis, a hinge — and the moved body follows automatically." — um mate mantém dois corpos numa relação — faces coincidentes, um eixo compartilhado, uma dobradiça — e o corpo movido acompanha automaticamente.
-
-O formulário é **NEW MATE**: **Mate type** (Coincident), **Fixed body (A)** — Choose…, **Moved body (B)** — Choose…, **Add mate**, e a instrução "Pick faces in viewport" — escolha as faces na viewport. O mate não funde as peças: ele mantém a relação. Mova o corpo A e o corpo B acompanha, mantendo as faces coincidentes. É a ferramenta da dobradiça que abre e fecha, do eixo que gira no mancal, da tampa que assenta na caixa.
-
-## 13.3 Datums: planos, eixos e pontos salvos
-
-O painel **Datums** guarda referências: "A datum is a saved plane, axis, or point to model against. Set a work plane from a face, then save it here to keep it." — um datum é um plano, eixo ou ponto salvo, para modelar em relação a ele. Defina um plano de trabalho a partir de uma face e salve-o aqui para guardá-lo.
-
-As opções são: **New datum** (Kind Plane, Offset mm, Tilt °), **Save build plate as datum** (salvar a mesa como datum) e **From geometry** — Plane on a face (plano numa face), Point at a corner (ponto num canto), Axis through two corners (eixo por dois cantos), Axis along an edge (eixo ao longo de uma aresta). Um datum é o que permite desenhar um sketch num plano inclinado, ou medir a partir de um canto que não é a origem, sem improvisar.
-
-![O painel Datums: novo datum, salvar a mesa e criar a partir da geometria.](imagens/cap-12-03.png)
-
-## 13.4 O painel Assembly e a vista explodida
-
-O painel **Assembly** responde a pergunta "o que eu preciso imprimir?": "Every part this assembly needs, with how many of each." — cada peça que esta montagem precisa, com quantas de cada. A lista mostra cada peça distinta com a quantidade — no documento da engrenagem: **Spur gear 5 ×1**, **Thread 6 ×1**, "2 distinct parts · 2 to print". Os botões são **Measure**, **Download CSV** (a lista de peças em planilha) e **Save image**.
-
-![O painel Assembly: peças, quantidades e a vista explodida.](imagens/cap-12-02.png)
-
-A **Exploded view** (vista explodida) separa as peças ao longo dos eixos por um valor de **Separation** (0 mm, por padrão): "A view only — your model is unchanged, and exports stay assembled." — só uma vista: o seu modelo não muda, e as exportações continuam montadas. É a vista para documentar a montagem — e para conferir se alguma peça está no lugar errado.
-
-## 13.5 A verificação de impressão (Print check)
-
-O painel **3D Print** é a última porta antes do fatiador. O texto dele diz: "Evaluate the whole model as one solid and check it's ready to print." — avalie o modelo inteiro como um sólido e confira se está pronto para imprimir. Os parâmetros são **Overhang 45°**, **Min wall 0,8 mm** e **Wall sampling** (Standard/Thorough). O botão é **Run print check**.
-
-O resultado do suporte em L, após unir e subtrair tudo:
-
-- **Prints — check these** — o status geral (não é "Ready to print": há 0,1% de overhang).
-- **Watertight — closed solid** — estanque, sólido fechado.
-- **Fits the Prusa CORE One / CORE One+ build volume** — cabe no volume da impressora.
-- **Overhangs need support — 0,1% of surface** — saliências precisam de suporte, 0,1% da superfície.
-- **No thin walls found ≥ 0,8 mm** — nenhuma parede fina.
-- **No layer narrows to a neck** — nenhuma camada estreita até um pescoço.
-- **Size 62,17 × 40 × 30 mm; Volume 19,45 cm³; Surface area 91,78 cm²; Centre of mass −10,28, 6,85, 8,28 mm; Min wall ~4,08 mm; Overhang area 0,06 cm²; Triangles 424; Holes 2.**
-- **MATERIAL & COST:** Filament PLA, Ø 1,75 mm, Infill 15%, Shell 1,2 mm, Mass (solid) 24,1 g, Filament volume 12,45 cm³.
-
-![A verificação final do suporte em L: estanque, cabe na mesa, 0,1% de overhang.](imagens/cap-13-03.png)
-
-O "Prints — check these" em vez de "Ready to print" não é reprovação: é o programa dizendo que há um detalhe para olhar — aqui, os 0,1% de overhang, que são os rebaixos dos escareados. O cubo de 20 mm, por contraste, passou com **Ready to print**: sem overhang, sem parede fina, sem pescoço. A diferença entre os dois resultados é a diferença entre "imprima direto" e "imprima com suporte nos escareados" — e é exatamente essa decisão que o Capítulo 13.7 e o Apêndice C tratam.
-
-O painel também oferece **SEND TO PRINT SERVICE** — Printables e MakerWorld: baixa um 3MF e abre a página de upload do serviço, para você soltar o arquivo. E, na barra inferior da vista, o **Print preview** mostra o modelo em raio-X, com as áreas de problema destacadas.
-
-## 13.6 Exportar: STL, 3MF e os outros formatos
-
-O menu **File → Export…** lista os formatos (Capítulo 3.4). Para impressão 3D, os dois que importam são **STL** e **3MF** — e este guia tem uma história diferente para cada um.
-
-**O STL** é o formato universal: todo fatiador lê. No cubo de 20 mm, funcionou — 684 bytes, 12 triângulos, conferidos. No suporte em L, **travou duas vezes**: o toast "Exporting STL…" ficou parado por mais de seis minutos na primeira tentativa e por mais de cem segundos na segunda, com o botão Cancel sem efeito e nenhum arquivo gerado. A máquina era uma VM sem aceleração de hardware; num computador comum, o mesmo modelo pode exportar em segundos. O registro fica: STL confirmado no cubo, não confirmado no suporte em L nesta máquina.
-
-**O 3MF** é o recomendado pelo programa ("With thumbnail · recommended") — e foi o que funcionou no suporte em L: gerou em segundos o arquivo **Suporte em L.3mf** (727.002 bytes). O 3MF é um ZIP com o modelo, uma miniatura e as configurações — e foi lido de volta: **210 vértices, 424 triângulos** (o mesmo número da verificação de impressão), limites **X −41,17 a 21,0 / Y −19,17 a 20,83 / Z 0 a 30** — 62,17 × 40 × 30 mm, exatamente as medidas do print check. A única fricção é o salvamento: o 3MF pede "Choose where to save it" e abre o seletor nativo de arquivo do sistema — clique em **Save** no toast e escolha a pasta.
-
-![O menu de exportação: STL, 3MF, OBJ, GLB, STEP, SVG e DXF.](imagens/cap-13-01.png)
-
-![O 3MF pronto: o toast avisa que o arquivo está pronto e pede onde salvar.](imagens/cap-13-02.png)
-
-Os outros formatos têm usos específicos: **OBJ** e **GLB** para aplicativos de modelagem 3D e visualizadores web/AR; **STEP** para CAD (B-rep sólido, com as malhas facetadas); **SVG** e **DXF** para contorno ou seção transversal — corte a laser e 2D. E o **Bambu** exporta um projeto do Bambu Studio já configurado para a sua impressora — escolha a impressora primeiro, como o menu pede.
-
-> **Atenção:** o menu de exportação tem a opção **Export again** — repetir a última exportação. Depois de exportar uma vez, use-a para gerar o mesmo formato de novo sem navegar no menu. E lembre-se do nome do arquivo: ele segue o nome do documento. Renomeie o documento antes de exportar se quiser um nome de arquivo limpo.
-
-## 13.7 Importar: trazer um modelo para dentro
-
-O menu **File → Import…** aceita **Model file…** — STL · 3MF · OBJ · GLB · STEP · SVG · DXF · CSG · SCAD · PNG · JPG · WEBP — além de **OpenSCAD folder…** (multi-file use/include), **OpenSCAD code…** (colar o fonte), **Run OpenSCAD script…** (mantém o script vivo) e **OpenSCAD file…** (rodar um .scad do disco). Imagens (PNG, JPG, WEBP) entram como referência para traçar no sketch — é o fluxo do painel Reference (Capítulo 13.8).
-
-A importação do STL de teste (o cubo de 20 mm exportado no Capítulo 3) **não foi concluída nesta sessão**: o seletor de arquivo é nativo (showOpenFilePicker) e não respondeu à automação por CDP — nenhum objeto foi adicionado à cena. O menu e os formatos listados foram confirmados na tela; a importação de um STL real, numa máquina comum, é o fluxo esperado — selecione o arquivo no diálogo do sistema e o modelo aparece na origem, pronto para medir, cortar ou combinar. O painel de novidades registra que uma peça importada de STEP mantém as superfícies exatas e exporta para STEP com elas — e que um sketch pode nascer de uma seção transversal de uma malha importada.
-
-## 13.8 O painel Reference e o Code
-
-O painel **Reference** (trilho esquerdo) é para traçar: "Drop an image on the viewport or add one above, then set its scale and trace it with the Sketch tool." — solte uma imagem na viewport ou adicione uma acima, depois ajuste a escala e trace com a ferramenta Sketch. É o fluxo da imagem de referência: importe a foto da peça, ajuste a escala com uma medida conhecida, e desenhe o contorno por cima.
-
-O painel **Code** (trilho esquerdo) é a ponte com o OpenSCAD: **Document JSON** ("2 objects · edit as data" — edite o documento como dados), **SCRIPTS** (New script, Run .scad file… — "No live OpenSCAD scripts yet"), **FILES** (New file, Add .scad files…, Add folder…). Um script .scad pode viver dentro do documento OwlCAD e gerar geometria — é o mesmo OpenSCAD do guia anterior desta série, agora como motor dentro do navegador.
-
-![O painel Code: Document JSON, scripts OpenSCAD e arquivos.](imagens/cap-13-04.png)
-
-## 13.9 Guardar o projeto: .owlcad, nuvem e conta
-
-Três jeitos de guardar, em ordem de permanência:
-
-1. **Download a copy (.owlcad)** — File → Download a copy. É o arquivo editável do projeto, com timeline, sketches e parâmetros. Guarde-o como você guarda qualquer arquivo importante.
-2. **Conta gratuita** — o autosave passa a ir para a nuvem, e o projeto abre em qualquer dispositivo. O botão **Sync to cloud** no menu File e o aviso **Save your work** no topo lembram disso.
-3. **Exportar STL/3MF** — é o modelo congelado, pronto para o fatiador. Não tem timeline nem parâmetros — mas abre em qualquer programa, para sempre.
-
-> **Na prática:** faça os três. O .owlcad é o seu original editável; a nuvem é o seu backup automático; o STL/3MF é a sua saída para o mundo. Nenhum dos três, sozinho, substitui os outros dois.
-
----
-
 ## 12.13 O modelo exportou com o nome errado
 
 **Você vê:** o arquivo saiu como `Untitled.stl` quando você queria `suporte-em-l.stl`.
@@ -1977,180 +1881,98 @@ Três jeitos de guardar, em ordem de permanência:
 
 **Faça:** não se preocupe com o tamanho do arquivo — preocupe-se com o conteúdo. Leia o 3MF de volta (descompacte o ZIP e confira o modelo) e compare a contagem de triângulos com a da verificação de impressão. Se os triângulos baterem, o modelo está certo — e a diferença de tamanho é só a miniatura.
 
+# Capítulo 13 — Montagens, verificação e exportação
 
-# Apêndice A — Parâmetros um a um
+## 13.1 Componentes e instâncias
 
-Cada parâmetro aparece no mesmo formato: o que é, quando mexer, o valor inicial e um exemplo concreto. Os valores iniciais são os que o programa mostrou em 2 de janeiro de 2027.
+O painel **Components** (trilho esquerdo) resolve o problema da peça repetida: "Select objects and press Make component to define a component, then place instances that all update when you edit the original." — selecione objetos e pressione Make component para definir um componente, depois coloque instâncias que se atualizam todas quando você edita o original.
 
-### Overhang (verificação de impressão)
+Um componente é um original com instâncias: edite o original e todas as instâncias acompanham. É a ferramenta certa para um conjunto de suportes idênticos, para as quatro pernas de uma mesa, para os dentes de uma engrenagem que se repetem. O painel **Assembly** conta os componentes uma vez por instância — "Components are counted once per instance" — e o total de peças para imprimir soma as instâncias.
 
-**O que é:** o ângulo máximo de saliência que o programa aceita sem suporte, em graus.
+![O painel Mates: novo mate, tipo Coincident, corpos fixo e móvel.](imagens/cap-12-01.png)
 
-**Quando mexer:** quando a sua impressora e o seu material aguentam mais ou menos que 45° — PETG aguenta menos que PLA, e um bico bem calibrado aguenta mais.
+## 13.2 Mates: peças que se segur
 
-**Valor inicial:** 45°.
+O painel **Mates** (trilho direito) cria relações entre corpos: "A mate holds two bodies in a relationship — coincident faces, a shared axis, a hinge — and the moved body follows automatically." — um mate mantém dois corpos numa relação — faces coincidentes, um eixo compartilhado, uma dobradiça — e o corpo movido acompanha automaticamente.
 
-**Exemplo:** o suporte em L passou com 0,1% de overhang a 45°. Se você baixar para 30°, o programa vai apontar mais área com suporte; se subir para 60°, vai apontar menos — mas a peça impressa não muda, só o aviso.
+O formulário é **NEW MATE**: **Mate type** (Coincident), **Fixed body (A)** — Choose…, **Moved body (B)** — Choose…, **Add mate**, e a instrução "Pick faces in viewport" — escolha as faces na viewport. O mate não funde as peças: ele mantém a relação. Mova o corpo A e o corpo B acompanha, mantendo as faces coincidentes. É a ferramenta da dobradiça que abre e fecha, do eixo que gira no mancal, da tampa que assenta na caixa.
 
-### Min wall (verificação de impressão)
+## 13.3 Datums: planos, eixos e pontos salvos
 
-**O que é:** a espessura mínima de parede aceita, em milímetros.
+O painel **Datums** guarda referências: "A datum is a saved plane, axis, or point to model against. Set a work plane from a face, then save it here to keep it." — um datum é um plano, eixo ou ponto salvo, para modelar em relação a ele. Defina um plano de trabalho a partir de uma face e salve-o aqui para guardá-lo.
 
-**Quando mexer:** quando o seu bico for diferente de 0,4 mm — com bico 0,6 mm, suba para 1,2 mm; com bico 0,25 mm, pode baixar para 0,5 mm.
+As opções são: **New datum** (Kind Plane, Offset mm, Tilt °), **Save build plate as datum** (salvar a mesa como datum) e **From geometry** — Plane on a face (plano numa face), Point at a corner (ponto num canto), Axis through two corners (eixo por dois cantos), Axis along an edge (eixo ao longo de uma aresta). Um datum é o que permite desenhar um sketch num plano inclinado, ou medir a partir de um canto que não é a origem, sem improvisar.
 
-**Valor inicial:** 0,8 mm.
+![O painel Datums: novo datum, salvar a mesa e criar a partir da geometria.](imagens/cap-12-03.png)
 
-**Exemplo:** o suporte em L tem parede mínima de ~4,08 mm — cinco vezes o limite. Um vaso com parede de 0,6 mm seria apontado aqui.
+## 13.4 O painel Assembly e a vista explodida
 
-### Wall sampling (verificação de impressão)
+O painel **Assembly** responde a pergunta "o que eu preciso imprimir?": "Every part this assembly needs, with how many of each." — cada peça que esta montagem precisa, com quantas de cada. A lista mostra cada peça distinta com a quantidade — no documento da engrenagem: **Spur gear 5 ×1**, **Thread 6 ×1**, "2 distinct parts · 2 to print". Os botões são **Measure**, **Download CSV** (a lista de peças em planilha) e **Save image**.
 
-**O que é:** o rigor da amostragem da parede — Standard ou Thorough (minucioso).
+![O painel Assembly: peças, quantidades e a vista explodida.](imagens/cap-12-02.png)
 
-**Quando mexer:** use Thorough antes de imprimir uma peça crítica; Standard basta para o dia a dia.
+A **Exploded view** (vista explodida) separa as peças ao longo dos eixos por um valor de **Separation** (0 mm, por padrão): "A view only — your model is unchanged, and exports stay assembled." — só uma vista: o seu modelo não muda, e as exportações continuam montadas. É a vista para documentar a montagem — e para conferir se alguma peça está no lugar errado.
 
-**Valor inicial:** Standard.
+## 13.5 A verificação de impressão (Print check)
 
-**Exemplo:** a verificação do suporte em L foi rodada em Standard. Se o Thorough apontar uma parede fina que o Standard não viu, confie no Thorough.
+O painel **3D Print** é a última porta antes do fatiador. O texto dele diz: "Evaluate the whole model as one solid and check it's ready to print." — avalie o modelo inteiro como um sólido e confira se está pronto para imprimir. Os parâmetros são **Overhang 45°**, **Min wall 0,8 mm** e **Wall sampling** (Standard/Thorough). O botão é **Run print check**.
 
-### Snap
+O resultado do suporte em L, após unir e subtrair tudo:
 
-**O que é:** o passo de grade para mover e desenhar, em milímetros.
+- **Prints — check these** — o status geral (não é "Ready to print": há 0,1% de overhang).
+- **Watertight — closed solid** — estanque, sólido fechado.
+- **Fits the Prusa CORE One / CORE One+ build volume** — cabe no volume da impressora.
+- **Overhangs need support — 0,1% of surface** — saliências precisam de suporte, 0,1% da superfície.
+- **No thin walls found ≥ 0,8 mm** — nenhuma parede fina.
+- **No layer narrows to a neck** — nenhuma camada estreita até um pescoço.
+- **Size 62,17 × 40 × 30 mm; Volume 19,45 cm³; Surface area 91,78 cm²; Centre of mass −10,28, 6,85, 8,28 mm; Min wall ~4,08 mm; Overhang area 0,06 cm²; Triangles 424; Holes 2.**
+- **MATERIAL & COST:** Filament PLA, Ø 1,75 mm, Infill 15%, Shell 1,2 mm, Mass (solid) 24,1 g, Filament volume 12,45 cm³.
 
-**Quando mexer:** 1 mm é o padrão; 0,1 mm para ajustes finos; 5 mm para rascunhos rápidos.
+![A verificação final do suporte em L: estanque, cabe na mesa, 0,1% de overhang.](imagens/cap-13-03.png)
 
-**Valor inicial:** 1 mm.
+O "Prints — check these" em vez de "Ready to print" não é reprovação: é o programa dizendo que há um detalhe para olhar — aqui, os 0,1% de overhang, que são os rebaixos dos escareados. O cubo de 20 mm, por contraste, passou com **Ready to print**: sem overhang, sem parede fina, sem pescoço. A diferença entre os dois resultados é a diferença entre "imprima direto" e "imprima com suporte nos escareados" — e é exatamente essa decisão que o Capítulo 13.7 e o Apêndice C tratam.
 
-**Exemplo:** o retângulo da base foi desenhado com snap 1 mm — e ainda assim saiu 48 × 33 mm, porque o snap arredonda o ponto, não a medida. Cote depois.
+O painel também oferece **SEND TO PRINT SERVICE** — Printables e MakerWorld: baixa um 3MF e abre a página de upload do serviço, para você soltar o arquivo. E, na barra inferior da vista, o **Print preview** mostra o modelo em raio-X, com as áreas de problema destacadas.
 
-### Angle
+## 13.6 Exportar: STL, 3MF e os outros formatos
 
-**O que é:** o passo de rotação do gizmo, em graus.
+O menu **File → Export…** lista os formatos (Capítulo 3.4). Para impressão 3D, os dois que importam são **STL** e **3MF** — e este guia tem uma história diferente para cada um.
 
-**Quando mexer:** 1° é o padrão; 15° para girar em ângulos comuns; 90° para virar peças de lado.
+**O STL** é o formato universal: todo fatiador lê. No cubo de 20 mm, funcionou — 684 bytes, 12 triângulos, conferidos. No suporte em L, **travou duas vezes**: o toast "Exporting STL…" ficou parado por mais de seis minutos na primeira tentativa e por mais de cem segundos na segunda, com o botão Cancel sem efeito e nenhum arquivo gerado. A máquina era uma VM sem aceleração de hardware; num computador comum, o mesmo modelo pode exportar em segundos. O registro fica: STL confirmado no cubo, não confirmado no suporte em L nesta máquina.
 
-**Valor inicial:** 1°.
+**O 3MF** é o recomendado pelo programa ("With thumbnail · recommended") — e foi o que funcionou no suporte em L: gerou em segundos o arquivo **Suporte em L.3mf** (727.002 bytes). O 3MF é um ZIP com o modelo, uma miniatura e as configurações — e foi lido de volta: **210 vértices, 424 triângulos** (o mesmo número da verificação de impressão), limites **X −41,17 a 21,0 / Y −19,17 a 20,83 / Z 0 a 30** — 62,17 × 40 × 30 mm, exatamente as medidas do print check. A única fricção é o salvamento: o 3MF pede "Choose where to save it" e abre o seletor nativo de arquivo do sistema — clique em **Save** no toast e escolha a pasta.
 
-**Exemplo:** girar a rosca 90° para furar a parede do suporte em L pede Angle 90° — ou digitar 90 no campo de rotação.
+![O menu de exportação: STL, 3MF, OBJ, GLB, STEP, SVG e DXF.](imagens/cap-13-01.png)
 
-### Units
+![O 3MF pronto: o toast avisa que o arquivo está pronto e pede onde salvar.](imagens/cap-13-02.png)
 
-**O que é:** a unidade de medida da interface — mm ou in (polegadas).
+Os outros formatos têm usos específicos: **OBJ** e **GLB** para aplicativos de modelagem 3D e visualizadores web/AR; **STEP** para CAD (B-rep sólido, com as malhas facetadas); **SVG** e **DXF** para contorno ou seção transversal — corte a laser e 2D. E o **Bambu** exporta um projeto do Bambu Studio já configurado para a sua impressora — escolha a impressora primeiro, como o menu pede.
 
-**Quando mexer:** se você modela a partir de um desenho em polegadas, troque para in — o modelo continua em milímetros por dentro.
+> **Atenção:** o menu de exportação tem a opção **Export again** — repetir a última exportação. Depois de exportar uma vez, use-a para gerar o mesmo formato de novo sem navegar no menu. E lembre-se do nome do arquivo: ele segue o nome do documento. Renomeie o documento antes de exportar se quiser um nome de arquivo limpo.
 
-**Valor inicial:** mm.
+## 13.7 Importar: trazer um modelo para dentro
 
-**Exemplo:** o furo M3 tem 3,4 mm — em polegadas, 0,134 in. Ninguém modela parafuso métrico em polegadas; deixe em mm.
+O menu **File → Import…** aceita **Model file…** — STL · 3MF · OBJ · GLB · STEP · SVG · DXF · CSG · SCAD · PNG · JPG · WEBP — além de **OpenSCAD folder…** (multi-file use/include), **OpenSCAD code…** (colar o fonte), **Run OpenSCAD script…** (mantém o script vivo) e **OpenSCAD file…** (rodar um .scad do disco). Imagens (PNG, JPG, WEBP) entram como referência para traçar no sketch — é o fluxo do painel Reference (Capítulo 13.8).
 
-### Hole Ø (furo de parafuso)
+A importação do STL de teste (o cubo de 20 mm exportado no Capítulo 3) **não foi concluída nesta sessão**: o seletor de arquivo é nativo (showOpenFilePicker) e não respondeu à automação por CDP — nenhum objeto foi adicionado à cena. O menu e os formatos listados foram confirmados na tela; a importação de um STL real, numa máquina comum, é o fluxo esperado — selecione o arquivo no diálogo do sistema e o modelo aparece na origem, pronto para medir, cortar ou combinar. O painel de novidades registra que uma peça importada de STEP mantém as superfícies exatas e exporta para STEP com elas — e que um sketch pode nascer de uma seção transversal de uma malha importada.
 
-**O que é:** o diâmetro do furo, em milímetros.
+## 13.8 O painel Reference e o Code
 
-**Quando mexer:** sempre que trocar o parafuso — M3 usa 3,4 mm com folga; M4 usa 4,5 mm; M5 usa 5,5 mm.
+O painel **Reference** (trilho esquerdo) é para traçar: "Drop an image on the viewport or add one above, then set its scale and trace it with the Sketch tool." — solte uma imagem na viewport ou adicione uma acima, depois ajuste a escala e trace com a ferramenta Sketch. É o fluxo da imagem de referência: importe a foto da peça, ajuste a escala com uma medida conhecida, e desenhe o contorno por cima.
 
-**Valor inicial:** 3,4 mm (M3, Clearance).
+O painel **Code** (trilho esquerdo) é a ponte com o OpenSCAD: **Document JSON** ("2 objects · edit as data" — edite o documento como dados), **SCRIPTS** (New script, Run .scad file… — "No live OpenSCAD scripts yet"), **FILES** (New file, Add .scad files…, Add folder…). Um script .scad pode viver dentro do documento OwlCAD e gerar geometria — é o mesmo OpenSCAD do guia anterior desta série, agora como motor dentro do navegador.
 
-**Exemplo:** o suporte em L usa dois furos M3 de 3,4 mm com escareado de 5,9 mm.
+![O painel Code: Document JSON, scripts OpenSCAD e arquivos.](imagens/cap-13-04.png)
 
-### Depth (furo de parafuso)
+## 13.9 Guardar o projeto: .owlcad, nuvem e conta
 
-**O que é:** a profundidade do furo, em milímetros.
+Três jeitos de guardar, em ordem de permanência:
 
-**Quando mexer:** deixe maior que a espessura da peça para atravessar — 12 mm numa base de 5 mm garante a passagem.
+1. **Download a copy (.owlcad)** — File → Download a copy. É o arquivo editável do projeto, com timeline, sketches e parâmetros. Guarde-o como você guarda qualquer arquivo importante.
+2. **Conta gratuita** — o autosave passa a ir para a nuvem, e o projeto abre em qualquer dispositivo. O botão **Sync to cloud** no menu File e o aviso **Save your work** no topo lembram disso.
+3. **Exportar STL/3MF** — é o modelo congelado, pronto para o fatiador. Não tem timeline nem parâmetros — mas abre em qualquer programa, para sempre.
 
-**Valor inicial:** 12 mm.
-
-**Exemplo:** se o furo fosse de 4 mm numa base de 5 mm, ele não atravessaria — seria uma bolsa de 4 mm.
-
-### Head Ø e Head depth (furo de parafuso)
-
-**O que é:** o diâmetro e a profundidade do rebaixo da cabeça (counterbore), em milímetros.
-
-**Quando mexer:** quando a cabeça do parafuso for maior ou menor — uma cabeça M3 tem ~5,5 mm; o rebaixo de 5,9 mm deixa 0,2 mm de folga por lado.
-
-**Valor inicial:** Head Ø 5,9 mm, Head depth 3 mm.
-
-**Exemplo:** com Head depth 3 mm, a cabeça do parafuso fica 2 mm abaixo da superfície (a base tem 5 mm) — rente, sem sobrar.
-
-### Module (engrenagem)
-
-**O que é:** o módulo da engrenagem, em milímetros — define o tamanho do dente.
-
-**Quando mexer:** quando a engrenagem precisa engrenar com outra: as duas têm que ter o mesmo módulo.
-
-**Valor inicial:** 2 mm.
-
-**Exemplo:** módulo 2 e 20 dentes dão Ø primitivo 40 mm. Módulo 1 e 40 dentes dão o mesmo Ø primitivo, com dentes menores.
-
-### Teeth (engrenagem)
-
-**O que é:** o número de dentes.
-
-**Quando mexer:** para mudar a relação de transmissão — mais dentes, mais lenta e mais forte.
-
-**Valor inicial:** 20.
-
-**Exemplo:** 20 dentes com módulo 2: Ø primitivo 40 mm, Ø externo 44 mm.
-
-### Pressure angle (engrenagem)
-
-**O que é:** o ângulo de pressão do dente involuto, em graus.
-
-**Quando mexer:** quase nunca — 20° é o padrão da indústria. 14,5° é o padrão antigo; 25° é para dentes mais fortes.
-
-**Valor inicial:** 20°.
-
-**Exemplo:** deixe em 20° a menos que a engrenagem precise engrenar com uma peça existente de outro ângulo.
-
-### Pitch (rosca)
-
-**O que é:** o passo da rosca, em milímetros — a distância entre filetes.
-
-**Quando mexer:** quando trocar o padrão — M3 usa 0,5 mm de passo métrico; a rosca deste guia usou 1,25 mm (passo grosso, para imprimir).
-
-**Valor inicial:** 1,25 mm (M3, no gerador).
-
-**Exemplo:** um passo menor que 0,8 mm não imprime bem com bico 0,4 mm — o filete vira ruído.
-
-### Length (rosca)
-
-**O que é:** o comprimento da rosca, em milímetros.
-
-**Quando mexer:** para o comprimento do parafuso — 16 mm é um parafuso curto; 30 mm é um parafuso longo.
-
-**Valor inicial:** 16 mm.
-
-**Exemplo:** a rosca M3 deste guia tem 16 mm — o suficiente para atravessar uma porca e sobrar.
-
-### Arc (revolve)
-
-**O que é:** o ângulo de revolução, em graus.
-
-**Quando mexer:** 360° é a volta completa; 180° é meia peça; 90° é um quarto.
-
-**Valor inicial:** 360°.
-
-**Exemplo:** o vaso usa 360°. Uma calha usaria 180°.
-
-### Height (extrusão)
-
-**O que é:** a altura da extrusão — a coordenada Z do topo da peça, em milímetros.
-
-**Quando mexer:** sempre que a peça precisa de outra altura — lembrando que a altura é absoluta, medida a partir da mesa.
-
-**Valor inicial:** 10 mm.
-
-**Exemplo:** base Height 5 (topo em Z = 5); parede Height 30 (topo em Z = 30, 25 mm acima da base).
-
-### Infill, Shell e Price / kg (verificação de impressão)
-
-**O que é:** os parâmetros de custo da verificação — preenchimento (%), espessura de parede (mm) e preço do filamento (por kg).
-
-**Quando mexer:** ajuste para o seu perfil de impressão real: o custo estimado muda junto.
-
-**Valor inicial:** Infill 15%, Shell 1,2 mm.
-
-**Exemplo:** o suporte em L, com 15% de infill, tem massa impressa estimada menor que os 24,1 g do sólido maciço — o volume de filamento foi 12,45 cm³.
+> **Na prática:** faça os três. O .owlcad é o seu original editável; a nuvem é o seu backup automático; o STL/3MF é a sua saída para o mundo. Nenhum dos três, sozinho, substitui os outros dois.
 
 ---
 
@@ -2344,6 +2166,181 @@ O painel **3D Print** tem o botão **SEND TO PRINT SERVICE**, com dois destinos:
 
 > **Atenção:** publicar uma peça é distribuir um arquivo — e o arquivo tem a sua licença. Se a peça é sua, escolha a licença na publicação (o CC BY-NC-SA 4.0 é a mesma deste guia). Se a peça é um remix de outra, respeite a licença original — e cite a fonte na descrição.
 
+# Apêndice A — Parâmetros um a um
+
+Cada parâmetro aparece no mesmo formato: o que é, quando mexer, o valor inicial e um exemplo concreto. Os valores iniciais são os que o programa mostrou em 2 de janeiro de 2027.
+
+### Overhang (verificação de impressão)
+
+**O que é:** o ângulo máximo de saliência que o programa aceita sem suporte, em graus.
+
+**Quando mexer:** quando a sua impressora e o seu material aguentam mais ou menos que 45° — PETG aguenta menos que PLA, e um bico bem calibrado aguenta mais.
+
+**Valor inicial:** 45°.
+
+**Exemplo:** o suporte em L passou com 0,1% de overhang a 45°. Se você baixar para 30°, o programa vai apontar mais área com suporte; se subir para 60°, vai apontar menos — mas a peça impressa não muda, só o aviso.
+
+### Min wall (verificação de impressão)
+
+**O que é:** a espessura mínima de parede aceita, em milímetros.
+
+**Quando mexer:** quando o seu bico for diferente de 0,4 mm — com bico 0,6 mm, suba para 1,2 mm; com bico 0,25 mm, pode baixar para 0,5 mm.
+
+**Valor inicial:** 0,8 mm.
+
+**Exemplo:** o suporte em L tem parede mínima de ~4,08 mm — cinco vezes o limite. Um vaso com parede de 0,6 mm seria apontado aqui.
+
+### Wall sampling (verificação de impressão)
+
+**O que é:** o rigor da amostragem da parede — Standard ou Thorough (minucioso).
+
+**Quando mexer:** use Thorough antes de imprimir uma peça crítica; Standard basta para o dia a dia.
+
+**Valor inicial:** Standard.
+
+**Exemplo:** a verificação do suporte em L foi rodada em Standard. Se o Thorough apontar uma parede fina que o Standard não viu, confie no Thorough.
+
+### Snap
+
+**O que é:** o passo de grade para mover e desenhar, em milímetros.
+
+**Quando mexer:** 1 mm é o padrão; 0,1 mm para ajustes finos; 5 mm para rascunhos rápidos.
+
+**Valor inicial:** 1 mm.
+
+**Exemplo:** o retângulo da base foi desenhado com snap 1 mm — e ainda assim saiu 48 × 33 mm, porque o snap arredonda o ponto, não a medida. Cote depois.
+
+### Angle
+
+**O que é:** o passo de rotação do gizmo, em graus.
+
+**Quando mexer:** 1° é o padrão; 15° para girar em ângulos comuns; 90° para virar peças de lado.
+
+**Valor inicial:** 1°.
+
+**Exemplo:** girar a rosca 90° para furar a parede do suporte em L pede Angle 90° — ou digitar 90 no campo de rotação.
+
+### Units
+
+**O que é:** a unidade de medida da interface — mm ou in (polegadas).
+
+**Quando mexer:** se você modela a partir de um desenho em polegadas, troque para in — o modelo continua em milímetros por dentro.
+
+**Valor inicial:** mm.
+
+**Exemplo:** o furo M3 tem 3,4 mm — em polegadas, 0,134 in. Ninguém modela parafuso métrico em polegadas; deixe em mm.
+
+### Hole Ø (furo de parafuso)
+
+**O que é:** o diâmetro do furo, em milímetros.
+
+**Quando mexer:** sempre que trocar o parafuso — M3 usa 3,4 mm com folga; M4 usa 4,5 mm; M5 usa 5,5 mm.
+
+**Valor inicial:** 3,4 mm (M3, Clearance).
+
+**Exemplo:** o suporte em L usa dois furos M3 de 3,4 mm com escareado de 5,9 mm.
+
+### Depth (furo de parafuso)
+
+**O que é:** a profundidade do furo, em milímetros.
+
+**Quando mexer:** deixe maior que a espessura da peça para atravessar — 12 mm numa base de 5 mm garante a passagem.
+
+**Valor inicial:** 12 mm.
+
+**Exemplo:** se o furo fosse de 4 mm numa base de 5 mm, ele não atravessaria — seria uma bolsa de 4 mm.
+
+### Head Ø e Head depth (furo de parafuso)
+
+**O que é:** o diâmetro e a profundidade do rebaixo da cabeça (counterbore), em milímetros.
+
+**Quando mexer:** quando a cabeça do parafuso for maior ou menor — uma cabeça M3 tem ~5,5 mm; o rebaixo de 5,9 mm deixa 0,2 mm de folga por lado.
+
+**Valor inicial:** Head Ø 5,9 mm, Head depth 3 mm.
+
+**Exemplo:** com Head depth 3 mm, a cabeça do parafuso fica 2 mm abaixo da superfície (a base tem 5 mm) — rente, sem sobrar.
+
+### Module (engrenagem)
+
+**O que é:** o módulo da engrenagem, em milímetros — define o tamanho do dente.
+
+**Quando mexer:** quando a engrenagem precisa engrenar com outra: as duas têm que ter o mesmo módulo.
+
+**Valor inicial:** 2 mm.
+
+**Exemplo:** módulo 2 e 20 dentes dão Ø primitivo 40 mm. Módulo 1 e 40 dentes dão o mesmo Ø primitivo, com dentes menores.
+
+### Teeth (engrenagem)
+
+**O que é:** o número de dentes.
+
+**Quando mexer:** para mudar a relação de transmissão — mais dentes, mais lenta e mais forte.
+
+**Valor inicial:** 20.
+
+**Exemplo:** 20 dentes com módulo 2: Ø primitivo 40 mm, Ø externo 44 mm.
+
+### Pressure angle (engrenagem)
+
+**O que é:** o ângulo de pressão do dente involuto, em graus.
+
+**Quando mexer:** quase nunca — 20° é o padrão da indústria. 14,5° é o padrão antigo; 25° é para dentes mais fortes.
+
+**Valor inicial:** 20°.
+
+**Exemplo:** deixe em 20° a menos que a engrenagem precise engrenar com uma peça existente de outro ângulo.
+
+### Pitch (rosca)
+
+**O que é:** o passo da rosca, em milímetros — a distância entre filetes.
+
+**Quando mexer:** quando trocar o padrão — M3 usa 0,5 mm de passo métrico; a rosca deste guia usou 1,25 mm (passo grosso, para imprimir).
+
+**Valor inicial:** 1,25 mm (M3, no gerador).
+
+**Exemplo:** um passo menor que 0,8 mm não imprime bem com bico 0,4 mm — o filete vira ruído.
+
+### Length (rosca)
+
+**O que é:** o comprimento da rosca, em milímetros.
+
+**Quando mexer:** para o comprimento do parafuso — 16 mm é um parafuso curto; 30 mm é um parafuso longo.
+
+**Valor inicial:** 16 mm.
+
+**Exemplo:** a rosca M3 deste guia tem 16 mm — o suficiente para atravessar uma porca e sobrar.
+
+### Arc (revolve)
+
+**O que é:** o ângulo de revolução, em graus.
+
+**Quando mexer:** 360° é a volta completa; 180° é meia peça; 90° é um quarto.
+
+**Valor inicial:** 360°.
+
+**Exemplo:** o vaso usa 360°. Uma calha usaria 180°.
+
+### Height (extrusão)
+
+**O que é:** a altura da extrusão — a coordenada Z do topo da peça, em milímetros.
+
+**Quando mexer:** sempre que a peça precisa de outra altura — lembrando que a altura é absoluta, medida a partir da mesa.
+
+**Valor inicial:** 10 mm.
+
+**Exemplo:** base Height 5 (topo em Z = 5); parede Height 30 (topo em Z = 30, 25 mm acima da base).
+
+### Infill, Shell e Price / kg (verificação de impressão)
+
+**O que é:** os parâmetros de custo da verificação — preenchimento (%), espessura de parede (mm) e preço do filamento (por kg).
+
+**Quando mexer:** ajuste para o seu perfil de impressão real: o custo estimado muda junto.
+
+**Valor inicial:** Infill 15%, Shell 1,2 mm.
+
+**Exemplo:** o suporte em L, com 15% de infill, tem massa impressa estimada menor que os 24,1 g do sólido maciço — o volume de filamento foi 12,45 cm³.
+
+---
 
 # Apêndice B — Referência rápida
 
